@@ -74,7 +74,6 @@
         .hub-card.hub-purple { border-top: 6px solid #6d28d9; }
         .hub-card.hub-purple:hover { border-color: #6d28d9; }
 
-        /* Top Row: Icon + Quick Tag (ස්වයං පුහුණුවීම් • Self-Practice / විභාග • Exams) */
         .hub-top-row {
             display: flex;
             align-items: center;
@@ -177,7 +176,6 @@
         .lesson-card.b-gold { border-left: 5px solid #d97706; }
         .lesson-card.b-purple { border-left: 5px solid #6d28d9; }
 
-        /* Watermark Lesson Number in Card Background */
         .lesson-bg-num {
             position: absolute;
             right: 16px;
@@ -195,10 +193,7 @@
         .lesson-card.b-gold .lesson-bg-num { color: rgba(217, 119, 6, 0.085); }
         .lesson-card.b-purple .lesson-bg-num { color: rgba(109, 40, 217, 0.08); }
 
-        .lesson-card-content {
-            position: relative;
-            z-index: 1;
-        }
+        .lesson-card-content { position: relative; z-index: 1; }
 
         .lesson-header {
             display: flex;
@@ -219,13 +214,8 @@
         .badge-gold { background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; }
         .badge-purple { background: #ede9fe; color: #5b21b6; border: 1px solid #c4b5fd; }
 
-        .lesson-name {
-            font-weight: 800;
-            font-size: 1.08rem;
-            color: var(--dark);
-        }
+        .lesson-name { font-weight: 800; font-size: 1.08rem; color: var(--dark); }
 
-        /* Sub-items inside a Lesson Card (Multiple Quizzes / Forms) */
         .sub-items-list {
             margin-top: 0.75rem;
             display: flex;
@@ -234,7 +224,7 @@
         }
 
         .sub-item-row {
-            background: rgba(255, 255, 255, 0.92);
+            background: rgba(255, 255, 255, 0.94);
             border: 1px solid #cbd5e1;
             border-radius: 8px;
             padding: 0.8rem 1rem;
@@ -256,18 +246,16 @@
         .btn-blue { background: #1d4ed8; }
         .btn-purple { background: #6d28d9; }
 
-        /* Reducing Balance Interactive View */
-        #reducingBalanceView { display: none; }
+        /* Quiz Interactive Views */
+        #reducingBalanceView, #generalQuizView { display: none; }
         .rb-wrapper { background: white; border-radius: 14px; padding: 1.5rem; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06); border: 1px solid #e2e8f0; }
         .rb-header-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 2px solid #e2e8f0; }
         .rb-heading { font-size: 1.2rem; font-weight: 800; color: var(--primary); }
 
-        /* Language Switcher Inside Quiz */
         .lang-switch { display: inline-flex; background: #f1f5f9; padding: 3px; border-radius: 8px; border: 1px solid #cbd5e1; }
         .lang-btn { border: none; background: transparent; padding: 0.35rem 0.85rem; border-radius: 6px; font-size: 0.84rem; font-weight: 700; color: #475569; cursor: pointer; transition: 0.2s; }
         .lang-btn.active { background: var(--dark); color: white; }
 
-        /* 4 Problem Tabs for Selected Medium */
         .prob-tabs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 0.6rem; margin-bottom: 1.25rem; }
         .prob-tab { background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 10px; padding: 0.65rem 0.85rem; text-align: left; cursor: pointer; transition: all 0.2s ease; }
         .prob-tab:hover { border-color: var(--primary); background: #fef2f2; }
@@ -276,7 +264,6 @@
         .prob-tab-num { font-size: 0.76rem; font-weight: 800; opacity: 0.85; display: block; }
         .prob-tab-name { font-size: 0.88rem; font-weight: 700; display: block; line-height: 1.35; margin-top: 2px; }
 
-        /* Sticky Timer & Score Bar */
         .status-bar { position: sticky; top: 10px; z-index: 50; background: #ffffff; border: 2px solid #cbd5e1; border-left: 5px solid var(--primary); border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1.25rem; box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; }
         .status-left { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
         .status-pill { background: #f1f5f9; padding: 0.4rem 0.85rem; border-radius: 8px; font-size: 0.9rem; font-weight: 700; color: var(--dark); display: flex; align-items: center; gap: 6px; }
@@ -287,7 +274,6 @@
         .btn-back-top { background: #475569; color: #ffffff; border: none; padding: 0.45rem 0.9rem; border-radius: 8px; font-size: 0.85rem; font-weight: 700; cursor: pointer; }
         .btn-back-top:hover { opacity: 0.92; }
 
-        /* Problem Statement Card */
         .problem-card { background-color: #f8fafc; border-radius: 12px; padding: 1.25rem; margin-bottom: 1.25rem; border: 1px solid #e2e8f0; border-left: 6px solid var(--blue-primary); }
         .problem-title { font-size: 1.08rem; font-weight: 800; color: var(--blue-primary); margin-bottom: 0.6rem; }
         .problem-text { font-size: 1.04rem; color: var(--dark); font-weight: 500; background-color: #ffffff; padding: 1rem; border-radius: 8px; border: 1px solid #cbd5e1; }
@@ -298,25 +284,42 @@
 
         .instruction-note { margin-top: 0.85rem; font-size: 0.9rem; color: #1e40af; background-color: #eff6ff; padding: 0.65rem 0.9rem; border-radius: 8px; border: 1px solid #bfdbfe; font-weight: 600; }
 
-        /* Question Card */
         .question-card { background-color: #ffffff; border-radius: 12px; padding: 1.15rem 1.25rem; margin-bottom: 0.95rem; border: 1px solid #cbd5e1; transition: all 0.2s ease; }
         .question-card.active-q { border-color: var(--blue-light); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.14); }
         .q-header-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0.6rem; margin-bottom: 0.85rem; }
-        .question-text { font-size: 1.02rem; font-weight: 700; color: var(--dark); flex: 1; }
+        .question-text { font-size: 1.02rem; font-weight: 700; color: var(--dark); flex: 1; line-height: 1.55; }
+        .q-exercise-badge { display: inline-block; background: #e0e7ff; color: #1e40af; font-size: 0.76rem; font-weight: 800; padding: 2px 8px; border-radius: 5px; margin-bottom: 4px; }
 
         .q-timer-badge { background: #f8fafc; border: 1px solid #cbd5e1; padding: 3px 10px; border-radius: 20px; font-size: 0.82rem; font-weight: 700; color: #475569; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; }
         .q-timer-badge.running { background: #eff6ff; border-color: #3b82f6; color: #1d4ed8; }
         .q-timer-badge.done { background: #dcfce7; border-color: #16a34a; color: #15803d; }
 
-        /* Short Answer Input Field */
-        .short-answer-group { display: flex; align-items: center; gap: 0.6rem; max-width: 350px; }
+        .short-answer-group { display: flex; align-items: center; gap: 0.6rem; max-width: 380px; }
         .currency-prefix, .unit-suffix { font-size: 1.02rem; font-weight: 700; color: var(--blue-primary); background-color: #eff6ff; padding: 0.55rem 0.95rem; border-radius: 8px; border: 2px solid #bfdbfe; white-space: nowrap; user-select: none; }
         .short-answer-input { width: 100%; font-size: 1.05rem; font-weight: 600; padding: 0.55rem 0.9rem; border: 2px solid #94a3b8; border-radius: 8px; color: var(--dark); background-color: #f8fafc; transition: all 0.2s ease; outline: none; }
         .short-answer-input:focus { background-color: #ffffff; border-color: var(--blue-light); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15); }
         .short-answer-input.input-correct { border-color: var(--success-border) !important; background-color: var(--success-bg) !important; color: var(--success-text) !important; }
         .short-answer-input.input-wrong { border-color: var(--error-border) !important; background-color: var(--error-bg) !important; color: var(--error-text) !important; }
 
-        /* Feedback, Hint & Explanation Box */
+        /* MCQ Options Grid for General Lesson Quizzes */
+        .mcq-options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.55rem; margin-top: 0.4rem; }
+        .mcq-opt-btn {
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 0.6rem 0.85rem;
+            text-align: left;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--dark);
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .mcq-opt-btn:hover:not(:disabled) { border-color: var(--blue-light); background: #eff6ff; }
+        .mcq-opt-btn.selected { border-color: var(--blue-primary); background: #dbeafe; color: var(--blue-primary); font-weight: 700; }
+        .mcq-opt-btn.opt-correct { border-color: var(--success-border) !important; background: var(--success-bg) !important; color: var(--success-text) !important; font-weight: 800; }
+        .mcq-opt-btn.opt-wrong { border-color: var(--error-border) !important; background: var(--error-bg) !important; color: var(--error-text) !important; }
+
         .explanation-box { display: none; margin-top: 0.85rem; padding: 0.85rem 1rem; border-radius: 8px; font-size: 0.94rem; animation: fadeIn 0.25s ease-in-out; }
         .explanation-box.show { display: block; }
         .explanation-box.is-correct { background-color: #f0fdf4; border-left: 5px solid var(--success-border); }
@@ -327,7 +330,6 @@
         .status-badge.wrong { color: var(--error-text); }
         .hint-title { font-weight: 700; color: #b45309; display: block; }
 
-        /* Action Buttons */
         .actions-bar { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-top: 1.5rem; }
         .act-btn { font-size: 0.96rem; font-weight: 700; padding: 0.75rem 1.4rem; border: none; border-radius: 8px; cursor: pointer; transition: all 0.2s ease; color: #ffffff; }
         .act-btn:hover { opacity: 0.92; transform: translateY(-1px); }
@@ -336,7 +338,6 @@
         .btn-random { background-color: #2563eb; }
         .btn-reset { background-color: #475569; }
 
-        /* Score Card */
         .score-card { display: none; background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%); border: 2px solid var(--success-border); border-radius: 12px; padding: 1.25rem; text-align: center; margin-bottom: 1.25rem; }
         .score-card.show { display: block; animation: fadeIn 0.35s ease; }
         .score-title { font-size: 1.15rem; font-weight: 800; color: var(--success-text); margin-bottom: 4px; }
@@ -380,10 +381,10 @@
                     <div>
                         <div class="hub-top-row">
                             <span class="hub-icon">🎮</span>
-                            <span class="hub-tag">පුහුණුවීම් • Practice</span>
+                            <span class="hub-tag">ස්වයං-පුහුණුවීම් • Self-Practice</span>
                         </div>
                         <div class="hub-title">Interactive HTML Quizzes (අන්තර්ක්‍රියාකාරී ප්‍රශ්නාවලි)</div>
-                        <div class="hub-desc">පාඩම් 25 සඳහා සිංහල සහ English මාධ්‍යයෙන් සැකසූ අන්තර්ක්‍රියාකාරී ගණිත ප්‍රශ්නාවලි හරහා පුහුණු වන්න.</div>
+                        <div class="hub-desc">පාඩම් 25 සඳහා සිංහල සහ English මාධ්‍යයෙන් සැකසූ, සසම්භාවී සංඛ්‍යා සහ Hints සහිත අන්තර්ක්‍රියාකාරී ප්‍රශ්නාවලි හරහා පුහුණු වන්න.</div>
                     </div>
                     <div class="hub-action">🚀 පාඩම් ලැයිස්තුවට පිවිසෙන්න →</div>
                 </div>
@@ -414,7 +415,7 @@
             </div>
         </div>
 
-        <!-- 3. හීන වන ශේෂය Interactive Quiz පිටුව (පැරණි කේතය කිසිදු වෙනසකින් තොරව) -->
+        <!-- 3A. හීන වන ශේෂය Interactive Quiz පිටුව (පැරණි කේතය කිසිදු වෙනසකින් තොරව) -->
         <div id="reducingBalanceView">
             <div class="rb-wrapper">
                 <div class="rb-header-bar">
@@ -428,10 +429,8 @@
                     </div>
                 </div>
 
-                <!-- 4 Problem Tabs for current medium -->
                 <div class="prob-tabs-grid" id="probTabsContainer"></div>
 
-                <!-- Sticky Timer & Score Bar -->
                 <div class="status-bar">
                     <div class="status-left">
                         <div class="status-pill">
@@ -446,24 +445,20 @@
                     <button type="button" class="btn-random-top" id="topRandomBtn" onclick="randomizeCurrentProblem()">🎲 සංඛ්‍යා වෙනස් කරන්න</button>
                 </div>
 
-                <!-- Problem Statement -->
                 <section class="problem-card">
                     <div class="problem-title" id="problemTitle"></div>
                     <div class="problem-text" id="problemText"></div>
                     <div class="instruction-note" id="instructionNote"></div>
                 </section>
 
-                <!-- Score Summary Box -->
                 <div id="scoreCard" class="score-card">
                     <div class="score-title" id="scoreTitle"></div>
                     <div id="scoreValue" class="score-value"></div>
                     <div id="scoreMessage" class="score-message"></div>
                 </div>
 
-                <!-- Alert Message for Empty Inputs -->
                 <div id="alertMsg" class="alert-msg"></div>
 
-                <!-- Quiz Form -->
                 <form id="quizForm" onsubmit="return false;">
                     <div id="questionsContainer"></div>
 
@@ -477,6 +472,61 @@
             </div>
         </div>
 
+        <!-- 3B. පාඩම් 25 සඳහා වන අන්තර්ක්‍රියාකාරී ස්වයං-පුහුණු Quiz පිටුව (General Lesson Quiz Engine) -->
+        <div id="generalQuizView">
+            <div class="rb-wrapper">
+                <div class="rb-header-bar">
+                    <div class="rb-heading" id="gqMainTitle"></div>
+                    <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+                        <div class="lang-switch">
+                            <button type="button" class="lang-btn active" id="gqLangBtnSi" onclick="switchGeneralMedium('si')">සිංහල</button>
+                            <button type="button" class="lang-btn" id="gqLangBtnEn" onclick="switchGeneralMedium('en')">English</button>
+                        </div>
+                        <button type="button" class="btn-back-top" id="gqBackBtnTop" onclick="closeQuizView()">🔙 පාඩම් ලැයිස්තුවට</button>
+                    </div>
+                </div>
+
+                <div class="status-bar">
+                    <div class="status-left">
+                        <div class="status-pill">
+                            <span id="gqLblTotalTime">⏱️ මුළු ගත වූ කාලය:</span>
+                            <span class="status-val" id="gqTotalTimeDisplay">00 මි. 00 තත්.</span>
+                        </div>
+                        <div class="status-pill" style="background:#fef2f2; border:1px solid #fecaca;">
+                            <span id="gqLblScore">🎯 ලකුණු:</span>
+                            <span class="status-val" id="gqLiveScoreDisplay">0 / 0</span>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-random-top" id="gqTopRandomBtn" onclick="randomizeGeneralQuiz()">🎲 සංඛ්‍යා වෙනස් කරන්න</button>
+                </div>
+
+                <section class="problem-card">
+                    <div class="problem-title" id="gqOverviewTitle"></div>
+                    <div class="problem-text" id="gqOverviewText"></div>
+                    <div class="instruction-note" id="gqInstructionNote"></div>
+                </section>
+
+                <div id="gqScoreCard" class="score-card">
+                    <div class="score-title" id="gqScoreTitle"></div>
+                    <div id="gqScoreValue" class="score-value"></div>
+                    <div id="gqScoreMessage" class="score-message"></div>
+                </div>
+
+                <div id="gqAlertMsg" class="alert-msg"></div>
+
+                <form id="gqQuizForm" onsubmit="return false;">
+                    <div id="gqQuestionsContainer"></div>
+
+                    <div class="actions-bar">
+                        <button type="button" class="act-btn btn-submit" id="gqSubmitBtn" onclick="checkGeneralAnswers()"></button>
+                        <button type="button" class="act-btn btn-random" id="gqBottomRandomBtn" onclick="randomizeGeneralQuiz()"></button>
+                        <button type="button" class="act-btn btn-reset" id="gqResetBtn" onclick="resetGeneralAnswers()"></button>
+                        <button type="button" class="act-btn btn-reset" id="gqBackBtnBottom" onclick="closeQuizView()"></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
     </div>
 
     <footer>
@@ -485,53 +535,348 @@
 
     <script>
         /* =====================================================================
-           11 ශ්‍රේණිය පාඩම් 25 දත්ත ව්‍යුහය
+           11 ශ්‍රේණිය පාඩම් 25 (පෙළපොත I, II, III කොටස් අනුපිළිවෙළට)
            ===================================================================== */
         const GRADE_11_LESSONS = [
-            { num: "01", title: "තාත්වික සංඛ්‍යා", quizzes: [], forms: [] },
-            { num: "02", title: "දර්ශක හා ලඝුගණක - I", quizzes: [], forms: [] },
-            { num: "03", title: "දර්ශක හා ලඝුගණක - II", quizzes: [], forms: [] },
-            { num: "04", title: "ඝන වස්තුවල පෘෂ්ඨ වර්ගඵලය", quizzes: [], forms: [] },
-            { num: "05", title: "ඝන වස්තුවල පරිමාව", quizzes: [], forms: [] },
-            { num: "06", title: "ද්විපද ප්‍රකාශන", quizzes: [], forms: [] },
-            { num: "07", title: "වීජීය භාග", quizzes: [], forms: [] },
-            { num: "08", title: "සමගාමී සමීකරණ", quizzes: [], forms: [] },
             {
-                num: "09",
-                title: "කොටස් වෙළඳපොළ හා පොලිය",
+                num: "01",
+                title: "තාත්වික සංඛ්‍යා (Real Numbers)",
                 quizzes: [
                     {
-                        title: "හීන වන ශේෂය (Reducing Balance Method) - Interactive Quizzes",
-                        info: "ගැටළු 4 බැගින් | සිංහල & English මාධ්‍ය | ප්‍රශ්නයෙන් ප්‍රශ්නයට කාලය මැනීම, Hints සහ සසම්භාවී සංඛ්‍යා සමඟ | ගණිතගෙදර",
-                        type: "reducingBalance"
+                        title: "තාත්වික සංඛ්‍යා සහ කරණි (Real Numbers & Surds) - Self-Practice Quiz",
+                        info: "අභ්‍යාස 1.1, 1.2, 1.3 නියෝජනය වන පරිදි | සිංහල & English මාධ්‍ය | Hints සහ සසම්භාවී සංඛ්‍යා සමඟ | ගණිතගෙදර",
+                        type: "lessonQuiz",
+                        lessonKey: "L01"
                     }
                 ],
                 forms: []
             },
-            { num: "10", title: "මධ්‍ය ලක්ෂ්‍ය ප්‍රමේයය", quizzes: [], forms: [] },
-            { num: "11", title: "ප්‍රස්තාර", quizzes: [], forms: [] },
-            { num: "12", title: "වර්ගජ සමීකරණ", quizzes: [], forms: [] },
-            { num: "13", title: "සමකෝණී ත්‍රිකෝණ", quizzes: [], forms: [] },
-            { num: "14", title: "පයිතගරස් ප්‍රමේයය", quizzes: [], forms: [] },
-            { num: "15", title: "ත්‍රිකෝණමිතිය", quizzes: [], forms: [] },
-            { num: "16", title: "වෘත්තයක කෝණ", quizzes: [], forms: [] },
-            { num: "17", title: "චක්‍රීය චතුරස්‍ර", quizzes: [], forms: [] },
-            { num: "18", title: "ස්පර්ශක", quizzes: [], forms: [] },
-            { num: "19", title: "නිර්මාණ", quizzes: [], forms: [] },
-            { num: "20", title: "කුලක", quizzes: [], forms: [] },
-            { num: "21", title: "සම්භාවිතාව", quizzes: [], forms: [] },
-            { num: "22", title: "සංඛ්‍යානය", quizzes: [], forms: [] },
-            { num: "23", title: "ශ්‍රේඪි", quizzes: [], forms: [] },
-            { num: "24", title: "අසමානතා", quizzes: [], forms: [] },
-            { num: "25", title: "න්‍යාස", quizzes: [], forms: [] }
+            {
+                num: "02",
+                title: "දර්ශක හා ලඝුගණක I (Indices and Logarithms I)",
+                quizzes: [
+                    {
+                        title: "භාගීය දර්ශක, සමීකරණ හා ලඝුගණක නීති - Self-Practice Quiz",
+                        info: "අභ්‍යාස 2.1, 2.2, 2.3 නියෝජනය වන පරිදි | සිංහල & English මාධ්‍ය | Hints සහ සසම්භාවී සංඛ්‍යා සමඟ | ගණිතගෙදර",
+                        type: "lessonQuiz",
+                        lessonKey: "L02"
+                    }
+                ],
+                forms: []
+            },
+            {
+                num: "03",
+                title: "දර්ශක හා ලඝුගණක II (Indices and Logarithms II)",
+                quizzes: [
+                    {
+                        title: "වියුති ඇතුළත් ලඝුගණක, බල හා මූල - Self-Practice Quiz",
+                        info: "අභ්‍යාස 3.1 සිට 3.9 දක්වා නියෝජනය වන පරිදි | සිංහල & English මාධ්‍ය | Hints සහ සසම්භාවී සංඛ්‍යා සමඟ | ගණිතගෙදර",
+                        type: "lessonQuiz",
+                        lessonKey: "L03"
+                    }
+                ],
+                forms: []
+            },
+            {
+                num: "04",
+                title: "ඝන වස්තුවල පෘෂ්ඨ වර්ගඵලය (Surface Area of Solids)",
+                quizzes: [
+                    {
+                        title: "පිරමීඩ, කේතු සහ ගෝලවල පෘෂ්ඨ වර්ගඵලය - Self-Practice Quiz",
+                        info: "අභ්‍යාස 4.1, 4.2, 4.3 නියෝජනය වන පරිදි | සිංහල & English මාධ්‍ය | පූර්ණ සංඛ්‍යාමය පිළිතුරු | ගණිතගෙදර",
+                        type: "lessonQuiz",
+                        lessonKey: "L04"
+                    }
+                ],
+                forms: []
+            },
+            {
+                num: "05",
+                title: "ඝන වස්තුවල පරිමාව (Volume of Solids)",
+                quizzes: [
+                    {
+                        title: "පිරමීඩ, කේතු සහ ගෝලවල පරිමාව - Self-Practice Quiz",
+                        info: "අභ්‍යාස 5.1, 5.2, 5.3 නියෝජනය වන පරිදි | සිංහල & English මාධ්‍ය | පූර්ණ සංඛ්‍යාමය පිළිතුරු | ගණිතගෙදර",
+                        type: "lessonQuiz",
+                        lessonKey: "L05"
+                    }
+                ],
+                forms: []
+            },
+            {
+                num: "06",
+                title: "ද්විපද ප්‍රකාශන (Binomial Expressions)",
+                quizzes: [
+                    {
+                        title: "ද්විපද ප්‍රකාශනවල ඝනායිත ප්‍රසාරණය - Self-Practice Quiz",
+                        info: "අභ්‍යාස 6.1 නියෝජනය වන පරිදි | සිංහල & English මාධ්‍ය | Hints සහ සසම්භාවී සංඛ්‍යා සමඟ | ගණිතගෙදර",
+                        type: "lessonQuiz",
+                        lessonKey: "L06"
+                    }
+                ],
+                forms: []
+            },
+            {
+                num: "07",
+                title: "වීජීය භාග (Algebraic Fractions)",
+                quizzes: [
+                    {
+                        title: "වීජීය භාග ගුණ කිරීම, බෙදීම හා පරස්පරය - Self-Practice Quiz",
+                        info: "අභ්‍යාස 7.1 සහ 7.2 නියෝජනය වන පරිදි | සිංහල & English මාධ්‍ය | Hints සහ සසම්භාවී සංඛ්‍යා සමඟ | ගණිතගෙදර",
+                        type: "lessonQuiz",
+                        lessonKey: "L07"
+                    }
+                ],
+                forms: []
+            },
+            {
+                num: "08",
+                title: "සමාන්තර රේඛා අතර තල රූපවල වර්ගඵලය (Areas of Plane Figures between Parallel Lines)",
+                quizzes: [
+                    {
+                        title: "සමාන්තර රේඛා අතර ත්‍රිකෝණ හා සමාන්තරාස්‍ර වර්ගඵල - Self-Practice Quiz",
+                        info: "අභ්‍යාස 8.1 සිට 8.4 දක්වා නියෝජනය වන පරිදි | සිංහල & English මාධ්‍ය | පූර්ණ සංඛ්‍යාමය පිළිතුරු | ගණිතගෙදර",
+                        type: "lessonQuiz",
+                        lessonKey: "L08"
+                    }
+                ],
+                forms: []
+            },
+            {
+                num: "09",
+                title: "ප්‍රතිශත (Percentages)",
+                quizzes: [
+                    {
+                        title: "හීන වන ශේෂය (Reducing Balance Method) - Interactive Quizzes",
+                        info: "අභ්‍යාස 9.1 | ගැටළු 4 බැගින් | සිංහල & English මාධ්‍ය | ප්‍රශ්නයෙන් ප්‍රශ්නයට කාලය මැනීම, Hints සහ සසම්භාවී සංඛ්‍යා සමඟ | ගණිතගෙදර",
+                        type: "reducingBalance"
+                    },
+                    {
+                        title: "වැල් පොලිය සහ සුළු පොලිය (Compound Interest) - Self-Practice Quiz",
+                        info: "අභ්‍යාස 9.2 සහ මිශ්‍ර අභ්‍යාස නියෝජනය වන පරිදි | සිංහල & English මාධ්‍ය | පූර්ණ සංඛ්‍යාමය පිළිතුරු | ගණිතගෙදර",
+                        type: "lessonQuiz",
+                        lessonKey: "L09"
+                    }
+                ],
+                forms: []
+            },
+            {
+                num: "10",
+                title: "කොටස් වෙළෙඳපොළ (Stock Market)",
+                quizzes: [
+                    {
+                        title: "කොටස් ආයෝජනය, ලාභාංශ හා ප්‍රාග්ධන ලාභ - Self-Practice Quiz",
+                        info: "අභ්‍යාස 10.1 සහ 10.2 නියෝජනය වන පරිදි | සිංහල & English මාධ්‍ය | පූර්ණ සංඛ්‍යාමය පිළිතුරු | ගණිතගෙදර",
+                        type: "lessonQuiz",
+                        lessonKey: "L10"
+                    }
+                ],
+                forms: []
+            },
+            {
+                num: "11",
+                title: "මධ්‍ය ලක්ෂ්‍ය ප්‍රමේයය (Midpoint Theorem)",
+                quizzes: [
+                    {
+                        title: "මධ්‍ය ලක්ෂ්‍ය ප්‍රමේයය සහ එහි විලෝමය - Self-Practice Quiz",
+                        info: "අභ්‍යාස 11.1, 11.2, 11.3 නියෝජනය වන පරිදි | සිංහල & English මාධ්‍ය | පූර්ණ සංඛ්‍යාමය පිළිතුරු | ගණිතගෙදර",
+                        type: "lessonQuiz",
+                        lessonKey: "L11"
+                    }
+                ],
+                forms: []
+            },
+            {
+                num: "12",
+                title: "ප්‍රස්තාර (Graphs)",
+                quizzes: [
+                    {
+                        title: "සමගාමී සමීකරණ ප්‍රස්තාර හා වර්ගජ ශ්‍රිත ලක්ෂණ - Self-Practice Quiz",
+                        info: "අභ්‍යාස 12.1 සිට 12.4 දක්වා නියෝජනය වන පරිදි | සිංහල & English මාධ්‍ය | Hints සහ සසම්භාවී සංඛ්‍යා සමඟ | ගණිතගෙදර",
+                        type: "lessonQuiz",
+                        lessonKey: "L12"
+                    }
+                ],
+                forms: []
+            },
+            {
+                num: "13",
+                title: "සමීකරණ (Equations)",
+                quizzes: [
+                    {
+                        title: "භාගමය සමගාමී සමීකරණ සහ වර්ගජ සමීකරණ - Self-Practice Quiz",
+                        info: "අභ්‍යාස 13.1 සිට 13.4 දක්වා නියෝජනය වන පරිදි | සිංහල & English මාධ්‍ය | Hints සහ සසම්භාවී සංඛ්‍යා සමඟ | ගණිතගෙදර",
+                        type: "lessonQuiz",
+                        lessonKey: "L13"
+                    }
+                ],
+                forms: []
+            },
+            {
+                num: "14",
+                title: "සමකෝණික ත්‍රිකෝණ (Equiangular Triangles)",
+                quizzes: [
+                    {
+                        title: "සමානුපාතික බෙදීම සහ සමකෝණික ත්‍රිකෝණ ප්‍රමේයය - Self-Practice Quiz",
+                        info: "අභ්‍යාස 14.1 සිට 14.6 දක්වා නියෝජනය වන පරිදි | සිංහල & English මාධ්‍ය | පූර්ණ සංඛ්‍යාමය පිළිතුරු | ගණිතගෙදර",
+                        type: "lessonQuiz",
+                        lessonKey: "L14"
+                    }
+                ],
+                forms: []
+            },
+            {
+                num: "15",
+                title: "දත්ත නිරූපණය හා අර්ථකථනය (Data Representation and Interpretation)",
+                quizzes: [
+                    {
+                        title: "පන්ති මායිම්, ජාල රේඛය, සංඛ්‍යාත බහු-අස්‍රය හා චතුර්ථක - Self-Practice Quiz",
+                        info: "අභ්‍යාස 15.1, 15.2, 15.3 නියෝජනය වන පරිදි | සිංහල & English මාධ්‍ය | Hints සහ සසම්භාවී සංඛ්‍යා සමඟ | ගණිතගෙදර",
+                        type: "lessonQuiz",
+                        lessonKey: "L15"
+                    }
+                ],
+                forms: []
+            },
+            {
+                num: "16",
+                title: "ගුණෝත්තර ශ්‍රේඪි (Geometric Progressions)",
+                quizzes: [
+                    {
+                        title: "ගුණෝත්තර ශ්‍රේඪියක n වන පදය හා මුල් පද n හි ඓක්‍යය - Self-Practice Quiz",
+                        info: "16 වන පාඩමේ සියලු කොටස් නියෝජනය වන පරිදි | සිංහල & English මාධ්‍ය | පූර්ණ සංඛ්‍යාමය පිළිතුරු | ගණිතගෙදර",
+                        type: "lessonQuiz",
+                        lessonKey: "L16"
+                    }
+                ],
+                forms: []
+            },
+            {
+                num: "17",
+                title: "පයිතගරස් ප්‍රමේයය (Pythagoras' Theorem)",
+                quizzes: [
+                    {
+                        title: "පයිතගරස් ප්‍රමේයය සහ පයිතගරස් ත්‍රිත්ව - Self-Practice Quiz",
+                        info: "අභ්‍යාස 17.1, 17.2, 17.3 නියෝජනය වන පරිදි | සිංහල & English මාධ්‍ය | පූර්ණ සංඛ්‍යාමය පිළිතුරු | ගණිතගෙදර",
+                        type: "lessonQuiz",
+                        lessonKey: "L17"
+                    }
+                ],
+                forms: []
+            },
+            {
+                num: "18",
+                title: "ත්‍රිකෝණමිතිය (Trigonometry)",
+                quizzes: [
+                    {
+                        title: "sin, cos, tan අනුපාත, විශේෂ කෝණ, ආරෝහණ/අවරෝහණ කෝණ හා දිගංශ - Self-Practice Quiz",
+                        info: "අභ්‍යාස 18.1 සිට 18.8 දක්වා නියෝජනය වන පරිදි | සිංහල & English මාධ්‍ය | Hints සහ සසම්භාවී සංඛ්‍යා සමඟ | ගණිතගෙදර",
+                        type: "lessonQuiz",
+                        lessonKey: "L18"
+                    }
+                ],
+                forms: []
+            },
+            {
+                num: "19",
+                title: "න්‍යාස (Matrices)",
+                quizzes: [
+                    {
+                        title: "න්‍යාසයක ගණය, එකතු කිරීම/අඩු කිරීම හා න්‍යාස ගුණ කිරීම - Self-Practice Quiz",
+                        info: "අභ්‍යාස 19.1 සිට 19.4 දක්වා නියෝජනය වන පරිදි | සිංහල & English මාධ්‍ය | පූර්ණ සංඛ්‍යාමය පිළිතුරු | ගණිතගෙදර",
+                        type: "lessonQuiz",
+                        lessonKey: "L19"
+                    }
+                ],
+                forms: []
+            },
+            {
+                num: "20",
+                title: "අසමානතා (Inequalities)",
+                quizzes: [
+                    {
+                        title: "ax + b ≥ cx + d අසමානතා විසඳීම හා ප්‍රායෝගික ගැටලු - Self-Practice Quiz",
+                        info: "අභ්‍යාස 20.1 සහ 20.2 නියෝජනය වන පරිදි | සිංහල & English මාධ්‍ය | පූර්ණ සංඛ්‍යාමය පිළිතුරු | ගණිතගෙදර",
+                        type: "lessonQuiz",
+                        lessonKey: "L20"
+                    }
+                ],
+                forms: []
+            },
+            {
+                num: "21",
+                title: "වෘත්ත චතුරස්‍ර (Cyclic Quadrilaterals)",
+                quizzes: [
+                    {
+                        title: "වෘත්ත චතුරස්‍රයක සම්මුඛ කෝණ හා බාහිර කෝණ ප්‍රමේයයන් - Self-Practice Quiz",
+                        info: "අභ්‍යාස 21.1, 21.2, 21.3 නියෝජනය වන පරිදි | සිංහල & English මාධ්‍ය | පූර්ණ සංඛ්‍යාමය පිළිතුරු | ගණිතගෙදර",
+                        type: "lessonQuiz",
+                        lessonKey: "L21"
+                    }
+                ],
+                forms: []
+            },
+            {
+                num: "22",
+                title: "ස්පර්ශක (Tangents)",
+                quizzes: [
+                    {
+                        title: "වෘත්ත ස්පර්ශක ප්‍රමේයයන් සහ ඒකාන්තර වෘත්ත ඛණ්ඩයේ කෝණ - Self-Practice Quiz",
+                        info: "අභ්‍යාස 22.1, 22.2, 22.3 නියෝජනය වන පරිදි | සිංහල & English මාධ්‍ය | පූර්ණ සංඛ්‍යාමය පිළිතුරු | ගණිතගෙදර",
+                        type: "lessonQuiz",
+                        lessonKey: "L22"
+                    }
+                ],
+                forms: []
+            },
+            {
+                num: "23",
+                title: "නිර්මාණ (Constructions)",
+                quizzes: [
+                    {
+                        title: "පරිවෘත්තය, අන්තර්වෘත්තය, බහිර්වෘත්තය සහ ස්පර්ශක නිර්මාණ - Self-Practice Quiz",
+                        info: "අභ්‍යාස 23.1, 23.2, 23.3 නියෝජනය වන පරිදි | සිංහල & English මාධ්‍ය | Hints සහ සසම්භාවී සංඛ්‍යා සමඟ | ගණිතගෙදර",
+                        type: "lessonQuiz",
+                        lessonKey: "L23"
+                    }
+                ],
+                forms: []
+            },
+            {
+                num: "24",
+                title: "කුලක (Sets)",
+                quizzes: [
+                    {
+                        title: "උපකුලක තුනක වෙන් රූප සටහන් සහ ගැටලු විසඳීම - Self-Practice Quiz",
+                        info: "අභ්‍යාස 24.1 සහ 24.2 නියෝජනය වන පරිදි | සිංහල & English මාධ්‍ය | පූර්ණ සංඛ්‍යාමය පිළිතුරු | ගණිතගෙදර",
+                        type: "lessonQuiz",
+                        lessonKey: "L24"
+                    }
+                ],
+                forms: []
+            },
+            {
+                num: "25",
+                title: "සම්භාවිතාව (Probability)",
+                quizzes: [
+                    {
+                        title: "ස්වායත්ත/පරායත්ත සිද්ධි, කොටු දැල් සහ රුක් සටහන් - Self-Practice Quiz",
+                        info: "අභ්‍යාස 25.1 සහ 25.2 නියෝජනය වන පරිදි | සිංහල & English මාධ්‍ය | Hints සහ සසම්භාවී සංඛ්‍යා සමඟ | ගණිතගෙදර",
+                        type: "lessonQuiz",
+                        lessonKey: "L25"
+                    }
+                ],
+                forms: []
+            }
         ];
 
         let activeCategory = 'interactive';
 
-        // ප්‍රධාන කාඩ්පත් 2 ඇති පිටුවට පිවිසීම
         function openMainHubView() {
             stopMasterTimer();
+            stopGqMasterTimer();
             document.getElementById('reducingBalanceView').style.display = 'none';
+            document.getElementById('generalQuizView').style.display = 'none';
             document.getElementById('lessonsListView').style.display = 'none';
             document.getElementById('mainHubView').style.display = 'block';
             document.getElementById('headerBackToHubBtn').style.display = 'none';
@@ -539,11 +884,11 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // තෝරාගත් අංශයේ (Interactive Quizzes හෝ Google Forms) පාඩම් 25 පෙන්වීම
         function openCategoryLessons(category) {
             activeCategory = category;
             document.getElementById('mainHubView').style.display = 'none';
             document.getElementById('reducingBalanceView').style.display = 'none';
+            document.getElementById('generalQuizView').style.display = 'none';
             document.getElementById('lessonsListView').style.display = 'block';
             document.getElementById('headerBackToHubBtn').style.display = 'inline-block';
             document.getElementById('headerBackToLessonsBtn').style.display = 'none';
@@ -552,7 +897,7 @@
             const container = document.getElementById('lessonsContainer');
 
             if (category === 'interactive') {
-                titleEl.textContent = '🎮 පුහුණුවීම් (Practice) - Interactive HTML Quizzes';
+                titleEl.textContent = '🎮 ස්වයං-පුහුණුවීම් (Self-Practice) - Interactive HTML Quizzes';
                 container.innerHTML = GRADE_11_LESSONS.map(lesson => {
                     let itemsHtml = '';
                     if (lesson.quizzes && lesson.quizzes.length > 0) {
@@ -563,10 +908,10 @@
                                     <button type="button" onclick="openReducingBalance('si')" class="btn-card btn-gold">🚀 සිංහල මාධ්‍ය</button>
                                     <button type="button" onclick="openReducingBalance('en')" class="btn-card btn-blue">🌐 English Medium</button>
                                 `;
-                            } else if (q.siUrl || q.enUrl) {
+                            } else if (q.type === 'lessonQuiz') {
                                 buttonsHtml = `
-                                    ${q.siUrl ? `<a href="${q.siUrl}" class="btn-card btn-gold">🚀 සිංහල මාධ්‍ය</a>` : ''}
-                                    ${q.enUrl ? `<a href="${q.enUrl}" class="btn-card btn-blue">🌐 English Medium</a>` : ''}
+                                    <button type="button" onclick="openGeneralQuiz('${q.lessonKey}', 'si')" class="btn-card btn-gold">🚀 සිංහල මාධ්‍ය</button>
+                                    <button type="button" onclick="openGeneralQuiz('${q.lessonKey}', 'en')" class="btn-card btn-blue">🌐 English Medium</button>
                                 `;
                             } else if (q.url) {
                                 buttonsHtml = `<a href="${q.url}" class="btn-card btn-gold">🚀 Quiz එක ආරම්භ කරන්න</a>`;
@@ -637,8 +982,16 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
+        function closeQuizView() {
+            stopMasterTimer();
+            stopGqMasterTimer();
+            document.getElementById('reducingBalanceView').style.display = 'none';
+            document.getElementById('generalQuizView').style.display = 'none';
+            openCategoryLessons(activeCategory);
+        }
+
         /* =====================================================================
-           හීන වන ශේෂය (Reducing Balance Method) Interactive Quiz කේතය
+           A. හීන වන ශේෂය (Reducing Balance Method) Interactive Quiz කේතය
            (පැරණි කේතය කිසිදු වෙනසකින් තොරව ඒ ආකාරයෙන්ම පවතී)
            ===================================================================== */
         function fmtNum(n) {
@@ -652,7 +1005,6 @@
         function generateProblemData(lang, probSlot, useDefault) {
             const isEn = (lang === 'en');
 
-            // Slot 0: Teacher Loan - Instalment Calculation
             if (probSlot === 0) {
                 let salary, mult, years, rate;
                 if (useDefault) {
@@ -744,7 +1096,6 @@
                 };
             }
 
-            // Slot 1: Motorcycle with Down Payment - Instalment Calculation
             if (probSlot === 1) {
                 let price, denom, years, rate;
                 if (useDefault) {
@@ -835,7 +1186,6 @@
                 };
             }
 
-            // Slot 2: Finding Annual Interest Rate - Mr. Nimal
             if (probSlot === 2) {
                 let loan, months, rate;
                 if (useDefault) {
@@ -932,7 +1282,6 @@
                 };
             }
 
-            // Slot 3: Finding Annual Interest Rate with Down Payment - Television
             let price, downPayment, months, rate;
             if (useDefault) {
                 price = 150000; downPayment = 30000; months = 15; rate = 12;
@@ -1070,17 +1419,12 @@
             currentProbSlot = 0;
             document.getElementById('mainHubView').style.display = 'none';
             document.getElementById('lessonsListView').style.display = 'none';
+            document.getElementById('generalQuizView').style.display = 'none';
             document.getElementById('reducingBalanceView').style.display = 'block';
             document.getElementById('headerBackToHubBtn').style.display = 'none';
             document.getElementById('headerBackToLessonsBtn').style.display = 'inline-block';
             selectProblem(0, true);
             window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function closeQuizView() {
-            stopMasterTimer();
-            document.getElementById('reducingBalanceView').style.display = 'none';
-            openCategoryLessons(activeCategory);
         }
 
         function switchMedium(lang) {
@@ -1101,9 +1445,7 @@
             }).join('');
         }
 
-        function padZero(n) {
-            return n < 10 ? '0' + n : '' + n;
-        }
+        function padZero(n) { return n < 10 ? '0' + n : '' + n; }
 
         function formatTime(sec, lang) {
             const m = Math.floor(sec / 60);
@@ -1123,10 +1465,7 @@
         }
 
         function stopMasterTimer() {
-            if (masterTimer) {
-                clearInterval(masterTimer);
-                masterTimer = null;
-            }
+            if (masterTimer) { clearInterval(masterTimer); masterTimer = null; }
         }
 
         function updateTimersUI() {
@@ -1147,7 +1486,7 @@
         function setActiveQuestion(idx) {
             if (qSolved[idx]) return;
             activeQIndex = idx;
-            document.querySelectorAll('.question-card').forEach((card, i) => {
+            document.querySelectorAll('#questionsContainer .question-card').forEach((card, i) => {
                 card.classList.toggle('active-q', i === idx && !qSolved[i]);
             });
             startMasterTimer();
@@ -1247,9 +1586,7 @@
             document.getElementById('alertMsg').style.display = 'none';
             setActiveQuestion(i);
             const inp = document.getElementById(`qInput-${i}`);
-            if (inp.classList.contains('input-wrong')) {
-                inp.classList.remove('input-wrong');
-            }
+            if (inp.classList.contains('input-wrong')) inp.classList.remove('input-wrong');
         }
 
         function handleKey(e, i) {
@@ -1269,21 +1606,11 @@
         function parseShortAnswer(rawStr) {
             if (!rawStr) return NaN;
             let cleaned = rawStr
-                .replace(/රුපියල්/g, '')
-                .replace(/රු\.?/g, '')
-                .replace(/rupees/gi, '')
-                .replace(/Rs\.?/gi, '')
-                .replace(/LKR/gi, '')
-                .replace(/මාස ඒකක/g, '')
-                .replace(/ඒකක/g, '')
-                .replace(/මාස/g, '')
-                .replace(/month\s*units?/gi, '')
-                .replace(/units?/gi, '')
-                .replace(/months?/gi, '')
-                .replace(/%/g, '')
-                .replace(/\/=/g, '')
-                .replace(/\/-/g, '')
-                .replace(/[\s,]/g, '')
+                .replace(/රුපියල්/g, '').replace(/රු\.?/g, '')
+                .replace(/rupees/gi, '').replace(/Rs\.?/gi, '').replace(/LKR/gi, '')
+                .replace(/මාස ඒකක/g, '').replace(/ඒකක/g, '').replace(/මාස/g, '')
+                .replace(/month\s*units?/gi, '').replace(/units?/gi, '').replace(/months?/gi, '')
+                .replace(/%/g, '').replace(/\/=/g, '').replace(/\/-/g, '').replace(/[\s,]/g, '')
                 .trim();
 
             cleaned = cleaned.replace(/\.$/, '');
@@ -1318,10 +1645,7 @@
                 const expBox = document.getElementById(`exp-${i}`);
                 const card = document.getElementById(`qCard-${i}`);
 
-                if (qSolved[i]) {
-                    score++;
-                    return;
-                }
+                if (qSolved[i]) { score++; return; }
 
                 const userVal = parseShortAnswer(inp.value);
                 if (!isNaN(userVal) && Math.abs(userVal - q.correctValue) < 0.001) {
@@ -1381,6 +1705,2249 @@
             }
 
             updateTimersUI();
+        }
+
+        /* =====================================================================
+           B. පාඩම් 25 සඳහා සැකසූ ස්වයං-පුහුණු Quiz උත්පාදකය (General Lesson Quizzes)
+           ===================================================================== */
+        function generateLessonQuiz(lessonKey, lang) {
+            const isEn = (lang === 'en');
+
+            if (lessonKey === 'L01') {
+                const k = pick([2, 3, 4, 5, 6, 7]);
+                const p = pick([2, 3, 5, 7]);
+                const rad = k * k * p;
+                const a1 = pick([2, 3, 4, 5]), b1 = pick([4, 5, 6, 7]), c1 = pick([1, 2, 3]);
+                const ans3 = a1 + b1 - c1;
+                const m = pick([2, 3, 4, 5]);
+                const num4 = m * p;
+                const ans4 = m;
+                const termType = pick([
+                    { frac: "3/8", isTerm: true, d: 8 },
+                    { frac: "5/12", isTerm: false, d: 12 },
+                    { frac: "7/20", isTerm: true, d: 20 },
+                    { frac: "4/15", isTerm: false, d: 15 },
+                    { frac: "9/40", isTerm: true, d: 40 }
+                ]);
+
+                return {
+                    headingSi: "📘 01 පාඩම: තාත්වික සංඛ්‍යා (Real Numbers)",
+                    headingEn: "📘 Lesson 01: Real Numbers",
+                    overviewSi: "11 ශ්‍රේණිය පෙළපොතේ 1.1, 1.2 සහ 1.3 අභ්‍යාස ඇසුරෙන් අන්ත දශම, පරිමේය/අපරිමේය සංඛ්‍යා සහ කරණි සුළු කිරීම පුහුණු වන්න.",
+                    overviewEn: "Practise terminating decimals, rational/irrational numbers, and simplifying surds covering Exercises 1.1, 1.2, and 1.3.",
+                    questions: [
+                        {
+                            ex: isEn ? "Exercise 1.1" : "1.1 අභ්‍යාසය",
+                            type: "mcq",
+                            text: isEn
+                                ? `1. By inspecting the denominator, determine whether ${termType.frac} is a terminating decimal or a recurring decimal.`
+                                : `1. හරය පරීක්ෂා කිරීමෙන් ${termType.frac} යන පරිමේය සංඛ්‍යාව අන්ත දශමයක් ද, සමාවර්ත දශමයක් ද යන්න තෝරන්න.`,
+                            options: isEn
+                                ? ["Terminating decimal", "Recurring decimal", "Irrational number", "Integer"]
+                                : ["අන්ත දශමයකි", "සමාවර්ත දශමයකි", "අපරිමේය සංඛ්‍යාවකි", "නිඛිලයකි"],
+                            correctIdx: termType.isTerm ? 0 : 1,
+                            hint: isEn
+                                ? `💡 Hint: Check the prime factors of the denominator ${termType.d}. If it has only 2 and/or 5, it is terminating.`
+                                : `💡 ඉඟිය: හරය වන ${termType.d} හි ප්‍රථමක සාධක ලෙස ඇත්තේ 2 හෝ 5 පමණක් නම් එය අන්ත දශමයකි.`,
+                            explanation: isEn
+                                ? `${termType.frac} is a <strong>${termType.isTerm ? 'Terminating decimal' : 'Recurring decimal'}</strong>.`
+                                : `${termType.frac} යනු <strong>${termType.isTerm ? 'අන්ත දශමයකි' : 'සමාවර්ත දශමයකි'}</strong>.`
+                        },
+                        {
+                            ex: isEn ? "Exercise 1.2" : "1.2 අභ්‍යාසය",
+                            type: "mcq",
+                            text: isEn
+                                ? `2. Which of the following numbers is an irrational number?`
+                                : `2. පහත දැක්වෙන සංඛ්‍යා අතුරින් අපරිමේය සංඛ්‍යාව කුමක් ද?`,
+                            options: isEn
+                                ? [`√${k * k}`, `√${p}`, `0.${p}${p}${p}...`, `${p}/${k}`]
+                                : [`√${k * k}`, `√${p}`, `0.${p}${p}${p}...`, `${p}/${k}`],
+                            correctIdx: 1,
+                            hint: isEn
+                                ? `💡 Hint: The square root of a non-square positive integer is irrational.`
+                                : `💡 ඉඟිය: පරිපූර්ණ වර්ගයක් නොවන ධන නිඛිලයක වර්ගමූලය අපරිමේය සංඛ්‍යාවකි.`,
+                            explanation: isEn
+                                ? `Since ${p} is not a perfect square, <strong>√${p}</strong> is an irrational number.`
+                                : `${p} පරිපූර්ණ වර්ගයක් නොවන බැවින් <strong>√${p}</strong> අපරිමේය සංඛ්‍යාවකි.`
+                        },
+                        {
+                            ex: isEn ? "Exercise 1.3 (Q1)" : "1.3 අභ්‍යාසය (1)",
+                            type: "num",
+                            text: isEn
+                                ? `3. When the entire surd √${rad} is expressed in simplest form as a√${p}, find the value of a.`
+                                : `3. √${rad} අඛිල කරණිය සරලම ආකාරයෙන් a√${p} ලෙස දැක්වූ විට a හි අගය සොයන්න.`,
+                            prefix: "a =", suffix: "",
+                            correctValue: k,
+                            hint: isEn
+                                ? `💡 Hint: Write √${rad} = √(${k * k} × ${p}) = √${k * k} × √${p}.`
+                                : `💡 ඉඟිය: √${rad} = √(${k * k} × ${p}) = √${k * k} × √${p} ලෙස ලියන්න.`,
+                            explanation: isEn
+                                ? `√${rad} = √(${k * k} × ${p}) = <strong>${k}√${p}</strong> ⇒ a = <strong>${k}</strong>`
+                                : `√${rad} = √(${k * k} × ${p}) = <strong>${k}√${p}</strong> ⇒ a = <strong>${k}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 1.3 (Q3)" : "1.3 අභ්‍යාසය (3)",
+                            type: "num",
+                            text: isEn
+                                ? `4. Simplify: ${a1}√${p} + ${b1}√${p} − ${c1}√${p} = n√${p}. Find the value of n.`
+                                : `4. සුළු කරන්න: ${a1}√${p} + ${b1}√${p} − ${c1}√${p} = n√${p} නම් n හි අගය සොයන්න.`,
+                            prefix: "n =", suffix: "",
+                            correctValue: ans3,
+                            hint: isEn
+                                ? `💡 Hint: Add and subtract the rational coefficients: (${a1} + ${b1} − ${c1}).`
+                                : `💡 ඉඟිය: සංගුණක සුළු කරන්න: (${a1} + ${b1} − ${c1}).`,
+                            explanation: isEn
+                                ? `(${a1} + ${b1} − ${c1})√${p} = <strong>${ans3}√${p}</strong> ⇒ n = <strong>${ans3}</strong>`
+                                : `(${a1} + ${b1} − ${c1})√${p} = <strong>${ans3}√${p}</strong> ⇒ n = <strong>${ans3}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 1.3 (Q4)" : "1.3 අභ්‍යාසය (4)",
+                            type: "num",
+                            text: isEn
+                                ? `5. Rationalize the denominator of ${num4} / √${p} and express in simplest form as k√${p}. Find k.`
+                                : `5. ${num4} / √${p} හි හරය පරිමේය කර සරලම ආකාරයෙන් k√${p} ලෙස ලියූ විට k හි අගය සොයන්න.`,
+                            prefix: "k =", suffix: "",
+                            correctValue: ans4,
+                            hint: isEn
+                                ? `💡 Hint: Multiply numerator and denominator by √${p}: (${num4}√${p}) / ${p}.`
+                                : `💡 ඉඟිය: ලවය හා හරය √${p} න් ගුණ කරන්න: (${num4}√${p}) / ${p}.`,
+                            explanation: isEn
+                                ? `${num4}/√${p} = (${num4}√${p})/${p} = <strong>${ans4}√${p}</strong> ⇒ k = <strong>${ans4}</strong>`
+                                : `${num4}/√${p} = (${num4}√${p})/${p} = <strong>${ans4}√${p}</strong> ⇒ k = <strong>${ans4}</strong>`
+                        }
+                    ]
+                };
+            }
+
+            if (lessonKey === 'L02') {
+                const base1 = pick([2, 3, 4, 5]);
+                const val1 = Math.pow(base1, 3);
+                const x2 = pick([2, 3, 4, 5]);
+                const p3 = pick([2, 3, 5]);
+                const ans3 = 2;
+                const a4 = pick([4, 5, 8, 10]), b4 = pick([2, 5, 10]);
+                const ans4 = a4 * b4;
+
+                return {
+                    headingSi: "📘 02 පාඩම: දර්ශක හා ලඝුගණක I (Indices & Logarithms I)",
+                    headingEn: "📘 Lesson 02: Indices and Logarithms I",
+                    overviewSi: "11 ශ්‍රේණිය පෙළපොතේ 2.1, 2.2 සහ 2.3 අභ්‍යාස ඇසුරෙන් භාගීය දර්ශක, දර්ශක සමීකරණ සහ ලඝුගණක නීති පුහුණු වන්න.",
+                    overviewEn: "Practise fractional indices, exponential equations, and laws of logarithms covering Exercises 2.1, 2.2, and 2.3.",
+                    questions: [
+                        {
+                            ex: isEn ? "Exercise 2.1" : "2.1 අභ්‍යාසය",
+                            type: "num",
+                            text: isEn
+                                ? `1. Find the value of (${val1})^(2/3).`
+                                : `1. (${val1})^(2/3) හි අගය සොයන්න.`,
+                            prefix: "", suffix: "",
+                            correctValue: base1 * base1,
+                            hint: isEn
+                                ? `💡 Hint: Write ${val1} = ${base1}³, then (${base1}³)^(2/3) = ${base1}².`
+                                : `💡 ඉඟිය: ${val1} = ${base1}³ ලෙස ලියා, (${base1}³)^(2/3) = ${base1}² සුළු කරන්න.`,
+                            explanation: isEn
+                                ? `(${base1}³)^(2/3) = ${base1}² = <strong>${base1 * base1}</strong>`
+                                : `(${base1}³)^(2/3) = ${base1}² = <strong>${base1 * base1}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 2.2" : "2.2 අභ්‍යාසය",
+                            type: "num",
+                            text: isEn
+                                ? `2. Solve: 2^(x + 1) = ${Math.pow(2, x2 + 1)}`
+                                : `2. විසඳන්න: 2^(x + 1) = ${Math.pow(2, x2 + 1)}`,
+                            prefix: "x =", suffix: "",
+                            correctValue: x2,
+                            hint: isEn
+                                ? `💡 Hint: Express ${Math.pow(2, x2 + 1)} as a power of 2: 2^${x2 + 1}.`
+                                : `💡 ඉඟිය: ${Math.pow(2, x2 + 1)} යන්න 2 හි බලයක් ලෙස 2^${x2 + 1} ලියන්න.`,
+                            explanation: isEn
+                                ? `x + 1 = ${x2 + 1} ⇒ x = <strong>${x2}</strong>`
+                                : `x + 1 = ${x2 + 1} ⇒ x = <strong>${x2}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 2.3 (Q1)" : "2.3 අභ්‍යාසය (1)",
+                            type: "num",
+                            text: isEn
+                                ? `3. Find the value of: log_${p3} (${p3 * p3 * p3}) − log_${p3} (${p3})`
+                                : `3. අගය සොයන්න: log_${p3} (${p3 * p3 * p3}) − log_${p3} (${p3})`,
+                            prefix: "", suffix: "",
+                            correctValue: ans3,
+                            hint: isEn
+                                ? `💡 Hint: Use log_a(m) − log_a(n) = log_a(m ÷ n).`
+                                : `💡 ඉඟිය: log_a(m) − log_a(n) = log_a(m ÷ n) නීතිය යොදන්න.`,
+                            explanation: isEn
+                                ? `log_${p3}(${p3 * p3}) = <strong>2</strong>`
+                                : `log_${p3}(${p3 * p3}) = <strong>2</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 2.3 (Q3)" : "2.3 අභ්‍යාසය (3)",
+                            type: "num",
+                            text: isEn
+                                ? `4. Solve: lg x = lg ${a4} + lg ${b4}`
+                                : `4. විසඳන්න: lg x = lg ${a4} + lg ${b4}`,
+                            prefix: "x =", suffix: "",
+                            correctValue: ans4,
+                            hint: isEn
+                                ? `💡 Hint: lg m + lg n = lg(m × n).`
+                                : `💡 ඉඟිය: lg m + lg n = lg(m × n) නීතිය යොදන්න.`,
+                            explanation: isEn
+                                ? `lg x = lg(${a4} × ${b4}) = lg ${ans4} ⇒ x = <strong>${ans4}</strong>`
+                                : `lg x = lg(${a4} × ${b4}) = lg ${ans4} ⇒ x = <strong>${ans4}</strong>`
+                        }
+                    ]
+                };
+            }
+
+            if (lessonKey === 'L03') {
+                const zCount = pick([1, 2, 3, 4]);
+                const decStr = "0." + "0".repeat(zCount) + "432";
+                const charVal = -(zCount + 1);
+                const bar1 = pick([2, 3, 4]);
+                const dec1 = pick([15, 25, 35]);
+                const ans2 = -bar1 + 1;
+                const divBar = pick([2, 4, 6]);
+                const ans3 = -(divBar / 2);
+
+                return {
+                    headingSi: "📘 03 පාඩම: දර්ශක හා ලඝුගණක II (Indices & Logarithms II)",
+                    headingEn: "📘 Lesson 03: Indices and Logarithms II",
+                    overviewSi: "11 ශ්‍රේණිය පෙළපොතේ 3.1 සිට 3.9 දක්වා අභ්‍යාස ඇසුරෙන් 1ට අඩු දශම සංඛ්‍යාවල ලඝුගණක සහ වියුති (Bar notation) ගණනය කිරීම් පුහුණු වන්න.",
+                    overviewEn: "Practise characteristics of numbers between 0 and 1, bar notation arithmetic, and powers/roots using logarithms (Exercises 3.1–3.9).",
+                    questions: [
+                        {
+                            ex: isEn ? "Exercise 3.1" : "3.1 අභ්‍යාසය",
+                            type: "num",
+                            text: isEn
+                                ? `1. Write the characteristic of lg (${decStr}) as an integer (e.g., −2 for 2̄).`
+                                : `1. lg (${decStr}) හි පූර්ණාංශය නිඛිලයක් ලෙස ලියන්න (උදා: 2̄ නම් −2 ලෙස ටයිප් කරන්න).`,
+                            prefix: "", suffix: "",
+                            correctValue: charVal,
+                            hint: isEn
+                                ? `💡 Hint: Count the zeros immediately after the decimal point (${zCount} zeros) and add 1 with a minus sign.`
+                                : `💡 ඉඟිය: දශම තිතට පසු ඇති බින්දු ගණනට (${zCount}) 1ක් එකතු කර ඍණ ලකුණ යොදන්න.`,
+                            explanation: isEn
+                                ? `${decStr} = 4.32 × 10^(${charVal}) ⇒ Characteristic = <strong>${charVal}</strong>`
+                                : `${decStr} = 4.32 × 10^(${charVal}) ⇒ පූර්ණාංශය = <strong>${charVal}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 3.3" : "3.3 අභ්‍යාසය",
+                            type: "num",
+                            text: isEn
+                                ? `2. Simplify (${bar1}̄.${60 + dec1}) + (0.${40 - dec1}) and write the integer result.`
+                                : `2. (${bar1}̄.${60 + dec1}) + (0.${40 - dec1}) සුළු කර ලැබෙන නිඛිල පිළිතුර ලියන්න.`,
+                            prefix: "", suffix: "",
+                            correctValue: ans2,
+                            hint: isEn
+                                ? `💡 Hint: −${bar1} + 0.${60 + dec1} + 0.${40 - dec1} = −${bar1} + 1.00.`
+                                : `💡 ඉඟිය: −${bar1} + 0.${60 + dec1} + 0.${40 - dec1} = −${bar1} + 1.00 සුළු කරන්න.`,
+                            explanation: isEn
+                                ? `−${bar1} + 1 = <strong>${ans2}</strong>`
+                                : `−${bar1} + 1 = <strong>${ans2}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 3.5" : "3.5 අභ්‍යාසය",
+                            type: "num",
+                            text: isEn
+                                ? `3. What is the characteristic (as an integer) when (${divBar}̄.4820) is divided by 2?`
+                                : `3. (${divBar}̄.4820) ÷ 2 සුළු කළ විට ලැබෙන පූර්ණාංශය නිඛිලයක් ලෙස ලියන්න.`,
+                            prefix: "", suffix: "",
+                            correctValue: ans3,
+                            hint: isEn
+                                ? `💡 Hint: Divide −${divBar} by 2.`
+                                : `💡 ඉඟිය: −${divBar} යන්න 2 න් බෙදන්න.`,
+                            explanation: isEn
+                                ? `(−${divBar} + 0.4820) ÷ 2 = −${divBar / 2} + 0.2410 ⇒ <strong>${ans3}</strong>`
+                                : `(−${divBar} + 0.4820) ÷ 2 = −${divBar / 2} + 0.2410 ⇒ <strong>${ans3}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 3.6 & 3.9" : "3.6 සහ 3.9 අභ්‍යාස",
+                            type: "mcq",
+                            text: isEn
+                                ? `4. In logarithm tables, what is the mantissa of lg 0.05432 if lg 5.432 = 0.7350?`
+                                : `4. lg 5.432 = 0.7350 නම්, lg 0.05432 හි දශමාංශය (Mantissa) කුමක් ද?`,
+                            options: ["0.7350", "−0.7350", "0.2650", "−2.7350"],
+                            correctIdx: 0,
+                            hint: isEn
+                                ? `💡 Hint: The mantissa obtained from the log table is always positive and depends only on the significant digits.`
+                                : `💡 ඉඟිය: ලඝුගණක වගුවෙන් ලබාගන්නා දශමාංශය සැමවිටම ධන අගයක් වේ.`,
+                            explanation: isEn
+                                ? `lg 0.05432 = 2̄.7350, so the mantissa is <strong>0.7350</strong>.`
+                                : `lg 0.05432 = 2̄.7350 බැවින් දශමාංශය <strong>0.7350</strong> වේ.`
+                        }
+                    ]
+                };
+            }
+
+            if (lessonKey === 'L04') {
+                const triple = pick([[6, 8, 10], [8, 15, 17], [10, 12, 13], [12, 16, 20]]);
+                const halfA = triple[0], hPyr = triple[1], lPyr = triple[2];
+                const aPyr = halfA * 2;
+                const surfPyr = aPyr * aPyr + 2 * aPyr * lPyr;
+                const rCone = pick([7, 14]);
+                const lCone = pick([10, 15, 20]);
+                const csaCone = (22 / 7) * rCone * lCone;
+                const rSph = pick([7, 14]);
+                const saSph = 4 * (22 / 7) * rSph * rSph;
+
+                return {
+                    headingSi: "📘 04 පාඩම: ඝන වස්තුවල පෘෂ්ඨ වර්ගඵලය (Surface Area of Solids)",
+                    headingEn: "📘 Lesson 04: Surface Area of Solids",
+                    overviewSi: "11 ශ්‍රේණිය පෙළපොතේ 4.1, 4.2 සහ 4.3 අභ්‍යාස ඇසුරෙන් ඍජු පිරමීඩ, ඍජු කේතු සහ ගෝලවල පෘෂ්ඨ වර්ගඵලය ගණනය කරන්න (π = 22/7).",
+                    overviewEn: "Calculate surface areas of right square pyramids, right cones, and spheres covering Exercises 4.1, 4.2, and 4.3 (π = 22/7).",
+                    questions: [
+                        {
+                            ex: isEn ? "Exercise 4.1" : "4.1 අභ්‍යාසය",
+                            type: "num",
+                            text: isEn
+                                ? `1. A right pyramid has a square base of side ${aPyr} cm and perpendicular height ${hPyr} cm. Find the slant height (l) of a triangular face.`
+                                : `1. සමචතුරස්‍රාකාර ආධාරකයේ පැත්තක දිග ${aPyr} cm ද ලම්බ උස ${hPyr} cm ද වූ ඍජු පිරමීඩයක ත්‍රිකෝණාකාර මුහුණතක ලම්බ උස (l) සොයන්න.`,
+                            prefix: "", suffix: "cm",
+                            correctValue: lPyr,
+                            hint: isEn
+                                ? `💡 Hint: l² = h² + (a/2)² = ${hPyr}² + ${halfA}².`
+                                : `💡 ඉඟිය: පයිතගරස් ප්‍රමේයය අනුව l² = ${hPyr}² + ${halfA}² සුළු කරන්න.`,
+                            explanation: isEn
+                                ? `l² = ${hPyr}² + ${halfA}² = ${lPyr * lPyr} ⇒ l = <strong>${lPyr} cm</strong>`
+                                : `l² = ${hPyr}² + ${halfA}² = ${lPyr * lPyr} ⇒ l = <strong>${lPyr} cm</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 4.1" : "4.1 අභ්‍යාසය",
+                            type: "num",
+                            text: isEn
+                                ? `2. Find the total surface area of the above square-based right pyramid (base = ${aPyr} cm, slant height l = ${lPyr} cm).`
+                                : `2. ඉහත සමචතුරස්‍රාකාර ඍජු පිරමීඩයේ (පාදය = ${aPyr} cm, මුහුණතක උස l = ${lPyr} cm) මුළු පෘෂ්ඨ වර්ගඵලය සොයන්න.`,
+                            prefix: "", suffix: "cm²",
+                            correctValue: surfPyr,
+                            hint: isEn
+                                ? `💡 Hint: Total Surface Area = a² + 2al = ${aPyr}² + 2 × ${aPyr} × ${lPyr}.`
+                                : `💡 ඉඟිය: මුළු පෘෂ්ඨ වර්ගඵලය = a² + 2al = ${aPyr}² + 2 × ${aPyr} × ${lPyr}.`,
+                            explanation: isEn
+                                ? `A = ${aPyr * aPyr} + ${2 * aPyr * lPyr} = <strong>${surfPyr} cm²</strong>`
+                                : `A = ${aPyr * aPyr} + ${2 * aPyr * lPyr} = <strong>${surfPyr} cm²</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 4.2" : "4.2 අභ්‍යාසය",
+                            type: "num",
+                            text: isEn
+                                ? `3. Find the curved surface area of a right circular cone of base radius ${rCone} cm and slant height ${lCone} cm (π = 22/7).`
+                                : `3. ආධාරකයේ අරය ${rCone} cm ද ඇල උස ${lCone} cm ද වූ ඍජු කේතුවක වක්‍ර පෘෂ්ඨ වර්ගඵලය සොයන්න (π = 22/7).`,
+                            prefix: "", suffix: "cm²",
+                            correctValue: csaCone,
+                            hint: isEn
+                                ? `💡 Hint: Curved surface area = πrl = (22/7) × ${rCone} × ${lCone}.`
+                                : `💡 ඉඟිය: වක්‍ර පෘෂ්ඨ වර්ගඵලය = πrl = (22/7) × ${rCone} × ${lCone}.`,
+                            explanation: isEn
+                                ? `(22/7) × ${rCone} × ${lCone} = <strong>${csaCone} cm²</strong>`
+                                : `(22/7) × ${rCone} × ${lCone} = <strong>${csaCone} cm²</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 4.3" : "4.3 අභ්‍යාසය",
+                            type: "num",
+                            text: isEn
+                                ? `4. Calculate the surface area of a sphere of radius ${rSph} cm (π = 22/7).`
+                                : `4. අරය ${rSph} cm වූ ගෝලයක පෘෂ්ඨ වර්ගඵලය ගණනය කරන්න (π = 22/7).`,
+                            prefix: "", suffix: "cm²",
+                            correctValue: saSph,
+                            hint: isEn
+                                ? `💡 Hint: Surface area of a sphere = 4πr² = 4 × (22/7) × ${rSph}².`
+                                : `💡 ඉඟිය: ගෝලයේ පෘෂ්ඨ වර්ගඵලය = 4πr² = 4 × (22/7) × ${rSph}².`,
+                            explanation: isEn
+                                ? `4 × (22/7) × ${rSph} × ${rSph} = <strong>${saSph} cm²</strong>`
+                                : `4 × (22/7) × ${rSph} × ${rSph} = <strong>${saSph} cm²</strong>`
+                        }
+                    ]
+                };
+            }
+
+            if (lessonKey === 'L05') {
+                const aP = pick([6, 9, 12, 15]);
+                const hP = pick([6, 9, 12]);
+                const volP = (aP * aP * hP) / 3;
+                const rC = pick([7, 14]);
+                const hC = pick([6, 9, 12, 15]);
+                const volC = ((22 / 7) * rC * rC * hC) / 3;
+                const rS = pick([3, 6, 9]);
+                const volS = (4 * 22 * rS * rS * rS) / 21;
+                const ratioN = pick([2, 3]);
+
+                return {
+                    headingSi: "📘 05 පාඩම: ඝන වස්තුවල පරිමාව (Volume of Solids)",
+                    headingEn: "📘 Lesson 05: Volume of Solids",
+                    overviewSi: "11 ශ්‍රේණිය පෙළපොතේ 5.1, 5.2 සහ 5.3 අභ්‍යාස ඇසුරෙන් ඍජු පිරමීඩ, ඍජු කේතු සහ ගෝලවල පරිමාව ගණනය කරන්න (π = 22/7).",
+                    overviewEn: "Calculate volumes of right square pyramids, right cones, and spheres covering Exercises 5.1, 5.2, and 5.3 (π = 22/7).",
+                    questions: [
+                        {
+                            ex: isEn ? "Exercise 5.1" : "5.1 අභ්‍යාසය",
+                            type: "num",
+                            text: isEn
+                                ? `1. Find the volume of a right square-based pyramid with base side ${aP} cm and height ${hP} cm.`
+                                : `1. සමචතුරස්‍රාකාර ආධාරකයේ පැත්තක දිග ${aP} cm ද උස ${hP} cm ද වූ ඍජු පිරමීඩයක පරිමාව සොයන්න.`,
+                            prefix: "", suffix: "cm³",
+                            correctValue: volP,
+                            hint: isEn
+                                ? `💡 Hint: Volume = (1/3) × a² × h = (1/3) × ${aP}² × ${hP}.`
+                                : `💡 ඉඟිය: පිරමීඩයේ පරිමාව = (1/3) × a² × h = (1/3) × ${aP}² × ${hP}.`,
+                            explanation: isEn
+                                ? `(1/3) × ${aP * aP} × ${hP} = <strong>${volP} cm³</strong>`
+                                : `(1/3) × ${aP * aP} × ${hP} = <strong>${volP} cm³</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 5.2" : "5.2 අභ්‍යාසය",
+                            type: "num",
+                            text: isEn
+                                ? `2. Find the volume of a right circular cone of base radius ${rC} cm and height ${hC} cm (π = 22/7).`
+                                : `2. ආධාරකයේ අරය ${rC} cm ද ලම්බ උස ${hC} cm ද වූ ඍජු කේතුවක පරිමාව සොයන්න (π = 22/7).`,
+                            prefix: "", suffix: "cm³",
+                            correctValue: volC,
+                            hint: isEn
+                                ? `💡 Hint: Volume = (1/3)πr²h = (1/3) × (22/7) × ${rC}² × ${hC}.`
+                                : `💡 ඉඟිය: කේතුවේ පරිමාව = (1/3)πr²h = (1/3) × (22/7) × ${rC}² × ${hC}.`,
+                            explanation: isEn
+                                ? `(1/3) × (22/7) × ${rC * rC} × ${hC} = <strong>${volC} cm³</strong>`
+                                : `(1/3) × (22/7) × ${rC * rC} × ${hC} = <strong>${volC} cm³</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 5.2 (Q9)" : "5.2 අභ්‍යාසය (9)",
+                            type: "num",
+                            text: isEn
+                                ? `3. How many solid cones of radius r and height h can be made by melting a solid cylinder of radius ${ratioN}r and height ${ratioN}h?`
+                                : `3. අරය ${ratioN}r ද උස ${ratioN}h ද වූ ඝන සිලින්ඩරයක් උණු කර, අරය r ද උස h ද වූ ඝන කේතු කීයක් සෑදිය හැකි ද?`,
+                            prefix: "", suffix: "",
+                            correctValue: 3 * Math.pow(ratioN, 3),
+                            hint: isEn
+                                ? `💡 Hint: Number of cones = [π(${ratioN}r)²(${ratioN}h)] ÷ [(1/3)πr²h] = 3 × ${ratioN}³.`
+                                : `💡 ඉඟිය: කේතු ගණන = [π(${ratioN}r)²(${ratioN}h)] ÷ [(1/3)πr²h] = 3 × ${ratioN}³.`,
+                            explanation: isEn
+                                ? `3 × ${Math.pow(ratioN, 3)} = <strong>${3 * Math.pow(ratioN, 3)}</strong>`
+                                : `3 × ${Math.pow(ratioN, 3)} = <strong>${3 * Math.pow(ratioN, 3)}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 5.3" : "5.3 අභ්‍යාසය",
+                            type: "num",
+                            text: isEn
+                                ? `4. Find the volume of a sphere of radius ${rS} cm (π = 22/7).`
+                                : `4. අරය ${rS} cm වූ ගෝලයක පරිමාව සොයන්න (π = 22/7).`,
+                            prefix: "", suffix: "cm³",
+                            correctValue: volS,
+                            hint: isEn
+                                ? `💡 Hint: Volume of a sphere = (4/3)πr³ = (4/3) × (22/7) × ${rS}³.`
+                                : `💡 ඉඟිය: ගෝලයේ පරිමාව = (4/3)πr³ = (4/3) × (22/7) × ${rS}³.`,
+                            explanation: isEn
+                                ? `(4/3) × (22/7) × ${rS * rS * rS} = <strong>${volS} cm³</strong>`
+                                : `(4/3) × (22/7) × ${rS * rS * rS} = <strong>${volS} cm³</strong>`
+                        }
+                    ]
+                };
+            }
+
+            if (lessonKey === 'L06') {
+                const a = pick([2, 3, 4, 5]);
+                const b = pick([2, 3, 4]);
+                const xVal = pick([10, 20, 30]);
+                const yVal = pick([1, 2, 3]);
+                const cubeNum = xVal + yVal;
+
+                return {
+                    headingSi: "📘 06 පාඩම: ද්විපද ප්‍රකාශන (Binomial Expressions)",
+                    headingEn: "📘 Lesson 06: Binomial Expressions",
+                    overviewSi: "11 ශ්‍රේණිය පෙළපොතේ 6.1 අභ්‍යාසය ඇසුරෙන් (x ± y)³ ඝනායිත ප්‍රසාරණය සහ එහි භාවිත පුහුණු වන්න.",
+                    overviewEn: "Practise expanding cubes of binomial expressions (x ± y)³ and numerical applications covering Exercise 6.1.",
+                    questions: [
+                        {
+                            ex: isEn ? "Exercise 6.1 (Q1)" : "6.1 අභ්‍යාසය (1)",
+                            type: "num",
+                            text: isEn
+                                ? `1. In the expansion (x + ${a})³ = x³ + px² + qx + ${a * a * a}, find the value of p.`
+                                : `1. (x + ${a})³ = x³ + px² + qx + ${a * a * a} ප්‍රසාරණයේ p හි අගය සොයන්න.`,
+                            prefix: "p =", suffix: "",
+                            correctValue: 3 * a,
+                            hint: isEn
+                                ? `💡 Hint: (x + a)³ = x³ + 3x²a + 3xa² + a³, so p = 3 × ${a}.`
+                                : `💡 ඉඟිය: (x + a)³ = x³ + 3x²a + 3xa² + a³ නිසා p = 3 × ${a} වේ.`,
+                            explanation: isEn
+                                ? `p = 3 × ${a} = <strong>${3 * a}</strong>`
+                                : `p = 3 × ${a} = <strong>${3 * a}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 6.1 (Q2)" : "6.1 අභ්‍යාසය (2)",
+                            type: "num",
+                            text: isEn
+                                ? `2. In the expansion (y − ${b})³ = y³ − ${3 * b}y² + ky − ${b * b * b}, find the value of k.`
+                                : `2. (y − ${b})³ = y³ − ${3 * b}y² + ky − ${b * b * b} ප්‍රසාරණයේ k හි අගය සොයන්න.`,
+                            prefix: "k =", suffix: "",
+                            correctValue: 3 * b * b,
+                            hint: isEn
+                                ? `💡 Hint: The third term is +3 × y × (−${b})² = 3 × ${b * b}y.`
+                                : `💡 ඉඟිය: තෙවන පදය +3 × y × (−${b})² = 3 × ${b * b}y වේ.`,
+                            explanation: isEn
+                                ? `k = 3 × ${b}² = <strong>${3 * b * b}</strong>`
+                                : `k = 3 × ${b}² = <strong>${3 * b * b}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 6.1 (Q3)" : "6.1 අභ්‍යාසය (3)",
+                            type: "mcq",
+                            text: isEn
+                                ? `3. Express x³ − ${3 * a}x² + ${3 * a * a}x − ${a * a * a} as the cube of a binomial expression.`
+                                : `3. x³ − ${3 * a}x² + ${3 * a * a}x − ${a * a * a} යන්න ද්විපද ප්‍රකාශනයක ඝනායිතයක් ලෙස ලියා දක්වන්න.`,
+                            options: [`(x − ${a})³`, `(x + ${a})³`, `(x − ${a * a})³`, `(${a} − x)³`],
+                            correctIdx: 0,
+                            hint: isEn
+                                ? `💡 Hint: Compare with x³ − 3x²y + 3xy² − y³ = (x − y)³.`
+                                : `💡 ඉඟිය: x³ − 3x²y + 3xy² − y³ = (x − y)³ සමඟ සසඳන්න.`,
+                            explanation: isEn
+                                ? `It equals <strong>(x − ${a})³</strong>.`
+                                : `එය <strong>(x − ${a})³</strong> ට සමාන වේ.`
+                        },
+                        {
+                            ex: isEn ? "Exercise 6.1 (Q7)" : "6.1 අභ්‍යාසය (7)",
+                            type: "num",
+                            text: isEn
+                                ? `4. By writing ${cubeNum}³ as (${xVal} + ${yVal})³, find the exact value of ${cubeNum}³.`
+                                : `4. ${cubeNum}³ යන්න (${xVal} + ${yVal})³ ලෙස ලියා ප්‍රසාරණය කිරීමෙන් ${cubeNum}³ හි අගය සොයන්න.`,
+                            prefix: "", suffix: "",
+                            correctValue: Math.pow(cubeNum, 3),
+                            hint: isEn
+                                ? `💡 Hint: ${xVal}³ + 3(${xVal}²)(${yVal}) + 3(${xVal})(${yVal}²) + ${yVal}³.`
+                                : `💡 ඉඟිය: ${xVal}³ + 3(${xVal}²)(${yVal}) + 3(${xVal})(${yVal}²) + ${yVal}³ ගණනය කරන්න.`,
+                            explanation: isEn
+                                ? `${Math.pow(xVal, 3)} + ${3 * xVal * xVal * yVal} + ${3 * xVal * yVal * yVal} + ${Math.pow(yVal, 3)} = <strong>${Math.pow(cubeNum, 3)}</strong>`
+                                : `${Math.pow(xVal, 3)} + ${3 * xVal * xVal * yVal} + ${3 * xVal * yVal * yVal} + ${Math.pow(yVal, 3)} = <strong>${Math.pow(cubeNum, 3)}</strong>`
+                        }
+                    ]
+                };
+            }
+
+            if (lessonKey === 'L07') {
+                const k1 = pick([2, 3, 4, 5]);
+                const m1 = pick([2, 3, 4]);
+                const a2 = pick([2, 3, 4, 5]);
+                const p3 = pick([3, 4, 5, 6]);
+                const q3 = pick([2, 3, 4]);
+
+                return {
+                    headingSi: "📘 07 පාඩම: වීජීය භාග (Algebraic Fractions)",
+                    headingEn: "📘 Lesson 07: Algebraic Fractions",
+                    overviewSi: "11 ශ්‍රේණිය පෙළපොතේ 7.1 සහ 7.2 අභ්‍යාස ඇසුරෙන් වීජීය භාග ගුණ කිරීම, බෙදීම සහ පරස්පරය සෙවීම පුහුණු වන්න.",
+                    overviewEn: "Practise multiplication, division, and reciprocals of algebraic fractions covering Exercises 7.1 and 7.2.",
+                    questions: [
+                        {
+                            ex: isEn ? "Exercise 7.1" : "7.1 අභ්‍යාසය",
+                            type: "mcq",
+                            text: isEn
+                                ? `1. Simplify: (${k1 * m1} / x) × (2 / ${m1}x)`
+                                : `1. සුළු කරන්න: (${k1 * m1} / x) × (2 / ${m1}x)`,
+                            options: [`${2 * k1} / x²`, `${2 * k1} / x`, `${k1} / x²`, `${2 * k1 * m1} / x²`],
+                            correctIdx: 0,
+                            hint: isEn
+                                ? `💡 Hint: Cancel the common factor ${m1} and multiply numerators and denominators.`
+                                : `💡 ඉඟිය: පොදු සාධකය වන ${m1} ඉවත් කර ලව හා හර වෙන වෙනම ගුණ කරන්න.`,
+                            explanation: isEn
+                                ? `(${k1} / x) × (2 / x) = <strong>${2 * k1} / x²</strong>`
+                                : `(${k1} / x) × (2 / x) = <strong>${2 * k1} / x²</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 7.1" : "7.1 අභ්‍යාසය",
+                            type: "mcq",
+                            text: isEn
+                                ? `2. Simplify: [(x² − ${a2 * a2}) / 5] × [10 / (x + ${a2})]`
+                                : `2. සුළු කරන්න: [(x² − ${a2 * a2}) / 5] × [10 / (x + ${a2})]`,
+                            options: [`2(x − ${a2})`, `2(x + ${a2})`, `5(x − ${a2})`, `x − ${a2}`],
+                            correctIdx: 0,
+                            hint: isEn
+                                ? `💡 Hint: Factorize x² − ${a2 * a2} = (x − ${a2})(x + ${a2}) and cancel (x + ${a2}).`
+                                : `💡 ඉඟිය: x² − ${a2 * a2} = (x − ${a2})(x + ${a2}) ලෙස සාධක වෙන් කර (x + ${a2}) ඉවත් කරන්න.`,
+                            explanation: isEn
+                                ? `[(x − ${a2})(x + ${a2}) / 5] × [10 / (x + ${a2})] = <strong>2(x − ${a2})</strong>`
+                                : `[(x − ${a2})(x + ${a2}) / 5] × [10 / (x + ${a2})] = <strong>2(x − ${a2})</strong>`
+                        },
+                        {
+                            ex: isEn ? "Section 7.2" : "7.2 කොටස",
+                            type: "mcq",
+                            text: isEn
+                                ? `3. What is the reciprocal (multiplicative inverse) of (x − ${a2}) / (x + ${k1})?`
+                                : `3. (x − ${a2}) / (x + ${k1}) යන වීජීය භාගයේ පරස්පරය කුමක් ද?`,
+                            options: [`(x + ${k1}) / (x − ${a2})`, `(x − ${k1}) / (x + ${a2})`, `−(x − ${a2}) / (x + ${k1})`, `1`],
+                            correctIdx: 0,
+                            hint: isEn
+                                ? `💡 Hint: Swap the numerator and denominator.`
+                                : `💡 ඉඟිය: ලවය හා හරය හුවමාරු කර ලියන්න.`,
+                            explanation: isEn
+                                ? `Swapping numerator and denominator gives <strong>(x + ${k1}) / (x − ${a2})</strong>.`
+                                : `ලවය හා හරය හුවමාරු කළ විට <strong>(x + ${k1}) / (x − ${a2})</strong> ලැබේ.`
+                        },
+                        {
+                            ex: isEn ? "Exercise 7.2" : "7.2 අභ්‍යාසය",
+                            type: "num",
+                            text: isEn
+                                ? `4. When (${p3 * q3} / a) ÷ (${q3}b / a) is simplified, it equals k / b. Find the value of k.`
+                                : `4. (${p3 * q3} / a) ÷ (${q3}b / a) සුළු කළ විට k / b ලැබේ නම් k හි අගය සොයන්න.`,
+                            prefix: "k =", suffix: "",
+                            correctValue: p3,
+                            hint: isEn
+                                ? `💡 Hint: Multiply by the reciprocal: (${p3 * q3} / a) × (a / ${q3}b).`
+                                : `💡 ඉඟිය: පරස්පරයෙන් ගුණ කරන්න: (${p3 * q3} / a) × (a / ${q3}b).`,
+                            explanation: isEn
+                                ? `(${p3 * q3} / a) × (a / ${q3}b) = ${p3} / b ⇒ k = <strong>${p3}</strong>`
+                                : `(${p3 * q3} / a) × (a / ${q3}b) = ${p3} / b ⇒ k = <strong>${p3}</strong>`
+                        }
+                    ]
+                };
+            }
+
+            if (lessonKey === 'L08') {
+                const base = pick([8, 10, 12, 14, 16]);
+                const h = pick([5, 6, 7, 8, 9]);
+                const areaPara = base * h;
+                const areaTri = areaPara / 2;
+
+                return {
+                    headingSi: "📘 08 පාඩම: සමාන්තර රේඛා අතර තල රූපවල වර්ගඵලය",
+                    headingEn: "📘 Lesson 08: Areas of Plane Figures between Parallel Lines",
+                    overviewSi: "11 ශ්‍රේණිය පෙළපොතේ 8.1 සිට 8.4 දක්වා අභ්‍යාස ඇසුරෙන් සමාන්තර රේඛා අතර ත්‍රිකෝණ සහ සමාන්තරාස්‍රවල වර්ගඵල සම්බන්ධතා පුහුණු වන්න.",
+                    overviewEn: "Practise area theorems of parallelograms and triangles on the same base and between the same parallel lines (Exercises 8.1–8.4).",
+                    questions: [
+                        {
+                            ex: isEn ? "Exercise 8.2" : "8.2 අභ්‍යාසය",
+                            type: "num",
+                            text: isEn
+                                ? `1. Parallelograms ABCD and ABEF lie on the same base AB = ${base} cm and between the same parallel lines AB and DE at a perpendicular distance of ${h} cm. Find the area of parallelogram ABEF.`
+                                : `1. ABCD සහ ABEF සමාන්තරාස්‍ර දෙක AB = ${base} cm පොදු ආධාරකය මත, ලම්බ දුර ${h} cm වන AB සහ DE සමාන්තර රේඛා අතර පිහිටයි. ABEF සමාන්තරාස්‍රයේ වර්ගඵලය සොයන්න.`,
+                            prefix: "", suffix: "cm²",
+                            correctValue: areaPara,
+                            hint: isEn
+                                ? `💡 Hint: Area of parallelogram = base × perpendicular height = ${base} × ${h}.`
+                                : `💡 ඉඟිය: සමාන්තරාස්‍රයේ වර්ගඵලය = ආධාරකය × ලම්බ උස = ${base} × ${h}.`,
+                            explanation: isEn
+                                ? `Area(ABEF) = Area(ABCD) = ${base} × ${h} = <strong>${areaPara} cm²</strong>`
+                                : `ABEF වර්ගඵලය = ABCD වර්ගඵලය = ${base} × ${h} = <strong>${areaPara} cm²</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 8.3" : "8.3 අභ්‍යාසය",
+                            type: "num",
+                            text: isEn
+                                ? `2. Triangle ABP lies on the same base AB and between the same parallel lines as parallelogram ABCD of area ${areaPara} cm². Find the area of triangle ABP.`
+                                : `2. වර්ගඵලය ${areaPara} cm² වූ ABCD සමාන්තරාස්‍රය සමඟ එකම AB ආධාරකය මත හා එකම සමාන්තර රේඛා අතර ABP ත්‍රිකෝණය පිහිටයි. ABP ත්‍රිකෝණයේ වර්ගඵලය සොයන්න.`,
+                            prefix: "", suffix: "cm²",
+                            correctValue: areaTri,
+                            hint: isEn
+                                ? `💡 Hint: Area of the triangle is half the area of the parallelogram (${areaPara} ÷ 2).`
+                                : `💡 ඉඟිය: ත්‍රිකෝණයේ වර්ගඵලය සමාන්තරාස්‍රයේ වර්ගඵලයෙන් හරි අඩකි (${areaPara} ÷ 2).`,
+                            explanation: isEn
+                                ? `Area(ABP) = ½ × ${areaPara} = <strong>${areaTri} cm²</strong>`
+                                : `ABP වර්ගඵලය = ½ × ${areaPara} = <strong>${areaTri} cm²</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 8.4" : "8.4 අභ්‍යාසය",
+                            type: "num",
+                            text: isEn
+                                ? `3. Triangles ABC and ABD lie on the same base AB and between the same parallel lines AB and CD. If Area(ABC) = ${areaTri} cm² and the diagonals AC and BD intersect at O such that Area(AOB) = 12 cm², find Area(BOC).`
+                                : `3. AB පොදු ආධාරකය මත AB // CD සමාන්තර රේඛා අතර ABC හා ABD ත්‍රිකෝණ පිහිටයි. ABC වර්ගඵලය ${areaTri} cm² ද, AC හා BD විකර්ණ O හිදී ඡේදනය වන විට AOB වර්ගඵලය 12 cm² ද නම් BOC ත්‍රිකෝණයේ වර්ගඵලය සොයන්න.`,
+                            prefix: "", suffix: "cm²",
+                            correctValue: areaTri - 12,
+                            hint: isEn
+                                ? `💡 Hint: Area(BOC) = Area(ABC) − Area(AOB) = ${areaTri} − 12.`
+                                : `💡 ඉඟිය: BOC වර්ගඵලය = ABC වර්ගඵලය − AOB වර්ගඵලය = ${areaTri} − 12.`,
+                            explanation: isEn
+                                ? `Area(BOC) = ${areaTri} − 12 = <strong>${areaTri - 12} cm²</strong>`
+                                : `BOC වර්ගඵලය = ${areaTri} − 12 = <strong>${areaTri - 12} cm²</strong>`
+                        }
+                    ]
+                };
+            }
+
+            if (lessonKey === 'L09') {
+                const p = pick([10000, 20000, 25000, 50000]);
+                const r = pick([10, 20]);
+                const int1 = (p * r) / 100;
+                const amt1 = p + int1;
+                const int2 = (amt1 * r) / 100;
+                const amt2 = amt1 + int2;
+                const simpleTotal = p + 2 * int1;
+
+                return {
+                    headingSi: "📘 09 පාඩම: ප්‍රතිශත - වැල් පොලිය (Compound Interest)",
+                    headingEn: "📘 Lesson 09: Percentages - Compound Interest",
+                    overviewSi: "11 ශ්‍රේණිය පෙළපොතේ 9.2 අභ්‍යාසය ඇසුරෙන් වැල් පොලී ගණනය කිරීම් පුහුණු වන්න. (හීන වන ශේෂය සඳහා එම Quiz එක වෙත පිවිසෙන්න).",
+                    overviewEn: "Practise compound interest calculations covering Exercise 9.2. (For Reducing Balance Method, open its dedicated quiz).",
+                    questions: [
+                        {
+                            ex: isEn ? "Exercise 9.2" : "9.2 අභ්‍යාසය",
+                            type: "num",
+                            text: isEn
+                                ? `1. Rs. ${fmtNum(p)} is deposited at ${r}% annual compound interest. Find the interest for the 1st year.`
+                                : `1. වාර්ෂිකව ${r}% ක වැල් පොලියට රු. ${fmtNum(p)} ක් තැන්පත් කළ විට පළමු වසර සඳහා පොලිය සොයන්න.`,
+                            prefix: isEn ? "Rs." : "රු.", suffix: "",
+                            correctValue: int1,
+                            hint: isEn
+                                ? `💡 Hint: Calculate ${r}% of ${fmtNum(p)}.`
+                                : `💡 ඉඟිය: රු. ${fmtNum(p)} න් ${r}% ගණනය කරන්න.`,
+                            explanation: isEn
+                                ? `${fmtNum(p)} × (${r}/100) = <strong>Rs. ${fmtNum(int1)}</strong>`
+                                : `රු. ${fmtNum(p)} × (${r}/100) = <strong>රු. ${fmtNum(int1)}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 9.2" : "9.2 අභ්‍යාසය",
+                            type: "num",
+                            text: isEn
+                                ? `2. Find the interest for the 2nd year under the same ${r}% annual compound interest.`
+                                : `2. එම ${r}% ක වාර්ෂික වැල් පොලිය යටතේ දෙවන වසර සඳහා ලැබෙන පොලිය සොයන්න.`,
+                            prefix: isEn ? "Rs." : "රු.", suffix: "",
+                            correctValue: int2,
+                            hint: isEn
+                                ? `💡 Hint: Balance at start of 2nd year = Rs. ${fmtNum(amt1)}. Find ${r}% of ${fmtNum(amt1)}.`
+                                : `💡 ඉඟිය: දෙවන වසර ආරම්භයේ ශේෂය = රු. ${fmtNum(amt1)}. එයින් ${r}% සොයන්න.`,
+                            explanation: isEn
+                                ? `${fmtNum(amt1)} × (${r}/100) = <strong>Rs. ${fmtNum(int2)}</strong>`
+                                : `රු. ${fmtNum(amt1)} × (${r}/100) = <strong>රු. ${fmtNum(int2)}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 9.2" : "9.2 අභ්‍යාසය",
+                            type: "num",
+                            text: isEn
+                                ? `3. Find the total amount at the end of 2 years under compound interest.`
+                                : `3. වසර 2 අවසානයේ වැල් පොලිය යටතේ හිමිවන මුළු මුදල සොයන්න.`,
+                            prefix: isEn ? "Rs." : "රු.", suffix: "",
+                            correctValue: amt2,
+                            hint: isEn
+                                ? `💡 Hint: Add Rs. ${fmtNum(amt1)} and Rs. ${fmtNum(int2)}.`
+                                : `💡 ඉඟිය: රු. ${fmtNum(amt1)} ට රු. ${fmtNum(int2)} එකතු කරන්න.`,
+                            explanation: isEn
+                                ? `Rs. ${fmtNum(amt1)} + Rs. ${fmtNum(int2)} = <strong>Rs. ${fmtNum(amt2)}</strong>`
+                                : `රු. ${fmtNum(amt1)} + රු. ${fmtNum(int2)} = <strong>රු. ${fmtNum(amt2)}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 9.2 (Q4)" : "9.2 අභ්‍යාසය (4)",
+                            type: "num",
+                            text: isEn
+                                ? `4. How much more interest is earned under compound interest than simple interest over these 2 years?`
+                                : `4. සුළු පොලියට වඩා වැල් පොලියෙන් වසර 2 තුළ ලැබෙන වැඩිපුර පොලිය කොපමණ ද?`,
+                            prefix: isEn ? "Rs." : "රු.", suffix: "",
+                            correctValue: amt2 - simpleTotal,
+                            hint: isEn
+                                ? `💡 Hint: Subtract simple interest total (Rs. ${fmtNum(simpleTotal)}) from compound total (Rs. ${fmtNum(amt2)}).`
+                                : `💡 ඉඟිය: වැල් පොලී මුළු මුදලින් (රු. ${fmtNum(amt2)}) සුළු පොලී මුළු මුදල (රු. ${fmtNum(simpleTotal)}) අඩු කරන්න.`,
+                            explanation: isEn
+                                ? `Rs. ${fmtNum(amt2)} − Rs. ${fmtNum(simpleTotal)} = <strong>Rs. ${fmtNum(amt2 - simpleTotal)}</strong>`
+                                : `රු. ${fmtNum(amt2)} − රු. ${fmtNum(simpleTotal)} = <strong>රු. ${fmtNum(amt2 - simpleTotal)}</strong>`
+                        }
+                    ]
+                };
+            }
+
+            if (lessonKey === 'L10') {
+                const shares = pick([1000, 2000, 4000, 5000]);
+                const buyP = pick([20, 25, 40, 50]);
+                const div = pick([2, 3, 4, 5]);
+                const sellP = buyP + pick([5, 10, 15, 20]);
+                const inv = shares * buyP;
+                const annDiv = shares * div;
+                const capGain = shares * (sellP - buyP);
+                const gainPct = ((sellP - buyP) * 100) / buyP;
+
+                return {
+                    headingSi: "📘 10 පාඩම: කොටස් වෙළෙඳපොළ (Stock Market)",
+                    headingEn: "📘 Lesson 10: Stock Market",
+                    overviewSi: "11 ශ්‍රේණිය පෙළපොතේ 10.1 සහ 10.2 අභ්‍යාස ඇසුරෙන් කොටස් ආයෝජනය, වාර්ෂික ලාභාංශ සහ ප්‍රාග්ධන ලාභ ගණනය කරන්න.",
+                    overviewEn: "Practise share investments, annual dividends, and capital gains covering Exercises 10.1 and 10.2.",
+                    questions: [
+                        {
+                            ex: isEn ? "Exercise 10.1" : "10.1 අභ්‍යාසය",
+                            type: "num",
+                            text: isEn
+                                ? `1. An investor buys ${fmtNum(shares)} shares of a company at a market price of Rs. ${buyP} per share. Find the total amount invested.`
+                                : `1. ආයෝජකයෙක් කොටසක වෙළෙඳපොළ මිල රු. ${buyP} බැගින් වූ කොටස් ${fmtNum(shares)} ක් මිල දී ගනී. ආයෝජනය කළ මුළු මුදල සොයන්න.`,
+                            prefix: isEn ? "Rs." : "රු.", suffix: "",
+                            correctValue: inv,
+                            hint: isEn
+                                ? `💡 Hint: Multiply ${fmtNum(shares)} by Rs. ${buyP}.`
+                                : `💡 ඉඟිය: කොටස් ගණන (${fmtNum(shares)}) කොටසක මිලෙන් (රු. ${buyP}) ගුණ කරන්න.`,
+                            explanation: isEn
+                                ? `${fmtNum(shares)} × ${buyP} = <strong>Rs. ${fmtNum(inv)}</strong>`
+                                : `${fmtNum(shares)} × ${buyP} = <strong>රු. ${fmtNum(inv)}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 10.1" : "10.1 අභ්‍යාසය",
+                            type: "num",
+                            text: isEn
+                                ? `2. If the company pays an annual dividend of Rs. ${div} per share, find the annual dividend income.`
+                                : `2. සමාගම කොටසකට රු. ${div} බැගින් වාර්ෂික ලාභාංශ ගෙවයි නම්, වාර්ෂික ලාභාංශ ආදායම සොයන්න.`,
+                            prefix: isEn ? "Rs." : "රු.", suffix: "",
+                            correctValue: annDiv,
+                            hint: isEn
+                                ? `💡 Hint: Multiply ${fmtNum(shares)} shares by Rs. ${div}.`
+                                : `💡 ඉඟිය: කොටස් ${fmtNum(shares)} × රු. ${div}.`,
+                            explanation: isEn
+                                ? `${fmtNum(shares)} × ${div} = <strong>Rs. ${fmtNum(annDiv)}</strong>`
+                                : `${fmtNum(shares)} × ${div} = <strong>රු. ${fmtNum(annDiv)}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 10.2" : "10.2 අභ්‍යාසය",
+                            type: "num",
+                            text: isEn
+                                ? `3. Later, the investor sells all ${fmtNum(shares)} shares when the market price rises to Rs. ${sellP} per share. Find the total capital gain.`
+                                : `3. පසුව කොටසක මිල රු. ${sellP} දක්වා ඉහළ ගිය විට කොටස් සියල්ල විකුණා දමයි නම් ලැබෙන මුළු ප්‍රාග්ධන ලාභය සොයන්න.`,
+                            prefix: isEn ? "Rs." : "රු.", suffix: "",
+                            correctValue: capGain,
+                            hint: isEn
+                                ? `💡 Hint: Gain per share = Rs. (${sellP} − ${buyP}) = Rs. ${sellP - buyP}. Multiply by ${fmtNum(shares)}.`
+                                : `💡 ඉඟිය: එක් කොටසකින් ලාභය = රු. (${sellP} − ${buyP}) = රු. ${sellP - buyP}. එය ${fmtNum(shares)} න් ගුණ කරන්න.`,
+                            explanation: isEn
+                                ? `(${sellP} − ${buyP}) × ${fmtNum(shares)} = <strong>Rs. ${fmtNum(capGain)}</strong>`
+                                : `(${sellP} − ${buyP}) × ${fmtNum(shares)} = <strong>රු. ${fmtNum(capGain)}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 10.2" : "10.2 අභ්‍යාසය",
+                            type: "num",
+                            text: isEn
+                                ? `4. Express the capital gain as a percentage of the invested amount.`
+                                : `4. ලැබූ ප්‍රාග්ධන ලාභය යෙදූ මුදලේ ප්‍රතිශතයක් ලෙස සොයන්න.`,
+                            prefix: "", suffix: "%",
+                            correctValue: gainPct,
+                            hint: isEn
+                                ? `💡 Hint: [(${sellP} − ${buyP}) ÷ ${buyP}] × 100%.`
+                                : `💡 ඉඟිය: [(${sellP} − ${buyP}) ÷ ${buyP}] × 100% ගණනය කරන්න.`,
+                            explanation: isEn
+                                ? `(${sellP - buyP} / ${buyP}) × 100% = <strong>${gainPct}%</strong>`
+                                : `(${sellP - buyP} / ${buyP}) × 100% = <strong>${gainPct}%</strong>`
+                        }
+                    ]
+                };
+            }
+
+            if (lessonKey === 'L11') {
+                const bc = pick([10, 12, 14, 16, 18, 20]);
+                const perimABC = pick([24, 28, 32, 36, 40]);
+                const ac = pick([12, 14, 16, 18]);
+                const bd = pick([8, 10, 12, 14]);
+                const py = pick([4, 5, 6, 7, 8]);
+
+                return {
+                    headingSi: "📘 11 පාඩම: මධ්‍ය ලක්ෂ්‍ය ප්‍රමේයය (Midpoint Theorem)",
+                    headingEn: "📘 Lesson 11: Midpoint Theorem",
+                    overviewSi: "11 ශ්‍රේණිය පෙළපොතේ 11.1, 11.2 සහ 11.3 අභ්‍යාස ඇසුරෙන් මධ්‍ය ලක්ෂ්‍ය ප්‍රමේයය සහ එහි විලෝමය පුහුණු වන්න.",
+                    overviewEn: "Practise the Midpoint Theorem and its converse covering Exercises 11.1, 11.2, and 11.3.",
+                    questions: [
+                        {
+                            ex: isEn ? "Exercise 11.1 (Q1)" : "11.1 අභ්‍යාසය (1)",
+                            type: "num",
+                            text: isEn
+                                ? `1. In triangle ABC, P and Q are the midpoints of AB and AC respectively. If BC = ${bc} cm, find the length of PQ.`
+                                : `1. ABC ත්‍රිකෝණයේ AB හා AC පාදවල මධ්‍ය ලක්ෂ්‍ය පිළිවෙළින් P හා Q වේ. BC = ${bc} cm නම් PQ දිග සොයන්න.`,
+                            prefix: "", suffix: "cm",
+                            correctValue: bc / 2,
+                            hint: isEn
+                                ? `💡 Hint: By the Midpoint Theorem, PQ = ½ BC.`
+                                : `💡 ඉඟිය: මධ්‍ය ලක්ෂ්‍ය ප්‍රමේයයට අනුව PQ = ½ BC වේ.`,
+                            explanation: isEn
+                                ? `PQ = ½ × ${bc} = <strong>${bc / 2} cm</strong>`
+                                : `PQ = ½ × ${bc} = <strong>${bc / 2} cm</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 11.1 (Q2 & Q6)" : "11.1 අභ්‍යාසය (2 සහ 6)",
+                            type: "num",
+                            text: isEn
+                                ? `2. The perimeter of triangle ABC is ${perimABC} cm. Find the perimeter of the triangle formed by joining the midpoints of the three sides of ABC.`
+                                : `2. ABC ත්‍රිකෝණයේ පරිමිතිය ${perimABC} cm වේ. එහි පාද තුනෙහි මධ්‍ය ලක්ෂ්‍ය යා කිරීමෙන් ලැබෙන ත්‍රිකෝණයේ පරිමිතිය සොයන්න.`,
+                            prefix: "", suffix: "cm",
+                            correctValue: perimABC / 2,
+                            hint: isEn
+                                ? `💡 Hint: Each side of the inner triangle is half of the opposite side, so its perimeter is half of ${perimABC} cm.`
+                                : `💡 ඉඟිය: ඇතුළත ත්‍රිකෝණයේ එක් එක් පාදය පිටත ත්‍රිකෝණයේ අනුරූප පාදයෙන් අඩක් බැවින් පරිමිතිය ${perimABC} cm න් අඩකි.`,
+                            explanation: isEn
+                                ? `½ × ${perimABC} = <strong>${perimABC / 2} cm</strong>`
+                                : `½ × ${perimABC} = <strong>${perimABC / 2} cm</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 11.1 (Q3)" : "11.1 අභ්‍යාසය (3)",
+                            type: "num",
+                            text: isEn
+                                ? `3. The diagonals AC and BD of quadrilateral ABCD are ${ac} cm and ${bd} cm respectively. Find the perimeter of the quadrilateral formed by joining the midpoints of its four sides.`
+                                : `3. ABCD චතුරස්‍රයේ AC හා BD විකර්ණ පිළිවෙළින් ${ac} cm හා ${bd} cm වේ. එහි පාද හතරෙහි මධ්‍ය ලක්ෂ්‍ය යා කිරීමෙන් ලැබෙන චතුරස්‍රයේ පරිමිතිය සොයන්න.`,
+                            prefix: "", suffix: "cm",
+                            correctValue: ac + bd,
+                            hint: isEn
+                                ? `💡 Hint: Two opposite sides each equal ½AC, and the other two each equal ½BD. Sum = AC + BD.`
+                                : `💡 ඉඟිය: සම්මුඛ පාද යුගල දෙක පිළිවෙළින් ½AC හා ½BD බැගින් වන බැවින් පරිමිතිය = AC + BD.`,
+                            explanation: isEn
+                                ? `Perimeter = ${ac} + ${bd} = <strong>${ac + bd} cm</strong>`
+                                : `පරිමිතිය = ${ac} + ${bd} = <strong>${ac + bd} cm</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 11.3" : "11.3 අභ්‍යාසය",
+                            type: "num",
+                            text: isEn
+                                ? `4. In triangle PQR, X is the midpoint of PQ and XY is drawn parallel to QR to meet PR at Y. If PY = ${py} cm, find the length of PR.`
+                                : `4. PQR ත්‍රිකෝණයේ PQ පාදයේ මධ්‍ය ලක්ෂ්‍යය X වන අතර QR ට සමාන්තරව X හරහා ඇඳි රේඛාව PR පාදය Y හිදී හමුවේ. PY = ${py} cm නම් PR හි දිග සොයන්න.`,
+                            prefix: "", suffix: "cm",
+                            correctValue: py * 2,
+                            hint: isEn
+                                ? `💡 Hint: By the converse of the Midpoint Theorem, Y is the midpoint of PR, so PR = 2 × PY.`
+                                : `💡 ඉඟිය: මධ්‍ය ලක්ෂ්‍ය ප්‍රමේයයේ විලෝමයට අනුව Y යනු PR හි මධ්‍ය ලක්ෂ්‍යයයි. එබැවින් PR = 2 × PY.`,
+                            explanation: isEn
+                                ? `PR = 2 × ${py} = <strong>${py * 2} cm</strong>`
+                                : `PR = 2 × ${py} = <strong>${py * 2} cm</strong>`
+                        }
+                    ]
+                };
+            }
+
+            if (lessonKey === 'L12') {
+                const b = pick([-3, -2, -1, 1, 2, 3]);
+                const c = pick([-5, -4, -3, -2, 2, 3, 4, 5]);
+                const r1 = pick([-3, -2, -1]);
+                const r2 = pick([2, 3, 4, 5]);
+                const yInt = -r1 * r2;
+
+                return {
+                    headingSi: "📘 12 පාඩම: ප්‍රස්තාර (Graphs)",
+                    headingEn: "📘 Lesson 12: Graphs",
+                    overviewSi: "11 ශ්‍රේණිය පෙළපොතේ 12.1 සිට 12.4 දක්වා අභ්‍යාස ඇසුරෙන් සමගාමී සමීකරණ ප්‍රස්තාර හා වර්ගජ ශ්‍රිතවල හැරුම් ලක්ෂ්‍ය, සමමිති අක්ෂය හා මූල පුහුණු වන්න.",
+                    overviewEn: "Practise graphical solutions of simultaneous equations and properties of quadratic graphs covering Exercises 12.1–12.4.",
+                    questions: [
+                        {
+                            ex: isEn ? "Exercise 12.1" : "12.1 අභ්‍යාසය",
+                            type: "num",
+                            text: isEn
+                                ? `1. The straight lines y = x + 2 and y = −x + 8 intersect at point P(x, y). Find the x-coordinate of P.`
+                                : `1. y = x + 2 සහ y = −x + 8 සරල රේඛා දෙක P(x, y) ලක්ෂ්‍යයේදී ඡේදනය වේ. P හි x-ඛණ්ඩාංකය සොයන්න.`,
+                            prefix: "x =", suffix: "",
+                            correctValue: 3,
+                            hint: isEn
+                                ? `💡 Hint: At the intersection, x + 2 = −x + 8 ⇒ 2x = 6.`
+                                : `💡 ඉඟිය: ඡේදන ලක්ෂ්‍යයේදී x + 2 = −x + 8 ⇒ 2x = 6 විසඳන්න.`,
+                            explanation: isEn
+                                ? `2x = 6 ⇒ x = <strong>3</strong>`
+                                : `2x = 6 ⇒ x = <strong>3</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 12.3" : "12.3 අභ්‍යාසය",
+                            type: "num",
+                            text: isEn
+                                ? `2. Find the minimum value of the quadratic function y = (x + ${b})² + (${c}).`
+                                : `2. y = (x + ${b})² + (${c}) වර්ගජ ශ්‍රිතයේ අවම අගය සොයන්න.`,
+                            prefix: "y =", suffix: "",
+                            correctValue: c,
+                            hint: isEn
+                                ? `💡 Hint: For y = (x + b)² + c, the minimum value is c.`
+                                : `💡 ඉඟිය: y = (x + b)² + c ආකාරයේ ශ්‍රිතයක අවම අගය c වේ.`,
+                            explanation: isEn
+                                ? `The minimum value is c = <strong>${c}</strong>.`
+                                : `ශ්‍රිතයේ අවම අගය c = <strong>${c}</strong> වේ.`
+                        },
+                        {
+                            ex: isEn ? "Exercise 12.3" : "12.3 අභ්‍යාසය",
+                            type: "num",
+                            text: isEn
+                                ? `3. For the function y = −(x − ${Math.abs(b)})² + ${Math.abs(c)}, the equation of the axis of symmetry is x = k. Find k.`
+                                : `3. y = −(x − ${Math.abs(b)})² + ${Math.abs(c)} ශ්‍රිතයේ සමමිති අක්ෂයේ සමීකරණය x = k නම් k හි අගය සොයන්න.`,
+                            prefix: "k =", suffix: "",
+                            correctValue: Math.abs(b),
+                            hint: isEn
+                                ? `💡 Hint: Set (x − ${Math.abs(b)}) = 0.`
+                                : `💡 ඉඟිය: (x − ${Math.abs(b)}) = 0 ලෙස ගන්න.`,
+                            explanation: isEn
+                                ? `x = <strong>${Math.abs(b)}</strong> ⇒ k = <strong>${Math.abs(b)}</strong>`
+                                : `x = <strong>${Math.abs(b)}</strong> ⇒ k = <strong>${Math.abs(b)}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 12.4" : "12.4 අභ්‍යාසය",
+                            type: "num",
+                            text: isEn
+                                ? `4. At what y-value does the graph of y = −(x − ${r1})(x − ${r2}) intersect the y-axis?`
+                                : `4. y = −(x − ${r1})(x − ${r2}) ප්‍රස්තාරය y-අක්ෂය කපන ලක්ෂ්‍යයේ y-ඛණ්ඩාංකය සොයන්න.`,
+                            prefix: "y =", suffix: "",
+                            correctValue: yInt,
+                            hint: isEn
+                                ? `💡 Hint: Substitute x = 0 into y = −(x − ${r1})(x − ${r2}).`
+                                : `💡 ඉඟිය: x = 0 ආදේශ කරන්න: y = −(0 − ${r1})(0 − ${r2}).`,
+                            explanation: isEn
+                                ? `y = −(${-r1})(${-r2}) = <strong>${yInt}</strong>`
+                                : `y = −(${-r1})(${-r2}) = <strong>${yInt}</strong>`
+                        }
+                    ]
+                };
+            }
+
+            if (lessonKey === 'L13') {
+                const x1 = pick([6, 12, 18]);
+                const y1 = pick([6, 9, 12]);
+                const rhs1 = x1 / 2 + y1 / 3;
+                const r1 = pick([2, 3, 4]), r2 = pick([5, 6, 7]);
+                const bSum = r1 + r2, cProd = r1 * r2;
+                const h3 = pick([3, 4, 5]);
+                const k3 = pick([5, 7, 10]);
+
+                return {
+                    headingSi: "📘 13 පාඩම: සමීකරණ (Equations)",
+                    headingEn: "📘 Lesson 13: Equations",
+                    overviewSi: "11 ශ්‍රේණිය පෙළපොතේ 13.1 සිට 13.4 දක්වා අභ්‍යාස ඇසුරෙන් භාගමය සමගාමී සමීකරණ, සාධක, වර්ග පූරණය සහ වර්ගජ සූත්‍රය පුහුණු වන්න.",
+                    overviewEn: "Practise fractional simultaneous equations and solving quadratic equations by factorization, completing the square, and formula (Exercises 13.1–13.4).",
+                    questions: [
+                        {
+                            ex: isEn ? "Exercise 13.1" : "13.1 අභ්‍යාසය",
+                            type: "num",
+                            text: isEn
+                                ? `1. Solve the simultaneous equations: (1/2)x + (1/3)y = ${rhs1} and (1/2)x − (1/3)y = ${x1 / 2 - y1 / 3}. Find x.`
+                                : `1. (1/2)x + (1/3)y = ${rhs1} සහ (1/2)x − (1/3)y = ${x1 / 2 - y1 / 3} සමගාමී සමීකරණ යුගලය විසඳා x හි අගය සොයන්න.`,
+                            prefix: "x =", suffix: "",
+                            correctValue: x1,
+                            hint: isEn
+                                ? `💡 Hint: Add the two equations together to eliminate y.`
+                                : `💡 ඉඟිය: සමීකරණ දෙක එකතු කිරීමෙන් y ඉවත් කර x සොයන්න.`,
+                            explanation: isEn
+                                ? `(1/2)x + (1/2)x = ${rhs1 + (x1 / 2 - y1 / 3)} ⇒ x = <strong>${x1}</strong>`
+                                : `(1/2)x + (1/2)x = ${rhs1 + (x1 / 2 - y1 / 3)} ⇒ x = <strong>${x1}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 13.2" : "13.2 අභ්‍යාසය",
+                            type: "num",
+                            text: isEn
+                                ? `2. Find the larger root of the quadratic equation x² − ${bSum}x + ${cProd} = 0.`
+                                : `2. x² − ${bSum}x + ${cProd} = 0 වර්ගජ සමීකරණයේ විශාලතම මූලය සොයන්න.`,
+                            prefix: "x =", suffix: "",
+                            correctValue: r2,
+                            hint: isEn
+                                ? `💡 Hint: Factorize as (x − ${r1})(x − ${r2}) = 0.`
+                                : `💡 ඉඟිය: (x − ${r1})(x − ${r2}) = 0 ලෙස සාධක වෙන් කරන්න.`,
+                            explanation: isEn
+                                ? `Roots are ${r1} and ${r2}. Larger root = <strong>${r2}</strong>`
+                                : `මූල ${r1} හා ${r2} වේ. විශාලතම මූලය = <strong>${r2}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 13.3" : "13.3 අභ්‍යාසය",
+                            type: "num",
+                            text: isEn
+                                ? `3. What constant term must be added to x² + ${2 * h3}x to make it a perfect square?`
+                                : `3. x² + ${2 * h3}x ප්‍රකාශනය පූර්ණ වර්ගයක් බවට පත් කිරීමට එකතු කළ යුතු නියත පදය කුමක් ද?`,
+                            prefix: "", suffix: "",
+                            correctValue: h3 * h3,
+                            hint: isEn
+                                ? `💡 Hint: Add (half the coefficient of x)² = (${2 * h3} ÷ 2)².`
+                                : `💡 ඉඟිය: x හි සංගුණකයෙන් අඩක වර්ගය = (${2 * h3} ÷ 2)² එකතු කරන්න.`,
+                            explanation: isEn
+                                ? `(${h3})² = <strong>${h3 * h3}</strong>`
+                                : `(${h3})² = <strong>${h3 * h3}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 13.4" : "13.4 අභ්‍යාසය",
+                            type: "num",
+                            text: isEn
+                                ? `4. In the quadratic formula x = [−b ± √(b² − 4ac)] / 2a, find the value of b² − 4ac for 2x² + ${k3}x + 3 = 0.`
+                                : `4. 2x² + ${k3}x + 3 = 0 සමීකරණය සඳහා වර්ගජ සූත්‍රයේ එන (b² − 4ac) හි අගය සොයන්න.`,
+                            prefix: "", suffix: "",
+                            correctValue: k3 * k3 - 24,
+                            hint: isEn
+                                ? `💡 Hint: Here a = 2, b = ${k3}, c = 3. Compute ${k3}² − 4(2)(3).`
+                                : `💡 ඉඟිය: a = 2, b = ${k3}, c = 3 ආදේශ කර ${k3}² − 4(2)(3) ගණනය කරන්න.`,
+                            explanation: isEn
+                                ? `${k3 * k3} − 24 = <strong>${k3 * k3 - 24}</strong>`
+                                : `${k3 * k3} − 24 = <strong>${k3 * k3 - 24}</strong>`
+                        }
+                    ]
+                };
+            }
+
+            if (lessonKey === 'L14') {
+                const ap = pick([2, 3, 4]), pb = pick([3, 4, 5]), aq = ap * 2;
+                const qc = pb * 2;
+                const scale = pick([2, 3]);
+                const ab = pick([4, 5, 6]), bc = pick([5, 6, 7]);
+                const pq = ab * scale, qr = bc * scale;
+
+                return {
+                    headingSi: "📘 14 පාඩම: සමකෝණික ත්‍රිකෝණ (Equiangular Triangles)",
+                    headingEn: "📘 Lesson 14: Equiangular Triangles",
+                    overviewSi: "11 ශ්‍රේණිය පෙළපොතේ 14.1 සිට 14.6 දක්වා අභ්‍යාස ඇසුරෙන් සමානුපාතික බෙදීම සහ සමකෝණික ත්‍රිකෝණ ප්‍රමේයය පුහුණු වන්න.",
+                    overviewEn: "Practise proportional division of sides and equiangular triangle theorems covering Exercises 14.1–14.6.",
+                    questions: [
+                        {
+                            ex: isEn ? "Exercise 14.1" : "14.1 අභ්‍යාසය",
+                            type: "num",
+                            text: isEn
+                                ? `1. In triangle ABC, PQ is drawn parallel to BC meeting AB at P and AC at Q. If AP = ${ap} cm, PB = ${pb} cm, and AQ = ${aq} cm, find QC.`
+                                : `1. ABC ත්‍රිකෝණයේ BC පාදයට සමාන්තරව ඇඳි PQ රේඛාව AB හා AC පාද P හා Q හිදී කපයි. AP = ${ap} cm, PB = ${pb} cm සහ AQ = ${aq} cm නම් QC දිග සොයන්න.`,
+                            prefix: "", suffix: "cm",
+                            correctValue: qc,
+                            hint: isEn
+                                ? `💡 Hint: AP / PB = AQ / QC ⇒ ${ap} / ${pb} = ${aq} / QC.`
+                                : `💡 ඉඟිය: AP / PB = AQ / QC ⇒ ${ap} / ${pb} = ${aq} / QC සුළු කරන්න.`,
+                            explanation: isEn
+                                ? `QC = (${aq} × ${pb}) ÷ ${ap} = <strong>${qc} cm</strong>`
+                                : `QC = (${aq} × ${pb}) ÷ ${ap} = <strong>${qc} cm</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 14.3" : "14.3 අභ්‍යාසය",
+                            type: "mcq",
+                            text: isEn
+                                ? `2. In triangle PQR, PA = 4 cm, AQ = 6 cm, PB = 6 cm, and BR = 9 cm. What can be concluded about line AB and side QR?`
+                                : `2. PQR ත්‍රිකෝණයේ PA = 4 cm, AQ = 6 cm, PB = 6 cm සහ BR = 9 cm වේ. AB රේඛාව හා QR පාදය පිළිබඳ නිගමනය කුමක් ද?`,
+                            options: isEn
+                                ? ["AB is parallel to QR (AB // QR)", "AB is perpendicular to QR", "AB = QR", "None of these"]
+                                : ["AB හා QR සමාන්තර වේ (AB // QR)", "AB හා QR ලම්බක වේ", "AB = QR වේ", "ඉහත කිසිවක් නොවේ"],
+                            correctIdx: 0,
+                            hint: isEn
+                                ? `💡 Hint: Check PA : AQ = 4 : 6 = 2 : 3 and PB : BR = 6 : 9 = 2 : 3.`
+                                : `💡 ඉඟිය: PA : AQ = 4 : 6 = 2 : 3 සහ PB : BR = 6 : 9 = 2 : 3 සමාන දැයි බලන්න.`,
+                            explanation: isEn
+                                ? `Since PA : AQ = PB : BR = 2 : 3, by the converse theorem, <strong>AB // QR</strong>.`
+                                : `PA : AQ = PB : BR = 2 : 3 බැවින් ප්‍රමේයයේ විලෝමය අනුව <strong>AB // QR</strong> වේ.`
+                        },
+                        {
+                            ex: isEn ? "Exercise 14.4" : "14.4 අභ්‍යාසය",
+                            type: "num",
+                            text: isEn
+                                ? `3. Triangles ABC and PQR are equiangular (Â = P̂, B̂ = Q̂, Ĉ = R̂). If AB = ${ab} cm, BC = ${bc} cm, and PQ = ${pq} cm, find QR.`
+                                : `3. ABC හා PQR සමකෝණික ත්‍රිකෝණ වේ (Â = P̂, B̂ = Q̂, Ĉ = R̂). AB = ${ab} cm, BC = ${bc} cm සහ PQ = ${pq} cm නම් QR දිග සොයන්න.`,
+                            prefix: "", suffix: "cm",
+                            correctValue: qr,
+                            hint: isEn
+                                ? `💡 Hint: Corresponding sides are proportional: AB / PQ = BC / QR.`
+                                : `💡 ඉඟිය: සමකෝණික ත්‍රිකෝණවල අනුරූප පාද සමානුපාතික වේ: AB / PQ = BC / QR.`,
+                            explanation: isEn
+                                ? `${ab} / ${pq} = ${bc} / QR ⇒ QR = <strong>${qr} cm</strong>`
+                                : `${ab} / ${pq} = ${bc} / QR ⇒ QR = <strong>${qr} cm</strong>`
+                        }
+                    ]
+                };
+            }
+
+            if (lessonKey === 'L15') {
+                const f1 = pick([4, 6, 8]), f2 = pick([10, 12, 14]), f3 = pick([6, 8, 10]);
+                const cum2 = f1 + f2;
+                const cum3 = cum2 + f3;
+                const freqW = pick([8, 10, 12, 14]);
+                const barH = freqW / 2;
+
+                return {
+                    headingSi: "📘 15 පාඩම: දත්ත නිරූපණය හා අර්ථකථනය",
+                    headingEn: "📘 Lesson 15: Data Representation and Interpretation",
+                    overviewSi: "11 ශ්‍රේණිය පෙළපොතේ 15.1, 15.2 සහ 15.3 අභ්‍යාස ඇසුරෙන් පන්ති මායිම්, ජාල රේඛය, සමුච්චිත සංඛ්‍යාතය සහ චතුර්ථක පුහුණු වන්න.",
+                    overviewEn: "Practise class boundaries, histograms with unequal class widths, cumulative frequency, and quartiles (Exercises 15.1–15.3).",
+                    questions: [
+                        {
+                            ex: isEn ? "Exercise 15.1" : "15.1 අභ්‍යාසය",
+                            type: "mcq",
+                            text: isEn
+                                ? `1. For the grouped class intervals 10–14, 15–19, 20–24, what are the true class boundaries of the class 15–19?`
+                                : `1. 10–14, 15–19, 20–24 ලෙස දක්වා ඇති සමූහිත සංඛ්‍යාත ව්‍යාප්තියක 15–19 පන්ති ප්‍රාන්තරයේ සත්‍ය පන්ති මායිම් මොනවා ද?`,
+                            options: ["14.5 – 19.5", "15.0 – 19.0", "14.0 – 20.0", "15.5 – 19.5"],
+                            correctIdx: 0,
+                            hint: isEn
+                                ? `💡 Hint: Subtract 0.5 from the lower limit and add 0.5 to the upper limit.`
+                                : `💡 ඉඟිය: පහළ සීමාවෙන් 0.5 ක් අඩු කර ඉහළ සීමාවට 0.5 ක් එකතු කරන්න.`,
+                            explanation: isEn
+                                ? `15 − 0.5 = 14.5 and 19 + 0.5 = 19.5 ⇒ <strong>14.5 – 19.5</strong>`
+                                : `15 − 0.5 = 14.5 සහ 19 + 0.5 = 19.5 ⇒ <strong>14.5 – 19.5</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 15.1 (Q5)" : "15.1 අභ්‍යාසය (5)",
+                            type: "num",
+                            text: isEn
+                                ? `2. In a histogram, standard classes have width 10. If a class of width 20 has frequency ${freqW}, what should be the height of its bar?`
+                                : `2. ජාල රේඛයක සාමාන්‍ය පන්ති ප්‍රාන්තරයක තරම 10 වේ. තරම 20 වූ පන්ති ප්‍රාන්තරයක සංඛ්‍යාතය ${freqW} නම් එම තීරුවේ උස කොපමණ විය යුතු ද?`,
+                            prefix: "", suffix: "",
+                            correctValue: barH,
+                            hint: isEn
+                                ? `💡 Hint: Since width 20 is twice the standard width 10, divide the frequency by 2.`
+                                : `💡 ඉඟිය: පන්ති තරම 20 යනු සාමාන්‍ය තරම වන 10 මෙන් දෙගුණයක් බැවින් සංඛ්‍යාතය 2 න් බෙදන්න.`,
+                            explanation: isEn
+                                ? `Height = ${freqW} ÷ 2 = <strong>${barH}</strong>`
+                                : `තීරුවේ උස = ${freqW} ÷ 2 = <strong>${barH}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 15.3" : "15.3 අභ්‍යාසය",
+                            type: "num",
+                            text: isEn
+                                ? `3. The frequencies of the first three classes are ${f1}, ${f2}, and ${f3}. Find the cumulative frequency of the 3rd class.`
+                                : `3. පළමු පන්ති ප්‍රාන්තර තුනෙහි සංඛ්‍යාත පිළිවෙළින් ${f1}, ${f2} සහ ${f3} වේ. තෙවන පන්ති ප්‍රාන්තරයට අදාළ සමුච්චිත සංඛ්‍යාතය සොයන්න.`,
+                            prefix: "", suffix: "",
+                            correctValue: cum3,
+                            hint: isEn
+                                ? `💡 Hint: Add the frequencies up to the 3rd class: ${f1} + ${f2} + ${f3}.`
+                                : `💡 ඉඟිය: පළමු පන්ති තුනෙහි සංඛ්‍යාත එකතු කරන්න: ${f1} + ${f2} + ${f3}.`,
+                            explanation: isEn
+                                ? `${f1} + ${f2} + ${f3} = <strong>${cum3}</strong>`
+                                : `${f1} + ${f2} + ${f3} = <strong>${cum3}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 15.3" : "15.3 අභ්‍යාසය",
+                            type: "num",
+                            text: isEn
+                                ? `4. For a dataset, if the first quartile Q₁ = 12 and third quartile Q₃ = 28, find the interquartile range (IQR).`
+                                : `4. දත්ත සමූහයක පළමු චතුර්ථකය Q₁ = 12 සහ තෙවන චතුර්ථකය Q₃ = 28 නම් අන්තශ්චතුර්ථක පරාසය සොයන්න.`,
+                            prefix: "", suffix: "",
+                            correctValue: 16,
+                            hint: isEn
+                                ? `💡 Hint: Interquartile Range = Q₃ − Q₁.`
+                                : `💡 ඉඟිය: අන්තශ්චතුර්ථක පරාසය = Q₃ − Q₁.`,
+                            explanation: isEn
+                                ? `28 − 12 = <strong>16</strong>`
+                                : `28 − 12 = <strong>16</strong>`
+                        }
+                    ]
+                };
+            }
+
+            if (lessonKey === 'L16') {
+                const a = pick([2, 3, 4, 5]);
+                const r = pick([2, 3]);
+                const nTerm = 4;
+                const tn = a * Math.pow(r, nTerm - 1);
+                const sn = (a * (Math.pow(r, nTerm) - 1)) / (r - 1);
+
+                return {
+                    headingSi: "📘 16 පාඩම: ගුණෝත්තර ශ්‍රේඪි (Geometric Progressions)",
+                    headingEn: "📘 Lesson 16: Geometric Progressions",
+                    overviewSi: "11 ශ්‍රේණිය පෙළපොතේ 16 වන පාඩම ඇසුරෙන් පොදු අනුපාතය, n වන පදය (Tₙ) සහ මුල් පද n හි ඓක්‍යය (Sₙ) සෙවීම පුහුණු වන්න.",
+                    overviewEn: "Practise common ratio, nth term (Tₙ), and sum of first n terms (Sₙ) of a Geometric Progression (Lesson 16).",
+                    questions: [
+                        {
+                            ex: isEn ? "Lesson 16" : "16 පාඩම",
+                            type: "num",
+                            text: isEn
+                                ? `1. Find the common ratio (r) of the geometric progression: ${a}, ${a * r}, ${a * r * r}, ...`
+                                : `1. ${a}, ${a * r}, ${a * r * r}, ... යන ගුණෝත්තර ශ්‍රේඪියේ පොදු අනුපාතය (r) සොයන්න.`,
+                            prefix: "r =", suffix: "",
+                            correctValue: r,
+                            hint: isEn
+                                ? `💡 Hint: Divide the 2nd term by the 1st term: ${a * r} ÷ ${a}.`
+                                : `💡 ඉඟිය: දෙවන පදය පළමු පදයෙන් බෙදන්න: ${a * r} ÷ ${a}.`,
+                            explanation: isEn
+                                ? `r = ${a * r} ÷ ${a} = <strong>${r}</strong>`
+                                : `r = ${a * r} ÷ ${a} = <strong>${r}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Lesson 16" : "16 පාඩම",
+                            type: "num",
+                            text: isEn
+                                ? `2. Using Tₙ = ar^(n−1), find the ${nTerm}th term of the GP: ${a}, ${a * r}, ${a * r * r}, ...`
+                                : `2. Tₙ = ar^(n−1) සූත්‍රය භාවිතයෙන් ${a}, ${a * r}, ${a * r * r}, ... ගුණෝත්තර ශ්‍රේඪියේ ${nTerm} වන පදය සොයන්න.`,
+                            prefix: "", suffix: "",
+                            correctValue: tn,
+                            hint: isEn
+                                ? `💡 Hint: T_${nTerm} = ${a} × ${r}^(${nTerm - 1}).`
+                                : `💡 ඉඟිය: T_${nTerm} = ${a} × ${r}^(${nTerm - 1}) ගණනය කරන්න.`,
+                            explanation: isEn
+                                ? `${a} × ${Math.pow(r, nTerm - 1)} = <strong>${tn}</strong>`
+                                : `${a} × ${Math.pow(r, nTerm - 1)} = <strong>${tn}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Lesson 16" : "16 පාඩම",
+                            type: "num",
+                            text: isEn
+                                ? `3. Using Sₙ = a(rⁿ − 1)/(r − 1), find the sum of the first ${nTerm} terms of the GP: ${a}, ${a * r}, ${a * r * r}, ...`
+                                : `3. Sₙ = a(rⁿ − 1)/(r − 1) සූත්‍රය භාවිතයෙන් ${a}, ${a * r}, ${a * r * r}, ... ගුණෝත්තර ශ්‍රේඪියේ මුල් පද ${nTerm} හි ඓක්‍යය සොයන්න.`,
+                            prefix: "", suffix: "",
+                            correctValue: sn,
+                            hint: isEn
+                                ? `💡 Hint: S_${nTerm} = ${a}(${r}^${nTerm} − 1) ÷ (${r} − 1).`
+                                : `💡 ඉඟිය: S_${nTerm} = ${a}(${r}^${nTerm} − 1) ÷ (${r} − 1) සුළු කරන්න.`,
+                            explanation: isEn
+                                ? `${a}(${Math.pow(r, nTerm) - 1}) ÷ ${r - 1} = <strong>${sn}</strong>`
+                                : `${a}(${Math.pow(r, nTerm) - 1}) ÷ ${r - 1} = <strong>${sn}</strong>`
+                        }
+                    ]
+                };
+            }
+
+            if (lessonKey === 'L17') {
+                const triple = pick([[3, 4, 5], [5, 12, 13], [8, 15, 17], [6, 8, 10], [9, 12, 15]]);
+                const a = triple[0], b = triple[1], c = triple[2];
+                const d1 = a * 2, d2 = b * 2;
+                const xEuc = pick([3, 4, 5]), yEuc = pick([1, 2]);
+
+                return {
+                    headingSi: "📘 17 පාඩම: පයිතගරස් ප්‍රමේයය (Pythagoras' Theorem)",
+                    headingEn: "📘 Lesson 17: Pythagoras' Theorem",
+                    overviewSi: "11 ශ්‍රේණිය පෙළපොතේ 17.1, 17.2 සහ 17.3 අභ්‍යාස ඇසුරෙන් පයිතගරස් ප්‍රමේයය, රොම්බස හා පයිතගරස් ත්‍රිත්ව පුහුණු වන්න.",
+                    overviewEn: "Practise Pythagoras' Theorem, rhombus applications, and Pythagorean triples covering Exercises 17.1, 17.2, and 17.3.",
+                    questions: [
+                        {
+                            ex: isEn ? "Exercise 17.1 (Q2)" : "17.1 අභ්‍යාසය (2)",
+                            type: "num",
+                            text: isEn
+                                ? `1. In right-angled triangle ABC (B̂ = 90°), AB = ${a} cm and BC = ${b} cm. Find the length of the hypotenuse AC.`
+                                : `1. B̂ = 90° වූ ABC ඍජුකෝණික ත්‍රිකෝණයේ AB = ${a} cm සහ BC = ${b} cm නම් AC කර්ණයේ දිග සොයන්න.`,
+                            prefix: "", suffix: "cm",
+                            correctValue: c,
+                            hint: isEn
+                                ? `💡 Hint: AC² = AB² + BC² = ${a}² + ${b}².`
+                                : `💡 ඉඟිය: පයිතගරස් ප්‍රමේයය අනුව AC² = ${a}² + ${b}².`,
+                            explanation: isEn
+                                ? `AC = √(${a * a} + ${b * b}) = √${c * c} = <strong>${c} cm</strong>`
+                                : `AC = √(${a * a} + ${b * b}) = √${c * c} = <strong>${c} cm</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 17.1 (Q5)" : "17.1 අභ්‍යාසය (5)",
+                            type: "num",
+                            text: isEn
+                                ? `2. The diagonals of a rhombus are ${d1} cm and ${d2} cm. Find the length of one side of the rhombus.`
+                                : `2. රොම්බසයක විකර්ණ දෙකෙහි දිග ${d1} cm හා ${d2} cm වේ. එහි පැත්තක දිග සොයන්න.`,
+                            prefix: "", suffix: "cm",
+                            correctValue: c,
+                            hint: isEn
+                                ? `💡 Hint: Diagonals bisect each other at 90°, forming a right triangle with legs ${a} cm and ${b} cm.`
+                                : `💡 ඉඟිය: රොම්බසයක විකර්ණ ඍජුකෝණීව සමච්ඡේද වන නිසා පාද ${a} cm හා ${b} cm වූ ඍජුකෝණික ත්‍රිකෝණයක් සෑදේ.`,
+                            explanation: isEn
+                                ? `Side = √(${a}² + ${b}²) = <strong>${c} cm</strong>`
+                                : `පැත්තක දිග = √(${a}² + ${b}²) = <strong>${c} cm</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 17.3 (Q1)" : "17.3 අභ්‍යාසය (1)",
+                            type: "mcq",
+                            text: isEn
+                                ? `3. Which of the following side lengths form a Pythagorean triple (a right-angled triangle)?`
+                                : `3. පහත දැක්වෙන පාද මිනුම් අතුරින් පයිතගරස් ත්‍රිත්වයක් (ඍජුකෝණික ත්‍රිකෝණයක්) වන්නේ කුමක් ද?`,
+                            options: [`(${a}, ${b}, ${c})`, `(4, 6, 9)`, `(7, 10, 14)`, `(5, 8, 11)`],
+                            correctIdx: 0,
+                            hint: isEn
+                                ? `💡 Hint: Check where a² + b² = c² holds true.`
+                                : `💡 ඉඟිය: a² + b² = c² සමීකරණය තෘප්ත වන ත්‍රිත්වය තෝරන්න.`,
+                            explanation: isEn
+                                ? `${a}² + ${b}² = ${c}² ⇒ <strong>(${a}, ${b}, ${c})</strong>`
+                                : `${a}² + ${b}² = ${c}² ⇒ <strong>(${a}, ${b}, ${c})</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 17.3 (Q3)" : "17.3 අභ්‍යාසය (3)",
+                            type: "num",
+                            text: isEn
+                                ? `4. Using Euclid's parametric equations a = x² − y², b = 2xy, c = x² + y², find the hypotenuse c when x = ${xEuc} and y = ${yEuc}.`
+                                : `4. යුක්ලීඩ්ගේ පරාමිතික සමීකරණ (a = x² − y², b = 2xy, c = x² + y²) අනුව x = ${xEuc} සහ y = ${yEuc} විට c හි අගය සොයන්න.`,
+                            prefix: "c =", suffix: "",
+                            correctValue: xEuc * xEuc + yEuc * yEuc,
+                            hint: isEn
+                                ? `💡 Hint: Substitute into c = x² + y² = ${xEuc}² + ${yEuc}².`
+                                : `💡 ඉඟිය: c = x² + y² = ${xEuc}² + ${yEuc}² ගණනය කරන්න.`,
+                            explanation: isEn
+                                ? `c = ${xEuc * xEuc} + ${yEuc * yEuc} = <strong>${xEuc * xEuc + yEuc * yEuc}</strong>`
+                                : `c = ${xEuc * xEuc} + ${yEuc * yEuc} = <strong>${xEuc * xEuc + yEuc * yEuc}</strong>`
+                        }
+                    ]
+                };
+            }
+
+            if (lessonKey === 'L18') {
+                const hyp = pick([10, 12, 14, 16, 20]);
+                const opp = hyp / 2;
+                const adj45 = pick([5, 6, 8, 12]);
+                const ang = pick([25, 32, 40, 55, 68]);
+
+                return {
+                    headingSi: "📘 18 පාඩම: ත්‍රිකෝණමිතිය (Trigonometry)",
+                    headingEn: "📘 Lesson 18: Trigonometry",
+                    overviewSi: "11 ශ්‍රේණිය පෙළපොතේ 18.1 සිට 18.8 දක්වා අභ්‍යාස ඇසුරෙන් sin, cos, tan අනුපාත, 30°/45°/60° විශේෂ කෝණ, ආරෝහණ/අවරෝහණ කෝණ හා දිගංශ පුහුණු වන්න.",
+                    overviewEn: "Practise sin, cos, tan ratios, special angles (30°, 45°, 60°), angles of elevation/depression, and bearings (Exercises 18.1–18.8).",
+                    questions: [
+                        {
+                            ex: isEn ? "Exercise 18.2" : "18.2 අභ්‍යාසය",
+                            type: "mcq",
+                            text: isEn
+                                ? `1. In a right-angled triangle, sin θ = 5/13. What is the value of cos θ?`
+                                : `1. ඍජුකෝණික ත්‍රිකෝණයක sin θ = 5/13 නම් cos θ හි අගය කුමක් ද?`,
+                            options: ["12/13", "5/12", "13/12", "8/13"],
+                            correctIdx: 0,
+                            hint: isEn
+                                ? `💡 Hint: Opposite = 5, Hypotenuse = 13 ⇒ Adjacent = √(13² − 5²) = 12.`
+                                : `💡 ඉඟිය: සම්මුඛ පාදය = 5, කර්ණය = 13 ⇒ බද්ධ පාදය = √(13² − 5²) = 12.`,
+                            explanation: isEn
+                                ? `cos θ = Adjacent / Hypotenuse = <strong>12/13</strong>`
+                                : `cos θ = බද්ධ පාදය / කර්ණය = <strong>12/13</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 18.3" : "18.3 අභ්‍යාසය",
+                            type: "num",
+                            text: isEn
+                                ? `2. In right-angled triangle ABC (B̂ = 90°), AĈB = 30° and hypotenuse AC = ${hyp} cm. Find the length of AB (sin 30° = 1/2).`
+                                : `2. B̂ = 90° වූ ABC ඍජුකෝණික ත්‍රිකෝණයේ AĈB = 30° සහ AC = ${hyp} cm වේ. AB පාදයේ දිග සොයන්න (sin 30° = 1/2).`,
+                            prefix: "", suffix: "cm",
+                            correctValue: opp,
+                            hint: isEn
+                                ? `💡 Hint: sin 30° = AB / AC ⇒ 1/2 = AB / ${hyp}.`
+                                : `💡 ඉඟිය: sin 30° = AB / AC ⇒ 1/2 = AB / ${hyp}.`,
+                            explanation: isEn
+                                ? `AB = ${hyp} × (1/2) = <strong>${opp} cm</strong>`
+                                : `AB = ${hyp} × (1/2) = <strong>${opp} cm</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 18.3 & 18.6" : "18.3 සහ 18.6 අභ්‍යාස",
+                            type: "num",
+                            text: isEn
+                                ? `3. From a point ${adj45} m away from the foot of a vertical tower on level ground, the angle of elevation of the top is 45°. Find the height of the tower (tan 45° = 1).`
+                                : `3. සිරස් කුළුණක පාමුල සිට සම බිමේ ${adj45} m ඈතින් සිට බලන විට කුළුණ මුදුනේ ආරෝහණ කෝණය 45° කි. කුළුණේ උස සොයන්න (tan 45° = 1).`,
+                            prefix: "", suffix: "m",
+                            correctValue: adj45,
+                            hint: isEn
+                                ? `💡 Hint: tan 45° = Height / ${adj45} ⇒ 1 = Height / ${adj45}.`
+                                : `💡 ඉඟිය: tan 45° = උස / ${adj45} ⇒ 1 = උස / ${adj45}.`,
+                            explanation: isEn
+                                ? `Height = ${adj45} × 1 = <strong>${adj45} m</strong>`
+                                : `කුළුණේ උස = ${adj45} × 1 = <strong>${adj45} m</strong>`
+                        },
+                        {
+                            ex: isEn ? "Section 18.4 & 18.7" : "18.4 සහ 18.7 කොටස්",
+                            type: "num",
+                            text: isEn
+                                ? `4. Using cos θ = sin(90° − θ), if cos ${ang}° = sin x°, find the value of x.`
+                                : `4. cos θ = sin(90° − θ) සම්බන්ධය අනුව, cos ${ang}° = sin x° නම් x හි අගය සොයන්න.`,
+                            prefix: "x =", suffix: "°",
+                            correctValue: 90 - ang,
+                            hint: isEn
+                                ? `💡 Hint: x = 90 − ${ang}.`
+                                : `💡 ඉඟිය: x = 90 − ${ang} ගණනය කරන්න.`,
+                            explanation: isEn
+                                ? `90 − ${ang} = <strong>${90 - ang}°</strong>`
+                                : `90 − ${ang} = <strong>${90 - ang}°</strong>`
+                        }
+                    ]
+                };
+            }
+
+            if (lessonKey === 'L19') {
+                const a1 = pick([2, 3, 4]), b1 = pick([1, 5, 6]);
+                const c1 = pick([3, 4, 5]), d1 = pick([2, 3, 7]);
+                const k = pick([2, 3, 4]);
+                const m1 = pick([2, 3]), m2 = pick([4, 5]), n1 = pick([3, 4]), n2 = pick([1, 2]);
+                const prodVal = m1 * n1 + m2 * n2;
+
+                return {
+                    headingSi: "📘 19 පාඩම: න්‍යාස (Matrices)",
+                    headingEn: "📘 Lesson 19: Matrices",
+                    overviewSi: "11 ශ්‍රේණිය පෙළපොතේ 19.1 සිට 19.4 දක්වා අභ්‍යාස ඇසුරෙන් න්‍යාසයක ගණය, එකතු කිරීම, නිඛිලයකින් ගුණ කිරීම සහ න්‍යාස ගුණ කිරීම පුහුණු වන්න.",
+                    overviewEn: "Practise order of a matrix, matrix addition, scalar multiplication, and matrix multiplication covering Exercises 19.1–19.4.",
+                    questions: [
+                        {
+                            ex: isEn ? "Exercise 19.1" : "19.1 අභ්‍යාසය",
+                            type: "mcq",
+                            text: isEn
+                                ? `1. What is the order of a matrix that has 3 rows and 2 columns?`
+                                : `1. පේළි 3 ක් සහ තීර 2 ක් ඇති න්‍යාසයක ගණය කුමක් ද?`,
+                            options: ["3 × 2", "2 × 3", "3 × 3", "2 × 2"],
+                            correctIdx: 0,
+                            hint: isEn
+                                ? `💡 Hint: Order is always written as (rows) × (columns).`
+                                : `💡 ඉඟිය: න්‍යාසයක ගණය සඳහන් කිරීමේදී පළමුව පේළි ගණන ද පසුව තීර ගණන ද ලියනු ලැබේ.`,
+                            explanation: isEn
+                                ? `3 rows and 2 columns ⇒ <strong>3 × 2</strong>`
+                                : `පේළි 3 හා තීර 2 ⇒ <strong>3 × 2</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 19.2" : "19.2 අභ්‍යාසය",
+                            type: "num",
+                            text: isEn
+                                ? `2. If (${a1}  ${b1}) + (${c1}  ${d1}) = (x  y), find the value of x.`
+                                : `2. (${a1}  ${b1}) + (${c1}  ${d1}) = (x  y) නම් x හි අගය සොයන්න.`,
+                            prefix: "x =", suffix: "",
+                            correctValue: a1 + c1,
+                            hint: isEn
+                                ? `💡 Hint: Add the corresponding elements: ${a1} + ${c1}.`
+                                : `💡 ඉඟිය: අනුරූප අවයව එකතු කරන්න: ${a1} + ${c1}.`,
+                            explanation: isEn
+                                ? `x = ${a1} + ${c1} = <strong>${a1 + c1}</strong>`
+                                : `x = ${a1} + ${c1} = <strong>${a1 + c1}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 19.3" : "19.3 අභ්‍යාසය",
+                            type: "num",
+                            text: isEn
+                                ? `3. If ${k} × (${a1}  −${b1}) = (p  q), find the value of q.`
+                                : `3. ${k} × (${a1}  −${b1}) = (p  q) නම් q හි අගය සොයන්න.`,
+                            prefix: "q =", suffix: "",
+                            correctValue: -k * b1,
+                            hint: isEn
+                                ? `💡 Hint: Multiply each element by ${k}: ${k} × (−${b1}).`
+                                : `💡 ඉඟිය: සෑම අවයවයක්ම ${k} න් ගුණ කරන්න: ${k} × (−${b1}).`,
+                            explanation: isEn
+                                ? `q = ${k} × (−${b1}) = <strong>${-k * b1}</strong>`
+                                : `q = ${k} × (−${b1}) = <strong>${-k * b1}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 19.4" : "19.4 අභ්‍යාසය",
+                            type: "num",
+                            text: isEn
+                                ? `4. Find the single element obtained when row matrix (${m1}  ${m2}) is multiplied by column matrix (${n1} / ${n2}).`
+                                : `4. (${m1}  ${m2}) පේළි න්‍යාසය (${n1} / ${n2}) තීර න්‍යාසයෙන් ගුණ කළ විට ලැබෙන අගය සොයන්න.`,
+                            prefix: "", suffix: "",
+                            correctValue: prodVal,
+                            hint: isEn
+                                ? `💡 Hint: (${m1} × ${n1}) + (${m2} × ${n2}).`
+                                : `💡 ඉඟිය: (${m1} × ${n1}) + (${m2} × ${n2}) ගණනය කරන්න.`,
+                            explanation: isEn
+                                ? `${m1 * n1} + ${m2 * n2} = <strong>${prodVal}</strong>`
+                                : `${m1 * n1} + ${m2 * n2} = <strong>${prodVal}</strong>`
+                        }
+                    ]
+                };
+            }
+
+            if (lessonKey === 'L20') {
+                const xSol = pick([3, 4, 5, 6, 7]);
+                const b = pick([2, 3, 4]);
+                const c = 3 * xSol - b;
+                const pkt = pick([6, 8, 10]);
+                const maxPkt = pick([200, 250, 300]);
+                const sugar = 2000;
+                const maxBag = pkt * maxPkt + sugar;
+
+                return {
+                    headingSi: "📘 20 පාඩම: අසමානතා (Inequalities)",
+                    headingEn: "📘 Lesson 20: Inequalities",
+                    overviewSi: "11 ශ්‍රේණිය පෙළපොතේ 20.1 සහ 20.2 අභ්‍යාස ඇසුරෙන් ax + b ≥ cx + d ආකාරයේ අසමානතා විසඳීම සහ වචන ගැටලු පුහුණු වන්න.",
+                    overviewEn: "Practise solving linear inequalities of the form ax + b ≥ cx + d and word problems covering Exercises 20.1 and 20.2.",
+                    questions: [
+                        {
+                            ex: isEn ? "Exercise 20.1" : "20.1 අභ්‍යාසය",
+                            type: "num",
+                            text: isEn
+                                ? `1. Solve 5x − ${b} ≤ 2x + ${c} and state the largest integer value x can take.`
+                                : `1. 5x − ${b} ≤ 2x + ${c} අසමානතාව විසඳා x ට ගත හැකි විශාලතම නිඛිලමය අගය සොයන්න.`,
+                            prefix: "x =", suffix: "",
+                            correctValue: xSol,
+                            hint: isEn
+                                ? `💡 Hint: 5x − 2x ≤ ${c} + ${b} ⇒ 3x ≤ ${3 * xSol}.`
+                                : `💡 ඉඟිය: 5x − 2x ≤ ${c} + ${b} ⇒ 3x ≤ ${3 * xSol} සුළු කරන්න.`,
+                            explanation: isEn
+                                ? `x ≤ ${xSol} ⇒ Largest integer = <strong>${xSol}</strong>`
+                                : `x ≤ ${xSol} ⇒ විශාලතම නිඛිලය = <strong>${xSol}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Section 20.1 Note" : "20.1 සටහන",
+                            type: "mcq",
+                            text: isEn
+                                ? `2. If −3x ≥ 12, what is the correct solution for x?`
+                                : `2. −3x ≥ 12 අසමානතාව විසඳූ විට නිවැරදි පිළිතුර කුමක් ද?`,
+                            options: ["x ≤ −4", "x ≥ −4", "x ≤ 4", "x ≥ 4"],
+                            correctIdx: 0,
+                            hint: isEn
+                                ? `💡 Hint: Dividing both sides by a negative number (−3) reverses the inequality sign.`
+                                : `💡 ඉඟිය: ඍණ සංඛ්‍යාවකින් (−3) බෙදීමේදී අසමානතා ලකුණ මාරු වේ.`,
+                            explanation: isEn
+                                ? `Dividing by −3 gives <strong>x ≤ −4</strong>.`
+                                : `−3 න් බෙදූ විට අසමානතා ලකුණ මාරු වී <strong>x ≤ −4</strong> ලැබේ.`
+                        },
+                        {
+                            ex: isEn ? "Exercise 20.2" : "20.2 අභ්‍යාසය",
+                            type: "num",
+                            text: isEn
+                                ? `3. ${pkt} identical tea packets of mass x g each and a 2 kg sugar packet are placed in a bag that can hold a maximum mass of ${maxBag} g. Find the maximum possible mass (x) of one tea packet.`
+                                : `3. එකක් x g බැගින් වූ තේ පැකට් ${pkt} ක් සහ 2 kg (2000 g) සීනි පැකට්ටුවක් මල්ලක දමා ඇත. මල්ලට දැරිය හැකි උපරිම බර ${maxBag} g නම් තේ පැකට්ටුවක තිබිය හැකි උපරිම බර (x) සොයන්න.`,
+                            prefix: "", suffix: "g",
+                            correctValue: maxPkt,
+                            hint: isEn
+                                ? `💡 Hint: ${pkt}x + 2000 ≤ ${maxBag} ⇒ ${pkt}x ≤ ${maxBag - 2000}.`
+                                : `💡 ඉඟිය: ${pkt}x + 2000 ≤ ${maxBag} ⇒ ${pkt}x ≤ ${maxBag - 2000} විසඳන්න.`,
+                            explanation: isEn
+                                ? `x ≤ ${maxBag - 2000} ÷ ${pkt} = <strong>${maxPkt} g</strong>`
+                                : `x ≤ ${maxBag - 2000} ÷ ${pkt} = <strong>${maxPkt} g</strong>`
+                        }
+                    ]
+                };
+            }
+
+            if (lessonKey === 'L21') {
+                const angD = pick([65, 70, 75, 80, 85, 105, 110]);
+                const angB = 180 - angD;
+                const multA = pick([2, 3, 4]);
+                const angA = 180 / (multA + 1);
+                const extCBE = pick([72, 78, 84, 96, 102]);
+                const centO = pick([100, 110, 120, 130, 140]);
+                const angC = 180 - centO / 2;
+
+                return {
+                    headingSi: "📘 21 පාඩම: වෘත්ත චතුරස්‍ර (Cyclic Quadrilaterals)",
+                    headingEn: "📘 Lesson 21: Cyclic Quadrilaterals",
+                    overviewSi: "11 ශ්‍රේණිය පෙළපොතේ 21.1, 21.2 සහ 21.3 අභ්‍යාස ඇසුරෙන් වෘත්ත චතුරස්‍රයක සම්මුඛ කෝණ හා බාහිර කෝණ ප්‍රමේයයන් පුහුණු වන්න.",
+                    overviewEn: "Practise opposite angles and exterior angle theorems of cyclic quadrilaterals covering Exercises 21.1, 21.2, and 21.3.",
+                    questions: [
+                        {
+                            ex: isEn ? "Exercise 21.1" : "21.1 අභ්‍යාසය",
+                            type: "num",
+                            text: isEn
+                                ? `1. ABCD is a cyclic quadrilateral. If A DC = ${angD}°, find the opposite angle A BC.`
+                                : `1. ABCD වෘත්ත චතුරස්‍රයේ A DC = ${angD}° නම් සම්මුඛ කෝණය වන A BC හි අගය සොයන්න.`,
+                            prefix: "", suffix: "°",
+                            correctValue: angB,
+                            hint: isEn
+                                ? `💡 Hint: Opposite angles of a cyclic quadrilateral are supplementary (sum to 180°).`
+                                : `💡 ඉඟිය: වෘත්ත චතුරස්‍රයක සම්මුඛ කෝණ පරිපූරක වේ (එකතුව 180°).`,
+                            explanation: isEn
+                                ? `180° − ${angD}° = <strong>${angB}°</strong>`
+                                : `180° − ${angD}° = <strong>${angB}°</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 21.1 (Q3)" : "21.1 අභ්‍යාසය (3)",
+                            type: "num",
+                            text: isEn
+                                ? `2. In cyclic quadrilateral ABCD, DÂB = x and opposite angle DĈB = ${multA}x. Find the value of x.`
+                                : `2. ABCD වෘත්ත චතුරස්‍රයේ DÂB = x සහ සම්මුඛ කෝණය වන DĈB = ${multA}x වේ. x හි අගය සොයන්න.`,
+                            prefix: "x =", suffix: "°",
+                            correctValue: angA,
+                            hint: isEn
+                                ? `💡 Hint: x + ${multA}x = 180° ⇒ ${multA + 1}x = 180°.`
+                                : `💡 ඉඟිය: x + ${multA}x = 180° ⇒ ${multA + 1}x = 180° විසඳන්න.`,
+                            explanation: isEn
+                                ? `180° ÷ ${multA + 1} = <strong>${angA}°</strong>`
+                                : `180° ÷ ${multA + 1} = <strong>${angA}°</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 21.3" : "21.3 අභ්‍යාසය",
+                            type: "num",
+                            text: isEn
+                                ? `3. Side AB of cyclic quadrilateral ABCD is produced to E. If the exterior angle C BE = ${extCBE}°, find the interior opposite angle A DC.`
+                                : `3. ABCD වෘත්ත චතුරස්‍රයේ AB පාදය E තෙක් දික් කර ඇත. බාහිර කෝණය වන C BE = ${extCBE}° නම් අභ්‍යන්තර සම්මුඛ කෝණය වන A DC සොයන්න.`,
+                            prefix: "", suffix: "°",
+                            correctValue: extCBE,
+                            hint: isEn
+                                ? `💡 Hint: The exterior angle of a cyclic quadrilateral equals the interior opposite angle.`
+                                : `💡 ඉඟිය: වෘත්ත චතුරස්‍රයක බාහිර කෝණය අභ්‍යන්තර සම්මුඛ කෝණයට සමාන වේ.`,
+                            explanation: isEn
+                                ? `A DC = C BE = <strong>${extCBE}°</strong>`
+                                : `A DC = C BE = <strong>${extCBE}°</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 21.1 (Q2-iv)" : "21.1 අභ්‍යාසය (2-iv)",
+                            type: "num",
+                            text: isEn
+                                ? `4. ABCD is a cyclic quadrilateral in a circle with centre O. If the angle at the centre BÔD = ${centO}°, find BĈD.`
+                                : `4. O කේන්ද්‍රය වූ වෘත්තයක ABCD වෘත්ත චතුරස්‍රය පිහිටයි. කේන්ද්‍ර කෝණය BÔD = ${centO}° නම් BĈD කෝණයේ අගය සොයන්න.`,
+                            prefix: "", suffix: "°",
+                            correctValue: angC,
+                            hint: isEn
+                                ? `💡 Hint: BÂD = ½ BÔD = ${centO / 2}°, and BĈD = 180° − BÂD.`
+                                : `💡 ඉඟිය: BÂD = ½ BÔD = ${centO / 2}° වන අතර BĈD = 180° − BÂD වේ.`,
+                            explanation: isEn
+                                ? `180° − ${centO / 2}° = <strong>${angC}°</strong>`
+                                : `180° − ${centO / 2}° = <strong>${angC}°</strong>`
+                        }
+                    ]
+                };
+            }
+
+            if (lessonKey === 'L22') {
+                const triple = pick([[5, 12, 13], [6, 8, 10], [8, 15, 17], [9, 12, 15]]);
+                const r = triple[0], tLen = triple[1], opLen = triple[2];
+                const angP = pick([40, 50, 60, 70, 80]);
+                const angPAB = (180 - angP) / 2;
+                const altAng = pick([42, 48, 55, 62, 68]);
+
+                return {
+                    headingSi: "📘 22 පාඩම: ස්පර්ශක (Tangents)",
+                    headingEn: "📘 Lesson 22: Tangents",
+                    overviewSi: "11 ශ්‍රේණිය පෙළපොතේ 22.1, 22.2 සහ 22.3 අභ්‍යාස ඇසුරෙන් ස්පර්ශක හා අරය, බාහිර ලක්ෂ්‍යයක සිට ස්පර්ශක සහ ඒකාන්තර වෘත්ත ඛණ්ඩයේ කෝණ පුහුණු වන්න.",
+                    overviewEn: "Practise tangent-radius perpendicularity, tangents from an external point, and angles in the alternate segment (Exercises 22.1–22.3).",
+                    questions: [
+                        {
+                            ex: isEn ? "Exercise 22.1" : "22.1 අභ්‍යාසය",
+                            type: "num",
+                            text: isEn
+                                ? `1. PA is a tangent to a circle with centre O at point A. If radius OA = ${r} cm and tangent PA = ${tLen} cm, find the length of OP.`
+                                : `1. O කේන්ද්‍රය වූ වෘත්තයට A හිදී ඇඳි ස්පර්ශකය PA වේ. අරය OA = ${r} cm සහ PA = ${tLen} cm නම් OP දිග සොයන්න.`,
+                            prefix: "", suffix: "cm",
+                            correctValue: opLen,
+                            hint: isEn
+                                ? `💡 Hint: OÂP = 90°, so OP² = OA² + PA² = ${r}² + ${tLen}².`
+                                : `💡 ඉඟිය: ස්පර්ශකය අරයට ලම්බ බැවින් OÂP = 90° වේ. OP² = ${r}² + ${tLen}².`,
+                            explanation: isEn
+                                ? `OP = √(${r * r} + ${tLen * tLen}) = <strong>${opLen} cm</strong>`
+                                : `OP = √(${r * r} + ${tLen * tLen}) = <strong>${opLen} cm</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 22.2 (Q1)" : "22.2 අභ්‍යාසය (1)",
+                            type: "num",
+                            text: isEn
+                                ? `2. Tangents PA and PB are drawn from an external point P to a circle with centre O. If OA = ${r} cm and PA = ${tLen} cm, find the perimeter of quadrilateral PAOB.`
+                                : `2. O කේන්ද්‍රය වූ වෘත්තයට P බාහිර ලක්ෂ්‍යයේ සිට ඇඳි ස්පර්ශක PA සහ PB වේ. OA = ${r} cm සහ PA = ${tLen} cm නම් PAOB චතුරස්‍රයේ පරිමිතිය සොයන්න.`,
+                            prefix: "", suffix: "cm",
+                            correctValue: 2 * (r + tLen),
+                            hint: isEn
+                                ? `💡 Hint: PA = PB = ${tLen} cm and OA = OB = ${r} cm. Perimeter = 2(${r} + ${tLen}).`
+                                : `💡 ඉඟිය: PA = PB = ${tLen} cm සහ OA = OB = ${r} cm වේ. පරිමිතිය = 2(${r} + ${tLen}).`,
+                            explanation: isEn
+                                ? `2 × (${r} + ${tLen}) = <strong>${2 * (r + tLen)} cm</strong>`
+                                : `2 × (${r} + ${tLen}) = <strong>${2 * (r + tLen)} cm</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 22.2 (Q3)" : "22.2 අභ්‍යාසය (3)",
+                            type: "num",
+                            text: isEn
+                                ? `3. Tangents PA and PB from external point P touch the circle at A and B. If A P B = ${angP}°, find PÂB.`
+                                : `3. P බාහිර ලක්ෂ්‍යයේ සිට වෘත්තයට A හා B හිදී ඇඳි ස්පර්ශක PA හා PB වේ. A P B = ${angP}° නම් PÂB කෝණය සොයන්න.`,
+                            prefix: "", suffix: "°",
+                            correctValue: angPAB,
+                            hint: isEn
+                                ? `💡 Hint: Since PA = PB, triangle PAB is isosceles, so PÂB = (180° − ${angP}°) ÷ 2.`
+                                : `💡 ඉඟිය: PA = PB බැවින් PAB සමද්විපාද ත්‍රිකෝණයකි. PÂB = (180° − ${angP}°) ÷ 2.`,
+                            explanation: isEn
+                                ? `(180° − ${angP}°) ÷ 2 = <strong>${angPAB}°</strong>`
+                                : `(180° − ${angP}°) ÷ 2 = <strong>${angPAB}°</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 22.3" : "22.3 අභ්‍යාසය",
+                            type: "num",
+                            text: isEn
+                                ? `4. Line AB touches a circle at X, and chord XY makes an angle B X Y = ${altAng}° with the tangent. Find the angle subtended by chord XY in the alternate segment.`
+                                : `4. AB සරල රේඛාව X හිදී වෘත්තය ස්පර්ශ කරන අතර XY ජ්‍යාය ස්පර්ශකය සමඟ B X Y = ${altAng}° කෝණයක් සාදයි. ඒකාන්තර වෘත්ත ඛණ්ඩයේ කෝණයේ අගය සොයන්න.`,
+                            prefix: "", suffix: "°",
+                            correctValue: altAng,
+                            hint: isEn
+                                ? `💡 Hint: By the alternate segment theorem, the angle in the alternate segment equals ${altAng}°.`
+                                : `💡 ඉඟිය: ස්පර්ශකයත් ජ්‍යායත් අතර කෝණය ඒකාන්තර වෘත්ත ඛණ්ඩයේ කෝණයට සමාන වේ.`,
+                            explanation: isEn
+                                ? `Angle in alternate segment = <strong>${altAng}°</strong>`
+                                : `ඒකාන්තර වෘත්ත ඛණ්ඩයේ කෝණය = <strong>${altAng}°</strong>`
+                        }
+                    ]
+                };
+            }
+
+            if (lessonKey === 'L23') {
+                const hyp = pick([6, 8, 10, 12, 14]);
+                const oa = pick([6, 8, 10, 12]);
+
+                return {
+                    headingSi: "📘 23 පාඩම: නිර්මාණ (Constructions)",
+                    headingEn: "📘 Lesson 23: Constructions",
+                    overviewSi: "11 ශ්‍රේණිය පෙළපොතේ 23.1, 23.2 සහ 23.3 අභ්‍යාස ඇසුරෙන් පරිවෘත්තය, අන්තර්වෘත්තය, බහිර්වෘත්තය සහ ස්පර්ශක නිර්මාණවල ජ්‍යාමිතික ගුණ පුහුණු වන්න.",
+                    overviewEn: "Practise geometric properties of circumcircle, incircle, excircle, and tangent constructions covering Exercises 23.1–23.3.",
+                    questions: [
+                        {
+                            ex: isEn ? "Section 23.2" : "23.2 කොටස",
+                            type: "mcq",
+                            text: isEn
+                                ? `1. How is the circumcentre of a triangle constructed?`
+                                : `1. ත්‍රිකෝණයක පරිකේන්ද්‍රය (Circumcentre) ලබා ගැනීමට නිර්මාණය කළ යුත්තේ මොනවා ද?`,
+                            options: isEn
+                                ? ["Perpendicular bisectors of any two sides", "Angle bisectors of any two angles", "Altitudes from two vertices", "Medians of two sides"]
+                                : ["ඕනෑම පාද දෙකක ලම්බ සමච්ඡේදක", "ඕනෑම කෝණ දෙකක කෝණ සමච්ඡේදක", "ශීර්ෂ දෙකක සිට ඇඳි ලම්බක", "පාද දෙකක මධ්‍යස්ථ"],
+                            correctIdx: 0,
+                            hint: isEn
+                                ? `💡 Hint: The circumcentre is equidistant from all three vertices, which is the intersection of perpendicular bisectors of the sides.`
+                                : `💡 ඉඟිය: පරිකේන්ද්‍රය ශීර්ෂ තුනට සමදුරින් පිහිටන බැවින් පාද දෙකක ලම්බ සමච්ඡේදක ඡේදනය වන ලක්ෂ්‍යය ගත යුතුය.`,
+                            explanation: isEn
+                                ? `The intersection of <strong>perpendicular bisectors of any two sides</strong> gives the circumcentre.`
+                                : `<strong>ඕනෑම පාද දෙකක ලම්බ සමච්ඡේදක</strong> ඡේදනය වන ලක්ෂ්‍යය පරිකේන්ද්‍රය වේ.`
+                        },
+                        {
+                            ex: isEn ? "Exercise 23.2 (Q2)" : "23.2 අභ්‍යාසය (2)",
+                            type: "num",
+                            text: isEn
+                                ? `2. In a right-angled triangle, the hypotenuse has length ${hyp} cm. What is the radius of its circumcircle?`
+                                : `2. ඍජුකෝණික ත්‍රිකෝණයක කර්ණයේ දිග ${hyp} cm නම් එහි පරිවෘත්තයේ අරය කොපමණ ද?`,
+                            prefix: "", suffix: "cm",
+                            correctValue: hyp / 2,
+                            hint: isEn
+                                ? `💡 Hint: For a right-angled triangle, the circumcentre is the midpoint of the hypotenuse, so radius = ${hyp} ÷ 2.`
+                                : `💡 ඉඟිය: ඍජුකෝණික ත්‍රිකෝණයක පරිකේන්ද්‍රය කර්ණයේ මධ්‍ය ලක්ෂ්‍යය මත පිහිටන නිසා අරය = ${hyp} ÷ 2.`,
+                            explanation: isEn
+                                ? `Radius = ${hyp} ÷ 2 = <strong>${hyp / 2} cm</strong>`
+                                : `පරිවෘත්තයේ අරය = ${hyp} ÷ 2 = <strong>${hyp / 2} cm</strong>`
+                        },
+                        {
+                            ex: isEn ? "Section 23.2" : "23.2 කොටස",
+                            type: "mcq",
+                            text: isEn
+                                ? `3. How is the incentre of a triangle constructed?`
+                                : `3. ත්‍රිකෝණයක අන්තර්කේන්ද්‍රය (Incentre) ලබා ගැනීමට නිර්මාණය කළ යුත්තේ මොනවා ද?`,
+                            options: isEn
+                                ? ["Bisectors of any two interior angles", "Perpendicular bisectors of two sides", "Bisectors of two exterior angles", "Parallel lines to two sides"]
+                                : ["අභ්‍යන්තර කෝණ දෙකක කෝණ සමච්ඡේදක", "පාද දෙකක ලම්බ සමච්ඡේදක", "බාහිර කෝණ දෙකක සමච්ඡේදක", "පාද දෙකකට සමාන්තර රේඛා"],
+                            correctIdx: 0,
+                            hint: isEn
+                                ? `💡 Hint: The incentre is equidistant from all three sides, found by intersecting interior angle bisectors.`
+                                : `💡 ඉඟිය: අන්තර්කේන්ද්‍රය පාද තුනටම සමදුරින් පිහිටන නිසා අභ්‍යන්තර කෝණ දෙකක කෝණ සමච්ඡේදක ඇඳිය යුතුය.`,
+                            explanation: isEn
+                                ? `The intersection of <strong>bisectors of any two interior angles</strong> gives the incentre.`
+                                : `<strong>අභ්‍යන්තර කෝණ දෙකක කෝණ සමච්ඡේදක</strong> ඡේදනය වන ලක්ෂ්‍යය අන්තර්කේන්ද්‍රය වේ.`
+                        },
+                        {
+                            ex: isEn ? "Section 23.3" : "23.3 කොටස",
+                            type: "num",
+                            text: isEn
+                                ? `4. To construct tangents from an external point A to a circle with centre O, an auxiliary circle is drawn with OA as diameter. If OA = ${oa} cm, what is the radius of this auxiliary circle?`
+                                : `4. O කේන්ද්‍රය වූ වෘත්තයකට A බාහිර ලක්ෂ්‍යයේ සිට ස්පර්ශක නිර්මාණය කිරීමේදී OA විෂ්කම්භය වන සේ වෘත්ත චාප අඳිනු ලැබේ. OA = ${oa} cm නම් එම වෘත්තයේ අරය කොපමණ ද?`,
+                            prefix: "", suffix: "cm",
+                            correctValue: oa / 2,
+                            hint: isEn
+                                ? `💡 Hint: The midpoint B of OA is the centre, so radius BO = ${oa} ÷ 2.`
+                                : `💡 ඉඟිය: OA හි මධ්‍ය ලක්ෂ්‍යය B කේන්ද්‍රය වන බැවින් අරය BO = ${oa} ÷ 2.`,
+                            explanation: isEn
+                                ? `Radius = ${oa} ÷ 2 = <strong>${oa / 2} cm</strong>`
+                                : `අරය = ${oa} ÷ 2 = <strong>${oa / 2} cm</strong>`
+                        }
+                    ]
+                };
+            }
+
+            if (lessonKey === 'L24') {
+                const onlyA = pick([10, 12, 15]), onlyB = pick([14, 18, 20]), onlyC = pick([8, 11, 16]);
+                const abOnly = pick([4, 5, 6]), bcOnly = pick([3, 4, 7]), acOnly = pick([5, 6, 8]);
+                const allThree = pick([2, 3, 4]);
+                const none = pick([5, 6, 8, 10]);
+                const totalUnion = onlyA + onlyB + onlyC + abOnly + bcOnly + acOnly + allThree;
+                const totalU = totalUnion + none;
+                const exactlyTwo = abOnly + bcOnly + acOnly;
+                const atLeastTwo = exactlyTwo + allThree;
+
+                return {
+                    headingSi: "📘 24 පාඩම: කුලක (Sets)",
+                    headingEn: "📘 Lesson 24: Sets",
+                    overviewSi: "11 ශ්‍රේණිය පෙළපොතේ 24.1 සහ 24.2 අභ්‍යාස ඇසුරෙන් උපකුලක තුනක වෙන් රූප සටහන් සහ කුලක අංකනය පුහුණු වන්න.",
+                    overviewEn: "Practise 3-set Venn diagrams, set notation, and problem solving covering Exercises 24.1 and 24.2.",
+                    questions: [
+                        {
+                            ex: isEn ? "Exercise 24.1" : "24.1 අභ්‍යාසය",
+                            type: "mcq",
+                            text: isEn
+                                ? `1. In a Venn diagram with three subsets A, B, and C, which set notation represents the region belonging to A and B ONLY (and NOT C)?`
+                                : `1. A, B සහ C උපකුලක තුනක් ඇති වෙන් රූප සටහනක A සහ B ට පමණක් (C ට අයත් නොවන) අයත් ප්‍රදේශය දැක්වෙන කුලක අංකනය කුමක් ද?`,
+                            options: ["(A ∩ B) ∩ C'", "A ∩ B ∩ C", "(A ∪ B) ∩ C'", "A ∩ (B ∪ C)'"],
+                            correctIdx: 0,
+                            hint: isEn
+                                ? `💡 Hint: Common to A and B is (A ∩ B), and outside C is C'.`
+                                : `💡 ඉඟිය: A සහ B ට පොදු කොටස (A ∩ B) වන අතර C ට අයත් නොවන කොටස C' වේ.`,
+                            explanation: isEn
+                                ? `The region is represented by <strong>(A ∩ B) ∩ C'</strong>.`
+                                : `එම ප්‍රදේශය <strong>(A ∩ B) ∩ C'</strong> මගින් දැක්වේ.`
+                        },
+                        {
+                            ex: isEn ? "Exercise 24.2" : "24.2 අභ්‍යාසය",
+                            type: "num",
+                            text: isEn
+                                ? `2. In a survey of ${totalU} students regarding 3 sports (A, B, C): Only A = ${onlyA}, Only B = ${onlyB}, Only C = ${onlyC}, Only A&B = ${abOnly}, Only B&C = ${bcOnly}, Only A&C = ${acOnly}, and All three = ${allThree}. How many students play EXACTLY TWO sports?`
+                                : `2. සිසුන් ${totalU} දෙනෙකු ක්‍රීඩා 3 ක් (A, B, C) සඳහා දක්වන කැමැත්ත පහත පරිදිය: A පමණක් = ${onlyA}, B පමණක් = ${onlyB}, C පමණක් = ${onlyC}, A හා B පමණක් = ${abOnly}, B හා C පමණක් = ${bcOnly}, A හා C පමණක් = ${acOnly}, තුනම = ${allThree}. ක්‍රීඩා දෙකකට පමණක් කැමති සිසුන් ගණන කීය ද?`,
+                            prefix: "", suffix: "",
+                            correctValue: exactlyTwo,
+                            hint: isEn
+                                ? `💡 Hint: Add the three 'only two' regions: ${abOnly} + ${bcOnly} + ${acOnly}.`
+                                : `💡 ඉඟිය: ක්‍රීඩා දෙකකට පමණක් අයත් කොටස් තුන එකතු කරන්න: ${abOnly} + ${bcOnly} + ${acOnly}.`,
+                            explanation: isEn
+                                ? `${abOnly} + ${bcOnly} + ${acOnly} = <strong>${exactlyTwo}</strong>`
+                                : `${abOnly} + ${bcOnly} + ${acOnly} = <strong>${exactlyTwo}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 24.2" : "24.2 අභ්‍යාසය",
+                            type: "num",
+                            text: isEn
+                                ? `3. From the same survey data, how many students play AT LEAST TWO sports?`
+                                : `3. ඉහත දත්ත අනුව අවම වශයෙන් ක්‍රීඩා දෙකකටවත් කැමති සිසුන් ගණන කීය ද?`,
+                            prefix: "", suffix: "",
+                            correctValue: atLeastTwo,
+                            hint: isEn
+                                ? `💡 Hint: Add those who play exactly two (${exactlyTwo}) and all three (${allThree}).`
+                                : `💡 ඉඟිය: ක්‍රීඩා දෙකකට පමණක් (${exactlyTwo}) හා තුනටම (${allThree}) කැමති අය එකතු කරන්න.`,
+                            explanation: isEn
+                                ? `${exactlyTwo} + ${allThree} = <strong>${atLeastTwo}</strong>`
+                                : `${exactlyTwo} + ${allThree} = <strong>${atLeastTwo}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 24.2" : "24.2 අභ්‍යාසය",
+                            type: "num",
+                            text: isEn
+                                ? `4. Find n(A ∪ B ∪ C)', the number of students who do not play any of the three sports.`
+                                : `4. මෙම ක්‍රීඩා තුනෙන් කිසිවකට කැමති නැති සිසුන් ගණන n(A ∪ B ∪ C)' සොයන්න.`,
+                            prefix: "", suffix: "",
+                            correctValue: none,
+                            hint: isEn
+                                ? `💡 Hint: Subtract n(A ∪ B ∪ C) = ${totalUnion} from the total ${totalU}.`
+                                : `💡 ඉඟිය: මුළු ගණන වන ${totalU} න් n(A ∪ B ∪ C) = ${totalUnion} අඩු කරන්න.`,
+                            explanation: isEn
+                                ? `${totalU} − ${totalUnion} = <strong>${none}</strong>`
+                                : `${totalU} − ${totalUnion} = <strong>${none}</strong>`
+                        }
+                    ]
+                };
+            }
+
+            // Default: L25 (Probability)
+            const rBalls = pick([2, 3]);
+            const bBalls = pick([3, 4]);
+            const totBalls = rBalls + bBalls;
+            const gridRep = totBalls * totBalls;
+            const gridNoRep = totBalls * (totBalls - 1);
+
+            return {
+                headingSi: "📘 25 පාඩම: සම්භාවිතාව (Probability)",
+                headingEn: "📘 Lesson 25: Probability",
+                overviewSi: "11 ශ්‍රේණිය පෙළපොතේ 25.1 සහ 25.2 අභ්‍යාස ඇසුරෙන් ස්වායත්ත හා පරායත්ත සිද්ධි, කොටු දැල් සහ රුක් සටහන් පුහුණු වන්න.",
+                overviewEn: "Practise independent and dependent events, sample space grids, and tree diagrams covering Exercises 25.1 and 25.2.",
+                questions: [
+                    {
+                        ex: isEn ? "Section 25.1" : "25.1 කොටස",
+                        type: "mcq",
+                        text: isEn
+                            ? `1. A bag contains ${rBalls} red balls and ${bBalls} blue balls. One ball is drawn at random and NOT replaced before drawing a second ball. The two events are:`
+                            : `1. මල්ලක රතු බෝල ${rBalls} ක් සහ නිල් බෝල ${bBalls} ක් ඇත. පළමු බෝලය ගෙන ආපසු මල්ලට නොදමා දෙවන බෝලය ගනු ලැබේ. මෙම සිද්ධි දෙක:`,
+                        options: isEn
+                            ? ["Dependent events", "Independent events", "Mutually exclusive events", "Certain events"]
+                            : ["පරායත්ත සිද්ධි වේ", "ස්වායත්ත සිද්ධි වේ", "අන්‍යෝන්‍ය වශයෙන් බහිෂ්කාර සිද්ධි වේ", "ස්ථිර සිද්ධි වේ"],
+                        correctIdx: 0,
+                        hint: isEn
+                            ? `💡 Hint: Since the first ball is not replaced, the outcome of the first draw affects the probabilities of the second draw.`
+                            : `💡 ඉඟිය: පළමු බෝලය ආපසු නොදමන බැවින් දෙවන බෝලය ගැනීමේ සම්භාවිතාව පළමු සිද්ධිය මත රඳා පවතී.`,
+                        explanation: isEn
+                            ? `Without replacement, the events are <strong>Dependent events</strong>.`
+                            : `ආපසු නොදමා ගන්නා බැවින් ඒවා <strong>පරායත්ත සිද්ධි වේ</strong>.`
+                    },
+                    {
+                        ex: isEn ? "Exercise 25.1 (b)" : "25.1 අභ්‍යාසය (b)",
+                        type: "num",
+                        text: isEn
+                            ? `2. For the ${totBalls} balls (${rBalls} red, ${bBalls} blue), if the first ball IS replaced before drawing the second, how many equally likely outcomes are in the sample space grid?`
+                            : `2. ඉහත බෝල ${totBalls} න් පළමු බෝලය ආපසු මල්ලට දමා දෙවන බෝලය ගන්නේ නම් නියැදි අවකාශයේ කොටු දැලෙහි ඇති මුළු ලක්ෂ්‍ය ගණන කීය ද?`,
+                        prefix: "n(S) =", suffix: "",
+                        correctValue: gridRep,
+                        hint: isEn
+                            ? `💡 Hint: With replacement, n(S) = ${totBalls} × ${totBalls}.`
+                            : `💡 ඉඟිය: ආපසු දමන විට n(S) = ${totBalls} × ${totBalls}.`,
+                        explanation: isEn
+                            ? `${totBalls} × ${totBalls} = <strong>${gridRep}</strong>`
+                            : `${totBalls} × ${totBalls} = <strong>${gridRep}</strong>`
+                    },
+                    {
+                        ex: isEn ? "Exercise 25.1 (c)" : "25.1 අභ්‍යාසය (c)",
+                        type: "num",
+                        text: isEn
+                            ? `3. If the first ball is NOT replaced before drawing the second, how many equally likely outcomes are in the sample space grid?`
+                            : `3. පළමු බෝලය ආපසු මල්ලට නොදමා දෙවන බෝලය ගන්නේ නම් කොටු දැලෙහි ඇති විය හැකි මුළු ලක්ෂ්‍ය ගණන කීය ද?`,
+                        prefix: "n(S) =", suffix: "",
+                        correctValue: gridNoRep,
+                        hint: isEn
+                            ? `💡 Hint: The diagonal pairs (same ball twice) are impossible: ${totBalls}² − ${totBalls} = ${totBalls} × ${totBalls - 1}.`
+                            : `💡 ඉඟිය: එකම බෝලය දෙවරක් ලැබිය නොහැකි නිසා ${totBalls} × ${totBalls - 1}.`,
+                        explanation: isEn
+                            ? `${totBalls} × ${totBalls - 1} = <strong>${gridNoRep}</strong>`
+                            : `${totBalls} × ${totBalls - 1} = <strong>${gridNoRep}</strong>`
+                    },
+                    {
+                        ex: isEn ? "Exercise 25.2" : "25.2 අභ්‍යාසය",
+                        type: "mcq",
+                        text: isEn
+                            ? `4. Using a tree diagram for drawing 2 balls WITH replacement (${rBalls} red, ${bBalls} blue out of ${totBalls}), what is the probability of getting two red balls?`
+                            : `4. බෝල ${totBalls} න් (රතු ${rBalls}, නිල් ${bBalls}) ආපසු දමමින් බෝල 2 ක් ගැනීමේ රුක් සටහන අනුව, බෝල දෙකම රතු වීමේ සම්භාවිතාව කුමක් ද?`,
+                        options: [
+                            `${rBalls * rBalls}/${gridRep}`,
+                            `${bBalls * bBalls}/${gridRep}`,
+                            `${2 * rBalls * bBalls}/${gridRep}`,
+                            `${rBalls}/${totBalls}`
+                        ],
+                        correctIdx: 0,
+                        hint: isEn
+                            ? `💡 Hint: Multiply the branch probabilities: (${rBalls}/${totBalls}) × (${rBalls}/${totBalls}).`
+                            : `💡 ඉඟිය: අදාළ ශාඛා මත සම්භාවිතා ගුණ කරන්න: (${rBalls}/${totBalls}) × (${rBalls}/${totBalls}).`,
+                        explanation: isEn
+                            ? `(${rBalls}/${totBalls}) × (${rBalls}/${totBalls}) = <strong>${rBalls * rBalls}/${gridRep}</strong>`
+                            : `(${rBalls}/${totBalls}) × (${rBalls}/${totBalls}) = <strong>${rBalls * rBalls}/${gridRep}</strong>`
+                    }
+                ]
+            };
+        }
+
+        let currentLessonKey = 'L01';
+        let gqLang = 'si';
+        let activeGqData = null;
+        let gqSeconds = [];
+        let gqSolved = [];
+        let gqSelectedMcq = [];
+        let gqActiveQIndex = -1;
+        let gqMasterTimer = null;
+
+        function openGeneralQuiz(lessonKey, lang) {
+            currentLessonKey = lessonKey;
+            gqLang = lang || 'si';
+            document.getElementById('mainHubView').style.display = 'none';
+            document.getElementById('lessonsListView').style.display = 'none';
+            document.getElementById('reducingBalanceView').style.display = 'none';
+            document.getElementById('generalQuizView').style.display = 'block';
+            document.getElementById('headerBackToHubBtn').style.display = 'none';
+            document.getElementById('headerBackToLessonsBtn').style.display = 'inline-block';
+            activeGqData = generateLessonQuiz(currentLessonKey, gqLang);
+            renderGeneralQuizUI();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function switchGeneralMedium(lang) {
+            if (gqLang === lang) return;
+            gqLang = lang;
+            activeGqData = generateLessonQuiz(currentLessonKey, gqLang);
+            renderGeneralQuizUI();
+        }
+
+        function randomizeGeneralQuiz() {
+            activeGqData = generateLessonQuiz(currentLessonKey, gqLang);
+            renderGeneralQuizUI();
+        }
+
+        function resetGeneralAnswers() {
+            renderGeneralQuizUI();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function startGqMasterTimer() {
+            if (gqMasterTimer) return;
+            gqMasterTimer = setInterval(() => {
+                if (gqActiveQIndex !== -1 && !gqSolved[gqActiveQIndex]) {
+                    gqSeconds[gqActiveQIndex]++;
+                    updateGqTimersUI();
+                }
+            }, 1000);
+        }
+
+        function stopGqMasterTimer() {
+            if (gqMasterTimer) { clearInterval(gqMasterTimer); gqMasterTimer = null; }
+        }
+
+        function updateGqTimersUI() {
+            let total = 0;
+            for (let i = 0; i < gqSeconds.length; i++) {
+                total += gqSeconds[i];
+                const badge = document.getElementById(`gqTimer-${i}`);
+                if (badge) {
+                    badge.textContent = '⏱️ ' + formatTime(gqSeconds[i], gqLang);
+                    badge.classList.remove('running', 'done');
+                    if (gqSolved[i]) badge.classList.add('done');
+                    else if (i === gqActiveQIndex) badge.classList.add('running');
+                }
+            }
+            document.getElementById('gqTotalTimeDisplay').textContent = formatTime(total, gqLang);
+        }
+
+        function setGqActiveQuestion(idx) {
+            if (gqSolved[idx]) return;
+            gqActiveQIndex = idx;
+            document.querySelectorAll('#gqQuestionsContainer .question-card').forEach((card, i) => {
+                card.classList.toggle('active-q', i === idx && !gqSolved[i]);
+            });
+            startGqMasterTimer();
+            updateGqTimersUI();
+        }
+
+        function selectMcqOption(qIdx, optIdx) {
+            if (gqSolved[qIdx]) return;
+            document.getElementById('gqAlertMsg').style.display = 'none';
+            setGqActiveQuestion(qIdx);
+            gqSelectedMcq[qIdx] = optIdx;
+            const opts = document.querySelectorAll(`#gqMcqGroup-${qIdx} .mcq-opt-btn`);
+            opts.forEach((btn, idx) => {
+                btn.classList.remove('opt-wrong');
+                btn.classList.toggle('selected', idx === optIdx);
+            });
+        }
+
+        function onGqInputTyping(i) {
+            document.getElementById('gqAlertMsg').style.display = 'none';
+            setGqActiveQuestion(i);
+            const inp = document.getElementById(`gqInput-${i}`);
+            if (inp && inp.classList.contains('input-wrong')) inp.classList.remove('input-wrong');
+        }
+
+        function renderGeneralQuizUI() {
+            stopGqMasterTimer();
+            const isEn = (gqLang === 'en');
+            const data = activeGqData;
+            const totalQ = data.questions.length;
+
+            gqSeconds = new Array(totalQ).fill(0);
+            gqSolved = new Array(totalQ).fill(false);
+            gqSelectedMcq = new Array(totalQ).fill(-1);
+            gqActiveQIndex = -1;
+
+            document.getElementById('gqLangBtnSi').classList.toggle('active', !isEn);
+            document.getElementById('gqLangBtnEn').classList.toggle('active', isEn);
+
+            document.getElementById('gqMainTitle').textContent = isEn ? data.headingEn : data.headingSi;
+            document.getElementById('gqBackBtnTop').textContent = isEn ? '🔙 Back to Lessons' : '🔙 පාඩම් ලැයිස්තුවට';
+            document.getElementById('gqBackBtnBottom').textContent = isEn ? '🔙 Back to Lessons' : '🔙 පාඩම් ලැයිස්තුවට';
+            document.getElementById('gqLblTotalTime').textContent = isEn ? '⏱️ Total Time:' : '⏱️ මුළු ගත වූ කාලය:';
+            document.getElementById('gqLblScore').textContent = isEn ? '🎯 Score:' : '🎯 ලකුණු:';
+            document.getElementById('gqLiveScoreDisplay').textContent = `0 / ${totalQ}`;
+            document.getElementById('gqTopRandomBtn').textContent = isEn ? '🎲 New Random Numbers' : '🎲 සංඛ්‍යා වෙනස් කරන්න';
+            document.getElementById('gqBottomRandomBtn').textContent = isEn ? '🎲 New Random Numbers' : '🎲 සංඛ්‍යා වෙනස් කරන්න';
+
+            document.getElementById('gqOverviewTitle').textContent = isEn
+                ? '📚 Self-Practice Exercise Coverage'
+                : '📚 ස්වයං-පුහුණු අභ්‍යාස ආවරණය';
+            document.getElementById('gqOverviewText').textContent = isEn ? data.overviewEn : data.overviewSi;
+            document.getElementById('gqInstructionNote').innerHTML = isEn
+                ? '✍️ Instructions: Answer each question below. Click "New Random Numbers" anytime to practise with fresh values!'
+                : '✍️ උපදෙස්: පහත සෑම ප්‍රශ්නයකටම පිළිතුරු සපයන්න. වැරදුණහොත් ලැබෙන උපදෙස් (Hints) මගින් නිවැරදි කර නැවත පරීක්ෂා කළ හැක.';
+
+            document.getElementById('gqScoreCard').classList.remove('show');
+            document.getElementById('gqAlertMsg').style.display = 'none';
+
+            const submitBtn = document.getElementById('gqSubmitBtn');
+            submitBtn.textContent = isEn ? '✅ Check Answers' : '✅ පිළිතුරු පරීක්ෂා කරන්න';
+            submitBtn.className = 'act-btn btn-submit';
+            submitBtn.disabled = false;
+            submitBtn.style.opacity = '1';
+            submitBtn.style.cursor = 'pointer';
+
+            document.getElementById('gqResetBtn').textContent = isEn ? '🔄 Clear Answers' : '🔄 පිළිතුරු මකන්න';
+
+            const container = document.getElementById('gqQuestionsContainer');
+            container.innerHTML = data.questions.map((q, i) => {
+                let inputHtml = '';
+                if (q.type === 'mcq') {
+                    inputHtml = `<div class="mcq-options-grid" id="gqMcqGroup-${i}">
+                        ${q.options.map((opt, oIdx) => `
+                            <button type="button" class="mcq-opt-btn" id="gqOpt-${i}-${oIdx}" onclick="selectMcqOption(${i}, ${oIdx})">${opt}</button>
+                        `).join('')}
+                    </div>`;
+                } else {
+                    inputHtml = `<div class="short-answer-group">
+                        ${q.prefix ? `<span class="currency-prefix">${q.prefix}</span>` : ''}
+                        <input type="text" class="short-answer-input" id="gqInput-${i}"
+                            placeholder="${isEn ? 'Enter answer' : 'පිළිතුර ටයිප් කරන්න'}"
+                            onfocus="setGqActiveQuestion(${i})"
+                            oninput="onGqInputTyping(${i})"
+                            autocomplete="off">
+                        ${q.suffix ? `<span class="unit-suffix">${q.suffix}</span>` : ''}
+                    </div>`;
+                }
+
+                return `
+                    <div class="question-card" id="gqCard-${i}">
+                        <div class="q-header-row">
+                            <div style="flex:1;">
+                                <span class="q-exercise-badge">${q.ex}</span>
+                                <div class="question-text">${q.text}</div>
+                            </div>
+                            <div class="q-timer-badge" id="gqTimer-${i}">⏱️ ${formatTime(0, gqLang)}</div>
+                        </div>
+                        ${inputHtml}
+                        <div class="explanation-box" id="gqExp-${i}"></div>
+                    </div>
+                `;
+            }).join('');
+
+            updateGqTimersUI();
+        }
+
+        function checkGeneralAnswers() {
+            const isEn = (gqLang === 'en');
+            const data = activeGqData;
+            const totalQ = data.questions.length;
+
+            for (let i = 0; i < totalQ; i++) {
+                if (gqSolved[i]) continue;
+                const q = data.questions[i];
+                if (q.type === 'mcq') {
+                    if (gqSelectedMcq[i] === -1) {
+                        const alertBox = document.getElementById('gqAlertMsg');
+                        alertBox.textContent = isEn
+                            ? `Please select an option for question (${i + 1}) before checking!`
+                            : `කරුණාකර පිළිතුරු පරීක්ෂා කිරීමට පෙර (${i + 1}) වන ප්‍රශ්නය සඳහා පිළිතුරක් තෝරන්න!`;
+                        alertBox.style.display = 'block';
+                        alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        return;
+                    }
+                } else {
+                    const inp = document.getElementById(`gqInput-${i}`);
+                    if (inp.value.trim() === '') {
+                        const alertBox = document.getElementById('gqAlertMsg');
+                        alertBox.textContent = isEn
+                            ? `Please enter your answer for question (${i + 1}) before checking!`
+                            : `කරුණාකර පිළිතුරු පරීක්ෂා කිරීමට පෙර (${i + 1}) වන ප්‍රශ්නය සඳහා පිළිතුර ඇතුළත් කරන්න!`;
+                        alertBox.style.display = 'block';
+                        alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        inp.focus();
+                        return;
+                    }
+                }
+            }
+
+            let score = 0;
+            let firstWrongIdx = -1;
+
+            data.questions.forEach((q, i) => {
+                const expBox = document.getElementById(`gqExp-${i}`);
+                const card = document.getElementById(`gqCard-${i}`);
+
+                if (gqSolved[i]) { score++; return; }
+
+                if (q.type === 'mcq') {
+                    const chosen = gqSelectedMcq[i];
+                    const opts = document.querySelectorAll(`#gqMcqGroup-${i} .mcq-opt-btn`);
+                    if (chosen === q.correctIdx) {
+                        score++;
+                        gqSolved[i] = true;
+                        card.classList.remove('active-q');
+                        opts.forEach((btn, idx) => {
+                            btn.disabled = true;
+                            btn.classList.remove('selected', 'opt-wrong');
+                            if (idx === q.correctIdx) btn.classList.add('opt-correct');
+                        });
+                        expBox.className = 'explanation-box show is-correct';
+                        expBox.innerHTML = `<div class="status-badge correct">${isEn ? '✔ Correct!' : '✔ නිවැරදියි!'} (${formatTime(gqSeconds[i], gqLang)})</div><div>${q.explanation}</div>`;
+                    } else {
+                        if (firstWrongIdx === -1) firstWrongIdx = i;
+                        opts.forEach((btn, idx) => {
+                            if (idx === chosen) btn.classList.add('opt-wrong');
+                        });
+                        expBox.className = 'explanation-box show is-hint';
+                        expBox.innerHTML = `
+                            <div class="status-badge wrong">${isEn ? '✘ Incorrect — Try another option!' : '✘ වැරදියි — පහත උපදෙස් අනුව නිවැරදි පිළිතුර තෝරන්න!'}</div>
+                            <span class="hint-title">${q.hint}</span>
+                        `;
+                    }
+                } else {
+                    const inp = document.getElementById(`gqInput-${i}`);
+                    const userVal = parseShortAnswer(inp.value);
+                    if (!isNaN(userVal) && Math.abs(userVal - q.correctValue) < 0.001) {
+                        score++;
+                        gqSolved[i] = true;
+                        inp.disabled = true;
+                        inp.classList.remove('input-wrong');
+                        inp.classList.add('input-correct');
+                        card.classList.remove('active-q');
+                        expBox.className = 'explanation-box show is-correct';
+                        expBox.innerHTML = `<div class="status-badge correct">${isEn ? '✔ Correct!' : '✔ නිවැරදියි!'} (${formatTime(gqSeconds[i], gqLang)})</div><div>${q.explanation}</div>`;
+                    } else {
+                        if (firstWrongIdx === -1) firstWrongIdx = i;
+                        inp.classList.remove('input-correct');
+                        inp.classList.add('input-wrong');
+                        expBox.className = 'explanation-box show is-hint';
+                        expBox.innerHTML = `
+                            <div class="status-badge wrong">${isEn ? '✘ Incorrect — Try correcting this step!' : '✘ වැරදියි — පහත උපදෙස් අනුව නිවැරදි කරන්න!'}</div>
+                            <span class="hint-title">${q.hint}</span>
+                        `;
+                    }
+                }
+            });
+
+            document.getElementById('gqLiveScoreDisplay').textContent = `${score} / ${totalQ}`;
+
+            const submitBtn = document.getElementById('gqSubmitBtn');
+            const scoreCard = document.getElementById('gqScoreCard');
+
+            if (score === totalQ) {
+                stopGqMasterTimer();
+                gqActiveQIndex = -1;
+                updateGqTimersUI();
+
+                const totalTimeStr = document.getElementById('gqTotalTimeDisplay').textContent;
+                document.getElementById('gqScoreTitle').textContent = isEn ? '🎉 Excellent! Lesson Quiz Completed' : '🎉 විශිෂ්ටයි! පාඩමේ ප්‍රශ්නාවලිය සම්පූර්ණයි';
+                document.getElementById('gqScoreValue').textContent = `${score} / ${totalQ}`;
+                document.getElementById('gqScoreMessage').textContent = isEn
+                    ? `You solved all questions correctly in ${totalTimeStr}. Click "New Random Numbers" to practise again!`
+                    : `ඔබ සියලුම ප්‍රශ්න නිවැරදිව විසඳීමට ගත කළ මුළු කාලය: ${totalTimeStr} ("සංඛ්‍යා වෙනස් කරන්න" ඔබා නව ගැටළු උත්සාහ කරන්න!)`;
+                scoreCard.classList.add('show');
+                scoreCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+                submitBtn.textContent = isEn ? '🏆 Completed!' : '🏆 සම්පූර්ණයි!';
+                submitBtn.className = 'act-btn btn-submit';
+                submitBtn.disabled = true;
+                submitBtn.style.opacity = '0.65';
+                submitBtn.style.cursor = 'not-allowed';
+            } else {
+                submitBtn.textContent = isEn ? '🔄 Re-check Corrected Answers' : '🔄 නිවැරදි කළ පිළිතුරු නැවත පරීක්ෂා කරන්න';
+                submitBtn.className = 'act-btn btn-recheck';
+                if (firstWrongIdx !== -1) {
+                    setGqActiveQuestion(firstWrongIdx);
+                    const wrongInp = document.getElementById(`gqInput-${firstWrongIdx}`);
+                    if (wrongInp) { wrongInp.focus(); wrongInp.select(); }
+                }
+            }
+
+            updateGqTimersUI();
         }
     </script>
 </body>
