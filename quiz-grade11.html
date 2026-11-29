@@ -74,14 +74,47 @@
         .hub-card.hub-purple { border-top: 6px solid #6d28d9; }
         .hub-card.hub-purple:hover { border-color: #6d28d9; }
 
+        /* Top Row: Icon + Quick Tag (පුහුණුවීම් • Practice / විභාග • Exams) */
+        .hub-top-row {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            margin-bottom: 1rem;
+        }
+
         .hub-icon {
-            font-size: 2.6rem;
-            margin-bottom: 0.85rem;
-            display: inline-block;
+            font-size: 2.3rem;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hub-tag {
+            font-size: 1.05rem;
+            font-weight: 800;
+            padding: 0.35rem 0.9rem;
+            border-radius: 10px;
+            letter-spacing: 0.2px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .hub-gold .hub-tag {
+            background: #fef3c7;
+            color: #b45309;
+            border: 1.5px solid #fcd34d;
+        }
+
+        .hub-purple .hub-tag {
+            background: #ede9fe;
+            color: #5b21b6;
+            border: 1.5px solid #c4b5fd;
         }
 
         .hub-title {
-            font-size: 1.32rem;
+            font-size: 1.28rem;
             font-weight: 800;
             color: var(--dark);
             margin-bottom: 0.55rem;
@@ -91,7 +124,7 @@
         .hub-desc {
             font-size: 0.92rem;
             color: #475569;
-            margin-bottom: 1.4rem;
+            margin-bottom: 1.45rem;
         }
 
         .hub-action {
@@ -345,9 +378,12 @@
                 <!-- Card 1: Interactive HTML Quizzes -->
                 <div class="hub-card hub-gold" onclick="openCategoryLessons('interactive')">
                     <div>
-                        <div class="hub-icon">🎮</div>
+                        <div class="hub-top-row">
+                            <span class="hub-icon">🎮</span>
+                            <span class="hub-tag">පුහුණුවීම් • Practice</span>
+                        </div>
                         <div class="hub-title">Interactive HTML Quizzes (අන්තර්ක්‍රියාකාරී ප්‍රශ්නාවලි)</div>
-                        <div class="hub-desc">පාඩම් 25 සඳහා සිංහල සහ English මාධ්‍යයෙන් සැකසූ අන්තර්ක්‍රියාකාරී ගණිත ප්‍රශ්නාවලි වෙත පිවිසෙන්න.</div>
+                        <div class="hub-desc">පාඩම් 25 සඳහා සිංහල සහ English මාධ්‍යයෙන් සැකසූ අන්තර්ක්‍රියාකාරී ගණිත ප්‍රශ්නාවලි හරහා පුහුණු වන්න.</div>
                     </div>
                     <div class="hub-action">🚀 පාඩම් ලැයිස්තුවට පිවිසෙන්න →</div>
                 </div>
@@ -355,7 +391,10 @@
                 <!-- Card 2: Google Forms -->
                 <div class="hub-card hub-purple" onclick="openCategoryLessons('forms')">
                     <div>
-                        <div class="hub-icon">📋</div>
+                        <div class="hub-top-row">
+                            <span class="hub-icon">📋</span>
+                            <span class="hub-tag">විභාග • Exams</span>
+                        </div>
                         <div class="hub-title">Google Forms (මාර්ගගත ඇගයීම්)</div>
                         <div class="hub-desc">පාඩම් 25 සඳහා සැකසූ Google Forms මාර්ගගත ඇගයීම් වෙත පිවිස එසැණින් ලකුණු ලබා ගන්න.</div>
                     </div>
@@ -513,7 +552,7 @@
             const container = document.getElementById('lessonsContainer');
 
             if (category === 'interactive') {
-                titleEl.textContent = '🎮 Interactive HTML Quizzes (අන්තර්ක්‍රියාකාරී ප්‍රශ්නාවලි)';
+                titleEl.textContent = '🎮 පුහුණුවීම් (Practice) - Interactive HTML Quizzes';
                 container.innerHTML = GRADE_11_LESSONS.map(lesson => {
                     let itemsHtml = '';
                     if (lesson.quizzes && lesson.quizzes.length > 0) {
@@ -561,7 +600,7 @@
                     `;
                 }).join('');
             } else {
-                titleEl.textContent = '📋 Google Forms (මාර්ගගත ඇගයීම්)';
+                titleEl.textContent = '📋 විභාග (Exams) - Google Forms මාර්ගගත ඇගයීම්';
                 container.innerHTML = GRADE_11_LESSONS.map(lesson => {
                     let formsHtml = '';
                     if (lesson.forms && lesson.forms.length > 0) {
