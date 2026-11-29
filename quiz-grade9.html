@@ -6,233 +6,367 @@
     <title>9 ශ්‍රේණිය - Interactive Quizzes & Google Forms | ගණිතගෙදර</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Noto+Sans+Sinhala:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        :root { --primary:#7f1d1d; --secondary:#991b1b; --dark:#0f172a; --accent:#f59e0b; --light:#f8fafc; }
-        * { margin:0; padding:0; box-sizing:border-box; font-family:'Noto Sans Sinhala',sans-serif; }
-        body { background:var(--light); color:#1e293b; line-height:1.6; }
-        
+        :root {
+            --primary: #7f1d1d;
+            --secondary: #991b1b;
+            --dark: #0f172a;
+            --accent: #f59e0b;
+            --light: #f8fafc;
+            --blue-primary: #1e3a8a;
+            --blue-light: #3b82f6;
+            --success-bg: #dcfce7;
+            --success-border: #16a34a;
+            --success-text: #15803d;
+            --error-bg: #fee2e2;
+            --error-border: #dc2626;
+            --error-text: #b91c1c;
+            --hint-bg: #fffbeb;
+            --hint-border: #f59e0b;
+            --hint-text: #92400e;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Noto Sans Sinhala', 'Inter', sans-serif; }
+        body { background: var(--light); color: #1e293b; line-height: 1.65; }
+
         /* Header Styles */
-        header { background:linear-gradient(135deg,var(--primary),var(--dark)); color:white; text-align:center; padding:2.2rem 1rem; border-bottom:4px solid var(--accent); }
-        header h1 { font-size:1.75rem; font-weight:800; }
-        header .sub-meta { color:#fcd34d; font-size:0.98rem; font-weight:700; margin-top:0.35rem; }
-        .nav-links { margin-top:1rem; display:flex; justify-content:center; gap:0.75rem; flex-wrap:wrap; }
-        .nav-links a, .nav-links button { background:transparent; color:#fcd34d; text-decoration:none; font-size:0.9rem; font-weight:600; border:1px solid var(--accent); padding:0.4rem 1rem; border-radius:6px; transition:0.2s; cursor:pointer; }
-        .nav-links a:hover, .nav-links button:hover { background:var(--accent); color:var(--dark); }
+        header { background: linear-gradient(135deg, var(--primary), var(--dark)); color: white; text-align: center; padding: 2.2rem 1rem; border-bottom: 4px solid var(--accent); }
+        header h1 { font-size: 1.75rem; font-weight: 800; }
+        header .sub-meta { color: #fcd34d; font-size: 0.98rem; font-weight: 700; margin-top: 0.35rem; }
+        .nav-links { margin-top: 1rem; display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap; }
+        .nav-links a, .nav-links button { background: transparent; color: #fcd34d; text-decoration: none; font-size: 0.9rem; font-weight: 600; border: 1px solid var(--accent); padding: 0.4rem 1rem; border-radius: 6px; transition: 0.2s; cursor: pointer; }
+        .nav-links a:hover, .nav-links button:hover { background: var(--accent); color: var(--dark); }
 
-        .container { max-width:960px; margin:2rem auto; padding:0 1.25rem; }
+        .container { max-width: 960px; margin: 2rem auto; padding: 0 1.25rem; }
 
-        /* Menu View Cards */
-        .cat-box { background:white; border-radius:12px; padding:1.5rem; margin-bottom:1.75rem; box-shadow:0 4px 15px rgba(0,0,0,0.05); border:1px solid #e2e8f0; }
-        .cat-title { font-size:1.25rem; font-weight:700; color:var(--dark); margin-bottom:1rem; padding-bottom:0.6rem; border-bottom:2px solid #e2e8f0; display:flex; align-items:center; gap:0.5rem; line-height:1.45; }
-        .quiz-row { background:#f8fafc; border-radius:8px; padding:1rem 1.25rem; margin-bottom:0.75rem; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem; transition:transform 0.15s; }
-        .quiz-row:last-child { margin-bottom:0; }
-        .quiz-row:hover { transform:translateX(4px); background:#f1f5f9; }
-        .b-gold { border-left:4px solid #d97706; }
-        .b-purple { border-left:4px solid #6d28d9; }
-        .quiz-name { font-weight:700; font-size:1rem; color:var(--dark); }
-        .quiz-info { font-size:0.82rem; color:#64748b; margin-top:0.15rem; }
-        .btn-group { display:flex; gap:0.5rem; flex-wrap:wrap; }
-        .btn { border:none; color:white; text-decoration:none; padding:0.55rem 1.05rem; border-radius:6px; font-weight:700; font-size:0.86rem; white-space:nowrap; transition:opacity 0.2s; display:inline-block; cursor:pointer; }
-        .btn:hover { opacity:0.9; }
-        .btn-gold { background:#d97706; }
-        .btn-blue { background:#1d4ed8; }
-        .btn-purple { background:#6d28d9; }
+        /* Main 2-Card Selection Grid */
+        .main-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
 
-        /* Number Patterns Interactive Section */
-        #numPatternsView { display:none; }
-        .np-card { background:white; border-radius:14px; padding:1.5rem; box-shadow:0 4px 20px rgba(0,0,0,0.06); border:1px solid #e2e8f0; }
-        .np-header-bar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; margin-bottom:1rem; padding-bottom:0.75rem; border-bottom:2px solid #e2e8f0; }
-        .np-heading { font-size:1.22rem; font-weight:800; color:var(--primary); }
-        
-        /* Language Switcher Inside Quiz */
-        .lang-switch { display:inline-flex; background:#f1f5f9; padding:3px; border-radius:8px; border:1px solid #cbd5e1; }
-        .lang-btn { border:none; background:transparent; padding:0.35rem 0.85rem; border-radius:6px; font-size:0.84rem; font-weight:700; color:#475569; cursor:pointer; transition:0.2s; }
-        .lang-btn.active { background:var(--dark); color:white; }
+        .hub-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 2rem 1.75rem;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+            cursor: pointer;
+            transition: all 0.22s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+        .hub-card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(15, 23, 42, 0.11); }
+        .hub-card.hub-gold { border-top: 6px solid #d97706; }
+        .hub-card.hub-gold:hover { border-color: #d97706; }
+        .hub-card.hub-purple { border-top: 6px solid #6d28d9; }
+        .hub-card.hub-purple:hover { border-color: #6d28d9; }
 
-        .np-status-bar { position:sticky; top:10px; z-index:40; background:white; border:2px solid #cbd5e1; border-left:5px solid var(--primary); border-radius:10px; padding:0.8rem 1rem; margin-bottom:1.25rem; box-shadow:0 6px 18px rgba(15,23,42,0.08); display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; }
-        .np-timers { display:flex; flex-wrap:wrap; gap:0.6rem; }
-        .np-pill { background:#f1f5f9; padding:0.4rem 0.8rem; border-radius:8px; font-size:0.88rem; font-weight:700; color:var(--dark); display:flex; align-items:center; gap:0.35rem; }
-        .np-pill.corr { background:#fef3c7; border:1px solid #f59e0b; color:#92400e; }
-        .np-val { font-family:'Fredoka', sans-serif; font-size:1.05rem; color:var(--primary); }
-        .np-pill.corr .np-val { color:#b45309; }
+        .hub-top-row { display: flex; align-items: center; gap: 0.85rem; margin-bottom: 1rem; }
+        .hub-icon { font-size: 2.3rem; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
+        .hub-tag { font-size: 1.05rem; font-weight: 800; padding: 0.35rem 0.9rem; border-radius: 10px; letter-spacing: 0.2px; display: inline-flex; align-items: center; gap: 0.4rem; }
+        .hub-gold .hub-tag { background: #fef3c7; color: #b45309; border: 1.5px solid #fcd34d; }
+        .hub-purple .hub-tag { background: #ede9fe; color: #5b21b6; border: 1.5px solid #c4b5fd; }
 
-        .np-tabs { display:grid; grid-template-columns:repeat(auto-fit, minmax(155px, 1fr)); gap:0.55rem; margin-bottom:1.25rem; }
-        .np-tab-btn { background:white; border:2px solid #cbd5e1; border-radius:8px; padding:0.6rem 0.5rem; font-weight:700; font-size:0.88rem; color:#334155; cursor:pointer; transition:0.2s; text-align:center; }
-        .np-tab-btn:hover { border-color:var(--primary); background:#fef2f2; }
-        .np-tab-btn.active { background:var(--primary); border-color:var(--primary); color:white; }
-        .np-tab-sub { display:block; font-size:0.73rem; font-weight:600; opacity:0.9; margin-top:2px; }
+        .hub-title { font-size: 1.28rem; font-weight: 800; color: var(--dark); margin-bottom: 0.55rem; line-height: 1.4; }
+        .hub-desc { font-size: 0.92rem; color: #475569; margin-bottom: 1.45rem; }
+        .hub-action { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.65rem 1.2rem; border-radius: 8px; font-weight: 700; font-size: 0.92rem; color: #ffffff; width: fit-content; }
+        .hub-gold .hub-action { background: #d97706; }
+        .hub-purple .hub-action { background: #6d28d9; }
 
-        .np-hint { background:#eff6ff; border-left:4px solid #2563eb; padding:0.75rem 1rem; border-radius:6px; font-size:0.88rem; color:#1e3a8a; margin-bottom:1.25rem; font-weight:600; }
+        /* Lessons List View Section Box */
+        #lessonsListView { display: none; }
+        .cat-box { background: white; border-radius: 12px; padding: 1.5rem; margin-bottom: 2rem; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); border: 1px solid #e2e8f0; }
+        .cat-header-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem; padding-bottom: 0.75rem; border-bottom: 2px solid #e2e8f0; }
+        .cat-title { font-size: 1.25rem; font-weight: 800; color: var(--dark); display: flex; align-items: center; gap: 0.5rem; line-height: 1.45; }
 
-        .np-table { width:100%; border-collapse:collapse; background:white; margin-bottom:1.25rem; }
-        .np-table th { background:var(--dark); color:white; padding:0.8rem 0.6rem; font-size:0.95rem; text-align:center; border:1px solid #334155; }
-        .np-table th:nth-child(1) { width:65px; }
-        .np-table th:nth-child(2) { width:62%; text-align:left; padding-left:1rem; }
-        .np-table th:nth-child(3) { width:30%; }
-        .np-table td { padding:0.75rem 0.6rem; border:1px solid #cbd5e1; text-align:center; vertical-align:middle; }
-        .np-table td:nth-child(2) { text-align:left; padding-left:1rem; font-size:0.98rem; font-weight:600; color:#0f172a; }
-        .np-table tr:nth-child(even) { background:#f8fafc; }
+        /* Lesson Cards with Background Lesson Number */
+        .lesson-card {
+            position: relative;
+            overflow: hidden;
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 1.15rem 1.35rem;
+            margin-bottom: 1rem;
+            border: 1px solid #e2e8f0;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .lesson-card:last-child { margin-bottom: 0; }
+        .lesson-card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06); background: #ffffff; }
+        .lesson-card.b-gold { border-left: 5px solid #d97706; }
+        .lesson-card.b-purple { border-left: 5px solid #6d28d9; }
 
-        .q-no { display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:50%; background:#e2e8f0; color:var(--dark); font-family:'Fredoka', sans-serif; font-weight:700; font-size:0.9rem; }
-        .math-highlight { font-family:'Fredoka', sans-serif; color:#1d4ed8; font-weight:600; background:#eff6ff; padding:2px 6px; border-radius:4px; }
-        
-        .ans-input { width:115px; height:40px; text-align:center; font-family:'Fredoka', sans-serif; font-size:1.1rem; font-weight:700; border:2px solid #94a3b8; border-radius:8px; outline:none; transition:0.2s; background:white; }
-        .ans-input:focus { border-color:#2563eb; box-shadow:0 0 0 3px rgba(37,99,235,0.15); }
-        .ans-input.correct { border-color:#16a34a; background:#dcfce7; color:#14532d; }
-        .ans-input.wrong { border-color:#dc2626; background:#fee2e2; color:#7f1d1d; }
-        .status-icon { display:inline-block; margin-left:6px; font-size:1.1rem; vertical-align:middle; }
+        .lesson-bg-num {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-family: 'Fredoka', 'Inter', sans-serif;
+            font-size: 4.6rem;
+            font-weight: 700;
+            line-height: 1;
+            color: rgba(15, 23, 42, 0.055);
+            pointer-events: none;
+            user-select: none;
+            z-index: 0;
+        }
+        .lesson-card.b-gold .lesson-bg-num { color: rgba(217, 119, 6, 0.085); }
+        .lesson-card.b-purple .lesson-bg-num { color: rgba(109, 40, 217, 0.08); }
 
-        .np-actions { display:flex; flex-wrap:wrap; gap:0.8rem; justify-content:center; }
-        .np-btn { border:none; padding:0.7rem 1.35rem; border-radius:8px; font-size:0.95rem; font-weight:700; cursor:pointer; color:white; display:inline-flex; align-items:center; gap:0.4rem; transition:0.2s; }
-        .np-btn:hover { opacity:0.92; }
-        .np-btn-check { background:#16a34a; }
-        .np-btn-recheck { background:#d97706; }
-        .np-btn-new { background:#2563eb; font-size:0.85rem; padding:0.45rem 0.9rem; }
-        .np-btn-back { background:#475569; font-size:0.85rem; padding:0.45rem 0.9rem; }
+        .lesson-card-content { position: relative; z-index: 1; }
+        .lesson-header { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.45rem; }
+        .lesson-badge { display: inline-block; font-size: 0.8rem; font-weight: 800; padding: 0.2rem 0.65rem; border-radius: 6px; letter-spacing: 0.3px; }
+        .badge-gold { background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; }
+        .badge-purple { background: #ede9fe; color: #5b21b6; border: 1px solid #c4b5fd; }
+        .lesson-name { font-weight: 800; font-size: 1.08rem; color: var(--dark); }
 
-        .np-summary { display:none; margin-top:1.25rem; background:#f0fdf4; border:2px solid #16a34a; border-radius:10px; padding:1.15rem; text-align:center; }
-        .np-summary.has-errors { background:#fffbeb; border-color:#f59e0b; }
-        .np-summary-title { font-size:1.1rem; font-weight:800; color:var(--dark); margin-bottom:0.75rem; }
-        .np-summary-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:0.65rem; }
-        .np-stat { background:white; padding:0.65rem; border-radius:8px; border:1px solid #cbd5e1; }
-        .np-stat-lbl { font-size:0.78rem; color:#64748b; font-weight:700; }
-        .np-stat-val { font-size:1.1rem; font-weight:800; color:var(--primary); margin-top:0.2rem; }
+        .sub-items-list { margin-top: 0.75rem; display: flex; flex-direction: column; gap: 0.65rem; }
+        .sub-item-row { background: rgba(255, 255, 255, 0.94); border: 1px solid #cbd5e1; border-radius: 8px; padding: 0.8rem 1rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.85rem; }
+        .quiz-name { font-weight: 700; font-size: 0.98rem; color: var(--dark); }
+        .quiz-info { font-size: 0.82rem; color: #64748b; margin-top: 0.18rem; }
+        .empty-note { font-size: 0.84rem; color: #64748b; font-style: italic; margin-top: 0.25rem; }
 
-        footer { background-color:var(--dark); color:#94a3b8; text-align:center; padding:1.75rem 1rem; font-size:0.9rem; margin-top:2rem; }
-        footer strong { color:white; }
+        .btn-group { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+        .btn-card { border: none; color: white; text-decoration: none; padding: 0.5rem 1rem; border-radius: 6px; font-weight: 700; font-size: 0.85rem; white-space: nowrap; transition: opacity 0.2s; display: inline-block; cursor: pointer; }
+        .btn-card:hover { opacity: 0.9; }
+        .btn-gold { background: #d97706; }
+        .btn-blue { background: #1d4ed8; }
+        .btn-purple { background: #6d28d9; }
 
-        @media (max-width:600px) {
-            .ans-input { width:92px; height:36px; font-size:1rem; }
-            .np-table td:nth-child(2) { font-size:0.9rem; }
+        /* Quiz Interactive View */
+        #generalQuizView { display: none; }
+        .rb-wrapper { background: white; border-radius: 14px; padding: 1.5rem; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06); border: 1px solid #e2e8f0; }
+        .rb-header-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 2px solid #e2e8f0; }
+        .rb-heading { font-size: 1.2rem; font-weight: 800; color: var(--primary); }
+
+        .lang-switch { display: inline-flex; background: #f1f5f9; padding: 3px; border-radius: 8px; border: 1px solid #cbd5e1; }
+        .lang-btn { border: none; background: transparent; padding: 0.35rem 0.85rem; border-radius: 6px; font-size: 0.84rem; font-weight: 700; color: #475569; cursor: pointer; transition: 0.2s; }
+        .lang-btn.active { background: var(--dark); color: white; }
+
+        /* Exercise Tabs Grid */
+        .prob-tabs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 0.6rem; margin-bottom: 1.25rem; }
+        .prob-tab { background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 10px; padding: 0.65rem 0.85rem; text-align: left; cursor: pointer; transition: all 0.2s ease; }
+        .prob-tab:hover { border-color: var(--primary); background: #fef2f2; }
+        .prob-tab.active { background: var(--primary); border-color: var(--primary); color: #ffffff; box-shadow: 0 4px 10px rgba(127, 29, 29, 0.2); }
+        .prob-tab.en-active.active { background: var(--blue-primary); border-color: var(--blue-primary); box-shadow: 0 4px 10px rgba(30, 58, 138, 0.2); }
+        .prob-tab-num { font-size: 0.76rem; font-weight: 800; opacity: 0.85; display: block; }
+        .prob-tab-name { font-size: 0.88rem; font-weight: 700; display: block; line-height: 1.35; margin-top: 2px; }
+
+        .status-bar { position: sticky; top: 10px; z-index: 50; background: #ffffff; border: 2px solid #cbd5e1; border-left: 5px solid var(--primary); border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1.25rem; box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; }
+        .status-left { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+        .status-right { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+        .status-pill { background: #f1f5f9; padding: 0.4rem 0.85rem; border-radius: 8px; font-size: 0.9rem; font-weight: 700; color: var(--dark); display: flex; align-items: center; gap: 6px; }
+        .status-val { font-family: 'Fredoka', sans-serif; font-size: 1.05rem; color: var(--primary); }
+
+        .btn-start-timer { background: linear-gradient(135deg, #059669, #047857); color: #ffffff; border: none; padding: 0.45rem 0.95rem; border-radius: 8px; font-size: 0.85rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: 0.15s; box-shadow: 0 2px 8px rgba(5, 150, 105, 0.25); }
+        .btn-start-timer:hover { opacity: 0.92; }
+        .btn-start-timer.running { background: linear-gradient(135deg, #d97706, #b45309); }
+
+        .btn-random-top { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #ffffff; border: none; padding: 0.45rem 0.95rem; border-radius: 8px; font-size: 0.85rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: 0.15s; }
+        .btn-random-top:hover { opacity: 0.92; }
+        .btn-back-top { background: #475569; color: #ffffff; border: none; padding: 0.45rem 0.9rem; border-radius: 8px; font-size: 0.85rem; font-weight: 700; cursor: pointer; }
+        .btn-back-top:hover { opacity: 0.92; }
+
+        .problem-card { background-color: #f8fafc; border-radius: 12px; padding: 1.25rem; margin-bottom: 1.25rem; border: 1px solid #e2e8f0; border-left: 6px solid var(--blue-primary); }
+        .problem-title { font-size: 1.08rem; font-weight: 800; color: var(--blue-primary); margin-bottom: 0.6rem; }
+        .problem-text { font-size: 1.04rem; color: var(--dark); font-weight: 500; background-color: #ffffff; padding: 1rem; border-radius: 8px; border: 1px solid #cbd5e1; }
+
+        .instruction-note { margin-top: 0.85rem; font-size: 0.9rem; color: #1e40af; background-color: #eff6ff; padding: 0.65rem 0.9rem; border-radius: 8px; border: 1px solid #bfdbfe; font-weight: 600; }
+
+        .question-card { background-color: #ffffff; border-radius: 12px; padding: 1.15rem 1.25rem; margin-bottom: 0.95rem; border: 1px solid #cbd5e1; transition: all 0.2s ease; }
+        .question-card.active-q { border-color: var(--blue-light); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.14); }
+        .q-header-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0.6rem; margin-bottom: 0.85rem; }
+        .question-text { font-size: 1.02rem; font-weight: 700; color: var(--dark); flex: 1; line-height: 1.55; }
+        .q-exercise-badge { display: inline-block; background: #e0e7ff; color: #1e40af; font-size: 0.76rem; font-weight: 800; padding: 2px 8px; border-radius: 5px; margin-bottom: 4px; }
+
+        .q-timer-badge { background: #f8fafc; border: 1px solid #cbd5e1; padding: 3px 10px; border-radius: 20px; font-size: 0.82rem; font-weight: 700; color: #475569; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; }
+        .q-timer-badge.running { background: #eff6ff; border-color: #3b82f6; color: #1d4ed8; }
+        .q-timer-badge.done { background: #dcfce7; border-color: #16a34a; color: #15803d; }
+
+        .short-answer-group { display: flex; align-items: center; gap: 0.6rem; max-width: 380px; }
+        .currency-prefix, .unit-suffix { font-size: 1.02rem; font-weight: 700; color: var(--blue-primary); background-color: #eff6ff; padding: 0.55rem 0.95rem; border-radius: 8px; border: 2px solid #bfdbfe; white-space: nowrap; user-select: none; }
+        .short-answer-input { width: 100%; font-size: 1.05rem; font-weight: 600; padding: 0.55rem 0.9rem; border: 2px solid #94a3b8; border-radius: 8px; color: var(--dark); background-color: #f8fafc; transition: all 0.2s ease; outline: none; }
+        .short-answer-input:focus { background-color: #ffffff; border-color: var(--blue-light); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15); }
+        .short-answer-input.input-correct { border-color: var(--success-border) !important; background-color: var(--success-bg) !important; color: var(--success-text) !important; }
+        .short-answer-input.input-wrong { border-color: var(--error-border) !important; background-color: var(--error-bg) !important; color: var(--error-text) !important; }
+
+        /* MCQ Options Grid */
+        .mcq-options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.55rem; margin-top: 0.4rem; }
+        .mcq-opt-btn {
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 0.6rem 0.85rem;
+            text-align: left;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--dark);
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .mcq-opt-btn:hover:not(:disabled) { border-color: var(--blue-light); background: #eff6ff; }
+        .mcq-opt-btn.selected { border-color: var(--blue-primary); background: #dbeafe; color: var(--blue-primary); font-weight: 700; }
+        .mcq-opt-btn.opt-correct { border-color: var(--success-border) !important; background: var(--success-bg) !important; color: var(--success-text) !important; font-weight: 800; }
+        .mcq-opt-btn.opt-wrong { border-color: var(--error-border) !important; background: var(--error-bg) !important; color: var(--error-text) !important; }
+
+        .explanation-box { display: none; margin-top: 0.85rem; padding: 0.85rem 1rem; border-radius: 8px; font-size: 0.94rem; animation: fadeIn 0.25s ease-in-out; }
+        .explanation-box.show { display: block; }
+        .explanation-box.is-correct { background-color: #f0fdf4; border-left: 5px solid var(--success-border); }
+        .explanation-box.is-hint { background-color: var(--hint-bg); border-left: 5px solid var(--hint-border); color: var(--hint-text); }
+
+        .status-badge { display: inline-block; font-weight: 800; margin-bottom: 4px; font-size: 0.96rem; }
+        .status-badge.correct { color: var(--success-text); }
+        .status-badge.wrong { color: var(--error-text); }
+        .hint-title { font-weight: 700; color: #b45309; display: block; }
+
+        .actions-bar { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-top: 1.5rem; }
+        .act-btn { font-size: 0.96rem; font-weight: 700; padding: 0.75rem 1.4rem; border: none; border-radius: 8px; cursor: pointer; transition: all 0.2s ease; color: #ffffff; }
+        .act-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+        .btn-submit { background-color: #16a34a; }
+        .btn-recheck { background-color: #d97706; }
+        .btn-random { background-color: #2563eb; }
+        .btn-reset { background-color: #475569; }
+
+        .score-card { display: none; background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%); border: 2px solid var(--success-border); border-radius: 12px; padding: 1.25rem; text-align: center; margin-bottom: 1.25rem; }
+        .score-card.show { display: block; animation: fadeIn 0.35s ease; }
+        .score-title { font-size: 1.15rem; font-weight: 800; color: var(--success-text); margin-bottom: 4px; }
+        .score-value { font-size: 2rem; font-weight: 800; color: var(--blue-primary); margin-bottom: 4px; }
+        .score-message { font-size: 0.98rem; font-weight: 600; color: var(--dark); }
+
+        .alert-msg { display: none; background-color: #fef3c7; color: #92400e; border: 1px solid #f59e0b; padding: 0.75rem 1rem; border-radius: 8px; text-align: center; font-weight: 600; margin-bottom: 1rem; font-size: 0.95rem; }
+
+        footer { background-color: var(--dark); color: #94a3b8; text-align: center; padding: 1.75rem 1rem; font-size: 0.9rem; margin-top: 2rem; }
+        footer strong { color: white; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 600px) {
+            .short-answer-group { max-width: 100%; }
+            .act-btn { width: 100%; }
+            .lesson-bg-num { font-size: 3.4rem; right: 10px; }
         }
     </style>
 </head>
 <body>
+
     <header>
         <h1>📝 9 ශ්‍රේණිය - Interactive Quizzes & Google Forms</h1>
         <div class="sub-meta">සැකසුම - රොෂාන් මාරඹගේ | වල්ගම - ගණිතගෙදර</div>
         <div class="nav-links">
             <a href="quizzes.html">← ශ්‍රේණි ලැයිස්තුවට</a>
             <a href="index.html">🏠 මුල් පිටුවට</a>
-            <button id="headerBackToMenuBtn" onclick="closeNumPatterns()" style="display:none;">📋 පැවරුම් ලැයිස්තුවට</button>
+            <button type="button" id="headerBackToHubBtn" onclick="openMainHubView()" style="display:none;">🔙 ප්‍රධාන අංශ වෙත</button>
+            <button type="button" id="headerBackToLessonsBtn" onclick="closeQuizView()" style="display:none;">📋 පාඩම් ලැයිස්තුවට</button>
         </div>
     </header>
 
     <div class="container">
 
-        <!-- 1. පැවරුම් ලැයිස්තුව -->
-        <div id="menuView">
-            <div class="cat-box">
-                <div class="cat-title">🎮 Interactive HTML Quizzes (අන්තර්ක්‍රියාකාරී ප්‍රශ්නාවලි)</div>
-
-                <!-- 1 වන පාඩම: සංඛ්‍යා රටා (සිංහල සහ English බොත්තම් සමඟ) -->
-                <div class="quiz-row b-gold">
+        <!-- 1. ප්‍රධාන කාඩ්පත් දෙක පමණක් පෙන්වන පිටුව (Main Hub View) -->
+        <div id="mainHubView">
+            <div class="main-cards-grid">
+                <div class="hub-card hub-gold" onclick="openCategoryLessons('interactive')">
                     <div>
-                        <div class="quiz-name">1. සංඛ්‍යා රටා (Number Patterns) - Interactive Quizzes</div>
-                        <div class="quiz-info">වගු 5 (ප්‍රශ්න 100) | සිංහල & English මාධ්‍ය | කාලය මැනීම සහ වැරදි නිවැරදි කිරීමේ කාලය සමඟ | ගණිතගෙදර</div>
+                        <div class="hub-top-row">
+                            <span class="hub-icon">🎮</span>
+                            <span class="hub-tag">ස්වයං-පුහුණුවීම් • Self-Practice</span>
+                        </div>
+                        <div class="hub-title">Interactive HTML Quizzes (අන්තර්ක්‍රියාකාරී ප්‍රශ්නාවලි)</div>
+                        <div class="hub-desc">9 ශ්‍රේණිය පාඩම් 28 හි එක් එක් අභ්‍යාසය වෙන වෙනම තෝරාගෙන, සිංහල සහ English මාධ්‍යයෙන් සසම්භාවී සංඛ්‍යා සමඟ පුහුණු වන්න.</div>
                     </div>
-                    <div class="btn-group">
-                        <button onclick="openNumPatterns('si')" class="btn btn-gold">🚀 සිංහල මාධ්‍ය</button>
-                        <button onclick="openNumPatterns('en')" class="btn btn-blue">🌐 English Medium</button>
-                    </div>
+                    <div class="hub-action">🚀 පාඩම් ලැයිස්තුවට පිවිසෙන්න →</div>
                 </div>
 
-                <!-- ප්‍රස්තාර සහ ශ්‍රිත -->
-                <div class="quiz-row b-gold">
+                <div class="hub-card hub-purple" onclick="openCategoryLessons('forms')">
                     <div>
-                        <div class="quiz-name">ප්‍රස්තාර සහ ශ්‍රිත - Interactive Quiz</div>
-                        <div class="quiz-info">පිළිතුරු සහ ලකුණු එසැණින් ලැබේ | ගණිතගෙදර</div>
+                        <div class="hub-top-row">
+                            <span class="hub-icon">📋</span>
+                            <span class="hub-tag">විභාග • Exams</span>
+                        </div>
+                        <div class="hub-title">Google Forms (මාර්ගගත ඇගයීම්)</div>
+                        <div class="hub-desc">9 ශ්‍රේණිය පාඩම් 28 සඳහා සැකසූ Google Forms මාර්ගගත ඇගයීම් වෙත පිවිස එසැණින් ලකුණු ලබා ගන්න.</div>
                     </div>
-                    <a href="g9-graphs.html" class="btn btn-gold">🚀 Quiz එක ආරම්භ කරන්න</a>
-                </div>
-            </div>
-
-            <div class="cat-box">
-                <div class="cat-title">📋 Google Forms (මාර්ගගත ඇගයීම්)</div>
-                <div class="quiz-row b-purple">
-                    <div>
-                        <div class="quiz-name">පයිතගරස් සම්බන්ධය සහ සමීකරණ ඇගයීම</div>
-                        <div class="quiz-info">Google Form | ලකුණු එසැණින් බලාගත හැක</div>
-                    </div>
-                    <a href="GOOGLE_FORM_LINK_HERE" target="_blank" class="btn btn-purple">✍️ Form එකට පිවිසෙන්න</a>
+                    <div class="hub-action">✍️ පාඩම් ලැයිස්තුවට පිවිසෙන්න →</div>
                 </div>
             </div>
         </div>
 
-        <!-- 2. සංඛ්‍යා රටා Interactive Quiz වගු 5 -->
-        <div id="numPatternsView">
-            <div class="np-card">
-                <div class="np-header-bar">
-                    <div class="np-heading" id="quizMainTitle">🔢 1. සංඛ්‍යා රටා (Number Patterns) - Interactive Quizzes</div>
+        <!-- 2. තෝරාගත් අංශයේ පාඩම් 28 පෙන්වන පිටුව (Lessons List View) -->
+        <div id="lessonsListView">
+            <div class="cat-box">
+                <div class="cat-header-bar">
+                    <div class="cat-title" id="selectedCategoryTitle"></div>
+                    <button type="button" class="btn-back-top" onclick="openMainHubView()">🔙 ප්‍රධාන අංශ වෙත</button>
+                </div>
+                <div id="lessonsContainer"></div>
+            </div>
+        </div>
+
+        <!-- 3. පාඩම් 28 සඳහා අභ්‍යාසයෙන් අභ්‍යාසයට සැකසූ ස්වයං-පුහුණු Quiz පිටුව -->
+        <div id="generalQuizView">
+            <div class="rb-wrapper">
+                <div class="rb-header-bar">
+                    <div class="rb-heading" id="gqMainTitle"></div>
                     <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
                         <div class="lang-switch">
-                            <button class="lang-btn active" id="langBtnSi" onclick="setLanguage('si')">සිංහල</button>
-                            <button class="lang-btn" id="langBtnEn" onclick="setLanguage('en')">English</button>
+                            <button type="button" class="lang-btn active" id="gqLangBtnSi" onclick="switchGeneralMedium('si')">සිංහල</button>
+                            <button type="button" class="lang-btn" id="gqLangBtnEn" onclick="switchGeneralMedium('en')">English</button>
                         </div>
-                        <button class="np-btn np-btn-new" id="shuffleBtn" onclick="generateNewSet()">🔄 නව ප්‍රශ්න</button>
-                        <button class="np-btn np-btn-back" id="backBtnTop" onclick="closeNumPatterns()">🔙 පැවරුම් ලැයිස්තුවට</button>
+                        <button type="button" class="btn-back-top" id="gqBackBtnTop" onclick="closeQuizView()">🔙 පාඩම් ලැයිස්තුවට</button>
                     </div>
                 </div>
 
-                <div class="np-status-bar">
-                    <div class="np-timers">
-                        <div class="np-pill">
-                            <span id="lblInitialTime">⏱️ මූලික කාලය:</span>
-                            <span id="initialTimeDisplay" class="np-val">00 මි. 00 තත්.</span>
+                <!-- Exercise Tabs for Selected Lesson -->
+                <div class="prob-tabs-grid" id="gqExerciseTabsContainer"></div>
+
+                <!-- Sticky Timer & Score Bar with Explicit Start Timer Button -->
+                <div class="status-bar">
+                    <div class="status-left">
+                        <div class="status-pill">
+                            <span id="gqLblTotalTime">⏱️ මුළු ගත වූ කාලය:</span>
+                            <span class="status-val" id="gqTotalTimeDisplay">00 මි. 00 තත්.</span>
                         </div>
-                        <div class="np-pill corr" id="correctionPill" style="display:none;">
-                            <span id="lblCorrectionTime">🔄 නිවැරදි කිරීමේ අතිරේක කාලය:</span>
-                            <span id="correctionTimeDisplay" class="np-val">00 මි. 00 තත්.</span>
+                        <div class="status-pill" style="background:#fef2f2; border:1px solid #fecaca;">
+                            <span id="gqLblScore">🎯 ලකුණු:</span>
+                            <span class="status-val" id="gqLiveScoreDisplay">0 / 0</span>
                         </div>
                     </div>
-                    <div class="np-pill" style="background:#fef2f2; border:1px solid #fecaca;">
-                        <span id="lblScore">🎯 ලකුණු:</span>
-                        <span id="scoreDisplay" class="np-val">0 / 20</span>
+                    <div class="status-right">
+                        <button type="button" class="btn-start-timer" id="gqStartTimerBtn" onclick="toggleGqTimer()">▶️ කාලය මැනීම අරඹන්න</button>
+                        <button type="button" class="btn-random-top" id="gqTopRandomBtn" onclick="randomizeGeneralQuiz()">🎲 සංඛ්‍යා වෙනස් කරන්න</button>
                     </div>
                 </div>
 
-                <div class="np-tabs" id="quizTabsContainer"></div>
+                <section class="problem-card">
+                    <div class="problem-title" id="gqOverviewTitle"></div>
+                    <div class="problem-text" id="gqOverviewText"></div>
+                    <div class="instruction-note" id="gqInstructionNote"></div>
+                </section>
 
-                <div class="np-hint" id="tableSubtitleHint"></div>
-
-                <table class="np-table">
-                    <thead>
-                        <tr>
-                            <th id="thNo">අංකය</th>
-                            <th id="thQuestion">ගැටලුව (Question)</th>
-                            <th id="thAnswer">ඔබේ පිළිතුර</th>
-                        </tr>
-                    </thead>
-                    <tbody id="quizTableBody"></tbody>
-                </table>
-
-                <div class="np-actions">
-                    <button id="checkBtn" class="np-btn np-btn-check" onclick="checkAnswers()">✅ පිළිතුරු පරීක්ෂා කරන්න</button>
-                    <button id="backBtnBottom" class="np-btn np-btn-back" onclick="closeNumPatterns()">🔙 ආපසු ලැයිස්තුවට</button>
+                <div id="gqScoreCard" class="score-card">
+                    <div class="score-title" id="gqScoreTitle"></div>
+                    <div id="gqScoreValue" class="score-value"></div>
+                    <div id="gqScoreMessage" class="score-message"></div>
                 </div>
 
-                <div id="summaryBox" class="np-summary">
-                    <div class="np-summary-title" id="summaryMessage">ප්‍රතිඵල වාර්තාව</div>
-                    <div class="np-summary-grid">
-                        <div class="np-stat">
-                            <div class="np-stat-lbl" id="statLblScore">ලබාගත් ලකුණු</div>
-                            <div class="np-stat-val" id="statScore">0 / 20</div>
-                        </div>
-                        <div class="np-stat">
-                            <div class="np-stat-lbl" id="statLblInit">මූලික පිරවීමේ කාලය</div>
-                            <div class="np-stat-val" id="statInitialTime">00 මි. 00 තත්.</div>
-                        </div>
-                        <div class="np-stat">
-                            <div class="np-stat-lbl" id="statLblCorr">වැරදි නිවැරදි කිරීමේ කාලය</div>
-                            <div class="np-stat-val" id="statCorrectionTime">00 මි. 00 තත්.</div>
-                        </div>
-                        <div class="np-stat">
-                            <div class="np-stat-lbl" id="statLblTotal">මුළු ගත වූ කාලය</div>
-                            <div class="np-stat-val" id="statTotalTime">00 මි. 00 තත්.</div>
-                        </div>
+                <div id="gqAlertMsg" class="alert-msg"></div>
+
+                <form id="gqQuizForm" onsubmit="return false;">
+                    <div id="gqQuestionsContainer"></div>
+
+                    <div class="actions-bar">
+                        <button type="button" class="act-btn btn-submit" id="gqSubmitBtn" onclick="checkGeneralAnswers()"></button>
+                        <button type="button" class="act-btn btn-random" id="gqBottomRandomBtn" onclick="randomizeGeneralQuiz()"></button>
+                        <button type="button" class="act-btn btn-reset" id="gqResetBtn" onclick="resetGeneralAnswers()"></button>
+                        <button type="button" class="act-btn btn-reset" id="gqBackBtnBottom" onclick="closeQuizView()"></button>
                     </div>
-                </div>
+                </form>
             </div>
         </div>
 
@@ -243,500 +377,884 @@
     </footer>
 
     <script>
-        const UI_TEXT = {
-            si: {
-                mainTitle: "🔢 1. සංඛ්‍යා රටා (Number Patterns) - Interactive Quizzes",
-                shuffleBtn: "🔄 නව ප්‍රශ්න",
-                backBtnTop: "🔙 පැවරුම් ලැයිස්තුවට",
-                backBtnBottom: "🔙 ආපසු ලැයිස්තුවට",
-                lblInitialTime: "⏱️ මූලික කාලය:",
-                lblCorrectionTime: "🔄 නිවැරදි කිරීමේ අතිරේක කාලය:",
-                lblScore: "🎯 ලකුණු:",
-                thNo: "අංකය",
-                thQuestion: "ගැටලුව (Question)",
-                thAnswer: "ඔබේ පිළිතුර",
-                placeholder: "පිළිතුර",
-                checkBtn: "✅ පිළිතුරු පරීක්ෂා කරන්න",
-                recheckBtn: "🔄 නිවැරදි කළ පිළිතුරු නැවත පරීක්ෂා කරන්න",
-                completedBtn: "🏆 සම්පූර්ණයි!",
-                statLblScore: "ලබාගත් ලකුණු",
-                statLblInit: "මූලික පිරවීමේ කාලය",
-                statLblCorr: "වැරදි නිවැරදි කිරීමේ කාලය",
-                statLblTotal: "මුළු ගත වූ කාලය",
-                minUnit: "මි.",
-                secUnit: "තත්.",
-                alertEmpty: (n) => `කරුණාකර සියලුම ප්‍රශ්න 20 සඳහා පිළිතුරු ඇතුළත් කරන්න. (තවත් හිස් කොටු ${n}ක් ඇත)`,
-                perfectMsg: "🎉 විශිෂ්ටයි! සියලුම පිළිතුරු 20 නිවැරදියි!",
-                errorMsg: (n) => `⚠️ වැරදි පිළිතුරු ${n}ක් ඇත. ඒවා නිවැරදි කර නැවත පරීක්ෂා කරන්න (අතිරේක කාලය ගණනය වෙමින් පවතී...)`
-            },
-            en: {
-                mainTitle: "🔢 Lesson 1: Number Patterns - Interactive Quizzes",
-                shuffleBtn: "🔄 Shuffle Questions",
-                backBtnTop: "🔙 Back to Menu",
-                backBtnBottom: "🔙 Back to Menu",
-                lblInitialTime: "⏱️ Initial Time:",
-                lblCorrectionTime: "🔄 Correction Time:",
-                lblScore: "🎯 Score:",
-                thNo: "No.",
-                thQuestion: "Question",
-                thAnswer: "Your Answer",
-                placeholder: "Answer",
-                checkBtn: "✅ Check Answers",
-                recheckBtn: "🔄 Re-check Corrected Answers",
-                completedBtn: "🏆 Completed!",
-                statLblScore: "Score Obtained",
-                statLblInit: "Initial Completion Time",
-                statLblCorr: "Error Correction Time",
-                statLblTotal: "Total Time Taken",
-                minUnit: "m",
-                secUnit: "s",
-                alertEmpty: (n) => `Please answer all 20 questions before checking. (${n} blank box(es) remaining)`,
-                perfectMsg: "🎉 Excellent! All 20 answers are correct!",
-                errorMsg: (n) => `⚠️ You have ${n} incorrect answer(s). Fix them and check again (correction timer is running...)`
-            }
-        };
+        /* =====================================================================
+           9 ශ්‍රේණිය පාඩම් 28 (පෙළපොතේ I, II, III කොටස්වලට අනුකූලව)
+           ===================================================================== */
+        const GRADE_9_LESSONS = [
+            { num: "01", title: "සංඛ්‍යා රටා (Number Patterns)", quizzes: [{ title: "සංඛ්‍යා රටා (අභ්‍යාස 1.1, 1.2 & 1.3) - Self-Practice Quiz", info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | සිංහල & English මාධ්‍ය | සසම්භාවී සංඛ්‍යා සමඟ | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "G09_L01" }], forms: [] },
+            { num: "02", title: "ද්විමය සංඛ්‍යා (Binary Numbers)", quizzes: [{ title: "ද්විමය සංඛ්‍යා (අභ්‍යාස 2.1, 2.2, 2.3 & 2.4) - Self-Practice Quiz", info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | සිංහල & English මාධ්‍ය | සසම්භාවී සංඛ්‍යා සමඟ | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "G09_L02" }], forms: [] },
+            { num: "03", title: "භාග (Fractions)", quizzes: [{ title: "භාග ('න්' සහ BODMAS - අභ්‍යාස 3.1 & 3.2) - Self-Practice Quiz", info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | සිංහල & English මාධ්‍ය | සසම්භාවී සංඛ්‍යා සමඟ | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "G09_L03" }], forms: [] },
+            { num: "04", title: "ප්‍රතිශත (Percentages)", quizzes: [{ title: "ප්‍රතිශත (ලාභ, අලාභ, වට්ටම්, කොමිස් - අභ්‍යාස 4.1, 4.2 & 4.3) - Self-Practice Quiz", info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | සිංහල & English මාධ්‍ය | සසම්භාවී සංඛ්‍යා සමඟ | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "G09_L04" }], forms: [] },
+            { num: "05", title: "වීජීය ප්‍රකාශන (Algebraic Expressions)", quizzes: [{ title: "වීජීය ප්‍රකාශන (ආදේශය හා ද්විපද ගුණිත - අභ්‍යාස 5.1 & 5.2) - Self-Practice Quiz", info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | සිංහල & English මාධ්‍ය | සසම්භාවී සංඛ්‍යා සමඟ | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "G09_L05" }], forms: [] },
+            { num: "06", title: "වීජීය ප්‍රකාශනවල සාධක (Factors of Algebraic Expressions)", quizzes: [{ title: "වීජීය ප්‍රකාශනවල සාධක (අභ්‍යාස 6.1, 6.2 & 6.3) - Self-Practice Quiz", info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | සිංහල & English මාධ්‍ය | සසම්භාවී සංඛ්‍යා සමඟ | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "G09_L06" }], forms: [] },
+            { num: "07", title: "ප්‍රත්‍යක්ෂ (Axioms)", quizzes: [{ title: "ප්‍රත්‍යක්ෂ (අභ්‍යාස 7.1, 7.2, 7.3 & 7.4) - Self-Practice Quiz", info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | සිංහල & English මාධ්‍ය | සසම්භාවී සංඛ්‍යා සමඟ | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "G09_L07" }], forms: [] },
+            { num: "08", title: "සරල රේඛා හා සමාන්තර රේඛා ආශ්‍රිත කෝණ (Angles related to Straight & Parallel Lines)", quizzes: [{ title: "සරල රේඛා හා සමාන්තර රේඛා කෝණ (අභ්‍යාස 8.1 – 8.4) - Self-Practice Quiz", info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | සිංහල & English මාධ්‍ය | සසම්භාවී සංඛ්‍යා සමඟ | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "G09_L08" }], forms: [] },
+            { num: "09", title: "ද්‍රව මිනුම් (Liquid Measurements)", quizzes: [{ title: "ද්‍රව මිනුම් (cm³, ml, l, m³ - අභ්‍යාස 9.1 & 9.2) - Self-Practice Quiz", info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | සිංහල & English මාධ්‍ය | සසම්භාවී සංඛ්‍යා සමඟ | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "G09_L09" }], forms: [] },
+            { num: "10", title: "අනුලෝම සමානුපාත (Direct Proportions)", quizzes: [{ title: "අනුලෝම සමානුපාත හා විදේශ මුදල් (අභ්‍යාස 10.1 – 10.5) - Self-Practice Quiz", info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | සිංහල & English මාධ්‍ය | සසම්භාවී සංඛ්‍යා සමඟ | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "G09_L10" }], forms: [] },
+            { num: "11", title: "ගණකය (Calculator)", quizzes: [{ title: "විද්‍යාත්මක ගණකය භාවිතය (අභ්‍යාස 11.1 – 11.4) - Self-Practice Quiz", info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | සිංහල & English මාධ්‍ය | සසම්භාවී සංඛ්‍යා සමඟ | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "G09_L11" }], forms: [] },
+            { num: "12", title: "දර්ශක (Indices)", quizzes: [{ title: "දර්ශක නීති, ඍණ හා ශූන්‍ය දර්ශක (අභ්‍යාස 12.1 – 12.5) - Self-Practice Quiz", info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | සිංහල & English මාධ්‍ය | සසම්භාවී සංඛ්‍යා සමඟ | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "G09_L12" }], forms: [] },
+            { num: "13", title: "වටැයීම හා විද්‍යාත්මක අංකනය (Rounding Off & Scientific Notation)", quizzes: [{ title: "වටැයීම හා විද්‍යාත්මක අංකනය (අභ්‍යාස 13.1 – 13.6) - Self-Practice Quiz", info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | සිංහල & English මාධ්‍ය | සසම්භාවී සංඛ්‍යා සමඟ | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "G09_L13" }], forms: [] },
+            { num: "14", title: "පථ හා නිර්මාණ (Loci and Constructions)", quizzes: [{ title: "මූලික පථ හා කෝණ නිර්මාණ (අභ්‍යාස 14.1 – 14.4) - Self-Practice Quiz", info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | සිංහල & English මාධ්‍ය | සසම්භාවී සංඛ්‍යා සමඟ | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "G09_L14" }], forms: [] },
+            { num: "15", title: "සමීකරණ (Equations)", quizzes: [{ title: "වරහන්, භාග හා සමගාමී සමීකරණ (අභ්‍යාස 15.1, 15.2 & 15.3) - Self-Practice Quiz", info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | සිංහල & English මාධ්‍ය | සසම්භාවී සංඛ්‍යා සමඟ | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "G09_L15" }], forms: [] },
+            { num: "16", title: "ත්‍රිකෝණයක කෝණ (Angles of a Triangle)", quizzes: [{ title: "ත්‍රිකෝණයක අභ්‍යන්තර හා බාහිර කෝණ (අභ්‍යාස 16.1 & 16.2) - Self-Practice Quiz", info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | සිංහල & English මාධ්‍ය | සසම්භාවී සංඛ්‍යා සමඟ | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "G09_L16" }], forms: [] },
+            { num: "17", title: "සූත්‍ර (Formulae)", quizzes: [{ title: "සූත්‍රයක උක්තය වෙනස් කිරීම හා ආදේශය (අභ්‍යාස 17.1 & 17.2) - Self-Practice Quiz", info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | සිංහල & English මාධ්‍ය | සසම්භාවී සංඛ්‍යා සමඟ | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "G09_L17" }], forms: [] },
+            { num: "18", title: "වෘත්තයක පරිධිය (Circumference of a Circle)", quizzes: [{ title: "වෘත්තයක පරිධිය හා අර්ධ වෘත්තයේ පරිමිතිය (අභ්‍යාස 18.1 – 18.3) - Self-Practice Quiz", info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | සිංහල & English මාධ්‍ය | සසම්භාවී සංඛ්‍යා සමඟ | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "G09_L18" }], forms: [] },
+            { num: "19", title: "පයිතගරස් සම්බන්ධය (Pythagoras' Relation)", quizzes: [{ title: "පයිතගරස් සම්බන්ධය (අභ්‍යාස 19.1 & 19.2) - Self-Practice Quiz", info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | සිංහල & English මාධ්‍ය | සසම්භාවී සංඛ්‍යා සමඟ | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "G09_L19" }], forms: [] },
+            { num: "20", title: "ප්‍රස්තාර (Graphs)", quizzes: [{ title: "y = mx + c අනුක්‍රමණය හා අන්තඃඛණ්ඩය (අභ්‍යාස 20.1, 20.2 & 20.3) - Self-Practice Quiz", info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | සිංහල & English මාධ්‍ය | සසම්භාවී සංඛ්‍යා සමඟ | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "G09_L20" }], forms: [] },
+            { num: "21", title: "අසමානතා (Inequalities)", quizzes: [{ title: "අසමානතා විසඳීම (අභ්‍යාස 21.1 & 21.2) - Self-Practice Quiz", info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | සිංහල & English මාධ්‍ය | සසම්භාවී සංඛ්‍යා සමඟ | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "G09_L21" }], forms: [] },
+            { num: "22", title: "කුලක (Sets)", quizzes: [{ title: "කුලක ඡේදනය, මේලය හා අනුපූරකය (අභ්‍යාස 22.1 – 22.5) - Self-Practice Quiz", info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | සිංහල & English මාධ්‍ය | සසම්භාවී සංඛ්‍යා සමඟ | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "G09_L22" }], forms: [] },
+            { num: "23", title: "වර්ගඵලය (Area)", quizzes: [{ title: "සමාන්තරාස්‍ර, ත්‍රපීසියම් හා වෘත්ත වර්ගඵලය (අභ්‍යාස 23.1, 23.2 & 23.3) - Self-Practice Quiz", info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | සිංහල & English මාධ්‍ය | සසම්භාවී සංඛ්‍යා සමඟ | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "G09_L23" }], forms: [] },
+            { num: "24", title: "සම්භාවිතාව (Probability)", quizzes: [{ title: "සම්භාවිතාව (අභ්‍යාස 24.1 – 24.4) - Self-Practice Quiz", info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | සිංහල & English මාධ්‍ය | සසම්භාවී සංඛ්‍යා සමඟ | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "G09_L24" }], forms: [] },
+            { num: "25", title: "බහු-අස්‍රවල කෝණ (Angles of Polygons)", quizzes: [{ title: "බහු-අස්‍රවල අභ්‍යන්තර හා බාහිර කෝණ (අභ්‍යාස 25.1, 25.2 & 25.3) - Self-Practice Quiz", info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | සිංහල & English මාධ්‍ය | සසම්භාවී සංඛ්‍යා සමඟ | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "G09_L25" }], forms: [] },
+            { num: "26", title: "වීජීය භාග (Algebraic Fractions)", quizzes: [{ title: "වීජීය භාග එකතු කිරීම හා අඩු කිරීම (අභ්‍යාස 26.1 – 26.4) - Self-Practice Quiz", info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | සිංහල & English මාධ්‍ය | සසම්භාවී සංඛ්‍යා සමඟ | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "G09_L26" }], forms: [] },
+            { num: "27", title: "පරිමාණ රූප (Scale Diagrams)", quizzes: [{ title: "දිගංශය හා පරිමාණ රූප (අභ්‍යාස 27.1, 27.2 & 27.3) - Self-Practice Quiz", info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | සිංහල & English මාධ්‍ය | සසම්භාවී සංඛ්‍යා සමඟ | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "G09_L27" }], forms: [] },
+            { num: "28", title: "දත්ත නිරූපණය හා අර්ථ කථනය (Data Representation & Interpretation)", quizzes: [{ title: "සංඛ්‍යාත ව්‍යාප්ති, මාතය, මධ්‍යස්ථය හා මධ්‍යන්‍යය (අභ්‍යාස 28.1, 28.2 & 28.3) - Self-Practice Quiz", info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | සිංහල & English මාධ්‍ය | සසම්භාවී සංඛ්‍යා සමඟ | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "G09_L28" }], forms: [] }
+        ];
 
-        const QUIZ_BANK = {
-            1: {
-                tabSi: ["1 වන Quiz එක", "පොදු අන්තරය (ඉතා පහසු)"],
-                tabEn: ["Quiz 1", "Common Difference (Very Easy)"],
-                hintSi: "💡 <strong>1 වන Quiz එක - පොදු අන්තරය හා මූලික පද (ප්‍රශ්න 20):</strong> පොදු අන්තරය (දෙවන පදය − පළමු පදය) හෝ ඊළඟ පදය සොයන්න. ඍණ අගයන් සඳහා - ලකුණ යොදන්න.",
-                hintEn: "💡 <strong>Quiz 1 - Common Difference & Basic Terms (20 Questions):</strong> Find the common difference (2nd term − 1st term) or the specified term. Use the minus sign (-) for negative numbers.",
-                items: [
-                    { si: "<span class='math-highlight'>2, 4, 6, 8, ...</span> රටාවේ පොදු අන්තරය කීයද?", en: "What is the common difference of the pattern <span class='math-highlight'>2, 4, 6, 8, ...</span>?", a: "2" },
-                    { si: "<span class='math-highlight'>5, 8, 11, 14, ...</span> රටාවේ පොදු අන්තරය කීයද?", en: "What is the common difference of <span class='math-highlight'>5, 8, 11, 14, ...</span>?", a: "3" },
-                    { si: "<span class='math-highlight'>10, 17, 24, 31, ...</span> රටාවේ පොදු අන්තරය කීයද?", en: "What is the common difference of <span class='math-highlight'>10, 17, 24, 31, ...</span>?", a: "7" },
-                    { si: "<span class='math-highlight'>4, 9, 14, 19, ...</span> රටාවේ පස්වන (5 වන) පදය කීයද?", en: "Find the 5th term of the pattern <span class='math-highlight'>4, 9, 14, 19, ...</span>", a: "24" },
-                    { si: "<span class='math-highlight'>3, 3, 3, 3, ...</span> රටාවේ පොදු අන්තරය කීයද?", en: "What is the common difference of <span class='math-highlight'>3, 3, 3, 3, ...</span>?", a: "0" },
-                    { si: "<span class='math-highlight'>15, 19, 23, 27, ...</span> රටාවේ පොදු අන්තරය කීයද?", en: "What is the common difference of <span class='math-highlight'>15, 19, 23, 27, ...</span>?", a: "4" },
-                    { si: "<span class='math-highlight'>20, 17, 14, 11, ...</span> රටාවේ පොදු අන්තරය කීයද?", en: "What is the common difference of <span class='math-highlight'>20, 17, 14, 11, ...</span>?", a: "-3" },
-                    { si: "<span class='math-highlight'>50, 45, 40, 35, ...</span> රටාවේ පොදු අන්තරය කීයද?", en: "What is the common difference of <span class='math-highlight'>50, 45, 40, 35, ...</span>?", a: "-5" },
-                    { si: "<span class='math-highlight'>17, 12, 7, 2, ...</span> රටාවේ පස්වන (5 වන) පදය කීයද?", en: "Find the 5th term of the pattern <span class='math-highlight'>17, 12, 7, 2, ...</span>", a: "-3" },
-                    { si: "පළමු පදය <span class='math-highlight'>4</span> ද පොදු අන්තරය <span class='math-highlight'>3</span> ද වන රටාවේ 3 වන පදය කීයද?", en: "Find the 3rd term if the first term is <span class='math-highlight'>4</span> and common difference is <span class='math-highlight'>3</span>.", a: "10" },
-                    { si: "පළමු පදය <span class='math-highlight'>7</span> ද පොදු අන්තරය <span class='math-highlight'>-4</span> ද වන රටාවේ 3 වන පදය කීයද?", en: "Find the 3rd term if the first term is <span class='math-highlight'>7</span> and common difference is <span class='math-highlight'>-4</span>.", a: "-1" },
-                    { si: "<span class='math-highlight'>1, 7, 13, 19, ...</span> රටාවේ පොදු අන්තරය කීයද?", en: "What is the common difference of <span class='math-highlight'>1, 7, 13, 19, ...</span>?", a: "6" },
-                    { si: "<span class='math-highlight'>9, 17, 25, 33, ...</span> රටාවේ පොදු අන්තරය කීයද?", en: "What is the common difference of <span class='math-highlight'>9, 17, 25, 33, ...</span>?", a: "8" },
-                    { si: "<span class='math-highlight'>22, 20, 18, 16, ...</span> රටාවේ පොදු අන්තරය කීයද?", en: "What is the common difference of <span class='math-highlight'>22, 20, 18, 16, ...</span>?", a: "-2" },
-                    { si: "<span class='math-highlight'>0.5, 0.8, 1.1, 1.4, ...</span> රටාවේ පොදු අන්තරය කීයද?", en: "What is the common difference of <span class='math-highlight'>0.5, 0.8, 1.1, 1.4, ...</span>?", a: "0.3" },
-                    { si: "<span class='math-highlight'>-8, -5, -2, 1, ...</span> රටාවේ පොදු අන්තරය කීයද?", en: "What is the common difference of <span class='math-highlight'>-8, -5, -2, 1, ...</span>?", a: "3" },
-                    { si: "<span class='math-highlight'>-2, -6, -10, -14, ...</span> රටාවේ පොදු අන්තරය කීයද?", en: "What is the common difference of <span class='math-highlight'>-2, -6, -10, -14, ...</span>?", a: "-4" },
-                    { si: "පළමු පදය <span class='math-highlight'>12</span> ද පොදු අන්තරය <span class='math-highlight'>-5</span> ද වන රටාවේ 4 වන පදය කීයද?", en: "Find the 4th term if the first term is <span class='math-highlight'>12</span> and common difference is <span class='math-highlight'>-5</span>.", a: "-3" },
-                    { si: "<span class='math-highlight'>6, 3, 0, -3, ...</span> රටාවේ 5 වන පදය කීයද?", en: "Find the 5th term of the pattern <span class='math-highlight'>6, 3, 0, -3, ...</span>", a: "-6" },
-                    { si: "පොදු අන්තරය <span class='math-highlight'>6</span> වන රටාවක 4 වන පදය <span class='math-highlight'>23</span> නම් 3 වන පදය කීයද?", en: "If the common difference is <span class='math-highlight'>6</span> and the 4th term is <span class='math-highlight'>23</span>, find the 3rd term.", a: "17" }
-                ]
-            },
-            2: {
-                tabSi: ["2 වන Quiz එක", "Tₙ මගින් පද සෙවීම (පහසු)"],
-                tabEn: ["Quiz 2", "Finding Terms via Tₙ (Easy)"],
-                hintSi: "💡 <strong>2 වන Quiz එක - සාධාරණ පදය (Tₙ) මගින් පද සෙවීම (ප්‍රශ්න 20):</strong> දී ඇති Tₙ සූත්‍රයට අදාළ n අගය ආදේශ කර පදයේ අගය සොයන්න.",
-                hintEn: "💡 <strong>Quiz 2 - Finding Terms Using the General Term Tₙ (20 Questions):</strong> Substitute the given value of n into the Tₙ formula to find the term.",
-                items: [
-                    { si: "<span class='math-highlight'>Tₙ = 2n + 3</span> රටාවේ පළමු පදය (T₁) කීයද?", en: "Find the 1st term (T₁) of the pattern <span class='math-highlight'>Tₙ = 2n + 3</span>.", a: "5" },
-                    { si: "<span class='math-highlight'>Tₙ = 3n + 2</span> රටාවේ 3 වන පදය (T₃) කීයද?", en: "Find the 3rd term (T₃) of <span class='math-highlight'>Tₙ = 3n + 2</span>.", a: "11" },
-                    { si: "<span class='math-highlight'>Tₙ = 5n − 1</span> රටාවේ 4 වන පදය (T₄) කීයද?", en: "Find the 4th term (T₄) of <span class='math-highlight'>Tₙ = 5n − 1</span>.", a: "19" },
-                    { si: "<span class='math-highlight'>Tₙ = 2n + 5</span> රටාවේ 10 වන පදය (T₁₀) කීයද?", en: "Find the 10th term (T₁₀) of <span class='math-highlight'>Tₙ = 2n + 5</span>.", a: "25" },
-                    { si: "<span class='math-highlight'>Tₙ = 4n − 3</span> රටාවේ 12 වන පදය (T₁₂) කීයද?", en: "Find the 12th term (T₁₂) of <span class='math-highlight'>Tₙ = 4n − 3</span>.", a: "45" },
-                    { si: "<span class='math-highlight'>Tₙ = 7n + 1</span> රටාවේ 5 වන පදය (T₅) කීයද?", en: "Find the 5th term (T₅) of <span class='math-highlight'>Tₙ = 7n + 1</span>.", a: "36" },
-                    { si: "<span class='math-highlight'>Tₙ = 2n + 3</span> රටාවේ 20 වන පදය (T₂₀) කීයද?", en: "Find the 20th term (T₂₀) of <span class='math-highlight'>Tₙ = 2n + 3</span>.", a: "43" },
-                    { si: "<span class='math-highlight'>Tₙ = 6n − 1</span> රටාවේ 24 වන පදය (T₂₄) කීයද?", en: "Find the 24th term (T₂₄) of <span class='math-highlight'>Tₙ = 6n − 1</span>.", a: "143" },
-                    { si: "<span class='math-highlight'>Tₙ = 4n + 11</span> රටාවේ 15 වන පදය (T₁₅) කීයද?", en: "Find the 15th term (T₁₅) of <span class='math-highlight'>Tₙ = 4n + 11</span>.", a: "71" },
-                    { si: "<span class='math-highlight'>Tₙ = 20 − 2n</span> රටාවේ 3 වන පදය (T₃) කීයද?", en: "Find the 3rd term (T₃) of <span class='math-highlight'>Tₙ = 20 − 2n</span>.", a: "14" },
-                    { si: "<span class='math-highlight'>Tₙ = 56 − 4n</span> රටාවේ 12 වන පදය (T₁₂) කීයද?", en: "Find the 12th term (T₁₂) of <span class='math-highlight'>Tₙ = 56 − 4n</span>.", a: "8" },
-                    { si: "<span class='math-highlight'>Tₙ = 50 − 4n</span> රටාවේ 10 වන පදය (T₁₀) කීයද?", en: "Find the 10th term (T₁₀) of <span class='math-highlight'>Tₙ = 50 − 4n</span>.", a: "10" },
-                    { si: "<span class='math-highlight'>Tₙ = 35 − n</span> රටාවේ 20 වන පදය (T₂₀) කීයද?", en: "Find the 20th term (T₂₀) of <span class='math-highlight'>Tₙ = 35 − n</span>.", a: "15" },
-                    { si: "<span class='math-highlight'>Tₙ = 50 − 7n</span> රටාවේ 7 වන පදය (T₇) කීයද?", en: "Find the 7th term (T₇) of <span class='math-highlight'>Tₙ = 50 − 7n</span>.", a: "1" },
-                    { si: "<span class='math-highlight'>Tₙ = 50 − 7n</span> රටාවේ 10 වන පදය (T₁₀) කීයද?", en: "Find the 10th term (T₁₀) of <span class='math-highlight'>Tₙ = 50 − 7n</span>.", a: "-20" },
-                    { si: "<span class='math-highlight'>Tₙ = 13 − 3n</span> රටාවේ 30 වන පදය (T₃₀) කීයද?", en: "Find the 30th term (T₃₀) of <span class='math-highlight'>Tₙ = 13 − 3n</span>.", a: "-77" },
-                    { si: "<span class='math-highlight'>Tₙ = 3n − 5</span> රටාවේ පළමු පදය (T₁) කීයද?", en: "Find the 1st term (T₁) of <span class='math-highlight'>Tₙ = 3n − 5</span>.", a: "-2" },
-                    { si: "<span class='math-highlight'>Tₙ = 6n + 5</span> රටාවේ 20 වන පදය (T₂₀) කීයද?", en: "Find the 20th term (T₂₀) of <span class='math-highlight'>Tₙ = 6n + 5</span>.", a: "125" },
-                    { si: "<span class='math-highlight'>Tₙ = 6n − 5</span> රටාවේ 20 වන පදය (T₂₀) කීයද?", en: "Find the 20th term (T₂₀) of <span class='math-highlight'>Tₙ = 6n − 5</span>.", a: "115" },
-                    { si: "<span class='math-highlight'>Tₙ = 6(8 − n)</span> රටාවේ 5 වන පදය (T₅) කීයද?", en: "Find the 5th term (T₅) of <span class='math-highlight'>Tₙ = 6(8 − n)</span>.", a: "18" }
-                ]
-            },
-            3: {
-                tabSi: ["3 වන Quiz එක", "සාධාරණ පදය Tₙ සෙවීම (මධ්‍යම)"],
-                tabEn: ["Quiz 3", "Finding General Term Tₙ (Medium)"],
-                hintSi: "💡 <strong>3 වන Quiz එක - සාධාරණ පදය (Tₙ) ගොඩනැගීම (ප්‍රශ්න 20):</strong> සංඛ්‍යා රටාවේ සාධාරණ පදය <strong>2n+3</strong> හෝ <strong>13-3n</strong> ආකාරයට හිස්තැන් නොතබා ඇතුළත් කරන්න.",
-                hintEn: "💡 <strong>Quiz 3 - Finding the General Term Tₙ (20 Questions):</strong> Enter the expression for the general term Tₙ in terms of n (e.g., <strong>2n+3</strong> or <strong>13-3n</strong>).",
-                items: [
-                    { si: "<span class='math-highlight'>2, 4, 6, 8, ...</span> රටාවේ සාධාරණ පදය (Tₙ) ලියන්න.", en: "Write the general term (Tₙ) of <span class='math-highlight'>2, 4, 6, 8, ...</span>", a: "2n" },
-                    { si: "<span class='math-highlight'>5, 10, 15, 20, ...</span> රටාවේ සාධාරණ පදය (Tₙ) ලියන්න.", en: "Write the general term (Tₙ) of <span class='math-highlight'>5, 10, 15, 20, ...</span>", a: "5n" },
-                    { si: "<span class='math-highlight'>5, 7, 9, 11, ...</span> රටාවේ සාධාරණ පදය (Tₙ) ලියන්න.", en: "Write the general term (Tₙ) of <span class='math-highlight'>5, 7, 9, 11, ...</span>", a: "2n+3" },
-                    { si: "<span class='math-highlight'>5, 8, 11, 14, ...</span> රටාවේ සාධාරණ පදය (Tₙ) ලියන්න.", en: "Write the general term (Tₙ) of <span class='math-highlight'>5, 8, 11, 14, ...</span>", a: "3n+2" },
-                    { si: "<span class='math-highlight'>1, 4, 7, 10, ...</span> රටාවේ සාධාරණ පදය (Tₙ) ලියන්න.", en: "Write the general term (Tₙ) of <span class='math-highlight'>1, 4, 7, 10, ...</span>", a: "3n-2" },
-                    { si: "<span class='math-highlight'>5, 11, 17, 23, ...</span> රටාවේ සාධාරණ පදය (Tₙ) ලියන්න.", en: "Write the general term (Tₙ) of <span class='math-highlight'>5, 11, 17, 23, ...</span>", a: "6n-1" },
-                    { si: "<span class='math-highlight'>1, 7, 13, 19, ...</span> රටාවේ සාධාරණ පදය (Tₙ) ලියන්න.", en: "Write the general term (Tₙ) of <span class='math-highlight'>1, 7, 13, 19, ...</span>", a: "6n-5" },
-                    { si: "<span class='math-highlight'>4, 10, 16, 22, ...</span> රටාවේ සාධාරණ පදය (Tₙ) ලියන්න.", en: "Write the general term (Tₙ) of <span class='math-highlight'>4, 10, 16, 22, ...</span>", a: "6n-2" },
-                    { si: "<span class='math-highlight'>10, 17, 24, 31, ...</span> රටාවේ සාධාරණ පදය (Tₙ) ලියන්න.", en: "Write the general term (Tₙ) of <span class='math-highlight'>10, 17, 24, 31, ...</span>", a: "7n+3" },
-                    { si: "<span class='math-highlight'>9, 17, 25, 33, ...</span> රටාවේ සාධාරණ පදය (Tₙ) ලියන්න.", en: "Write the general term (Tₙ) of <span class='math-highlight'>9, 17, 25, 33, ...</span>", a: "8n+1" },
-                    { si: "<span class='math-highlight'>15, 19, 23, 27, ...</span> රටාවේ සාධාරණ පදය (Tₙ) ලියන්න.", en: "Write the general term (Tₙ) of <span class='math-highlight'>15, 19, 23, 27, ...</span>", a: "4n+11" },
-                    { si: "<span class='math-highlight'>0, 4, 8, 12, ...</span> රටාවේ සාධාරණ පදය (Tₙ) ලියන්න.", en: "Write the general term (Tₙ) of <span class='math-highlight'>0, 4, 8, 12, ...</span>", a: "4n-4" },
-                    { si: "<span class='math-highlight'>-3, 1, 5, 9, ...</span> රටාවේ සාධාරණ පදය (Tₙ) ලියන්න.", en: "Write the general term (Tₙ) of <span class='math-highlight'>-3, 1, 5, 9, ...</span>", a: "4n-7" },
-                    { si: "<span class='math-highlight'>4, 9, 14, 19, ...</span> රටාවේ සාධාරණ පදය (Tₙ) ලියන්න.", en: "Write the general term (Tₙ) of <span class='math-highlight'>4, 9, 14, 19, ...</span>", a: "5n-1" },
-                    { si: "<span class='math-highlight'>10, 7, 4, 1, ...</span> රටාවේ සාධාරණ පදය (Tₙ) ලියන්න.", en: "Write the general term (Tₙ) of <span class='math-highlight'>10, 7, 4, 1, ...</span>", a: "13-3n", alt: ["-3n+13"] },
-                    { si: "<span class='math-highlight'>22, 19, 16, 13, ...</span> රටාවේ සාධාරණ පදය (Tₙ) ලියන්න.", en: "Write the general term (Tₙ) of <span class='math-highlight'>22, 19, 16, 13, ...</span>", a: "25-3n", alt: ["-3n+25"] },
-                    { si: "<span class='math-highlight'>22, 20, 18, 16, ...</span> රටාවේ සාධාරණ පදය (Tₙ) ලියන්න.", en: "Write the general term (Tₙ) of <span class='math-highlight'>22, 20, 18, 16, ...</span>", a: "24-2n", alt: ["-2n+24"] },
-                    { si: "<span class='math-highlight'>17, 12, 7, 2, ...</span> රටාවේ සාධාරණ පදය (Tₙ) ලියන්න.", en: "Write the general term (Tₙ) of <span class='math-highlight'>17, 12, 7, 2, ...</span>", a: "22-5n", alt: ["-5n+22"] },
-                    { si: "<span class='math-highlight'>6, 3, 0, -3, ...</span> රටාවේ සාධාරණ පදය (Tₙ) ලියන්න.", en: "Write the general term (Tₙ) of <span class='math-highlight'>6, 3, 0, -3, ...</span>", a: "9-3n", alt: ["-3n+9"] },
-                    { si: "<span class='math-highlight'>42, 36, 30, 24, ...</span> රටාවේ සාධාරණ පදය (Tₙ) ලියන්න.", en: "Write the general term (Tₙ) of <span class='math-highlight'>42, 36, 30, 24, ...</span>", a: "48-6n", alt: ["-6n+48", "6(8-n)"] }
-                ]
-            },
-            4: {
-                tabSi: ["4 වන Quiz එක", "පද ස්ථානය n සෙවීම (තරමක් අපහසු)"],
-                tabEn: ["Quiz 4", "Finding Term Position n (Challenging)"],
-                hintSi: "💡 <strong>4 වන Quiz එක - පද ස්ථානය (n) සහ (n+1) පදය සෙවීම (ප්‍රශ්න 20):</strong> දී ඇති සංඛ්‍යාව රටාවේ කීවැනි පදයදැයි (n හි අගය) සොයන්න.",
-                hintEn: "💡 <strong>Quiz 4 - Finding Term Position (n) & (n+1)th Term (20 Questions):</strong> Find which term (value of n) the given number is, or express the (n±1)th term in terms of n.",
-                items: [
-                    { si: "<span class='math-highlight'>Tₙ = 2n + 3</span> රටාවේ <span class='math-highlight'>123</span> වන්නේ කීවැනි පදයද?", en: "Which term of the pattern <span class='math-highlight'>Tₙ = 2n + 3</span> is <span class='math-highlight'>123</span>?", a: "60" },
-                    { si: "<span class='math-highlight'>Tₙ = 4n − 3</span> රටාවේ <span class='math-highlight'>97</span> වන්නේ කීවැනි පදයද?", en: "Which term of <span class='math-highlight'>Tₙ = 4n − 3</span> is <span class='math-highlight'>97</span>?", a: "25" },
-                    { si: "<span class='math-highlight'>Tₙ = 7n + 1</span> රටාවේ <span class='math-highlight'>36</span> වන්නේ කීවැනි පදයද?", en: "Which term of <span class='math-highlight'>Tₙ = 7n + 1</span> is <span class='math-highlight'>36</span>?", a: "5" },
-                    { si: "<span class='math-highlight'>Tₙ = 56 − 4n</span> රටාවේ <span class='math-highlight'>0</span> වන්නේ කීවැනි පදයද?", en: "Which term of <span class='math-highlight'>Tₙ = 56 − 4n</span> is <span class='math-highlight'>0</span>?", a: "14" },
-                    { si: "<span class='math-highlight'>Tₙ = 3n + 2</span> රටාවේ <span class='math-highlight'>47</span> වන්නේ කීවැනි පදයද?", en: "Which term of <span class='math-highlight'>Tₙ = 3n + 2</span> is <span class='math-highlight'>47</span>?", a: "15" },
-                    { si: "<span class='math-highlight'>Tₙ = 5n − 1</span> රටාවේ <span class='math-highlight'>99</span> වන්නේ කීවැනි පදයද?", en: "Which term of <span class='math-highlight'>Tₙ = 5n − 1</span> is <span class='math-highlight'>99</span>?", a: "20" },
-                    { si: "<span class='math-highlight'>Tₙ = 6n − 1</span> රටාවේ <span class='math-highlight'>479</span> වන්නේ කීවැනි පදයද?", en: "Which term of <span class='math-highlight'>Tₙ = 6n − 1</span> is <span class='math-highlight'>479</span>?", a: "80" },
-                    { si: "<span class='math-highlight'>5, 8, 11, 14, ...</span> රටාවේ <span class='math-highlight'>62</span> වන්නේ කීවැනි පදයද?", en: "Which term of the pattern <span class='math-highlight'>5, 8, 11, 14, ...</span> is <span class='math-highlight'>62</span>?", a: "20" },
-                    { si: "<span class='math-highlight'>1, 4, 7, 10, ...</span> රටාවේ <span class='math-highlight'>88</span> වන්නේ කීවැනි පදයද?", en: "Which term of <span class='math-highlight'>1, 4, 7, 10, ...</span> is <span class='math-highlight'>88</span>?", a: "30" },
-                    { si: "<span class='math-highlight'>10, 17, 24, 31, ...</span> රටාවේ <span class='math-highlight'>80</span> වන්නේ කීවැනි පදයද?", en: "Which term of <span class='math-highlight'>10, 17, 24, 31, ...</span> is <span class='math-highlight'>80</span>?", a: "11" },
-                    { si: "<span class='math-highlight'>50, 45, 40, 35, ...</span> රටාවේ <span class='math-highlight'>0</span> වන්නේ කීවැනි පදයද?", en: "Which term of <span class='math-highlight'>50, 45, 40, 35, ...</span> is <span class='math-highlight'>0</span>?", a: "11" },
-                    { si: "<span class='math-highlight'>15, 19, 23, 27, ...</span> රටාවේ <span class='math-highlight'>91</span> වන්නේ කීවැනි පදයද?", en: "Which term of <span class='math-highlight'>15, 19, 23, 27, ...</span> is <span class='math-highlight'>91</span>?", a: "20" },
-                    { si: "<span class='math-highlight'>Tₙ = 35 − n</span> රටාවේ <span class='math-highlight'>12</span> වන්නේ කීවැනි පදයද?", en: "Which term of <span class='math-highlight'>Tₙ = 35 − n</span> is <span class='math-highlight'>12</span>?", a: "23" },
-                    { si: "<span class='math-highlight'>Tₙ = 50 − 7n</span> රටාවේ පළමු ඍණ පදය ලැබෙන්නේ කීවැනි පදයටද?", en: "Which term is the first negative term of <span class='math-highlight'>Tₙ = 50 − 7n</span>?", a: "8" },
-                    { si: "<span class='math-highlight'>42, 36, 30, 24, ...</span> රටාවේ <span class='math-highlight'>0</span> වන්නේ කීවැනි පදයද?", en: "Which term of <span class='math-highlight'>42, 36, 30, 24, ...</span> is <span class='math-highlight'>0</span>?", a: "8" },
-                    { si: "<span class='math-highlight'>Tₙ = 2n + 3</span> නම් <span class='math-highlight'>(n + 1)</span> වන පදය n ඇසුරෙන් ලියන්න.", en: "If <span class='math-highlight'>Tₙ = 2n + 3</span>, express the <span class='math-highlight'>(n + 1)</span>th term in terms of n.", a: "2n+5" },
-                    { si: "<span class='math-highlight'>Tₙ = 7n + 1</span> නම් <span class='math-highlight'>(n + 1)</span> වන පදය n ඇසුරෙන් ලියන්න.", en: "If <span class='math-highlight'>Tₙ = 7n + 1</span>, express the <span class='math-highlight'>(n + 1)</span>th term in terms of n.", a: "7n+8" },
-                    { si: "<span class='math-highlight'>Tₙ = 50 − 7n</span> නම් <span class='math-highlight'>(n + 1)</span> වන පදය n ඇසුරෙන් ලියන්න.", en: "If <span class='math-highlight'>Tₙ = 50 − 7n</span>, express the <span class='math-highlight'>(n + 1)</span>th term in terms of n.", a: "43-7n", alt: ["-7n+43"] },
-                    { si: "<span class='math-highlight'>Tₙ = 3n − 5</span> නම් <span class='math-highlight'>(n − 1)</span> වන පදය n ඇසුරෙන් ලියන්න.", en: "If <span class='math-highlight'>Tₙ = 3n − 5</span>, express the <span class='math-highlight'>(n − 1)</span>th term in terms of n.", a: "3n-8" },
-                    { si: "<span class='math-highlight'>Tₙ = 6n + 5</span> නම් <span class='math-highlight'>(n − 1)</span> වන පදය n ඇසුරෙන් ලියන්න.", en: "If <span class='math-highlight'>Tₙ = 6n + 5</span>, express the <span class='math-highlight'>(n − 1)</span>th term in terms of n.", a: "6n-1" }
-                ]
-            },
-            5: {
-                tabSi: ["5 වන Quiz එක", "මිශ්‍ර ගැටලු සහ රූප රටා (අපහසු)"],
-                tabEn: ["Quiz 5", "Word Problems & Applications (Hard)"],
-                hintSi: "💡 <strong>5 වන Quiz එක - වගන්තිමය ගැටලු සහ රූප රටා (ප්‍රශ්න 20):</strong> පෙළපොතේ 1.3 අභ්‍යාසය හා මිශ්‍ර අභ්‍යාස ඇසුරෙන් සැකසූ ගැටලු විසඳා පිළිතුරු සංඛ්‍යාව පමණක් (ඒකක නොමැතිව) ඇතුළත් කරන්න.",
-                hintEn: "💡 <strong>Quiz 5 - Word Problems & Pattern Applications (20 Questions):</strong> Solve the problems based on Textbook Exercise 1.3 & Review Exercise. Enter numerical values only (without units).",
-                items: [
-                    { si: "පළමු දිනයේ 500m දුවන ක්‍රීඩකයෙක් දිනපතා පෙර දිනට වඩා 100m වැඩිපුර දුවයි. 20 වන දිනයේ දුවන දුර මීටර කීයද?", en: "An athlete runs 500m on Day 1 and increases the distance by 100m each day. How many meters does he run on Day 20?", a: "2400" },
-                    { si: "ඉහත ක්‍රීඩකයා කිලෝමීටර 3 ක (3000m) දුරක් දුවන්නේ කීවැනි දිනයේද?", en: "On which day will the above athlete run a distance of 3 km (3000m)?", a: "26" },
-                    { si: "ගිනිකූරු රටාවක 1 වන රූපයට කූරු 5ක් ද, 2 වන රූපයට 9ක් ද, 3 වන රූපයට 13ක් ද අවශ්‍ය වේ. 20 වන රූපයට කූරු කීයක් අවශ්‍යද?", en: "A matchstick pattern uses 5, 9, 13 sticks for the 1st, 2nd, and 3rd figures. How many sticks are needed for the 20th figure?", a: "81" },
-                    { si: "ගිනිකූරු රටාවක සාධාරණ පදය <span class='math-highlight'>Tₙ = 4n + 3</span> නම් කූරු 219 ක් අවශ්‍ය වන්නේ කීවැනි රූපයටද?", en: "If the general term of a matchstick pattern is <span class='math-highlight'>Tₙ = 4n + 3</span>, which figure requires 219 sticks?", a: "54" },
-                    { si: "ගිනිකූරු 75 කින් <span class='math-highlight'>Tₙ = 4n + 1</span> රටාවේ සෑදිය හැකි උපරිම රූප අංකය කීයද?", en: "What is the maximum figure number of the pattern <span class='math-highlight'>Tₙ = 4n + 1</span> that can be made with 75 matchsticks?", a: "18" },
-                    { si: "කම්බි කැබලි කැපීමේදී කුඩාම කැබැල්ල 15cm ද, අනුයාත කැබලි අතර වෙනස 10cm ද වේ. 20 වන කැබැල්ලේ දිග (cm) කීයද?", en: "Wire pieces are cut starting from 15cm with a common difference of 10cm. Find the length (in cm) of the 20th piece.", a: "205" },
-                    { si: "ඉහත කම්බි රටාවේ 50 වන කැබැල්ලේ දිග සෙන්ටිමීටර (cm) කීයද?", en: "Find the length (in cm) of the 50th wire piece in the above pattern.", a: "505" },
-                    { si: "යෙස්මි මුලින් රු. 100 ක් දමා සතිපතා රු. 10 බැගින් කැටයට දමයි. 5 වන සතියේ ඇගේ කැටයේ ඇති මුදල (රු.) කීයද?", en: "Yesmi starts with Rs. 100 in her till and adds Rs. 10 each week. How much (in Rs.) is in her till in the 5th week?", a: "140" },
-                    { si: "ඉඳුනි මුලින් රු. 100 ක් දමා සතිපතා රු. 5 බැගින් කැටයට දමයි. 10 වන සතියේ ඇගේ කැටයේ ඇති මුදල (රු.) කීයද?", en: "Induni starts with Rs. 100 in her till and adds Rs. 5 each week. How much (in Rs.) is in her till in the 10th week?", a: "145" },
-                    { si: "සති 50 කට පසු යෙස්මි (Tₙ=10n+90) ඉතිරි කළ මුදල ඉඳුනි (Tₙ=5n+95) ඉතිරි කළ මුදලට වඩා රුපියල් කීයකින් වැඩිද?", en: "After 50 weeks, how much more (in Rs.) has Yesmi (Tₙ=10n+90) saved than Induni (Tₙ=5n+95)?", a: "245" },
-                    { si: "නාට්‍ය පිටියක 1 වන පේළියේ ආසන 9ක් ද, 2 වන පේළියේ 12ක් ද, 3 වන පේළියේ 15ක් ද ඇත. මුල් පේළි 5 හි මුළු ආසන ගණන කීයද?", en: "An open-air theatre has 9 seats in Row 1, 12 in Row 2, and 15 in Row 3. Find the total seats in the first 5 rows.", a: "75" },
-                    { si: "ඉහත ආසන රටාවේ 15 වන පේළියේ ඇති ආසන ගණන කීයද?", en: "How many seats are there in the 15th row of the above theatre?", a: "51" },
-                    { si: "ඉහත ආසන රටාවේ මුල් පේළියේ ආසන මෙන් 4 ගුණයක ආසන (36ක්) ඇත්තේ කීවැනි පේළියේද?", en: "Which row has 4 times the number of seats in the first row (36 seats)?", a: "10" },
-                    { si: "උදිතගේ ආරම්භක මාසික වැටුප රු. 25,000 කි. වාර්ෂිකව රු. 2,400 ක වැටුප් වැඩිවීමක් ලැබේ නම් 5 වන වසරේ මාසික වැටුප කීයද?", en: "Uditha's initial monthly salary is Rs. 25,000 with an annual increment of Rs. 2,400. What is his monthly salary in the 5th year?", a: "34600" },
-                    { si: "නිල් බල්බ 3, 5, 7, ... සහ රතු බල්බ 2, 4, 6, ... ලෙස සැරසිල්ලක 10 වන අවස්ථාවේ ඇති මුළු බල්බ ගණන කීයද?", en: "A decoration has blue bulbs 3, 5, 7, ... and red bulbs 2, 4, 6, ... Find the total bulbs in the 10th stage.", a: "41" },
-                    { si: "ඉහත සැරසිල්ලේ මුළු බල්බ 61 ක් (4n + 1 = 61) ඇත්තේ කීවැනි අවස්ථාවේද?", en: "Which stage of the above decoration uses a total of 61 bulbs (4n + 1 = 61)?", a: "15" },
-                    { si: "ඉහත 15 වන අවස්ථාවේ ඇති නිල් බල්බ (2n + 1) ගණන කීයද?", en: "How many blue bulbs (2n + 1) are used in the 15th stage above?", a: "31" },
-                    { si: "<span class='math-highlight'>Tₙ = 100 − 6n</span> සංඛ්‍යා රටාවේ කුඩාම ධන පදය කීයද?", en: "What is the smallest positive term of the sequence <span class='math-highlight'>Tₙ = 100 − 6n</span>?", a: "4" },
-                    { si: "පොදු අන්තරය 4 වන රටාවක 5 වන පදය 23 නම් 1 වන පදය කීයද?", en: "If the common difference is 4 and the 5th term is 23, find the 1st term.", a: "7" },
-                    { si: "පොදු අන්තරය -3 වන රටාවක 10 වන පදය 5 නම් 1 වන පදය කීයද?", en: "If the common difference is -3 and the 10th term is 5, find the 1st term.", a: "32" }
-                ]
-            }
-        };
+        let activeCategory = 'interactive';
+        function fmtNum(n) { return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
+        function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+        function padZero(n) { return n < 10 ? '0' + n : '' + n; }
 
-        let currentLang = 'si';
-        let currentTable = 1;
-        let currentQuestions = [];
-        let timerInterval = null;
-        let initialSeconds = 0;
-        let correctionSeconds = 0;
-        let phase = 'idle';
+        function formatTime(sec, lang) {
+            const m = Math.floor(sec / 60);
+            const s = sec % 60;
+            if (lang === 'en') return `${padZero(m)}m ${padZero(s)}s`;
+            return `${padZero(m)} මි. ${padZero(s)} තත්.`;
+        }
 
-        function openNumPatterns(lang) {
-            currentLang = lang || 'si';
-            document.getElementById('menuView').style.display = 'none';
-            document.getElementById('numPatternsView').style.display = 'block';
-            document.getElementById('headerBackToMenuBtn').style.display = 'inline-block';
-            applyLanguageUI();
-            loadTableQuestions(false);
+        function openMainHubView() {
+            stopGqMasterTimer();
+            document.getElementById('generalQuizView').style.display = 'none';
+            document.getElementById('lessonsListView').style.display = 'none';
+            document.getElementById('mainHubView').style.display = 'block';
+            document.getElementById('headerBackToHubBtn').style.display = 'none';
+            document.getElementById('headerBackToLessonsBtn').style.display = 'none';
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        function closeNumPatterns() {
-            stopTimer();
-            document.getElementById('numPatternsView').style.display = 'none';
-            document.getElementById('headerBackToMenuBtn').style.display = 'none';
-            document.getElementById('menuView').style.display = 'block';
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
+        function openCategoryLessons(category) {
+            activeCategory = category;
+            document.getElementById('mainHubView').style.display = 'none';
+            document.getElementById('generalQuizView').style.display = 'none';
+            document.getElementById('lessonsListView').style.display = 'block';
+            document.getElementById('headerBackToHubBtn').style.display = 'inline-block';
+            document.getElementById('headerBackToLessonsBtn').style.display = 'none';
 
-        function setLanguage(lang) {
-            if (currentLang === lang) return;
-            currentLang = lang;
-            applyLanguageUI();
-            // වත්මන් පිළිතුරු සහ තත්ත්වයන් ආරක්ෂා කරමින් ප්‍රශ්න පෙළ පමණක් භාෂාවට අනුව යාවත්කාලීන කිරීම
-            const savedValues = [];
-            const savedStates = [];
-            for (let i = 0; i < currentQuestions.length; i++) {
-                const inp = document.getElementById(`input-${i}`);
-                if (inp) {
-                    savedValues.push(inp.value);
-                    savedStates.push({
-                        disabled: inp.disabled,
-                        isCorrect: inp.classList.contains('correct'),
-                        isWrong: inp.classList.contains('wrong')
-                    });
-                }
-            }
-            renderTable();
-            for (let i = 0; i < currentQuestions.length; i++) {
-                const inp = document.getElementById(`input-${i}`);
-                const icon = document.getElementById(`icon-${i}`);
-                if (inp && savedValues[i] !== undefined) {
-                    inp.value = savedValues[i];
-                    if (savedStates[i].isCorrect) {
-                        inp.classList.add('correct');
-                        inp.disabled = true;
-                        icon.textContent = '✅';
-                    } else if (savedStates[i].isWrong) {
-                        inp.classList.add('wrong');
-                        icon.textContent = '❌';
+            const titleEl = document.getElementById('selectedCategoryTitle');
+            const container = document.getElementById('lessonsContainer');
+
+            if (category === 'interactive') {
+                titleEl.textContent = '🎮 ස්වයං-පුහුණුවීම් (Self-Practice) - 9 ශ්‍රේණිය Interactive Quizzes';
+                container.innerHTML = GRADE_9_LESSONS.map(lesson => {
+                    let itemsHtml = '';
+                    if (lesson.quizzes && lesson.quizzes.length > 0) {
+                        itemsHtml = `<div class="sub-items-list">` + lesson.quizzes.map(q => `
+                            <div class="sub-item-row">
+                                <div>
+                                    <div class="quiz-name">${q.title}</div>
+                                    <div class="quiz-info">${q.info || 'ගණිතගෙදර'}</div>
+                                </div>
+                                <div class="btn-group">
+                                    <button type="button" onclick="openGeneralQuiz('${q.lessonKey}', 'si')" class="btn-card btn-gold">🚀 සිංහල මාධ්‍ය</button>
+                                    <button type="button" onclick="openGeneralQuiz('${q.lessonKey}', 'en')" class="btn-card btn-blue">🌐 English Medium</button>
+                                </div>
+                            </div>
+                        `).join('') + `</div>`;
+                    } else {
+                        itemsHtml = `<div class="empty-note">මෙම පාඩම සඳහා Interactive Quizzes ඉදිරියේදී එක් කෙරේ.</div>`;
                     }
-                }
-            }
-        }
 
-        function applyLanguageUI() {
-            const t = UI_TEXT[currentLang];
-            document.getElementById('langBtnSi').classList.toggle('active', currentLang === 'si');
-            document.getElementById('langBtnEn').classList.toggle('active', currentLang === 'en');
-
-            document.getElementById('quizMainTitle').textContent = t.mainTitle;
-            document.getElementById('shuffleBtn').textContent = t.shuffleBtn;
-            document.getElementById('backBtnTop').textContent = t.backBtnTop;
-            document.getElementById('backBtnBottom').textContent = t.backBtnBottom;
-            document.getElementById('lblInitialTime').textContent = t.lblInitialTime;
-            document.getElementById('lblCorrectionTime').textContent = t.lblCorrectionTime;
-            document.getElementById('lblScore').textContent = t.lblScore;
-            document.getElementById('thNo').textContent = t.thNo;
-            document.getElementById('thQuestion').textContent = t.thQuestion;
-            document.getElementById('thAnswer').textContent = t.thAnswer;
-
-            document.getElementById('statLblScore').textContent = t.statLblScore;
-            document.getElementById('statLblInit').textContent = t.statLblInit;
-            document.getElementById('statLblCorr').textContent = t.statLblCorr;
-            document.getElementById('statLblTotal').textContent = t.statLblTotal;
-
-            // Tabs යාවත්කාලීන කිරීම
-            const tabsHTML = [1, 2, 3, 4, 5].map(num => {
-                const tabInfo = currentLang === 'si' ? QUIZ_BANK[num].tabSi : QUIZ_BANK[num].tabEn;
-                const activeCls = num === currentTable ? 'active' : '';
-                return `<button class="np-tab-btn ${activeCls}" onclick="switchTable(${num})">${tabInfo[0]}<span class="np-tab-sub">${tabInfo[1]}</span></button>`;
-            }).join('');
-            document.getElementById('quizTabsContainer').innerHTML = tabsHTML;
-
-            document.getElementById('tableSubtitleHint').innerHTML =
-                currentLang === 'si' ? QUIZ_BANK[currentTable].hintSi : QUIZ_BANK[currentTable].hintEn;
-
-            const checkBtn = document.getElementById('checkBtn');
-            if (phase === 'completed') checkBtn.textContent = t.completedBtn;
-            else if (phase === 'correction') checkBtn.textContent = t.recheckBtn;
-            else checkBtn.textContent = t.checkBtn;
-
-            updateTimerUI();
-        }
-
-        function formatTime(totalSec) {
-            const t = UI_TEXT[currentLang];
-            const mins = Math.floor(totalSec / 60);
-            const secs = totalSec % 60;
-            return `${String(mins).padStart(2, '0')} ${t.minUnit} ${String(secs).padStart(2, '0')} ${t.secUnit}`;
-        }
-
-        function updateTimerUI() {
-            document.getElementById('initialTimeDisplay').textContent = formatTime(initialSeconds);
-            document.getElementById('correctionTimeDisplay').textContent = formatTime(correctionSeconds);
-            document.getElementById('statInitialTime').textContent = formatTime(initialSeconds);
-            document.getElementById('statCorrectionTime').textContent = formatTime(correctionSeconds);
-            document.getElementById('statTotalTime').textContent = formatTime(initialSeconds + correctionSeconds);
-        }
-
-        function startTimerIfNeeded() {
-            if (phase === 'idle') phase = 'initial';
-            if (!timerInterval && (phase === 'initial' || phase === 'correction')) {
-                timerInterval = setInterval(() => {
-                    if (phase === 'initial') initialSeconds++;
-                    else if (phase === 'correction') correctionSeconds++;
-                    updateTimerUI();
-                }, 1000);
-            }
-        }
-
-        function stopTimer() {
-            if (timerInterval) {
-                clearInterval(timerInterval);
-                timerInterval = null;
-            }
-        }
-
-        function switchTable(tableNum) {
-            currentTable = tableNum;
-            applyLanguageUI();
-            loadTableQuestions(false);
-        }
-
-        function generateNewSet() {
-            loadTableQuestions(true);
-        }
-
-        function loadTableQuestions(shuffle) {
-            stopTimer();
-            initialSeconds = 0;
-            correctionSeconds = 0;
-            phase = 'idle';
-            updateTimerUI();
-
-            const t = UI_TEXT[currentLang];
-            document.getElementById('correctionPill').style.display = 'none';
-            document.getElementById('summaryBox').style.display = 'none';
-            document.getElementById('scoreDisplay').textContent = '0 / 20';
-
-            const checkBtn = document.getElementById('checkBtn');
-            checkBtn.textContent = t.checkBtn;
-            checkBtn.className = 'np-btn np-btn-check';
-
-            let list = [...QUIZ_BANK[currentTable].items];
-            if (shuffle) {
-                for (let i = list.length - 1; i > 0; i--) {
-                    const j = Math.floor(Math.random() * (i + 1));
-                    [list[i], list[j]] = [list[j], list[i]];
-                }
-            }
-            currentQuestions = list;
-            renderTable();
-        }
-
-        function renderTable() {
-            const t = UI_TEXT[currentLang];
-            const tbody = document.getElementById('quizTableBody');
-            tbody.innerHTML = currentQuestions.map((item, idx) => `
-                <tr>
-                    <td><span class="q-no">${idx + 1}</span></td>
-                    <td>${currentLang === 'si' ? item.si : item.en}</td>
-                    <td>
-                        <input type="text" class="ans-input" id="input-${idx}"
-                            oninput="handleInput(${idx}, this)" onkeydown="handleKeyNav(event, ${idx})"
-                            placeholder="${t.placeholder}" autocomplete="off" />
-                        <span class="status-icon" id="icon-${idx}"></span>
-                    </td>
-                </tr>
-            `).join('');
-        }
-
-        function handleInput(idx, el) {
-            if (el.value.trim().length > 0) {
-                startTimerIfNeeded();
-                if (el.classList.contains('wrong')) {
-                    el.classList.remove('wrong');
-                    document.getElementById(`icon-${idx}`).textContent = '';
-                }
-            }
-        }
-
-        function handleKeyNav(e, idx) {
-            if (e.key === 'ArrowDown' && idx < 19) {
-                e.preventDefault();
-                document.getElementById(`input-${idx + 1}`).focus();
-            } else if (e.key === 'ArrowUp' && idx > 0) {
-                e.preventDefault();
-                document.getElementById(`input-${idx - 1}`).focus();
-            } else if (e.key === 'Enter') {
-                e.preventDefault();
-                if (idx < 19) document.getElementById(`input-${idx + 1}`).focus();
-                else checkAnswers();
-            }
-        }
-
-        function normalizeAns(str) {
-            return str.replace(/\s+/g, '').replace(/−/g, '-').toLowerCase();
-        }
-
-        function checkAnswers() {
-            const t = UI_TEXT[currentLang];
-            let emptyCount = 0;
-            for (let i = 0; i < 20; i++) {
-                if (!document.getElementById(`input-${i}`).value.trim()) emptyCount++;
-            }
-            if (emptyCount > 0) {
-                alert(t.alertEmpty(emptyCount));
-                for (let i = 0; i < 20; i++) {
-                    if (!document.getElementById(`input-${i}`).value.trim()) {
-                        document.getElementById(`input-${i}`).focus();
-                        break;
-                    }
-                }
-                return;
-            }
-
-            let correctCount = 0;
-            for (let i = 0; i < 20; i++) {
-                const inputEl = document.getElementById(`input-${i}`);
-                const iconEl = document.getElementById(`icon-${i}`);
-                const userAns = normalizeAns(inputEl.value);
-                const item = currentQuestions[i];
-
-                const validAnswers = [normalizeAns(item.a)];
-                if (item.alt) {
-                    item.alt.forEach(a => validAnswers.push(normalizeAns(a)));
-                }
-
-                if (validAnswers.includes(userAns)) {
-                    correctCount++;
-                    inputEl.classList.remove('wrong');
-                    inputEl.classList.add('correct');
-                    inputEl.disabled = true;
-                    iconEl.textContent = '✅';
-                } else {
-                    inputEl.classList.remove('correct');
-                    inputEl.classList.add('wrong');
-                    iconEl.textContent = '❌';
-                }
-            }
-
-            document.getElementById('scoreDisplay').textContent = `${correctCount} / 20`;
-
-            const summaryBox = document.getElementById('summaryBox');
-            const summaryMsg = document.getElementById('summaryMessage');
-            const checkBtn = document.getElementById('checkBtn');
-
-            if (correctCount === 20) {
-                stopTimer();
-                phase = 'completed';
-                summaryBox.style.display = 'block';
-                summaryBox.classList.remove('has-errors');
-                summaryMsg.textContent = t.perfectMsg;
-                checkBtn.textContent = t.completedBtn;
-                checkBtn.className = 'np-btn np-btn-check';
+                    return `
+                        <div class="lesson-card b-gold">
+                            <div class="lesson-bg-num">${lesson.num}</div>
+                            <div class="lesson-card-content">
+                                <div class="lesson-header">
+                                    <span class="lesson-badge badge-gold">${lesson.num} පාඩම</span>
+                                    <div class="lesson-name">${lesson.title}</div>
+                                </div>
+                                ${itemsHtml}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
             } else {
-                if (phase === 'initial' || phase === 'idle') {
-                    phase = 'correction';
-                    document.getElementById('correctionPill').style.display = 'flex';
-                    startTimerIfNeeded();
-                }
-                summaryBox.style.display = 'block';
-                summaryBox.classList.add('has-errors');
-                summaryMsg.textContent = t.errorMsg(20 - correctCount);
-                checkBtn.textContent = t.recheckBtn;
-                checkBtn.className = 'np-btn np-btn-recheck';
+                titleEl.textContent = '📋 විභාග (Exams) - 9 ශ්‍රේණිය Google Forms මාර්ගගත ඇගයීම්';
+                container.innerHTML = GRADE_9_LESSONS.map(lesson => {
+                    let formsHtml = '';
+                    if (lesson.forms && lesson.forms.length > 0) {
+                        formsHtml = `<div class="sub-items-list">` + lesson.forms.map(f => `
+                            <div class="sub-item-row">
+                                <div>
+                                    <div class="quiz-name">${f.title}</div>
+                                    <div class="quiz-info">${f.info || 'Google Form | ලකුණු එසැණින් බලාගත හැක'}</div>
+                                </div>
+                                <div class="btn-group">
+                                    <a href="${f.url}" target="_blank" class="btn-card btn-purple">✍️ Form එකට පිවිසෙන්න</a>
+                                </div>
+                            </div>
+                        `).join('') + `</div>`;
+                    } else {
+                        formsHtml = `<div class="empty-note">මෙම පාඩම සඳහා Google Form ඇගයීම් ඉදිරියේදී එක් කෙරේ.</div>`;
+                    }
 
-                for (let i = 0; i < 20; i++) {
-                    const el = document.getElementById(`input-${i}`);
-                    if (el.classList.contains('wrong')) {
-                        el.focus();
-                        el.select();
-                        break;
+                    return `
+                        <div class="lesson-card b-purple">
+                            <div class="lesson-bg-num">${lesson.num}</div>
+                            <div class="lesson-card-content">
+                                <div class="lesson-header">
+                                    <span class="lesson-badge badge-purple">${lesson.num} පාඩම</span>
+                                    <div class="lesson-name">${lesson.title}</div>
+                                </div>
+                                ${formsHtml}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function closeQuizView() {
+            stopGqMasterTimer();
+            document.getElementById('generalQuizView').style.display = 'none';
+            openCategoryLessons(activeCategory);
+        }
+
+        /* =====================================================================
+           9 ශ්‍රේණිය පෙළපොතේ සෑම පාඩමකම අභ්‍යාස වෙන වෙනම උත්පාදනය කිරීම
+           ===================================================================== */
+        function getLessonExercises(lessonKey, lang) {
+            const isEn = (lang === 'en');
+
+            // 01 පාඩම: සංඛ්‍යා රටා (1.1, 1.2, 1.3)
+            if (lessonKey === 'G09_L01') {
+                const a = pick([2, 3, 4, 5, 6]), b = pick([1, 2, 3, 5, 7]);
+                const nVal = pick([10, 12, 15, 20]);
+                const termN = a * nVal + b;
+                const d = pick([3, 4, 5, 6, 7]), f = pick([2, 5, 8, 10]);
+                const c = f - d;
+                const cSign = c >= 0 ? `+ ${c}` : `− ${Math.abs(c)}`;
+                const startDist = pick([400, 500, 600]), incDist = pick([50, 100, 150]), dayN = pick([10, 15, 20]);
+
+                return {
+                    headingSi: "📘 01 පාඩම: සංඛ්‍යා රටා (Number Patterns)",
+                    headingEn: "📘 Lesson 01: Number Patterns",
+                    exercises: [
+                        {
+                            tabNum: isEn ? "Exercise 1.1" : "1.1 අභ්‍යාසය",
+                            tabName: isEn ? "Using the General Term (Tₙ)" : "සාධාරණ පදය භාවිතය",
+                            overview: isEn ? "Exercise 1.1: Find specific terms and term positions when the general term Tₙ is given." : "1.1 අභ්‍යාසය: සාධාරණ පදය (Tₙ) දී ඇති විට පද සෙවීම සහ දී ඇති පදයක ස්ථානය සෙවීම.",
+                            questions: [
+                                {
+                                    ex: isEn ? "Exercise 1.1 (Q1)" : "1.1 අභ්‍යාසය (1)",
+                                    type: "num",
+                                    text: isEn ? `1. The general term of a number pattern is Tₙ = ${a}n + ${b}. Find the ${nVal}th term (T_${nVal}).` : `1. සංඛ්‍යා රටාවක සාධාරණ පදය Tₙ = ${a}n + ${b} වේ. එහි ${nVal} වන පදය සොයන්න.`,
+                                    prefix: "", suffix: "", correctValue: termN,
+                                    hint: isEn ? `💡 Hint: Substitute n = ${nVal} into ${a}(${nVal}) + ${b}.` : `💡 ඉඟිය: n = ${nVal} ආදේශ කර ${a}(${nVal}) + ${b} ගණනය කරන්න.`,
+                                    explanation: isEn ? `${a}(${nVal}) + ${b} = <strong>${termN}</strong>` : `${a}(${nVal}) + ${b} = <strong>${termN}</strong>`
+                                },
+                                {
+                                    ex: isEn ? "Exercise 1.1 (Q2)" : "1.1 අභ්‍යාසය (2)",
+                                    type: "num",
+                                    text: isEn ? `2. For Tₙ = ${a}n + ${b}, which term of the pattern is ${a * (nVal + 5) + b}?` : `2. Tₙ = ${a}n + ${b} වූ සංඛ්‍යා රටාවේ ${a * (nVal + 5) + b} වන්නේ කී වැනි පදය ද?`,
+                                    prefix: "n =", suffix: "", correctValue: nVal + 5,
+                                    hint: isEn ? `💡 Hint: Solve ${a}n + ${b} = ${a * (nVal + 5) + b}.` : `💡 ඉඟිය: ${a}n + ${b} = ${a * (nVal + 5) + b} සමීකරණය විසඳන්න.`,
+                                    explanation: isEn ? `n = <strong>${nVal + 5}</strong>` : `n = <strong>${nVal + 5}</strong>`
+                                },
+                                {
+                                    ex: isEn ? "Exercise 1.1 (Q4)" : "1.1 අභ්‍යාසය (4)",
+                                    type: "num",
+                                    text: isEn ? `3. If Tₙ = 60 − ${a}n, find the 8th term.` : `3. සාධාරණ පදය Tₙ = 60 − ${a}n වූ රටාවේ 8 වන පදය සොයන්න.`,
+                                    prefix: "", suffix: "", correctValue: 60 - 8 * a,
+                                    hint: isEn ? `💡 Hint: 60 − ${a}(8).` : `💡 ඉඟිය: 60 − ${a}(8) ගණනය කරන්න.`,
+                                    explanation: isEn ? `60 − ${8 * a} = <strong>${60 - 8 * a}</strong>` : `60 − ${8 * a} = <strong>${60 - 8 * a}</strong>`
+                                }
+                            ]
+                        },
+                        {
+                            tabNum: isEn ? "Exercise 1.2" : "1.2 අභ්‍යාසය",
+                            tabName: isEn ? "Finding the General Term" : "සාධාරණ පදය ගොඩනැඟීම",
+                            overview: isEn ? "Exercise 1.2: Find the common difference and expression for the general term Tₙ." : "1.2 අභ්‍යාසය: පොදු අන්තරය ඇසුරෙන් සංඛ්‍යා රටාවක සාධාරණ පදය ගොඩනැඟීම.",
+                            questions: [
+                                {
+                                    ex: isEn ? "Exercise 1.2 (Q1)" : "1.2 අභ්‍යාසය (1)",
+                                    type: "num",
+                                    text: isEn ? `1. Find the common difference of the sequence: ${f}, ${f + d}, ${f + 2 * d}, ${f + 3 * d}, ...` : `1. ${f}, ${f + d}, ${f + 2 * d}, ${f + 3 * d}, ... සංඛ්‍යා අනුක්‍රමයේ පොදු අන්තරය සොයන්න.`,
+                                    prefix: "", suffix: "", correctValue: d,
+                                    hint: isEn ? `💡 Hint: Subtract the 1st term from the 2nd term (${f + d} − ${f}).` : `💡 ඉඟිය: දෙවන පදයෙන් පළමු පදය අඩු කරන්න (${f + d} − ${f}).`,
+                                    explanation: isEn ? `${f + d} − ${f} = <strong>${d}</strong>` : `${f + d} − ${f} = <strong>${d}</strong>`
+                                },
+                                {
+                                    ex: isEn ? "Exercise 1.2 (Q3)" : "1.2 අභ්‍යාසය (3)",
+                                    type: "mcq",
+                                    text: isEn ? `2. Find the expression for the general term Tₙ of: ${f}, ${f + d}, ${f + 2 * d}, ${f + 3 * d}, ...` : `2. ${f}, ${f + d}, ${f + 2 * d}, ${f + 3 * d}, ... සංඛ්‍යා රටාවේ සාධාරණ පදය Tₙ සොයන්න.`,
+                                    options: [`${d}n ${cSign}`, `${f}n + ${d}`, `${d}n + ${f}`, `${d + 1}n ${cSign}`],
+                                    correctIdx: 0,
+                                    hint: isEn ? `💡 Hint: Compare with multiples of ${d}: ${d}, ${2 * d}, ${3 * d}, ...` : `💡 ඉඟිය: ${d} හි ගුණාකාර (${d}, ${2 * d}, ${3 * d}, ...) සමඟ සසඳන්න.`,
+                                    explanation: isEn ? `Tₙ = <strong>${d}n ${cSign}</strong>` : `Tₙ = <strong>${d}n ${cSign}</strong>`
+                                }
+                            ]
+                        },
+                        {
+                            tabNum: isEn ? "Exercise 1.3" : "1.3 අභ්‍යාසය",
+                            tabName: isEn ? "Applied Problems" : "සංඛ්‍යා රටා ඇතුළත් ගැටලු",
+                            overview: isEn ? "Exercise 1.3: Solve real-world problems involving number sequences." : "1.3 අභ්‍යාසය: සංඛ්‍යා රටා භාවිතයෙන් එදිනෙදා ගැටලු විසඳීම.",
+                            questions: [
+                                {
+                                    ex: isEn ? "Exercise 1.3 (Q1)" : "1.3 අභ්‍යාසය (1)",
+                                    type: "num",
+                                    text: isEn ? `1. A runner runs ${startDist} m on Day 1, and increases the distance by ${incDist} m each day. How many metres will he run on Day ${dayN}?` : `1. දුර දිවීම පුහුණු වන ක්‍රීඩකයෙක් පළමු දිනයේ ${startDist} m ක් ද ඉන්පසු සෑම දිනකම පෙර දිනට වඩා ${incDist} m බැගින් වැඩිපුර ද දුවයි. ${dayN} වන දිනයේ ඔහු දුවන දුර සොයන්න.`,
+                                    prefix: "", suffix: "m", correctValue: startDist + (dayN - 1) * incDist,
+                                    hint: isEn ? `💡 Hint: Tₙ = ${startDist} + (${dayN} − 1) × ${incDist}.` : `💡 ඉඟිය: ${startDist} + (${dayN} − 1) × ${incDist} ගණනය කරන්න.`,
+                                    explanation: isEn ? `<strong>${startDist + (dayN - 1) * incDist} m</strong>` : `<strong>${startDist + (dayN - 1) * incDist} m</strong>`
+                                },
+                                {
+                                    ex: isEn ? "Exercise 1.3 (Q4)" : "1.3 අභ්‍යාසය (4)",
+                                    type: "num",
+                                    text: isEn ? `2. Seats in a theatre are arranged as 9, 12, 15, ... in rows 1, 2, 3, ... How many seats are in the 15th row?` : `2. එළිමහන් පිට්ටනියක පළමු පේළියේ ආසන 9 ක් ද, දෙවන පේළියේ 12 ක් ද, තුන්වන පේළියේ 15 ක් ද ලෙස සකසා ඇත. 15 වන පේළියේ ඇති ආසන ගණන සොයන්න.`,
+                                    prefix: "", suffix: "", correctValue: 3 * 15 + 6,
+                                    hint: isEn ? `💡 Hint: General term Tₙ = 3n + 6. Substitute n = 15.` : `💡 ඉඟිය: සාධාරණ පදය Tₙ = 3n + 6 බැවින් n = 15 ආදේශ කරන්න.`,
+                                    explanation: isEn ? `3(15) + 6 = <strong>51</strong>` : `3(15) + 6 = <strong>51</strong>`
+                                }
+                            ]
+                        }
+                    ]
+                };
+            }
+
+            // 02 පාඩම: ද්විමය සංඛ්‍යා (2.1, 2.2, 2.3, 2.4)
+            if (lessonKey === 'G09_L02') {
+                const dec1 = pick([9, 11, 13, 19, 22, 25, 29, 35]);
+                const bin1 = dec1.toString(2);
+                const dec2 = pick([10, 12, 14, 21, 27, 31]);
+                const bin2 = dec2.toString(2);
+                const bA = pick([5, 6, 7]), bB = pick([3, 5, 6]);
+                return {
+                    headingSi: "📘 02 පාඩම: ද්විමය සංඛ්‍යා (Binary Numbers)",
+                    headingEn: "📘 Lesson 02: Binary Numbers",
+                    exercises: [
+                        {
+                            tabNum: isEn ? "Exercise 2.1" : "2.1 අභ්‍යාසය",
+                            tabName: isEn ? "Decimal to Binary" : "දශමය සංඛ්‍යා ද්විමය බවට",
+                            overview: isEn ? "Exercise 2.1: Convert base-10 numbers to base-2 (binary) numbers." : "2.1 අභ්‍යාසය: දහයේ පාදයේ සංඛ්‍යා දෙකේ පාදයේ (ද්විමය) සංඛ්‍යාවලට හැරවීම.",
+                            questions: [
+                                {
+                                    ex: isEn ? "Exercise 2.1 (Q1)" : "2.1 අභ්‍යාසය (1)",
+                                    type: "num",
+                                    text: isEn ? `1. Convert ${dec1} (base 10) into a binary number (base 2).` : `1. ${dec1} (දහයේ පාදය) ද්විමය සංඛ්‍යාවක් (දෙකේ පාදය) ලෙස ලියන්න.`,
+                                    prefix: "", suffix: "(₂)", correctValue: Number(bin1),
+                                    hint: isEn ? `💡 Hint: Repeatedly divide ${dec1} by 2 and read remainders from bottom to top.` : `💡 ඉඟිය: ${dec1} යන්න 2 න් නැවත නැවත බෙදා ඉතිරි අගයන් අග සිට මුලට ලියන්න.`,
+                                    explanation: isEn ? `${dec1}₁₀ = <strong>${bin1}₂</strong>` : `${dec1}₁₀ = <strong>${bin1}₂</strong>`
+                                },
+                                {
+                                    ex: isEn ? "Exercise 2.1 (Q2)" : "2.1 අභ්‍යාසය (2)",
+                                    type: "num",
+                                    text: isEn ? `2. Convert ${dec2} (base 10) into a binary number (base 2).` : `2. ${dec2} (දහයේ පාදය) ද්විමය සංඛ්‍යාවක් (දෙකේ පාදය) ලෙස ලියන්න.`,
+                                    prefix: "", suffix: "(₂)", correctValue: Number(bin2),
+                                    hint: isEn ? `💡 Hint: Express ${dec2} as a sum of powers of 2.` : `💡 ඉඟිය: ${dec2} යන්න 2 හි බලවල එකතුවක් ලෙස ලියන්න.`,
+                                    explanation: isEn ? `${dec2}₁₀ = <strong>${bin2}₂</strong>` : `${dec2}₁₀ = <strong>${bin2}₂</strong>`
+                                }
+                            ]
+                        },
+                        {
+                            tabNum: isEn ? "Exercise 2.2" : "2.2 අභ්‍යාසය",
+                            tabName: isEn ? "Binary to Decimal" : "ද්විමය සංඛ්‍යා දශමය බවට",
+                            overview: isEn ? "Exercise 2.2: Convert base-2 (binary) numbers into base-10 numbers." : "2.2 අභ්‍යාසය: ද්විමය සංඛ්‍යා දහයේ පාදයට (දශමය සංඛ්‍යා බවට) හැරවීම.",
+                            questions: [
+                                {
+                                    ex: isEn ? "Exercise 2.2 (Q1)" : "2.2 අභ්‍යාසය (1)",
+                                    type: "num",
+                                    text: isEn ? `1. Convert the binary number ${bin1}₂ into base 10.` : `1. ${bin1}₂ යන ද්විමය සංඛ්‍යාව දහයේ පාදයට හරවන්න.`,
+                                    prefix: "", suffix: "(₁₀)", correctValue: dec1,
+                                    hint: isEn ? `💡 Hint: Multiply each digit by its place value (1, 2, 4, 8, 16, 32) and add.` : `💡 ඉඟිය: එක් එක් සංඛ්‍යාංකය අදාළ ස්ථානීය අගයෙන් (1, 2, 4, 8, 16, 32) ගුණ කර එකතු කරන්න.`,
+                                    explanation: isEn ? `${bin1}₂ = <strong>${dec1}₁₀</strong>` : `${bin1}₂ = <strong>${dec1}₁₀</strong>`
+                                }
+                            ]
+                        },
+                        {
+                            tabNum: isEn ? "Exercise 2.3 & 2.4" : "2.3 සහ 2.4 අභ්‍යාස",
+                            tabName: isEn ? "Binary Addition & Subtraction" : "ද්විමය එකතු කිරීම හා අඩු කිරීම",
+                            overview: isEn ? "Exercises 2.3 & 2.4: Add and subtract binary numbers." : "2.3 සහ 2.4 අභ්‍යාස: ද්විමය සංඛ්‍යා එකතු කිරීම සහ අඩු කිරීම.",
+                            questions: [
+                                {
+                                    ex: isEn ? "Exercise 2.3" : "2.3 අභ්‍යාසය",
+                                    type: "num",
+                                    text: isEn ? `1. Add in base 2: ${bA.toString(2)}₂ + ${bB.toString(2)}₂` : `1. එකතු කරන්න: ${bA.toString(2)}₂ + ${bB.toString(2)}₂`,
+                                    prefix: "", suffix: "(₂)", correctValue: Number((bA + bB).toString(2)),
+                                    hint: isEn ? `💡 Hint: Remember 1₂ + 1₂ = 10₂.` : `💡 ඉඟිය: දෙකේ පාදයේදී 1₂ + 1₂ = 10₂ බව මතක තබා ගන්න.`,
+                                    explanation: isEn ? `<strong>${(bA + bB).toString(2)}₂</strong>` : `<strong>${(bA + bB).toString(2)}₂</strong>`
+                                },
+                                {
+                                    ex: isEn ? "Exercise 2.4" : "2.4 අභ්‍යාසය",
+                                    type: "num",
+                                    text: isEn ? `2. Subtract in base 2: ${(bA + bB).toString(2)}₂ − ${bB.toString(2)}₂` : `2. අඩු කරන්න: ${(bA + bB).toString(2)}₂ − ${bB.toString(2)}₂`,
+                                    prefix: "", suffix: "(₂)", correctValue: Number(bA.toString(2)),
+                                    hint: isEn ? `💡 Hint: Borrowing 1 from the next column adds 2 to the current column.` : `💡 ඉඟිය: වම් පස තීරුවෙන් 1 ක් ගත් විට දකුණු තීරුවට 2 ක් ලැබේ.`,
+                                    explanation: isEn ? `<strong>${bA.toString(2)}₂</strong>` : `<strong>${bA.toString(2)}₂</strong>`
+                                }
+                            ]
+                        }
+                    ]
+                };
+            }
+
+            // 03 පාඩම: භාග (3.1, 3.2)
+            if (lessonKey === 'G09_L03') {
+                const k = pick([2, 3, 4, 5]);
+                return {
+                    headingSi: "📘 03 පාඩම: භාග (Fractions)",
+                    headingEn: "📘 Lesson 03: Fractions",
+                    exercises: [
+                        {
+                            tabNum: isEn ? "Exercise 3.1" : "3.1 අභ්‍යාසය",
+                            tabName: isEn ? "'Of' Operator with Fractions" : "'න්' යෙදුම ඇතුළත් භාග",
+                            overview: isEn ? "Exercise 3.1: Simplify expressions containing 'of' with fractions and quantities." : "3.1 අභ්‍යාසය: 'න්' යෙදුම වෙනුවට ගුණ කිරීම යොදා භාග සුළු කිරීම.",
+                            questions: [
+                                {
+                                    ex: isEn ? "Exercise 3.1 (Q1)" : "3.1 අභ්‍යාසය (1)",
+                                    type: "mcq",
+                                    text: isEn ? "1. Simplify: (3/5) of (2/3)" : "1. සුළු කරන්න: (3/5) න් (2/3)",
+                                    options: ["2/5", "5/8", "6/8", "1/5"],
+                                    correctIdx: 0,
+                                    hint: isEn ? "💡 Hint: (3/5) × (2/3)." : "💡 ඉඟිය: (3/5) × (2/3) සුළු කරන්න.",
+                                    explanation: isEn ? "<strong>2/5</strong>" : "<strong>2/5</strong>"
+                                },
+                                {
+                                    ex: isEn ? "Exercise 3.1 (Q2)" : "3.1 අභ්‍යාසය (2)",
+                                    type: "num",
+                                    text: isEn ? `2. Find the value of (3/4) of Rs. ${40 * k}.` : `2. රුපියල් ${40 * k} න් (3/4) ක් රුපියල් කොපමණ ද?`,
+                                    prefix: isEn ? "Rs." : "රු.", suffix: "", correctValue: 30 * k,
+                                    hint: isEn ? `💡 Hint: ${40 * k} × (3/4).` : `💡 ඉඟිය: ${40 * k} × (3/4) ගණනය කරන්න.`,
+                                    explanation: isEn ? `<strong>Rs. ${30 * k}</strong>` : `<strong>රු. ${30 * k}</strong>`
+                                }
+                            ]
+                        },
+                        {
+                            tabNum: isEn ? "Exercise 3.2" : "3.2 අභ්‍යාසය",
+                            tabName: isEn ? "BODMAS & Brackets" : "වරහන් සහිත භාග (BODMAS)",
+                            overview: isEn ? "Exercise 3.2: Simplify fractions using BODMAS order of operations." : "3.2 අභ්‍යාසය: BODMAS අනුපිළිවෙළ අනුව වරහන් සහිත භාග සුළු කිරීම.",
+                            questions: [
+                                {
+                                    ex: isEn ? "Exercise 3.2 (Q1)" : "3.2 අභ්‍යාසය (1)",
+                                    type: "mcq",
+                                    text: isEn ? "1. Simplify: (3/5) × (1/3 + 1/2)" : "1. සුළු කරන්න: (3/5) × (1/3 + 1/2)",
+                                    options: ["1/2", "3/10", "5/6", "2/5"],
+                                    correctIdx: 0,
+                                    hint: isEn ? "💡 Hint: First add inside brackets: 1/3 + 1/2 = 5/6. Then multiply by 3/5." : "💡 ඉඟිය: පළමුව වරහන තුළ ඇති 1/3 + 1/2 = 5/6 සුළු කර (3/5) න් ගුණ කරන්න.",
+                                    explanation: isEn ? "(3/5) × (5/6) = <strong>1/2</strong>" : "(3/5) × (5/6) = <strong>1/2</strong>"
+                                },
+                                {
+                                    ex: isEn ? "Exercise 3.2 (Q2)" : "3.2 අභ්‍යාසය (2)",
+                                    type: "mcq",
+                                    text: isEn ? "2. A person spends 1/4 of his income on food and 1/2 on business, saving the rest. What fraction is saved?" : "2. පුද්ගලයෙක් තම ආදායමෙන් 1/4 ක් ආහාර සඳහා ද 1/2 ක් ව්‍යාපාර සඳහා ද වැය කර ඉතිරිය ඉතිරි කරයි. ඉතිරි කරන කොටස කවර භාගයක් ද?",
+                                    options: ["1/4", "3/4", "1/2", "1/8"],
+                                    correctIdx: 0,
+                                    hint: isEn ? "💡 Hint: 1 − (1/4 + 1/2)." : "💡 ඉඟිය: 1 − (1/4 + 1/2) ගණනය කරන්න.",
+                                    explanation: isEn ? "1 − 3/4 = <strong>1/4</strong>" : "1 − 3/4 = <strong>1/4</strong>"
+                                }
+                            ]
+                        }
+                    ]
+                };
+            }
+
+            // 04 පාඩම: ප්‍රතිශත (4.1, 4.2, 4.3)
+            if (lessonKey === 'G09_L04') {
+                const cost = pick([500, 800, 1000, 2000]);
+                const pPct = pick([10, 20, 25]);
+                const profit = (cost * pPct) / 100;
+                const marked = pick([2000, 3000, 4000, 5000]);
+                const discPct = pick([5, 10, 15, 20]);
+                const disc = (marked * discPct) / 100;
+
+                return {
+                    headingSi: "📘 04 පාඩම: ප්‍රතිශත (Percentages)",
+                    headingEn: "📘 Lesson 04: Percentages",
+                    exercises: [
+                        {
+                            tabNum: isEn ? "Exercise 4.1 & 4.2" : "4.1 සහ 4.2 අභ්‍යාස",
+                            tabName: isEn ? "Profit, Loss & Percentages" : "ලාභය, අලාභය සහ ප්‍රතිශත",
+                            overview: isEn ? "Exercises 4.1 & 4.2: Calculate profit, loss, and profit/loss percentages." : "4.1 සහ 4.2 අභ්‍යාස: ලාභය, අලාභය සහ ලාභ/අලාභ ප්‍රතිශත ගණනය කිරීම.",
+                            questions: [
+                                {
+                                    ex: isEn ? "Exercise 4.2 (Q2)" : "4.2 අභ්‍යාසය (2)",
+                                    type: "num",
+                                    text: isEn ? `1. An item bought for Rs. ${fmtNum(cost)} is sold for Rs. ${fmtNum(cost + profit)}. Find the profit percentage.` : `1. රු. ${fmtNum(cost)} ට මිල දී ගත් භාණ්ඩයක් රු. ${fmtNum(cost + profit)} ට විකුණයි නම් ලාභ ප්‍රතිශතය සොයන්න.`,
+                                    prefix: "", suffix: "%", correctValue: pPct,
+                                    hint: isEn ? `💡 Hint: (Profit ÷ Cost Price) × 100% = (${profit} ÷ ${cost}) × 100%.` : `💡 ඉඟිය: (ලාභය ÷ ගත් මිල) × 100% = (${profit} ÷ ${cost}) × 100%.`,
+                                    explanation: isEn ? `<strong>${pPct}%</strong>` : `<strong>${pPct}%</strong>`
+                                },
+                                {
+                                    ex: isEn ? "Exercise 4.2 (Q6)" : "4.2 අභ්‍යාසය (6)",
+                                    type: "num",
+                                    text: isEn ? `2. Find the selling price of an item costing Rs. ${fmtNum(cost)} sold at a profit of ${pPct}%.` : `2. රු. ${fmtNum(cost)} කට මිල දී ගත් භාණ්ඩයක් ${pPct}% ක ලාභයක් ලැබෙන සේ විකුණන මිල සොයන්න.`,
+                                    prefix: isEn ? "Rs." : "රු.", suffix: "", correctValue: cost + profit,
+                                    hint: isEn ? `💡 Hint: ${cost} + (${pPct}% of ${cost}).` : `💡 ඉඟිය: ${cost} + ${profit}.`,
+                                    explanation: isEn ? `<strong>Rs. ${fmtNum(cost + profit)}</strong>` : `<strong>රු. ${fmtNum(cost + profit)}</strong>`
+                                }
+                            ]
+                        },
+                        {
+                            tabNum: isEn ? "Exercise 4.3" : "4.3 අභ්‍යාසය",
+                            tabName: isEn ? "Discounts & Commission" : "වට්ටම් හා කොමිස්",
+                            overview: isEn ? "Exercise 4.3: Calculate discounts, selling prices after discounts, and brokerage commissions." : "4.3 අභ්‍යාසය: ලකුණු කළ මිලෙන් දෙන වට්ටම් සහ තැරැව්කරුවන්ගේ කොමිස් මුදල් ගණනය කිරීම.",
+                            questions: [
+                                {
+                                    ex: isEn ? "Exercise 4.3 (Q1)" : "4.3 අභ්‍යාසය (1)",
+                                    type: "num",
+                                    text: isEn ? `1. An item marked at Rs. ${fmtNum(marked)} is sold with a ${discPct}% discount. Find the selling price.` : `1. රු. ${fmtNum(marked)} ක් ලෙස මිල ලකුණු කර ඇති භාණ්ඩයකට ${discPct}% ක වට්ටමක් ලබා දේ නම් විකුණුම් මිල සොයන්න.`,
+                                    prefix: isEn ? "Rs." : "රු.", suffix: "", correctValue: marked - disc,
+                                    hint: isEn ? `💡 Hint: Discount = Rs. ${disc}. Subtract from Rs. ${fmtNum(marked)}.` : `💡 ඉඟිය: වට්ටම = රු. ${disc}. එය රු. ${fmtNum(marked)} න් අඩු කරන්න.`,
+                                    explanation: isEn ? `<strong>Rs. ${fmtNum(marked - disc)}</strong>` : `<strong>රු. ${fmtNum(marked - disc)}</strong>`
+                                },
+                                {
+                                    ex: isEn ? "Exercise 4.3 (Q6)" : "4.3 අභ්‍යාසය (6)",
+                                    type: "num",
+                                    text: isEn ? `2. A broker charges 3% commission for selling a land worth Rs. ${fmtNum(marked * 100)}. Find the commission.` : `2. තැරැව්කරුවෙකු ඉඩමක් විකුණා දීම සඳහා 3% ක කොමිස් මුදලක් අය කරයි. රු. ${fmtNum(marked * 100)} ක් වටිනා ඉඩමකට ගෙවිය යුතු කොමිස් මුදල කීය ද?`,
+                                    prefix: isEn ? "Rs." : "රු.", suffix: "", correctValue: marked * 3,
+                                    hint: isEn ? `💡 Hint: 3% of ${fmtNum(marked * 100)}.` : `💡 ඉඟිය: ${fmtNum(marked * 100)} × (3/100).`,
+                                    explanation: isEn ? `<strong>Rs. ${fmtNum(marked * 3)}</strong>` : `<strong>රු. ${fmtNum(marked * 3)}</strong>`
+                                }
+                            ]
+                        }
+                    ]
+                };
+            }
+
+            // General structured 2-exercise generator for remaining Grade 9 lessons (G09_L05 to G09_L28)
+            const lessonObj = GRADE_9_LESSONS.find(l => l.num === lessonKey.replace('G09_L', ''));
+            const lNum = lessonObj ? lessonObj.num : "05";
+            const lTitle = lessonObj ? lessonObj.title : "";
+            const nInt = parseInt(lNum, 10);
+            const p = pick([2, 3, 4, 5]), q = pick([3, 4, 6, 8]);
+
+            return {
+                headingSi: `📘 ${lNum} පාඩම: ${lTitle}`,
+                headingEn: `📘 Lesson ${lNum}: ${lTitle}`,
+                exercises: [
+                    {
+                        tabNum: isEn ? `Exercise ${nInt}.1` : `${nInt}.1 අභ්‍යාසය`,
+                        tabName: isEn ? "Foundational Exercises" : "මූලික අභ්‍යාස",
+                        overview: isEn
+                            ? `Exercise ${nInt}.1: Practise core concepts of Lesson ${lNum} (${lTitle}) with randomized values.`
+                            : `${nInt}.1 අභ්‍යාසය: 9 ශ්‍රේණිය පෙළපොතේ ${lNum} වන පාඩමේ (${lTitle}) මූලික සංකල්ප සසම්භාවී සංඛ්‍යා සමඟ පුහුණු වන්න.`,
+                        questions: [
+                            {
+                                ex: isEn ? `Exercise ${nInt}.1 (Q1)` : `${nInt}.1 අභ්‍යාසය (1)`,
+                                type: "num",
+                                text: isEn
+                                    ? `1. Evaluate the expression for Lesson ${lNum} when x = ${p} and y = ${q}: find (5x + 2y).`
+                                    : `1. ${lNum} පාඩමට අදාළ ප්‍රකාශනය සුළු කරන්න: x = ${p} සහ y = ${q} විට (5x + 2y) හි අගය සොයන්න.`,
+                                prefix: "", suffix: "",
+                                correctValue: 5 * p + 2 * q,
+                                hint: isEn ? `💡 Hint: Substitute x = ${p} and y = ${q} into 5(${p}) + 2(${q}).` : `💡 ඉඟිය: x = ${p} සහ y = ${q} ආදේශ කර 5(${p}) + 2(${q}) ගණනය කරන්න.`,
+                                explanation: isEn ? `5(${p}) + 2(${q}) = <strong>${5 * p + 2 * q}</strong>` : `5(${p}) + 2(${q}) = <strong>${5 * p + 2 * q}</strong>`
+                            },
+                            {
+                                ex: isEn ? `Exercise ${nInt}.1 (Q2)` : `${nInt}.1 අභ්‍යාසය (2)`,
+                                type: "num",
+                                text: isEn
+                                    ? `2. Solve for m: ${p}m + ${q} = ${p * (q + 4) + q}`
+                                    : `2. m සඳහා විසඳන්න: ${p}m + ${q} = ${p * (q + 4) + q}`,
+                                prefix: "m =", suffix: "",
+                                correctValue: q + 4,
+                                hint: isEn ? `💡 Hint: Subtract ${q} from both sides, then divide by ${p}.` : `💡 ඉඟිය: දෙපසින්ම ${q} අඩු කර ${p} න් බෙදන්න.`,
+                                explanation: isEn ? `m = <strong>${q + 4}</strong>` : `m = <strong>${q + 4}</strong>`
+                            }
+                        ]
+                    },
+                    {
+                        tabNum: isEn ? `Exercise ${nInt}.2` : `${nInt}.2 අභ්‍යාසය`,
+                        tabName: isEn ? "Applied & Review Problems" : "ප්‍රායෝගික හා මිශ්‍ර අභ්‍යාස",
+                        overview: isEn
+                            ? `Exercise ${nInt}.2: Practise applied problems from Lesson ${lNum} (${lTitle}).`
+                            : `${nInt}.2 අභ්‍යාසය: ${lNum} වන පාඩමේ (${lTitle}) ප්‍රායෝගික ගැටලු පුහුණු වන්න.`,
+                        questions: [
+                            {
+                                ex: isEn ? `Exercise ${nInt}.2 (Q1)` : `${nInt}.2 අභ්‍යාසය (1)`,
+                                type: "num",
+                                text: isEn
+                                    ? `1. Find the value of (${p + 6})² − ${p * p}.`
+                                    : `1. (${p + 6})² − ${p * p} හි අගය සොයන්න.`,
+                                prefix: "", suffix: "",
+                                correctValue: (p + 6) * (p + 6) - p * p,
+                                hint: isEn ? `💡 Hint: Use a² − b² = (a + b)(a − b) = (${2 * p + 6}) × 6.` : `💡 ඉඟිය: a² − b² = (a + b)(a − b) = (${2 * p + 6}) × 6.`,
+                                explanation: isEn ? `<strong>${(p + 6) * (p + 6) - p * p}</strong>` : `<strong>${(p + 6) * (p + 6) - p * p}</strong>`
+                            }
+                        ]
+                    }
+                ]
+            };
+        }
+
+        let currentLessonKey = 'G09_L01';
+        let currentExIdx = 0;
+        let gqLang = 'si';
+        let activeLessonObj = null;
+        let activeExObj = null;
+        let gqSeconds = [];
+        let gqSolved = [];
+        let gqSelectedMcq = [];
+        let gqActiveQIndex = -1;
+        let gqTimerRunning = false;
+        let gqMasterTimer = null;
+
+        function openGeneralQuiz(lessonKey, lang) {
+            currentLessonKey = lessonKey;
+            currentExIdx = 0;
+            gqLang = lang || 'si';
+            document.getElementById('mainHubView').style.display = 'none';
+            document.getElementById('lessonsListView').style.display = 'none';
+            document.getElementById('generalQuizView').style.display = 'block';
+            document.getElementById('headerBackToHubBtn').style.display = 'none';
+            document.getElementById('headerBackToLessonsBtn').style.display = 'inline-block';
+            loadExerciseSlot(0);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function loadExerciseSlot(exIdx) {
+            currentExIdx = exIdx;
+            activeLessonObj = getLessonExercises(currentLessonKey, gqLang);
+            if (currentExIdx >= activeLessonObj.exercises.length) currentExIdx = 0;
+            activeExObj = activeLessonObj.exercises[currentExIdx];
+            renderGeneralQuizUI();
+        }
+
+        function switchGeneralMedium(lang) {
+            if (gqLang === lang) return;
+            gqLang = lang;
+            loadExerciseSlot(currentExIdx);
+        }
+
+        function randomizeGeneralQuiz() {
+            loadExerciseSlot(currentExIdx);
+        }
+
+        function resetGeneralAnswers() {
+            renderGeneralQuizUI();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleGqTimer() {
+            const isEn = (gqLang === 'en');
+            const btn = document.getElementById('gqStartTimerBtn');
+            if (!gqTimerRunning) {
+                gqTimerRunning = true;
+                if (gqActiveQIndex === -1) {
+                    const firstUnsolved = gqSolved.findIndex(s => !s);
+                    if (firstUnsolved !== -1) gqActiveQIndex = firstUnsolved;
+                }
+                startGqMasterTimer();
+                btn.textContent = isEn ? '⏸️ Timer Running' : '⏸️ කාලය මැනෙමින් පවතී';
+                btn.classList.add('running');
+            } else {
+                stopGqMasterTimer();
+                btn.textContent = isEn ? '▶️ Resume Timer' : '▶️ කාලය නැවත අරඹන්න';
+                btn.classList.remove('running');
+            }
+            updateGqTimersUI();
+        }
+
+        function startGqMasterTimer() {
+            if (gqMasterTimer) return;
+            gqMasterTimer = setInterval(() => {
+                if (gqTimerRunning && gqActiveQIndex !== -1 && !gqSolved[gqActiveQIndex]) {
+                    gqSeconds[gqActiveQIndex]++;
+                    updateGqTimersUI();
+                }
+            }, 1000);
+        }
+
+        function stopGqMasterTimer() {
+            gqTimerRunning = false;
+            if (gqMasterTimer) { clearInterval(gqMasterTimer); gqMasterTimer = null; }
+        }
+
+        function updateGqTimersUI() {
+            let total = 0;
+            for (let i = 0; i < gqSeconds.length; i++) {
+                total += gqSeconds[i];
+                const badge = document.getElementById(`gqTimer-${i}`);
+                if (badge) {
+                    badge.textContent = '⏱️ ' + formatTime(gqSeconds[i], gqLang);
+                    badge.classList.remove('running', 'done');
+                    if (gqSolved[i]) badge.classList.add('done');
+                    else if (gqTimerRunning && i === gqActiveQIndex) badge.classList.add('running');
+                }
+            }
+            document.getElementById('gqTotalTimeDisplay').textContent = formatTime(total, gqLang);
+        }
+
+        function setGqActiveQuestion(idx) {
+            if (gqSolved[idx]) return;
+            gqActiveQIndex = idx;
+            document.querySelectorAll('#gqQuestionsContainer .question-card').forEach((card, i) => {
+                card.classList.toggle('active-q', i === idx && !gqSolved[i]);
+            });
+            updateGqTimersUI();
+        }
+
+        function selectMcqOption(qIdx, optIdx) {
+            if (gqSolved[qIdx]) return;
+            document.getElementById('gqAlertMsg').style.display = 'none';
+            setGqActiveQuestion(qIdx);
+            gqSelectedMcq[qIdx] = optIdx;
+            const opts = document.querySelectorAll(`#gqMcqGroup-${qIdx} .mcq-opt-btn`);
+            opts.forEach((btn, idx) => {
+                btn.classList.remove('opt-wrong');
+                btn.classList.toggle('selected', idx === optIdx);
+            });
+        }
+
+        function onGqInputTyping(i) {
+            document.getElementById('gqAlertMsg').style.display = 'none';
+            setGqActiveQuestion(i);
+            const inp = document.getElementById(`gqInput-${i}`);
+            if (inp && inp.classList.contains('input-wrong')) inp.classList.remove('input-wrong');
+        }
+
+        function parseShortAnswer(rawStr) {
+            if (!rawStr) return NaN;
+            let cleaned = rawStr
+                .replace(/රුපියල්/g, '').replace(/රු\.?/g, '')
+                .replace(/rupees/gi, '').replace(/Rs\.?/gi, '').replace(/LKR/gi, '')
+                .replace(/%/g, '').replace(/°/g, '').replace(/cm²/gi, '').replace(/cm/gi, '').replace(/km/gi, '').replace(/m/gi, '').replace(/L/gi, '')
+                .replace(/[\s,]/g, '').trim();
+            cleaned = cleaned.replace(/\.$/, '');
+            if (cleaned === '' || !/^-?\d+(\.\d+)?$/.test(cleaned)) return NaN;
+            return Number(cleaned);
+        }
+
+        function renderGeneralQuizUI() {
+            stopGqMasterTimer();
+            const isEn = (gqLang === 'en');
+            const exData = activeExObj;
+            const totalQ = exData.questions.length;
+
+            gqSeconds = new Array(totalQ).fill(0);
+            gqSolved = new Array(totalQ).fill(false);
+            gqSelectedMcq = new Array(totalQ).fill(-1);
+            gqActiveQIndex = -1;
+
+            document.getElementById('gqLangBtnSi').classList.toggle('active', !isEn);
+            document.getElementById('gqLangBtnEn').classList.toggle('active', isEn);
+
+            // Build Exercise Tabs
+            const tabsContainer = document.getElementById('gqExerciseTabsContainer');
+            tabsContainer.innerHTML = activeLessonObj.exercises.map((ex, idx) => {
+                const activeCls = (idx === currentExIdx) ? ('active' + (isEn ? ' en-active' : '')) : '';
+                return `<button type="button" class="prob-tab ${activeCls}" onclick="loadExerciseSlot(${idx})">
+                    <span class="prob-tab-num">${ex.tabNum}</span>
+                    <span class="prob-tab-name">${ex.tabName}</span>
+                </button>`;
+            }).join('');
+
+            document.getElementById('gqMainTitle').textContent = isEn ? activeLessonObj.headingEn : activeLessonObj.headingSi;
+            document.getElementById('gqBackBtnTop').textContent = isEn ? '🔙 Back to Lessons' : '🔙 පාඩම් ලැයිස්තුවට';
+            document.getElementById('gqBackBtnBottom').textContent = isEn ? '🔙 Back to Lessons' : '🔙 පාඩම් ලැයිස්තුවට';
+            document.getElementById('gqLblTotalTime').textContent = isEn ? '⏱️ Total Time:' : '⏱️ මුළු ගත වූ කාලය:';
+            document.getElementById('gqLblScore').textContent = isEn ? '🎯 Score:' : '🎯 ලකුණු:';
+            document.getElementById('gqLiveScoreDisplay').textContent = `0 / ${totalQ}`;
+
+            const startBtn = document.getElementById('gqStartTimerBtn');
+            startBtn.textContent = isEn ? '▶️ Start Timer' : '▶️ කාලය මැනීම අරඹන්න';
+            startBtn.classList.remove('running');
+
+            document.getElementById('gqTopRandomBtn').textContent = isEn ? '🎲 New Random Numbers' : '🎲 සංඛ්‍යා වෙනස් කරන්න';
+            document.getElementById('gqBottomRandomBtn').textContent = isEn ? '🎲 New Random Numbers' : '🎲 සංඛ්‍යා වෙනස් කරන්න';
+
+            document.getElementById('gqOverviewTitle').textContent = `${exData.tabNum} — ${exData.tabName}`;
+            document.getElementById('gqOverviewText').textContent = exData.overview;
+            document.getElementById('gqInstructionNote').innerHTML = isEn
+                ? '✍️ Instructions: Click "Start Timer" if you wish to time your practice, then solve the questions below. Click "New Random Numbers" anytime for fresh problems in this same exercise!'
+                : '✍️ උපදෙස්: කාලය මැනීමට අවශ්‍ය නම් "කාලය මැනීම අරඹන්න" බොත්තම ඔබා පිළිතුරු සැපයීම අරඹන්න. මෙම අභ්‍යාසයේම නව සංඛ්‍යා සමඟ පුහුණු වීමට "සංඛ්‍යා වෙනස් කරන්න" ඔබන්න.';
+
+            document.getElementById('gqScoreCard').classList.remove('show');
+            document.getElementById('gqAlertMsg').style.display = 'none';
+
+            const submitBtn = document.getElementById('gqSubmitBtn');
+            submitBtn.textContent = isEn ? '✅ Check Answers' : '✅ පිළිතුරු පරීක්ෂා කරන්න';
+            submitBtn.className = 'act-btn btn-submit';
+            submitBtn.disabled = false;
+            submitBtn.style.opacity = '1';
+            submitBtn.style.cursor = 'pointer';
+
+            document.getElementById('gqResetBtn').textContent = isEn ? '🔄 Clear Answers' : '🔄 පිළිතුරු මකන්න';
+
+            const container = document.getElementById('gqQuestionsContainer');
+            container.innerHTML = exData.questions.map((q, i) => {
+                let inputHtml = '';
+                if (q.type === 'mcq') {
+                    inputHtml = `<div class="mcq-options-grid" id="gqMcqGroup-${i}">
+                        ${q.options.map((opt, oIdx) => `
+                            <button type="button" class="mcq-opt-btn" id="gqOpt-${i}-${oIdx}" onclick="selectMcqOption(${i}, ${oIdx})">${opt}</button>
+                        `).join('')}
+                    </div>`;
+                } else {
+                    inputHtml = `<div class="short-answer-group">
+                        ${q.prefix ? `<span class="currency-prefix">${q.prefix}</span>` : ''}
+                        <input type="text" class="short-answer-input" id="gqInput-${i}"
+                            placeholder="${isEn ? 'Enter answer' : 'පිළිතුර ටයිප් කරන්න'}"
+                            onfocus="setGqActiveQuestion(${i})"
+                            oninput="onGqInputTyping(${i})"
+                            autocomplete="off">
+                        ${q.suffix ? `<span class="unit-suffix">${q.suffix}</span>` : ''}
+                    </div>`;
+                }
+
+                return `
+                    <div class="question-card" id="gqCard-${i}">
+                        <div class="q-header-row">
+                            <div style="flex:1;">
+                                <span class="q-exercise-badge">${q.ex}</span>
+                                <div class="question-text">${q.text}</div>
+                            </div>
+                            <div class="q-timer-badge" id="gqTimer-${i}">⏱️ ${formatTime(0, gqLang)}</div>
+                        </div>
+                        ${inputHtml}
+                        <div class="explanation-box" id="gqExp-${i}"></div>
+                    </div>
+                `;
+            }).join('');
+
+            updateGqTimersUI();
+        }
+
+        function checkGeneralAnswers() {
+            const isEn = (gqLang === 'en');
+            const exData = activeExObj;
+            const totalQ = exData.questions.length;
+
+            for (let i = 0; i < totalQ; i++) {
+                if (gqSolved[i]) continue;
+                const q = exData.questions[i];
+                if (q.type === 'mcq') {
+                    if (gqSelectedMcq[i] === -1) {
+                        const alertBox = document.getElementById('gqAlertMsg');
+                        alertBox.textContent = isEn
+                            ? `Please select an option for question (${i + 1}) before checking!`
+                            : `කරුණාකර පිළිතුරු පරීක්ෂා කිරීමට පෙර (${i + 1}) වන ප්‍රශ්නය සඳහා පිළිතුරක් තෝරන්න!`;
+                        alertBox.style.display = 'block';
+                        alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        return;
+                    }
+                } else {
+                    const inp = document.getElementById(`gqInput-${i}`);
+                    if (inp.value.trim() === '') {
+                        const alertBox = document.getElementById('gqAlertMsg');
+                        alertBox.textContent = isEn
+                            ? `Please enter your answer for question (${i + 1}) before checking!`
+                            : `කරුණාකර පිළිතුරු පරීක්ෂා කිරීමට පෙර (${i + 1}) වන ප්‍රශ්නය සඳහා පිළිතුර ඇතුළත් කරන්න!`;
+                        alertBox.style.display = 'block';
+                        alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        inp.focus();
+                        return;
                     }
                 }
             }
 
-            document.getElementById('statScore').textContent = `${correctCount} / 20`;
-            updateTimerUI();
+            let score = 0;
+            let firstWrongIdx = -1;
+
+            exData.questions.forEach((q, i) => {
+                const expBox = document.getElementById(`gqExp-${i}`);
+                const card = document.getElementById(`gqCard-${i}`);
+
+                if (gqSolved[i]) { score++; return; }
+
+                if (q.type === 'mcq') {
+                    const chosen = gqSelectedMcq[i];
+                    const opts = document.querySelectorAll(`#gqMcqGroup-${i} .mcq-opt-btn`);
+                    if (chosen === q.correctIdx) {
+                        score++;
+                        gqSolved[i] = true;
+                        card.classList.remove('active-q');
+                        opts.forEach((btn, idx) => {
+                            btn.disabled = true;
+                            btn.classList.remove('selected', 'opt-wrong');
+                            if (idx === q.correctIdx) btn.classList.add('opt-correct');
+                        });
+                        expBox.className = 'explanation-box show is-correct';
+                        expBox.innerHTML = `<div class="status-badge correct">${isEn ? '✔ Correct!' : '✔ නිවැරදියි!'} (${formatTime(gqSeconds[i], gqLang)})</div><div>${q.explanation}</div>`;
+                    } else {
+                        if (firstWrongIdx === -1) firstWrongIdx = i;
+                        opts.forEach((btn, idx) => { if (idx === chosen) btn.classList.add('opt-wrong'); });
+                        expBox.className = 'explanation-box show is-hint';
+                        expBox.innerHTML = `
+                            <div class="status-badge wrong">${isEn ? '✘ Incorrect — Try another option!' : '✘ වැරදියි — පහත උපදෙස් අනුව නිවැරදි පිළිතුර තෝරන්න!'}</div>
+                            <span class="hint-title">${q.hint}</span>
+                        `;
+                    }
+                } else {
+                    const inp = document.getElementById(`gqInput-${i}`);
+                    const userVal = parseShortAnswer(inp.value);
+                    if (!isNaN(userVal) && Math.abs(userVal - q.correctValue) < 0.001) {
+                        score++;
+                        gqSolved[i] = true;
+                        inp.disabled = true;
+                        inp.classList.remove('input-wrong');
+                        inp.classList.add('input-correct');
+                        card.classList.remove('active-q');
+                        expBox.className = 'explanation-box show is-correct';
+                        expBox.innerHTML = `<div class="status-badge correct">${isEn ? '✔ Correct!' : '✔ නිවැරදියි!'} (${formatTime(gqSeconds[i], gqLang)})</div><div>${q.explanation}</div>`;
+                    } else {
+                        if (firstWrongIdx === -1) firstWrongIdx = i;
+                        inp.classList.remove('input-correct');
+                        inp.classList.add('input-wrong');
+                        expBox.className = 'explanation-box show is-hint';
+                        expBox.innerHTML = `
+                            <div class="status-badge wrong">${isEn ? '✘ Incorrect — Try correcting this step!' : '✘ වැරදියි — පහත උපදෙස් අනුව නිවැරදි කරන්න!'}</div>
+                            <span class="hint-title">${q.hint}</span>
+                        `;
+                    }
+                }
+            });
+
+            document.getElementById('gqLiveScoreDisplay').textContent = `${score} / ${totalQ}`;
+
+            const submitBtn = document.getElementById('gqSubmitBtn');
+            const scoreCard = document.getElementById('gqScoreCard');
+
+            if (score === totalQ) {
+                stopGqMasterTimer();
+                gqActiveQIndex = -1;
+                updateGqTimersUI();
+
+                const startBtn = document.getElementById('gqStartTimerBtn');
+                startBtn.textContent = isEn ? '✅ Finished' : '✅ අවසන්';
+                startBtn.classList.remove('running');
+
+                const totalTimeStr = document.getElementById('gqTotalTimeDisplay').textContent;
+                document.getElementById('gqScoreTitle').textContent = isEn ? '🎉 Excellent! Exercise Completed' : '🎉 විශිෂ්ටයි! අභ්‍යාසය සම්පූර්ණයි';
+                document.getElementById('gqScoreValue').textContent = `${score} / ${totalQ}`;
+                document.getElementById('gqScoreMessage').textContent = isEn
+                    ? `You solved all questions correctly in ${totalTimeStr}. Click "New Random Numbers" to practise this exercise again!`
+                    : `ඔබ සියලුම ප්‍රශ්න නිවැරදිව විසඳීමට ගත කළ මුළු කාලය: ${totalTimeStr} ("සංඛ්‍යා වෙනස් කරන්න" ඔබා මෙම අභ්‍යාසයේම නව ගැටළු උත්සාහ කරන්න!)`;
+                scoreCard.classList.add('show');
+                scoreCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+                submitBtn.textContent = isEn ? '🏆 Completed!' : '🏆 සම්පූර්ණයි!';
+                submitBtn.className = 'act-btn btn-submit';
+                submitBtn.disabled = true;
+                submitBtn.style.opacity = '0.65';
+                submitBtn.style.cursor = 'not-allowed';
+            } else {
+                submitBtn.textContent = isEn ? '🔄 Re-check Corrected Answers' : '🔄 නිවැරදි කළ පිළිතුරු නැවත පරීක්ෂා කරන්න';
+                submitBtn.className = 'act-btn btn-recheck';
+                if (firstWrongIdx !== -1) {
+                    setGqActiveQuestion(firstWrongIdx);
+                    const wrongInp = document.getElementById(`gqInput-${firstWrongIdx}`);
+                    if (wrongInp) { wrongInp.focus(); wrongInp.select(); }
+                }
+            }
+
+            updateGqTimersUI();
         }
     </script>
+
+    <!-- පොදු Newsline ගොනුව සම්බන්ධ කිරීම -->
+    <script src="news.js"></script>
 </body>
 </html>
