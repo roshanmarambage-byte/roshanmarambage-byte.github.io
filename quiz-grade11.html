@@ -40,9 +40,89 @@
 
         .container { max-width: 960px; margin: 2rem auto; padding: 0 1.25rem; }
 
-        /* Menu View Section Boxes */
+        /* Main 2-Card Selection Grid */
+        .main-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .hub-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 2rem 1.75rem;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+            cursor: pointer;
+            transition: all 0.22s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hub-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.11);
+        }
+
+        .hub-card.hub-gold { border-top: 6px solid #d97706; }
+        .hub-card.hub-gold:hover { border-color: #d97706; }
+
+        .hub-card.hub-purple { border-top: 6px solid #6d28d9; }
+        .hub-card.hub-purple:hover { border-color: #6d28d9; }
+
+        .hub-icon {
+            font-size: 2.6rem;
+            margin-bottom: 0.85rem;
+            display: inline-block;
+        }
+
+        .hub-title {
+            font-size: 1.32rem;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 0.55rem;
+            line-height: 1.4;
+        }
+
+        .hub-desc {
+            font-size: 0.92rem;
+            color: #475569;
+            margin-bottom: 1.4rem;
+        }
+
+        .hub-action {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.65rem 1.2rem;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            color: #ffffff;
+            width: fit-content;
+        }
+        .hub-gold .hub-action { background: #d97706; }
+        .hub-purple .hub-action { background: #6d28d9; }
+
+        /* Lessons List View Section Box */
+        #lessonsListView { display: none; }
         .cat-box { background: white; border-radius: 12px; padding: 1.5rem; margin-bottom: 2rem; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); border: 1px solid #e2e8f0; }
-        .cat-title { font-size: 1.25rem; font-weight: 800; color: var(--dark); margin-bottom: 1.25rem; padding-bottom: 0.65rem; border-bottom: 2px solid #e2e8f0; display: flex; align-items: center; gap: 0.5rem; line-height: 1.45; }
+        .cat-header-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .cat-title { font-size: 1.25rem; font-weight: 800; color: var(--dark); display: flex; align-items: center; gap: 0.5rem; line-height: 1.45; }
 
         /* Lesson Cards with Background Lesson Number */
         .lesson-card {
@@ -252,28 +332,50 @@
         <div class="nav-links">
             <a href="quizzes.html">← ශ්‍රේණි ලැයිස්තුවට</a>
             <a href="index.html">🏠 මුල් පිටුවට</a>
-            <button type="button" id="headerBackToMenuBtn" onclick="closeQuizView()" style="display:none;">📋 පාඩම් ලැයිස්තුවට</button>
+            <button type="button" id="headerBackToHubBtn" onclick="openMainHubView()" style="display:none;">🔙 ප්‍රධාන අංශ වෙත</button>
+            <button type="button" id="headerBackToLessonsBtn" onclick="closeQuizView()" style="display:none;">📋 පාඩම් ලැයිස්තුවට</button>
         </div>
     </header>
 
     <div class="container">
 
-        <!-- 1. පාඩම් 25 කාඩ්පත් ලැයිස්තුව (Menu View) -->
-        <div id="menuView">
-            <!-- Interactive HTML Quizzes Section -->
-            <div class="cat-box">
-                <div class="cat-title">🎮 Interactive HTML Quizzes (අන්තර්ක්‍රියාකාරී ප්‍රශ්නාවලි)</div>
-                <div id="interactiveLessonsContainer"></div>
-            </div>
+        <!-- 1. ප්‍රධාන කාඩ්පත් දෙක පමණක් පෙන්වන පිටුව (Main Hub View) -->
+        <div id="mainHubView">
+            <div class="main-cards-grid">
+                <!-- Card 1: Interactive HTML Quizzes -->
+                <div class="hub-card hub-gold" onclick="openCategoryLessons('interactive')">
+                    <div>
+                        <div class="hub-icon">🎮</div>
+                        <div class="hub-title">Interactive HTML Quizzes (අන්තර්ක්‍රියාකාරී ප්‍රශ්නාවලි)</div>
+                        <div class="hub-desc">පාඩම් 25 සඳහා සිංහල සහ English මාධ්‍යයෙන් සැකසූ අන්තර්ක්‍රියාකාරී ගණිත ප්‍රශ්නාවලි වෙත පිවිසෙන්න.</div>
+                    </div>
+                    <div class="hub-action">🚀 පාඩම් ලැයිස්තුවට පිවිසෙන්න →</div>
+                </div>
 
-            <!-- Google Forms Section -->
-            <div class="cat-box">
-                <div class="cat-title">📋 Google Forms (මාර්ගගත ඇගයීම්)</div>
-                <div id="googleFormsLessonsContainer"></div>
+                <!-- Card 2: Google Forms -->
+                <div class="hub-card hub-purple" onclick="openCategoryLessons('forms')">
+                    <div>
+                        <div class="hub-icon">📋</div>
+                        <div class="hub-title">Google Forms (මාර්ගගත ඇගයීම්)</div>
+                        <div class="hub-desc">පාඩම් 25 සඳහා සැකසූ Google Forms මාර්ගගත ඇගයීම් වෙත පිවිස එසැණින් ලකුණු ලබා ගන්න.</div>
+                    </div>
+                    <div class="hub-action">✍️ පාඩම් ලැයිස්තුවට පිවිසෙන්න →</div>
+                </div>
             </div>
         </div>
 
-        <!-- 2. හීන වන ශේෂය Interactive Quiz පිටුව (පැරණි කේතය කිසිදු වෙනසකින් තොරව) -->
+        <!-- 2. තෝරාගත් අංශයේ පාඩම් 25 පෙන්වන පිටුව (Lessons List View) -->
+        <div id="lessonsListView">
+            <div class="cat-box">
+                <div class="cat-header-bar">
+                    <div class="cat-title" id="selectedCategoryTitle"></div>
+                    <button type="button" class="btn-back-top" onclick="openMainHubView()">🔙 ප්‍රධාන අංශ වෙත</button>
+                </div>
+                <div id="lessonsContainer"></div>
+            </div>
+        </div>
+
+        <!-- 3. හීන වන ශේෂය Interactive Quiz පිටුව (පැරණි කේතය කිසිදු වෙනසකින් තොරව) -->
         <div id="reducingBalanceView">
             <div class="rb-wrapper">
                 <div class="rb-header-bar">
@@ -345,58 +447,16 @@
     <script>
         /* =====================================================================
            11 ශ්‍රේණිය පාඩම් 25 දත්ත ව්‍යුහය
-           - සෑම පාඩමක් යටතේම quizzes: [...] හෝ forms: [...] තුළට ඕනෑම ගණනක්
-             විවිධ මාතෘකා යටතේ වෙන් වෙන්ව ඇතුළත් කළ හැකිය.
            ===================================================================== */
         const GRADE_11_LESSONS = [
-            {
-                num: "01",
-                title: "තාත්වික සංඛ්‍යා",
-                quizzes: [],
-                forms: []
-            },
-            {
-                num: "02",
-                title: "දර්ශක හා ලඝුගණක - I",
-                quizzes: [],
-                forms: []
-            },
-            {
-                num: "03",
-                title: "දර්ශක හා ලඝුගණක - II",
-                quizzes: [],
-                forms: []
-            },
-            {
-                num: "04",
-                title: "ඝන වස්තුවල පෘෂ්ඨ වර්ගඵලය",
-                quizzes: [],
-                forms: []
-            },
-            {
-                num: "05",
-                title: "ඝන වස්තුවල පරිමාව",
-                quizzes: [],
-                forms: []
-            },
-            {
-                num: "06",
-                title: "ද්විපද ප්‍රකාශන",
-                quizzes: [],
-                forms: []
-            },
-            {
-                num: "07",
-                title: "වීජීය භාග",
-                quizzes: [],
-                forms: []
-            },
-            {
-                num: "08",
-                title: "සමගාමී සමීකරණ",
-                quizzes: [],
-                forms: []
-            },
+            { num: "01", title: "තාත්වික සංඛ්‍යා", quizzes: [], forms: [] },
+            { num: "02", title: "දර්ශක හා ලඝුගණක - I", quizzes: [], forms: [] },
+            { num: "03", title: "දර්ශක හා ලඝුගණක - II", quizzes: [], forms: [] },
+            { num: "04", title: "ඝන වස්තුවල පෘෂ්ඨ වර්ගඵලය", quizzes: [], forms: [] },
+            { num: "05", title: "ඝන වස්තුවල පරිමාව", quizzes: [], forms: [] },
+            { num: "06", title: "ද්විපද ප්‍රකාශන", quizzes: [], forms: [] },
+            { num: "07", title: "වීජීය භාග", quizzes: [], forms: [] },
+            { num: "08", title: "සමගාමී සමීකරණ", quizzes: [], forms: [] },
             {
                 num: "09",
                 title: "කොටස් වෙළඳපොළ හා පොලිය",
@@ -406,198 +466,137 @@
                         info: "ගැටළු 4 බැගින් | සිංහල & English මාධ්‍ය | ප්‍රශ්නයෙන් ප්‍රශ්නයට කාලය මැනීම, Hints සහ සසම්භාවී සංඛ්‍යා සමඟ | ගණිතගෙදර",
                         type: "reducingBalance"
                     }
-                    // මෙම පාඩමට තවත් Quiz එකක් එක් කිරීමට අවශ්‍ය නම් පහත ආකාරයට මෙතැනට එක් කරන්න:
-                    // { title: "කොටස් වෙළඳපොළ (Share Market) - Interactive Quiz", info: "සිංහල මාධ්‍ය | ගණිතගෙදර", url: "g11-share-market.html" }
                 ],
                 forms: []
             },
-            {
-                num: "10",
-                title: "මධ්‍ය ලක්ෂ්‍ය ප්‍රමේයය",
-                quizzes: [],
-                forms: []
-            },
-            {
-                num: "11",
-                title: "ප්‍රස්තාර",
-                quizzes: [],
-                forms: []
-            },
-            {
-                num: "12",
-                title: "වර්ගජ සමීකරණ",
-                quizzes: [],
-                forms: []
-            },
-            {
-                num: "13",
-                title: "සමකෝණී ත්‍රිකෝණ",
-                quizzes: [],
-                forms: []
-            },
-            {
-                num: "14",
-                title: "පයිතගරස් ප්‍රමේයය",
-                quizzes: [],
-                forms: []
-            },
-            {
-                num: "15",
-                title: "ත්‍රිකෝණමිතිය",
-                quizzes: [],
-                forms: []
-            },
-            {
-                num: "16",
-                title: "වෘත්තයක කෝණ",
-                quizzes: [],
-                forms: []
-            },
-            {
-                num: "17",
-                title: "චක්‍රීය චතුරස්‍ර",
-                quizzes: [],
-                forms: []
-            },
-            {
-                num: "18",
-                title: "ස්පර්ශක",
-                quizzes: [],
-                forms: []
-            },
-            {
-                num: "19",
-                title: "නිර්මාණ",
-                quizzes: [],
-                forms: []
-            },
-            {
-                num: "20",
-                title: "කුලක",
-                quizzes: [],
-                forms: []
-            },
-            {
-                num: "21",
-                title: "සම්භාවිතාව",
-                quizzes: [],
-                forms: []
-            },
-            {
-                num: "22",
-                title: "සංඛ්‍යානය",
-                quizzes: [],
-                forms: []
-            },
-            {
-                num: "23",
-                title: "ශ්‍රේඪි",
-                quizzes: [],
-                forms: []
-            },
-            {
-                num: "24",
-                title: "අසමානතා",
-                quizzes: [],
-                forms: []
-            },
-            {
-                num: "25",
-                title: "න්‍යාස",
-                quizzes: [],
-                forms: []
-            }
+            { num: "10", title: "මධ්‍ය ලක්ෂ්‍ය ප්‍රමේයය", quizzes: [], forms: [] },
+            { num: "11", title: "ප්‍රස්තාර", quizzes: [], forms: [] },
+            { num: "12", title: "වර්ගජ සමීකරණ", quizzes: [], forms: [] },
+            { num: "13", title: "සමකෝණී ත්‍රිකෝණ", quizzes: [], forms: [] },
+            { num: "14", title: "පයිතගරස් ප්‍රමේයය", quizzes: [], forms: [] },
+            { num: "15", title: "ත්‍රිකෝණමිතිය", quizzes: [], forms: [] },
+            { num: "16", title: "වෘත්තයක කෝණ", quizzes: [], forms: [] },
+            { num: "17", title: "චක්‍රීය චතුරස්‍ර", quizzes: [], forms: [] },
+            { num: "18", title: "ස්පර්ශක", quizzes: [], forms: [] },
+            { num: "19", title: "නිර්මාණ", quizzes: [], forms: [] },
+            { num: "20", title: "කුලක", quizzes: [], forms: [] },
+            { num: "21", title: "සම්භාවිතාව", quizzes: [], forms: [] },
+            { num: "22", title: "සංඛ්‍යානය", quizzes: [], forms: [] },
+            { num: "23", title: "ශ්‍රේඪි", quizzes: [], forms: [] },
+            { num: "24", title: "අසමානතා", quizzes: [], forms: [] },
+            { num: "25", title: "න්‍යාස", quizzes: [], forms: [] }
         ];
 
-        // Menu View හි පාඩම් 25 කාඩ්පත් නිර්මාණය කිරීම
-        function renderAllLessonCards() {
-            const interactiveContainer = document.getElementById('interactiveLessonsContainer');
-            const formsContainer = document.getElementById('googleFormsLessonsContainer');
+        let activeCategory = 'interactive';
 
-            // 1. Interactive HTML Quizzes Cards
-            interactiveContainer.innerHTML = GRADE_11_LESSONS.map(lesson => {
-                let itemsHtml = '';
-                if (lesson.quizzes && lesson.quizzes.length > 0) {
-                    itemsHtml = `<div class="sub-items-list">` + lesson.quizzes.map(q => {
-                        let buttonsHtml = '';
-                        if (q.type === 'reducingBalance') {
-                            buttonsHtml = `
-                                <button type="button" onclick="openReducingBalance('si')" class="btn-card btn-gold">🚀 සිංහල මාධ්‍ය</button>
-                                <button type="button" onclick="openReducingBalance('en')" class="btn-card btn-blue">🌐 English Medium</button>
-                            `;
-                        } else if (q.siUrl || q.enUrl) {
-                            buttonsHtml = `
-                                ${q.siUrl ? `<a href="${q.siUrl}" class="btn-card btn-gold">🚀 සිංහල මාධ්‍ය</a>` : ''}
-                                ${q.enUrl ? `<a href="${q.enUrl}" class="btn-card btn-blue">🌐 English Medium</a>` : ''}
-                            `;
-                        } else if (q.url) {
-                            buttonsHtml = `<a href="${q.url}" class="btn-card btn-gold">🚀 Quiz එක ආරම්භ කරන්න</a>`;
-                        }
-
-                        return `
-                            <div class="sub-item-row">
-                                <div>
-                                    <div class="quiz-name">${q.title}</div>
-                                    <div class="quiz-info">${q.info || 'ගණිතගෙදර'}</div>
-                                </div>
-                                <div class="btn-group">${buttonsHtml}</div>
-                            </div>
-                        `;
-                    }).join('') + `</div>`;
-                } else {
-                    itemsHtml = `<div class="empty-note">මෙම පාඩම සඳහා Interactive Quizzes ඉදිරියේදී එක් කෙරේ.</div>`;
-                }
-
-                return `
-                    <div class="lesson-card b-gold">
-                        <div class="lesson-bg-num">${lesson.num}</div>
-                        <div class="lesson-card-content">
-                            <div class="lesson-header">
-                                <span class="lesson-badge badge-gold">${lesson.num} පාඩම</span>
-                                <div class="lesson-name">${lesson.title}</div>
-                            </div>
-                            ${itemsHtml}
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            // 2. Google Forms Cards
-            formsContainer.innerHTML = GRADE_11_LESSONS.map(lesson => {
-                let formsHtml = '';
-                if (lesson.forms && lesson.forms.length > 0) {
-                    formsHtml = `<div class="sub-items-list">` + lesson.forms.map(f => `
-                        <div class="sub-item-row">
-                            <div>
-                                <div class="quiz-name">${f.title}</div>
-                                <div class="quiz-info">${f.info || 'Google Form | ලකුණු එසැණින් බලාගත හැක'}</div>
-                            </div>
-                            <div class="btn-group">
-                                <a href="${f.url}" target="_blank" class="btn-card btn-purple">✍️ Form එකට පිවිසෙන්න</a>
-                            </div>
-                        </div>
-                    `).join('') + `</div>`;
-                } else {
-                    formsHtml = `<div class="empty-note">මෙම පාඩම සඳහා Google Form ඇගයීම් ඉදිරියේදී එක් කෙරේ.</div>`;
-                }
-
-                return `
-                    <div class="lesson-card b-purple">
-                        <div class="lesson-bg-num">${lesson.num}</div>
-                        <div class="lesson-card-content">
-                            <div class="lesson-header">
-                                <span class="lesson-badge badge-purple">${lesson.num} පාඩම</span>
-                                <div class="lesson-name">${lesson.title}</div>
-                            </div>
-                            ${formsHtml}
-                        </div>
-                    </div>
-                `;
-            }).join('');
+        // ප්‍රධාන කාඩ්පත් 2 ඇති පිටුවට පිවිසීම
+        function openMainHubView() {
+            stopMasterTimer();
+            document.getElementById('reducingBalanceView').style.display = 'none';
+            document.getElementById('lessonsListView').style.display = 'none';
+            document.getElementById('mainHubView').style.display = 'block';
+            document.getElementById('headerBackToHubBtn').style.display = 'none';
+            document.getElementById('headerBackToLessonsBtn').style.display = 'none';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // පිටුව පූරණය වන විට පාඩම් 25 පෙන්වීම
-        renderAllLessonCards();
+        // තෝරාගත් අංශයේ (Interactive Quizzes හෝ Google Forms) පාඩම් 25 පෙන්වීම
+        function openCategoryLessons(category) {
+            activeCategory = category;
+            document.getElementById('mainHubView').style.display = 'none';
+            document.getElementById('reducingBalanceView').style.display = 'none';
+            document.getElementById('lessonsListView').style.display = 'block';
+            document.getElementById('headerBackToHubBtn').style.display = 'inline-block';
+            document.getElementById('headerBackToLessonsBtn').style.display = 'none';
+
+            const titleEl = document.getElementById('selectedCategoryTitle');
+            const container = document.getElementById('lessonsContainer');
+
+            if (category === 'interactive') {
+                titleEl.textContent = '🎮 Interactive HTML Quizzes (අන්තර්ක්‍රියාකාරී ප්‍රශ්නාවලි)';
+                container.innerHTML = GRADE_11_LESSONS.map(lesson => {
+                    let itemsHtml = '';
+                    if (lesson.quizzes && lesson.quizzes.length > 0) {
+                        itemsHtml = `<div class="sub-items-list">` + lesson.quizzes.map(q => {
+                            let buttonsHtml = '';
+                            if (q.type === 'reducingBalance') {
+                                buttonsHtml = `
+                                    <button type="button" onclick="openReducingBalance('si')" class="btn-card btn-gold">🚀 සිංහල මාධ්‍ය</button>
+                                    <button type="button" onclick="openReducingBalance('en')" class="btn-card btn-blue">🌐 English Medium</button>
+                                `;
+                            } else if (q.siUrl || q.enUrl) {
+                                buttonsHtml = `
+                                    ${q.siUrl ? `<a href="${q.siUrl}" class="btn-card btn-gold">🚀 සිංහල මාධ්‍ය</a>` : ''}
+                                    ${q.enUrl ? `<a href="${q.enUrl}" class="btn-card btn-blue">🌐 English Medium</a>` : ''}
+                                `;
+                            } else if (q.url) {
+                                buttonsHtml = `<a href="${q.url}" class="btn-card btn-gold">🚀 Quiz එක ආරම්භ කරන්න</a>`;
+                            }
+
+                            return `
+                                <div class="sub-item-row">
+                                    <div>
+                                        <div class="quiz-name">${q.title}</div>
+                                        <div class="quiz-info">${q.info || 'ගණිතගෙදර'}</div>
+                                    </div>
+                                    <div class="btn-group">${buttonsHtml}</div>
+                                </div>
+                            `;
+                        }).join('') + `</div>`;
+                    } else {
+                        itemsHtml = `<div class="empty-note">මෙම පාඩම සඳහා Interactive Quizzes ඉදිරියේදී එක් කෙරේ.</div>`;
+                    }
+
+                    return `
+                        <div class="lesson-card b-gold">
+                            <div class="lesson-bg-num">${lesson.num}</div>
+                            <div class="lesson-card-content">
+                                <div class="lesson-header">
+                                    <span class="lesson-badge badge-gold">${lesson.num} පාඩම</span>
+                                    <div class="lesson-name">${lesson.title}</div>
+                                </div>
+                                ${itemsHtml}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            } else {
+                titleEl.textContent = '📋 Google Forms (මාර්ගගත ඇගයීම්)';
+                container.innerHTML = GRADE_11_LESSONS.map(lesson => {
+                    let formsHtml = '';
+                    if (lesson.forms && lesson.forms.length > 0) {
+                        formsHtml = `<div class="sub-items-list">` + lesson.forms.map(f => `
+                            <div class="sub-item-row">
+                                <div>
+                                    <div class="quiz-name">${f.title}</div>
+                                    <div class="quiz-info">${f.info || 'Google Form | ලකුණු එසැණින් බලාගත හැක'}</div>
+                                </div>
+                                <div class="btn-group">
+                                    <a href="${f.url}" target="_blank" class="btn-card btn-purple">✍️ Form එකට පිවිසෙන්න</a>
+                                </div>
+                            </div>
+                        `).join('') + `</div>`;
+                    } else {
+                        formsHtml = `<div class="empty-note">මෙම පාඩම සඳහා Google Form ඇගයීම් ඉදිරියේදී එක් කෙරේ.</div>`;
+                    }
+
+                    return `
+                        <div class="lesson-card b-purple">
+                            <div class="lesson-bg-num">${lesson.num}</div>
+                            <div class="lesson-card-content">
+                                <div class="lesson-header">
+                                    <span class="lesson-badge badge-purple">${lesson.num} පාඩම</span>
+                                    <div class="lesson-name">${lesson.title}</div>
+                                </div>
+                                ${formsHtml}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
 
         /* =====================================================================
            හීන වන ශේෂය (Reducing Balance Method) Interactive Quiz කේතය
@@ -611,7 +610,6 @@
             return arr[Math.floor(Math.random() * arr.length)];
         }
 
-        // සෑම අවස්ථාවකදීම 100% පූර්ණ සංඛ්‍යාමය පිළිතුරු ලැබෙන පරිදි ගැටළු ජනනය කිරීම
         function generateProblemData(lang, probSlot, useDefault) {
             const isEn = (lang === 'en');
 
@@ -1031,9 +1029,11 @@
         function openReducingBalance(lang) {
             currentLang = lang || 'si';
             currentProbSlot = 0;
-            document.getElementById('menuView').style.display = 'none';
+            document.getElementById('mainHubView').style.display = 'none';
+            document.getElementById('lessonsListView').style.display = 'none';
             document.getElementById('reducingBalanceView').style.display = 'block';
-            document.getElementById('headerBackToMenuBtn').style.display = 'inline-block';
+            document.getElementById('headerBackToHubBtn').style.display = 'none';
+            document.getElementById('headerBackToLessonsBtn').style.display = 'inline-block';
             selectProblem(0, true);
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
@@ -1041,9 +1041,7 @@
         function closeQuizView() {
             stopMasterTimer();
             document.getElementById('reducingBalanceView').style.display = 'none';
-            document.getElementById('headerBackToMenuBtn').style.display = 'none';
-            document.getElementById('menuView').style.display = 'block';
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            openCategoryLessons(activeCategory);
         }
 
         function switchMedium(lang) {
@@ -1145,7 +1143,7 @@
             document.getElementById('problemText').innerHTML = prob.text;
             document.getElementById('instructionNote').innerHTML = isEn
                 ? '✍️ Instructions: Click a box to start its timer and type your whole-number answer. If an answer is incorrect, a step-by-step hint will appear so you can correct it!'
-                : '✍️ උපදෙස්: එක් එක් ප්‍රශ්නයේ කොටුව මත ක්ලිික් කළ විට එම ප්‍රශ්නයට ගතවන කාලය ගණනය වීම ඇරඹේ. පිළිතුරක් වැරදුණහොත් නිවැරදි කරගැනීමට උපදෙස් (Hint) ලැබේ.';
+                : '✍️ උපදෙස්: එක් එක් ප්‍රශ්නයේ කොටුව මත ක්ලික් කළ විට එම ප්‍රශ්නයට ගතවන කාලය ගණනය වීම ඇරඹේ. පිළිතුරක් වැරදුණහොත් නිවැරදි කරගැනීමට උපදෙස් (Hint) ලැබේ.';
 
             document.getElementById('scoreCard').classList.remove('show');
             document.getElementById('alertMsg').style.display = 'none';
