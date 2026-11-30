@@ -96,12 +96,131 @@
 
         #reducingBalanceView, #generalQuizView { display: none; }
         .rb-wrapper { background: white; border-radius: 14px; padding: 1.5rem; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06); border: 1px solid #e2e8f0; }
-        .rb-header-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 2px solid #e2e8f0; }
-        .rb-heading { font-size: 1.2rem; font-weight: 800; color: var(--primary); }
+        .rb-header-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem; padding-bottom: 0.75rem; border-bottom: 2px solid #e2e8f0; }
+        .rb-heading { font-size: 1.22rem; font-weight: 800; color: var(--primary); }
 
         .lang-switch { display: inline-flex; background: #f1f5f9; padding: 3px; border-radius: 8px; border: 1px solid #cbd5e1; }
         .lang-btn { border: none; background: transparent; padding: 0.35rem 0.85rem; border-radius: 6px; font-size: 0.84rem; font-weight: 700; color: #475569; cursor: pointer; transition: 0.2s; }
         .lang-btn.active { background: var(--dark); color: white; }
+
+        /* ගැටළු 4 සඳහා වෙන වෙනම Cards Grid */
+        .rb-prob-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+        }
+        .rb-prob-card {
+            background: #ffffff;
+            border: 2px solid #cbd5e1;
+            border-top: 5px solid var(--primary);
+            border-radius: 12px;
+            padding: 1.15rem 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+        }
+        .rb-prob-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary);
+            box-shadow: 0 8px 20px rgba(127, 29, 29, 0.12);
+        }
+        .rb-prob-card.active {
+            background: #fef2f2;
+            border-color: var(--primary);
+            box-shadow: 0 6px 18px rgba(127, 29, 29, 0.16);
+        }
+        .rb-prob-card.en-mode {
+            border-top-color: var(--blue-primary);
+        }
+        .rb-prob-card.en-mode:hover, .rb-prob-card.en-mode.active {
+            border-color: var(--blue-primary);
+            background: #eff6ff;
+        }
+        .rb-pcard-badge {
+            display: inline-block;
+            background: #fee2e2;
+            color: var(--primary);
+            font-size: 0.78rem;
+            font-weight: 800;
+            padding: 0.2rem 0.65rem;
+            border-radius: 6px;
+            width: fit-content;
+            margin-bottom: 0.5rem;
+        }
+        .rb-prob-card.en-mode .rb-pcard-badge {
+            background: #dbeafe;
+            color: var(--blue-primary);
+        }
+        .rb-pcard-title {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--dark);
+            line-height: 1.4;
+            margin-bottom: 0.45rem;
+        }
+        .rb-pcard-sub {
+            font-size: 0.82rem;
+            color: #64748b;
+            margin-bottom: 0.85rem;
+        }
+        .rb-pcard-btn {
+            background: var(--primary);
+            color: #ffffff;
+            text-align: center;
+            padding: 0.45rem 0.8rem;
+            border-radius: 7px;
+            font-size: 0.84rem;
+            font-weight: 700;
+        }
+        .rb-prob-card.en-mode .rb-pcard-btn {
+            background: var(--blue-primary);
+        }
+
+        /* ආරම්භ කිරීමට පෙර පෙන්වන Ready Screen Card */
+        .start-gate-card {
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+            border: 2px dashed #d97706;
+            border-radius: 14px;
+            padding: 2.25rem 1.5rem;
+            text-align: center;
+            margin-top: 0.5rem;
+        }
+        .start-gate-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #92400e;
+            margin-bottom: 0.5rem;
+        }
+        .start-gate-desc {
+            font-size: 0.96rem;
+            color: #78350f;
+            max-width: 620px;
+            margin: 0 auto 1.35rem auto;
+            font-weight: 500;
+        }
+        .btn-begin-quiz {
+            background: linear-gradient(135deg, #059669, #047857);
+            color: #ffffff;
+            border: none;
+            padding: 0.85rem 1.85rem;
+            border-radius: 10px;
+            font-size: 1.05rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            box-shadow: 0 6px 18px rgba(5, 150, 105, 0.3);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .btn-begin-quiz:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(5, 150, 105, 0.4);
+        }
 
         .prob-tabs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 0.6rem; margin-bottom: 1.25rem; }
         .prob-tab { background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 10px; padding: 0.65rem 0.85rem; text-align: left; cursor: pointer; transition: all 0.2s ease; }
@@ -253,7 +372,7 @@
             </div>
         </div>
 
-        <!-- 3A. හීන වන ශේෂය Interactive Quiz පිටුව -->
+        <!-- 3A. හීන වන ශේෂය Interactive Quiz පිටුව (මූලාදර්ශ ආකෘතිය) -->
         <div id="reducingBalanceView">
             <div class="rb-wrapper">
                 <div class="rb-header-bar">
@@ -267,49 +386,63 @@
                     </div>
                 </div>
 
-                <div class="prob-tabs-grid" id="probTabsContainer"></div>
+                <!-- ගැටළු 01 සිට 04 දක්වා වෙන වෙනම Cards -->
+                <div class="rb-prob-cards-grid" id="probTabsContainer"></div>
 
-                <div class="status-bar">
-                    <div class="status-left">
-                        <div class="status-pill">
-                            <span id="lblTotalTime">⏱️ මුළු ගත වූ කාලය:</span>
-                            <span class="status-val" id="totalTimeDisplay">00 මි. 00 තත්.</span>
-                        </div>
-                        <div class="status-pill" style="background:#fef2f2; border:1px solid #fecaca;">
-                            <span id="lblScore">🎯 ලකුණු:</span>
-                            <span class="status-val" id="liveScoreDisplay">0 / 5</span>
-                        </div>
+                <!-- පිළිතුරු සැපයීම අරඹන්නට පෙර ප්‍රදර්ශනය වන කොටස -->
+                <div id="rbStartGate" class="start-gate-card">
+                    <div class="start-gate-title" id="rbGateTitle">📘 ගැටළුව 01 - පිළිතුරු සැපයීමට සූදානම් ද?</div>
+                    <div class="start-gate-desc" id="rbGateDesc">
+                        පහත <strong>"පිළිතුරු සැපයීම අරඹන්න"</strong> බොත්තම මත click කළ සැණින් ගැටළුව ප්‍රදර්ශනය වන අතර එම මොහොතේ සිට ම ඔබට ගත වන කාලය ගණනය වීම ආරම්භ වේ.
                     </div>
-                    <div class="status-right">
-                        <button type="button" class="btn-start-timer" id="rbStartTimerBtn" onclick="toggleRbTimer()">▶️ කාලය මැනීම අරඹන්න</button>
-                        <button type="button" class="btn-random-top" id="topRandomBtn" onclick="randomizeCurrentProblem()">🎲 සංඛ්‍යා වෙනස් කරන්න</button>
-                    </div>
+                    <button type="button" class="btn-begin-quiz" id="rbBeginBtn" onclick="startRbProblemSession()">
+                        ▶️ පිළිතුරු සැපයීම අරඹන්න
+                    </button>
                 </div>
 
-                <section class="problem-card">
-                    <div class="problem-title" id="problemTitle"></div>
-                    <div class="problem-text" id="problemText"></div>
-                    <div class="instruction-note" id="instructionNote"></div>
-                </section>
-
-                <div id="scoreCard" class="score-card">
-                    <div class="score-title" id="scoreTitle"></div>
-                    <div id="scoreValue" class="score-value"></div>
-                    <div id="scoreMessage" class="score-message"></div>
-                </div>
-
-                <div id="alertMsg" class="alert-msg"></div>
-
-                <form id="quizForm" onsubmit="return false;">
-                    <div id="questionsContainer"></div>
-
-                    <div class="actions-bar">
-                        <button type="button" class="act-btn btn-submit" id="submitBtn" onclick="checkAnswers()"></button>
-                        <button type="button" class="act-btn btn-random" id="bottomRandomBtn" onclick="randomizeCurrentProblem()"></button>
-                        <button type="button" class="act-btn btn-reset" id="resetBtn" onclick="resetCurrentAnswers()"></button>
-                        <button type="button" class="act-btn btn-reset" id="backBtnBottom" onclick="closeQuizView()"></button>
+                <!-- "පිළිතුරු සැපයීම අරඹන්න" click කළ පසු දිස්වන සක්‍රීය ප්‍රශ්න කොටස -->
+                <div id="rbActiveWorkspace" style="display:none;">
+                    <div class="status-bar">
+                        <div class="status-left">
+                            <div class="status-pill">
+                                <span id="lblTotalTime">⏱️ මුළු ගත වූ කාලය:</span>
+                                <span class="status-val" id="totalTimeDisplay">00 මි. 00 තත්.</span>
+                            </div>
+                            <div class="status-pill" style="background:#fef2f2; border:1px solid #fecaca;">
+                                <span id="lblScore">🎯 ලකුණු:</span>
+                                <span class="status-val" id="liveScoreDisplay">0 / 5</span>
+                            </div>
+                        </div>
+                        <div class="status-right">
+                            <button type="button" class="btn-random-top" id="topRandomBtn" onclick="randomizeCurrentProblem()">🎲 සංඛ්‍යා වෙනස් කරන්න</button>
+                        </div>
                     </div>
-                </form>
+
+                    <section class="problem-card">
+                        <div class="problem-title" id="problemTitle"></div>
+                        <div class="problem-text" id="problemText"></div>
+                        <div class="instruction-note" id="instructionNote"></div>
+                    </section>
+
+                    <div id="scoreCard" class="score-card">
+                        <div class="score-title" id="scoreTitle"></div>
+                        <div id="scoreValue" class="score-value"></div>
+                        <div id="scoreMessage" class="score-message"></div>
+                    </div>
+
+                    <div id="alertMsg" class="alert-msg"></div>
+
+                    <form id="quizForm" onsubmit="return false;">
+                        <div id="questionsContainer"></div>
+
+                        <div class="actions-bar">
+                            <button type="button" class="act-btn btn-submit" id="submitBtn" onclick="checkAnswers()"></button>
+                            <button type="button" class="act-btn btn-random" id="bottomRandomBtn" onclick="randomizeCurrentProblem()"></button>
+                            <button type="button" class="act-btn btn-reset" id="resetBtn" onclick="resetCurrentAnswers()"></button>
+                            <button type="button" class="act-btn btn-reset" id="backBtnBottom" onclick="closeQuizView()"></button>
+                        </div>
+                    </form>
+                </div>
             </div>
         </div>
 
@@ -395,7 +528,7 @@
                 quizzes: [
                     {
                         title: "හීන වන ශේෂය (Reducing Balance Method) - Interactive Quizzes",
-                        info: "අභ්‍යාස 9.1 | ගැටළු 4 බැගින් | සිංහල & English මාධ්‍ය | ප්‍රශ්නයෙන් ප්‍රශ්නයට කාලය මැනීම, Hints සහ සසම්භාවී සංඛ්‍යා සමඟ | ගණිතගෙදර",
+                        info: "අභ්‍යාස 9.1 | ගැටළු 4 බැගින් | සිංහල & English මාධ්‍ය | ගැටළුව ඇස ගැටෙන මොහොතේ සිට කාලය මැනීම, Hints සහ සසම්භාවී පූර්ණ සංඛ්‍යා සමඟ | ගණිතගෙදර",
                         type: "reducingBalance"
                     },
                     {
@@ -553,6 +686,8 @@
 
         /* =====================================================================
            A. හීන වන ශේෂය (Reducing Balance Method) Interactive Quiz කේතය
+           - ගැටළු 01 සිට 04 දක්වා වෙන වෙනම Cards
+           - "පිළිතුරු සැපයීම අරඹන්න" click කළ පසු ප්‍රශ්නය පෙන්වා කාලය මැනීම ඇරඹේ
            ===================================================================== */
         function generateProblemData(lang, probSlot, useDefault) {
             const isEn = (lang === 'en');
@@ -646,20 +781,21 @@
 
         const MEDIUM_TABS = {
             si: [
-                { num: "ගැටළුව 01", name: "වාරිකය ගණනය - 01 (ගුරු ණය)" },
-                { num: "ගැටළුව 02", name: "වාරිකය ගණනය - 02 (යතුරුපැදිය)" },
-                { num: "ගැටළුව 03", name: "පොලී අනුපාතිකය - 01 (නිමල්)" },
-                { num: "ගැටළුව 04", name: "පොලී අනුපාතිකය - 02 (රූපවාහිනිය)" }
+                { num: "ගැටළුව 01", name: "වාරිකය ගණනය - 01 (ගුරු ණය)", desc: "මාසික වැටුප මත ණය වාරිකය හා මුළු පොලිය සෙවීම" },
+                { num: "ගැටළුව 02", name: "වාරිකය ගණනය - 02 (යතුරුපැදිය)", desc: "මූලික ගෙවීමක් සහිතව මාසික වාරිකය ගණනය කිරීම" },
+                { num: "ගැටළුව 03", name: "පොලී අනුපාතිකය - 01 (නිමල්)", desc: "වාරික අගය දී ඇති විට වාර්ෂික පොලී අනුපාතිකය සෙවීම" },
+                { num: "ගැටළුව 04", name: "පොලී අනුපාතිකය - 02 (රූපවාහිනිය)", desc: "මූලික ගෙවීමක් සහිතව වාර්ෂික පොලී අනුපාතිකය සෙවීම" }
             ],
             en: [
-                { num: "Problem 01", name: "Instalment Calc - 01 (Teacher Loan)" },
-                { num: "Problem 02", name: "Instalment Calc - 02 (Motorcycle)" },
-                { num: "Problem 03", name: "Interest Rate - 01 (Mr. Nimal)" },
-                { num: "Problem 04", name: "Interest Rate - 02 (Television)" }
+                { num: "Problem 01", name: "Instalment Calc - 01 (Teacher Loan)", desc: "Calculate total interest and monthly instalment" },
+                { num: "Problem 02", name: "Instalment Calc - 02 (Motorcycle)", desc: "Find monthly instalment with a down payment" },
+                { num: "Problem 03", name: "Interest Rate - 01 (Mr. Nimal)", desc: "Find the annual interest rate from instalments" },
+                { num: "Problem 04", name: "Interest Rate - 02 (Television)", desc: "Find annual interest rate with a down payment" }
             ]
         };
 
-        let currentLang = 'si', currentProbSlot = 0, activeProbData = null, qSeconds = [], qSolved = [], activeQIndex = -1, rbTimerRunning = false, masterTimer = null;
+        let currentLang = 'si', currentProbSlot = 0, activeProbData = null;
+        let qSeconds = [], qSolved = [], activeQIndex = -1, rbTimerRunning = false, masterTimer = null, rbProblemStarted = false;
 
         function openReducingBalance(lang) {
             currentLang = lang || 'si'; currentProbSlot = 0;
@@ -678,37 +814,55 @@
         function buildMediumTabs() {
             const container = document.getElementById('probTabsContainer');
             const tabs = MEDIUM_TABS[currentLang];
+            const isEn = (currentLang === 'en');
             container.innerHTML = tabs.map((t, idx) => {
-                const activeCls = (idx === currentProbSlot) ? ('active' + (currentLang === 'en' ? ' en-active' : '')) : '';
-                return `<button type="button" class="prob-tab ${activeCls}" onclick="selectProblem(${idx}, true)"><span class="prob-tab-num">${t.num}</span><span class="prob-tab-name">${t.name}</span></button>`;
+                const activeCls = (idx === currentProbSlot) ? 'active' : '';
+                const enCls = isEn ? 'en-mode' : '';
+                return `
+                    <div class="rb-prob-card ${enCls} ${activeCls}" onclick="selectProblem(${idx}, true)">
+                        <div>
+                            <span class="rb-pcard-badge">${t.num}</span>
+                            <div class="rb-pcard-title">${t.name}</div>
+                            <div class="rb-pcard-sub">${t.desc}</div>
+                        </div>
+                        <div class="rb-pcard-btn">${isEn ? 'Select Problem →' : 'ගැටළුව තෝරන්න →'}</div>
+                    </div>
+                `;
             }).join('');
         }
 
-        function toggleRbTimer() {
-            const isEn = (currentLang === 'en');
-            const btn = document.getElementById('rbStartTimerBtn');
-            if (!rbTimerRunning) {
-                rbTimerRunning = true;
-                if (activeQIndex === -1) { const first = qSolved.findIndex(s => !s); if (first !== -1) activeQIndex = first; }
-                startMasterTimer();
-                btn.textContent = isEn ? '⏸️ Timer Running' : '⏸️ කාලය මැනෙමින් පවතී';
-                btn.classList.add('running');
-            } else {
-                stopMasterTimer();
-                btn.textContent = isEn ? '▶️ Resume Timer' : '▶️ කාලය නැවත අරඹන්න';
-                btn.classList.remove('running');
-            }
+        function startRbProblemSession() {
+            rbProblemStarted = true;
+            document.getElementById('rbStartGate').style.display = 'none';
+            document.getElementById('rbActiveWorkspace').style.display = 'block';
+
+            // ගැටළුව ඇස ගැටෙන මොහොතේ සිට ම කාලය මැනීම අරඹන්න
+            rbTimerRunning = true;
+            activeQIndex = 0;
+            startMasterTimer();
             updateTimersUI();
+
+            const firstInput = document.getElementById('qInput-0');
+            if (firstInput) {
+                setActiveQuestion(0);
+                firstInput.focus();
+            }
         }
 
         function startMasterTimer() {
             if (masterTimer) return;
             masterTimer = setInterval(() => {
-                if (rbTimerRunning && activeQIndex !== -1 && !qSolved[activeQIndex]) { qSeconds[activeQIndex]++; updateTimersUI(); }
+                if (rbTimerRunning && activeQIndex !== -1 && !qSolved[activeQIndex]) {
+                    qSeconds[activeQIndex]++;
+                    updateTimersUI();
+                }
             }, 1000);
         }
 
-        function stopMasterTimer() { rbTimerRunning = false; if (masterTimer) { clearInterval(masterTimer); masterTimer = null; } }
+        function stopMasterTimer() {
+            rbTimerRunning = false;
+            if (masterTimer) { clearInterval(masterTimer); masterTimer = null; }
+        }
 
         function updateTimersUI() {
             let total = 0;
@@ -734,6 +888,7 @@
 
         function renderProblemUI() {
             stopMasterTimer();
+            rbProblemStarted = false;
             const isEn = (currentLang === 'en'), prob = activeProbData;
             qSeconds = new Array(prob.questions.length).fill(0);
             qSolved = new Array(prob.questions.length).fill(false);
@@ -743,16 +898,28 @@
             document.getElementById('langBtnEn').classList.toggle('active', isEn);
             buildMediumTabs();
 
-            document.getElementById('rbMainTitle').textContent = isEn ? '🔢 Reducing Balance Method - Interactive Quizzes (English Medium)' : '🔢 හීන වන ශේෂය - Interactive Quizzes (සිංහල මාධ්‍ය)';
+            document.getElementById('rbMainTitle').textContent = isEn
+                ? '🔢 Reducing Balance Method - Interactive Quizzes (English Medium)'
+                : '🔢 හීන වන ශේෂය - Interactive Quizzes (සිංහල මාධ්‍ය)';
             document.getElementById('backBtnTop').textContent = isEn ? '🔙 Back to Lessons' : '🔙 පාඩම් ලැයිස්තුවට';
             document.getElementById('backBtnBottom').textContent = isEn ? '🔙 Back to Lessons' : '🔙 පාඩම් ලැයිස්තුවට';
+
+            // මුලින් ප්‍රශ්නය සඟවා "පිළිතුරු සැපයීම අරඹන්න" Card එක පෙන්වීම
+            const tabInfo = MEDIUM_TABS[currentLang][currentProbSlot];
+            document.getElementById('rbGateTitle').textContent = isEn
+                ? `📘 ${tabInfo.num}: ${tabInfo.name}`
+                : `📘 ${tabInfo.num}: ${tabInfo.name}`;
+            document.getElementById('rbGateDesc').innerHTML = isEn
+                ? 'Click <strong>"Start Answering"</strong> below to reveal the problem. Timing will begin immediately the moment the problem appears on your screen.'
+                : 'පහත <strong>"පිළිතුරු සැපයීම අරඹන්න"</strong> මත click කළ පසු ප්‍රශ්නය ප්‍රදර්ශනය වන අතර, එම මොහොතේ සිට ම කාලය ගතවීම ආරම්භ වේ.';
+            document.getElementById('rbBeginBtn').textContent = isEn ? '▶️ Start Answering' : '▶️ පිළිතුරු සැපයීම අරඹන්න';
+
+            document.getElementById('rbStartGate').style.display = 'block';
+            document.getElementById('rbActiveWorkspace').style.display = 'none';
+
             document.getElementById('lblTotalTime').textContent = isEn ? '⏱️ Total Time:' : '⏱️ මුළු ගත වූ කාලය:';
             document.getElementById('lblScore').textContent = isEn ? '🎯 Score:' : '🎯 ලකුණු:';
             document.getElementById('liveScoreDisplay').textContent = `0 / ${prob.questions.length}`;
-
-            const startBtn = document.getElementById('rbStartTimerBtn');
-            startBtn.textContent = isEn ? '▶️ Start Timer' : '▶️ කාලය මැනීම අරඹන්න';
-            startBtn.classList.remove('running');
 
             document.getElementById('topRandomBtn').textContent = isEn ? '🎲 New Random Numbers' : '🎲 සංඛ්‍යා වෙනස් කරන්න';
             document.getElementById('bottomRandomBtn').textContent = isEn ? '🎲 New Random Numbers' : '🎲 සංඛ්‍යා වෙනස් කරන්න';
@@ -760,8 +927,8 @@
             document.getElementById('problemTitle').innerHTML = prob.title;
             document.getElementById('problemText').innerHTML = prob.text;
             document.getElementById('instructionNote').innerHTML = isEn
-                ? '✍️ Instructions: Click "Start Timer" when you are ready to begin timing, then type your whole-number answers. If an answer is incorrect, a step-by-step hint will appear!'
-                : '✍️ උපදෙස්: පිළිතුරු සැපයීම ආරම්භ කරන විට "කාලය මැනීම අරඹන්න" බොත්තම ඔබන්න. පිළිතුරක් වැරදුණහොත් නිවැරදි කරගැනීමට උපදෙස් (Hint) ලැබේ.';
+                ? '✍️ Instructions: Timer is running from the moment the problem appeared! Type your whole-number answers below. If an answer is incorrect, a step-by-step hint will appear.'
+                : '✍️ උපදෙස්: ප්‍රශ්නය දිස් වූ මොහොතේ සිට කාලය ගණනය වෙමින් පවතී! පූර්ණ සංඛ්‍යාමය පිළිතුරු ඇතුළත් කරන්න. පිළිතුරක් වැරදුණහොත් නිවැරදි කරගැනීමට උපදෙස් (Hint) ලැබේ.';
 
             document.getElementById('scoreCard').classList.remove('show');
             document.getElementById('alertMsg').style.display = 'none';
@@ -830,11 +997,12 @@
             const submitBtn = document.getElementById('submitBtn'), scoreCard = document.getElementById('scoreCard');
             if (score === totalQ) {
                 stopMasterTimer(); activeQIndex = -1; updateTimersUI();
-                const startBtn = document.getElementById('rbStartTimerBtn'); startBtn.textContent = isEn ? '✅ Finished' : '✅ අවසන්'; startBtn.classList.remove('running');
                 const totalTimeStr = document.getElementById('totalTimeDisplay').textContent;
                 document.getElementById('scoreTitle').textContent = isEn ? '🎉 Congratulations! Problem Completed' : '🎉 විශිෂ්ටයි! ගැටළුව සම්පූර්ණයි';
                 document.getElementById('scoreValue').textContent = `${score} / ${totalQ}`;
-                document.getElementById('scoreMessage').textContent = isEn ? `You solved all steps correctly in ${totalTimeStr}. Click "New Random Numbers" to practise another set!` : `ඔබ සියලුම පියවර නිවැරදිව විසඳීමට ගත කළ මුළු කාලය: ${totalTimeStr} ("සංඛ්‍යා වෙනස් කරන්න" ඔබා නව ගැටළුවක් උත්සාහ කරන්න!)`;
+                document.getElementById('scoreMessage').textContent = isEn
+                    ? `Total time taken for the entire problem: ${totalTimeStr}. Click "New Random Numbers" to practise another set!`
+                    : `මුළු ප්‍රශ්නය සඳහා ගත වූ මුළු කාලය: ${totalTimeStr} ("සංඛ්‍යා වෙනස් කරන්න" ඔබා නව අගයන් සමඟ නැවත උත්සාහ කරන්න!)`;
                 scoreCard.classList.add('show'); scoreCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 submitBtn.textContent = isEn ? '🏆 Completed!' : '🏆 සම්පූර්ණයි!'; submitBtn.className = 'act-btn btn-submit'; submitBtn.disabled = true; submitBtn.style.opacity = '0.65'; submitBtn.style.cursor = 'not-allowed';
             } else {
