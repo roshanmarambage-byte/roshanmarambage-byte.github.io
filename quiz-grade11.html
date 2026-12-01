@@ -794,15 +794,150 @@
             return html;
         }
 
+
+        /* =====================================================================
+           11 ශ්‍රේණිය පාඩම් 25 ලැයිස්තුව (GRADE 11 LESSONS LIST)
+           - එක් එක් පාඩමට අදාළ Quizzes සහ Google Forms මෙතැනින් හඳුනාගත හැක.
+           ===================================================================== */
         const GRADE_11_LESSONS = [
-            { num: "01", title: "තාත්වික සංඛ්‍යා (Real Numbers)", quizzes: [{ title: "තාත්වික සංඛ්‍යා සහ කරණි (අභ්‍යාස 1.1, 1.2 & 1.3) - Self-Practice Quiz", info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 3ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "L01", maxStars: 3 }], forms: [] },
-            { num: "02", title: "දර්ශක හා ලඝුගණක I (Indices and Logarithms I)", quizzes: [{ title: "දර්ශක හා ලඝුගණක I (අභ්‍යාස 2.1, 2.2 & 2.3) - Self-Practice Quiz", info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 2ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "L02", maxStars: 2 }], forms: [] },
-            { num: "03", title: "දර්ශක හා ලඝුගණක II (Indices and Logarithms II)", quizzes: [{ title: "දර්ශක හා ලඝුගණක II (අභ්‍යාස 3.1 – 3.9) - Self-Practice Quiz", info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 2ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "L03", maxStars: 2 }], forms: [] },
-            { num: "04", title: "ඝන වස්තුවල පෘෂ්ඨ වර්ගඵලය (Surface Area of Solids)", quizzes: [{ title: "ඝන වස්තුවල පෘෂ්ඨ වර්ගඵලය (අභ්‍යාස 4.1, 4.2 & 4.3) - Self-Practice Quiz", info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 2ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "L04", maxStars: 2 }], forms: [] },
-            { num: "05", title: "ඝන වස්තුවල පරිමාව (Volume of Solids)", quizzes: [{ title: "ඝන වස්තුවල පරිමාව (අභ්‍යාස 5.1, 5.2 & 5.3) - Self-Practice Quiz", info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 2ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "L05", maxStars: 2 }], forms: [] },
-            { num: "06", title: "ද්විපද ප්‍රකාශන (Binomial Expressions)", quizzes: [{ title: "ද්විපද ප්‍රකාශන (අභ්‍යාස 6.1) - Self-Practice Quiz", info: "අභ්‍යාස 6.1 ආදර්ශ ගැටළු | තරු 2ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "L06", maxStars: 2 }], forms: [] },
-            { num: "07", title: "වීජීය භාග (Algebraic Fractions)", quizzes: [{ title: "වීජීය භාග (අභ්‍යාස 7.1 & 7.2) - Self-Practice Quiz", info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 2ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "L07", maxStars: 2 }], forms: [] },
-            { num: "08", title: "සමාන්තර රේඛා අතර තල රූපවල වර්ගඵලය (Areas between Parallel Lines)", quizzes: [{ title: "සමාන්තර රේඛා අතර වර්ගඵලය (අභ්‍යාස 8.1 – 8.4) - Self-Practice Quiz", info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 2ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "L08", maxStars: 2 }], forms: [] },
+
+            // ==================== 01 පාඩම: තාත්වික සංඛ්‍යා ====================
+            {
+                num: "01",
+                title: "තාත්වික සංඛ්‍යා (Real Numbers)",
+                quizzes: [
+                    {
+                        title: "තාත්වික සංඛ්‍යා සහ කරණි (අභ්‍යාස 1.1, 1.2 & 1.3) - Self-Practice Quiz",
+                        info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 3ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර",
+                        type: "lessonQuiz",
+                        lessonKey: "L01",
+                        maxStars: 3
+                    }
+                ],
+                forms: []
+            },
+
+
+            // ==================== 02 පාඩම: දර්ශක හා ලඝුගණක I ====================
+            {
+                num: "02",
+                title: "දර්ශක හා ලඝුගණක I (Indices and Logarithms I)",
+                quizzes: [
+                    {
+                        title: "දර්ශක හා ලඝුගණක I (අභ්‍යාස 2.1, 2.2 & 2.3) - Self-Practice Quiz",
+                        info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 2ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර",
+                        type: "lessonQuiz",
+                        lessonKey: "L02",
+                        maxStars: 2
+                    }
+                ],
+                forms: []
+            },
+
+
+            // ==================== 03 පාඩම: දර්ශක හා ලඝුගණක II ====================
+            {
+                num: "03",
+                title: "දර්ශක හා ලඝුගණක II (Indices and Logarithms II)",
+                quizzes: [
+                    {
+                        title: "දර්ශක හා ලඝුගණක II (අභ්‍යාස 3.1 – 3.9) - Self-Practice Quiz",
+                        info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 2ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර",
+                        type: "lessonQuiz",
+                        lessonKey: "L03",
+                        maxStars: 2
+                    }
+                ],
+                forms: []
+            },
+
+
+            // ==================== 04 පාඩම: ඝන වස්තුවල පෘෂ්ඨ වර්ගඵලය ====================
+            {
+                num: "04",
+                title: "ඝන වස්තුවල පෘෂ්ඨ වර්ගඵලය (Surface Area of Solids)",
+                quizzes: [
+                    {
+                        title: "ඝන වස්තුවල පෘෂ්ඨ වර්ගඵලය (අභ්‍යාස 4.1, 4.2 & 4.3) - Self-Practice Quiz",
+                        info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 2ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර",
+                        type: "lessonQuiz",
+                        lessonKey: "L04",
+                        maxStars: 2
+                    }
+                ],
+                forms: []
+            },
+
+
+            // ==================== 05 පාඩම: ඝන වස්තුවල පරිමාව ====================
+            {
+                num: "05",
+                title: "ඝන වස්තුවල පරිමාව (Volume of Solids)",
+                quizzes: [
+                    {
+                        title: "ඝන වස්තුවල පරිමාව (අභ්‍යාස 5.1, 5.2 & 5.3) - Self-Practice Quiz",
+                        info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 2ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර",
+                        type: "lessonQuiz",
+                        lessonKey: "L05",
+                        maxStars: 2
+                    }
+                ],
+                forms: []
+            },
+
+
+            // ==================== 06 පාඩම: ද්විපද ප්‍රකාශන ====================
+            {
+                num: "06",
+                title: "ද්විපද ප්‍රකාශන (Binomial Expressions)",
+                quizzes: [
+                    {
+                        title: "ද්විපද ප්‍රකාශන (අභ්‍යාස 6.1) - Self-Practice Quiz",
+                        info: "අභ්‍යාස 6.1 ආදර්ශ ගැටළු | තරු 2ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර",
+                        type: "lessonQuiz",
+                        lessonKey: "L06",
+                        maxStars: 2
+                    }
+                ],
+                forms: []
+            },
+
+
+            // ==================== 07 පාඩම: වීජීය භාග ====================
+            {
+                num: "07",
+                title: "වීජීය භාග (Algebraic Fractions)",
+                quizzes: [
+                    {
+                        title: "වීජීය භාග (අභ්‍යාස 7.1 & 7.2) - Self-Practice Quiz",
+                        info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 2ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර",
+                        type: "lessonQuiz",
+                        lessonKey: "L07",
+                        maxStars: 2
+                    }
+                ],
+                forms: []
+            },
+
+
+            // ==================== 08 පාඩම: සමාන්තර රේඛා අතර තල රූපවල වර්ගඵලය ====================
+            {
+                num: "08",
+                title: "සමාන්තර රේඛා අතර තල රූපවල වර්ගඵලය (Areas between Parallel Lines)",
+                quizzes: [
+                    {
+                        title: "සමාන්තර රේඛා අතර වර්ගඵලය (අභ්‍යාස 8.1 – 8.4) - Self-Practice Quiz",
+                        info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 2ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර",
+                        type: "lessonQuiz",
+                        lessonKey: "L08",
+                        maxStars: 2
+                    }
+                ],
+                forms: []
+            },
+
+
+            // ==================== 09 පාඩම: ප්‍රතිශත (හීන වන ශේෂය & වැල් පොලිය) ====================
             {
                 num: "09",
                 title: "ප්‍රතිශත (Percentages)",
@@ -824,22 +959,279 @@
                 ],
                 forms: []
             },
-            { num: "10", title: "කොටස් වෙළෙඳපොළ (Stock Market)", quizzes: [{ title: "කොටස් වෙළෙඳපොළ (අභ්‍යාස 10.1 & 10.2) - Self-Practice Quiz", info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 2ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "L10", maxStars: 2 }], forms: [] },
-            { num: "11", title: "මධ්‍ය ලක්ෂ්‍ය ප්‍රමේයය (Midpoint Theorem)", quizzes: [{ title: "මධ්‍ය ලක්ෂ්‍ය ප්‍රමේයය (අභ්‍යාස 11.1, 11.2 & 11.3) - Self-Practice Quiz", info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 2ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "L11", maxStars: 2 }], forms: [] },
-            { num: "12", title: "ප්‍රස්තාර (Graphs)", quizzes: [{ title: "ප්‍රස්තාර (අභ්‍යාස 12.1 – 12.4) - Self-Practice Quiz", info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 2ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "L12", maxStars: 2 }], forms: [] },
-            { num: "13", title: "සමීකරණ (Equations)", quizzes: [{ title: "සමීකරණ (අභ්‍යාස 13.1 – 13.4) - Self-Practice Quiz", info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 2ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "L13", maxStars: 2 }], forms: [] },
-            { num: "14", title: "සමකෝණික ත්‍රිකෝණ (Equiangular Triangles)", quizzes: [{ title: "සමකෝණික ත්‍රිකෝණ (අභ්‍යාස 14.1 – 14.6) - Self-Practice Quiz", info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 2ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "L14", maxStars: 2 }], forms: [] },
-            { num: "15", title: "දත්ත නිරූපණය හා අර්ථකථනය (Data Representation & Interpretation)", quizzes: [{ title: "දත්ත නිරූපණය හා අර්ථකථනය (අභ්‍යාස 15.1, 15.2 & 15.3) - Self-Practice Quiz", info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 2ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "L15", maxStars: 2 }], forms: [] },
-            { num: "16", title: "ගුණෝත්තර ශ්‍රේඪි (Geometric Progressions)", quizzes: [{ title: "ගුණෝත්තර ශ්‍රේඪි (16 පාඩම) - Self-Practice Quiz", info: "Tₙ සහ Sₙ අභ්‍යාස | තරු 2ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "L16", maxStars: 2 }], forms: [] },
-            { num: "17", title: "පයිතගරස් ප්‍රමේයය (Pythagoras' Theorem)", quizzes: [{ title: "පයිතගරස් ප්‍රමේයය (අභ්‍යාස 17.1, 17.2 & 17.3) - Self-Practice Quiz", info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 2ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "L17", maxStars: 2 }], forms: [] },
-            { num: "18", title: "ත්‍රිකෝණමිතිය (Trigonometry)", quizzes: [{ title: "ත්‍රිකෝණමිතිය (අභ්‍යාස 18.1 – 18.8) - Self-Practice Quiz", info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 2ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "L18", maxStars: 2 }], forms: [] },
-            { num: "19", title: "න්‍යාස (Matrices)", quizzes: [{ title: "න්‍යාස (අභ්‍යාස 19.1 – 19.4) - Self-Practice Quiz", info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 2ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "L19", maxStars: 2 }], forms: [] },
-            { num: "20", title: "අසමානතා (Inequalities)", quizzes: [{ title: "අසමානතා (අභ්‍යාස 20.1 & 20.2) - Self-Practice Quiz", info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 2ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "L20", maxStars: 2 }], forms: [] },
-            { num: "21", title: "වෘත්ත චතුරස්‍ර (Cyclic Quadrilaterals)", quizzes: [{ title: "වෘත්ත චතුරස්‍ර (අභ්‍යාස 21.1, 21.2 & 21.3) - Self-Practice Quiz", info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 2ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "L21", maxStars: 2 }], forms: [] },
-            { num: "22", title: "ස්පර්ශක (Tangents)", quizzes: [{ title: "ස්පර්ශක (අභ්‍යාස 22.1, 22.2 & 22.3) - Self-Practice Quiz", info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 2ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "L22", maxStars: 2 }], forms: [] },
-            { num: "23", title: "නිර්මාණ (Constructions)", quizzes: [{ title: "නිර්මාණ (අභ්‍යාස 23.1, 23.2 & 23.3) - Self-Practice Quiz", info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 2ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "L23", maxStars: 2 }], forms: [] },
-            { num: "24", title: "කුලක (Sets)", quizzes: [{ title: "කුලක (අභ්‍යාස 24.1 & 24.2) - Self-Practice Quiz", info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 2ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "L24", maxStars: 2 }], forms: [] },
-            { num: "25", title: "සම්භාවිතාව (Probability)", quizzes: [{ title: "සම්භාවිතාව (අභ්‍යාස 25.1 & 25.2) - Self-Practice Quiz", info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 2ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "L25", maxStars: 2 }], forms: [] }
+
+
+            // ==================== 10 පාඩම: කොටස් වෙළෙඳපොළ ====================
+            {
+                num: "10",
+                title: "කොටස් වෙළෙඳපොළ (Stock Market)",
+                quizzes: [
+                    {
+                        title: "කොටස් වෙළෙඳපොළ (අභ්‍යාස 10.1 & 10.2) - Self-Practice Quiz",
+                        info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 2ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර",
+                        type: "lessonQuiz",
+                        lessonKey: "L10",
+                        maxStars: 2
+                    }
+                ],
+                forms: []
+            },
+
+
+            // ==================== 11 පාඩම: මධ්‍ය ලක්ෂ්‍ය ප්‍රමේයය ====================
+            {
+                num: "11",
+                title: "මධ්‍ය ලක්ෂ්‍ය ප්‍රමේයය (Midpoint Theorem)",
+                quizzes: [
+                    {
+                        title: "මධ්‍ය ලක්ෂ්‍ය ප්‍රමේයය (අභ්‍යාස 11.1, 11.2 & 11.3) - Self-Practice Quiz",
+                        info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 2ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර",
+                        type: "lessonQuiz",
+                        lessonKey: "L11",
+                        maxStars: 2
+                    }
+                ],
+                forms: []
+            },
+
+
+            // ==================== 12 පාඩම: ප්‍රස්තාර ====================
+            {
+                num: "12",
+                title: "ප්‍රස්තාර (Graphs)",
+                quizzes: [
+                    {
+                        title: "ප්‍රස්තාර (අභ්‍යාස 12.1 – 12.4) - Self-Practice Quiz",
+                        info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 2ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර",
+                        type: "lessonQuiz",
+                        lessonKey: "L12",
+                        maxStars: 2
+                    }
+                ],
+                forms: []
+            },
+
+
+            // ==================== 13 පාඩම: සමීකරණ ====================
+            {
+                num: "13",
+                title: "සමීකරණ (Equations)",
+                quizzes: [
+                    {
+                        title: "සමීකරණ (අභ්‍යාස 13.1 – 13.4) - Self-Practice Quiz",
+                        info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 2ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර",
+                        type: "lessonQuiz",
+                        lessonKey: "L13",
+                        maxStars: 2
+                    }
+                ],
+                forms: []
+            },
+
+
+            // ==================== 14 පාඩම: සමකෝණික ත්‍රිකෝණ ====================
+            {
+                num: "14",
+                title: "සමකෝණික ත්‍රිකෝණ (Equiangular Triangles)",
+                quizzes: [
+                    {
+                        title: "සමකෝණික ත්‍රිකෝණ (අභ්‍යාස 14.1 – 14.6) - Self-Practice Quiz",
+                        info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 2ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර",
+                        type: "lessonQuiz",
+                        lessonKey: "L14",
+                        maxStars: 2
+                    }
+                ],
+                forms: []
+            },
+
+
+            // ==================== 15 පාඩම: දත්ත නිරූපණය හා අර්ථකථනය ====================
+            {
+                num: "15",
+                title: "දත්ත නිරූපණය හා අර්ථකථනය (Data Representation & Interpretation)",
+                quizzes: [
+                    {
+                        title: "දත්ත නිරූපණය හා අර්ථකථනය (අභ්‍යාස 15.1, 15.2 & 15.3) - Self-Practice Quiz",
+                        info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 2ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර",
+                        type: "lessonQuiz",
+                        lessonKey: "L15",
+                        maxStars: 2
+                    }
+                ],
+                forms: []
+            },
+
+
+            // ==================== 16 පාඩම: ගුණෝත්තර ශ්‍රේඪි ====================
+            {
+                num: "16",
+                title: "ගුණෝත්තර ශ්‍රේඪි (Geometric Progressions)",
+                quizzes: [
+                    {
+                        title: "ගුණෝත්තර ශ්‍රේඪි (16 පාඩම) - Self-Practice Quiz",
+                        info: "Tₙ සහ Sₙ අභ්‍යාස | තරු 2ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර",
+                        type: "lessonQuiz",
+                        lessonKey: "L16",
+                        maxStars: 2
+                    }
+                ],
+                forms: []
+            },
+
+
+            // ==================== 17 පාඩම: පයිතගරස් ප්‍රමේයය ====================
+            {
+                num: "17",
+                title: "පයිතගරස් ප්‍රමේයය (Pythagoras' Theorem)",
+                quizzes: [
+                    {
+                        title: "පයිතගරස් ප්‍රමේයය (අභ්‍යාස 17.1, 17.2 & 17.3) - Self-Practice Quiz",
+                        info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 2ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර",
+                        type: "lessonQuiz",
+                        lessonKey: "L17",
+                        maxStars: 2
+                    }
+                ],
+                forms: []
+            },
+
+
+            // ==================== 18 පාඩම: ත්‍රිකෝණමිතිය ====================
+            {
+                num: "18",
+                title: "ත්‍රිකෝණමිතිය (Trigonometry)",
+                quizzes: [
+                    {
+                        title: "ත්‍රිකෝණමිතිය (අභ්‍යාස 18.1 – 18.8) - Self-Practice Quiz",
+                        info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 2ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර",
+                        type: "lessonQuiz",
+                        lessonKey: "L18",
+                        maxStars: 2
+                    }
+                ],
+                forms: []
+            },
+
+
+            // ==================== 19 පාඩම: න්‍යාස ====================
+            {
+                num: "19",
+                title: "න්‍යාස (Matrices)",
+                quizzes: [
+                    {
+                        title: "න්‍යාස (අභ්‍යාස 19.1 – 19.4) - Self-Practice Quiz",
+                        info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 2ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර",
+                        type: "lessonQuiz",
+                        lessonKey: "L19",
+                        maxStars: 2
+                    }
+                ],
+                forms: []
+            },
+
+
+            // ==================== 20 පාඩම: අසමානතා ====================
+            {
+                num: "20",
+                title: "අසමානතා (Inequalities)",
+                quizzes: [
+                    {
+                        title: "අසමානතා (අභ්‍යාස 20.1 & 20.2) - Self-Practice Quiz",
+                        info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 2ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර",
+                        type: "lessonQuiz",
+                        lessonKey: "L20",
+                        maxStars: 2
+                    }
+                ],
+                forms: []
+            },
+
+
+            // ==================== 21 පාඩම: වෘත්ත චතුරස්‍ර ====================
+            {
+                num: "21",
+                title: "වෘත්ත චතුරස්‍ර (Cyclic Quadrilaterals)",
+                quizzes: [
+                    {
+                        title: "වෘත්ත චතුරස්‍ර (අභ්‍යාස 21.1, 21.2 & 21.3) - Self-Practice Quiz",
+                        info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 2ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර",
+                        type: "lessonQuiz",
+                        lessonKey: "L21",
+                        maxStars: 2
+                    }
+                ],
+                forms: []
+            },
+
+
+            // ==================== 22 පාඩම: ස්පර්ශක ====================
+            {
+                num: "22",
+                title: "ස්පර්ශක (Tangents)",
+                quizzes: [
+                    {
+                        title: "ස්පර්ශක (අභ්‍යාස 22.1, 22.2 & 22.3) - Self-Practice Quiz",
+                        info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 2ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර",
+                        type: "lessonQuiz",
+                        lessonKey: "L22",
+                        maxStars: 2
+                    }
+                ],
+                forms: []
+            },
+
+
+            // ==================== 23 පාඩම: නිර්මාණ ====================
+            {
+                num: "23",
+                title: "නිර්මාණ (Constructions)",
+                quizzes: [
+                    {
+                        title: "නිර්මාණ (අභ්‍යාස 23.1, 23.2 & 23.3) - Self-Practice Quiz",
+                        info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 2ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර",
+                        type: "lessonQuiz",
+                        lessonKey: "L23",
+                        maxStars: 2
+                    }
+                ],
+                forms: []
+            },
+
+
+            // ==================== 24 පාඩම: කුලක ====================
+            {
+                num: "24",
+                title: "කුලක (Sets)",
+                quizzes: [
+                    {
+                        title: "කුලක (අභ්‍යාස 24.1 & 24.2) - Self-Practice Quiz",
+                        info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 2ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර",
+                        type: "lessonQuiz",
+                        lessonKey: "L24",
+                        maxStars: 2
+                    }
+                ],
+                forms: []
+            },
+
+
+            // ==================== 25 පාඩම: සම්භාවිතාව ====================
+            {
+                num: "25",
+                title: "සම්භාවිතාව (Probability)",
+                quizzes: [
+                    {
+                        title: "සම්භාවිතාව (අභ්‍යාස 25.1 & 25.2) - Self-Practice Quiz",
+                        info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 2ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර",
+                        type: "lessonQuiz",
+                        lessonKey: "L25",
+                        maxStars: 2
+                    }
+                ],
+                forms: []
+            }
+
         ];
 
         let activeCategory = 'interactive';
@@ -987,6 +1379,7 @@
             document.getElementById('generalQuizView').style.display = 'none';
             openCategoryLessons(activeCategory);
         }
+
 
         /* =====================================================================
            A. 09 පාඩම: හීන වන ශේෂය (Reducing Balance Method) Interactive Quiz
@@ -1405,7 +1798,7 @@
 
         function parseShortAnswer(rawStr) {
             if (!rawStr) return NaN;
-            let cleaned = rawStr.replace(/රුපියල්/g, '').replace(/රු\.?/g, '').replace(/rupees/gi, '').replace(/Rs\.?/gi, '').replace(/LKR/gi, '').replace(/මාස ඒකක/g, '').replace(/ඒකක/g, '').replace(/මාස/g, '').replace(/month\s*units?/gi, '').replace(/units?/gi, '').replace(/months?/gi, '').replace(/%/g, '').replace(/°/g, '').replace(/cm²/gi, '').replace(/cm/gi, '').replace(/km/gi, '').replace(/L/gi, '').replace(/\/=/g, '').replace(/\/-/g, '').replace(/[\s,]/g, '').trim().replace(/\.$/, '');
+            let cleaned = rawStr.replace(/රුපියල්/g, '').replace(/රු\.?/g, '').replace(/rupees/gi, '').replace(/Rs\.?/gi, '').replace(/LKR/gi, '').replace(/මාස ඒකක/g, '').replace(/ඒකක/g, '').replace(/මාස/g, '').replace(/month\s*units?/gi, '').replace(/units?/gi, '').replace(/months?/gi, '').replace(/%/g, '').replace(/°/g, '').replace(/cm²/g, '').replace(/cm/gi, '').replace(/km/gi, '').replace(/L/gi, '').replace(/\/=/g, '').replace(/\/-/g, '').replace(/[\s,]/g, '').trim().replace(/\.$/, '');
             if (cleaned === '' || !/^-?\d+(\.\d+)?$/.test(cleaned)) return NaN;
             return Number(cleaned);
         }
@@ -1486,6 +1879,7 @@
             updateTimersUI();
         }
 
+
         /* =====================================================================
            B. 11 ශ්‍රේණිය එක් එක් පාඩමේ අභ්‍යාස වෙන වෙනම උත්පාදනය කිරීම
            (09 පාඩම වැල් පොලිය - අභ්‍යාස 9.2 ඇතුළුව සියලු පාඩම් 25)
@@ -1493,7 +1887,8 @@
         function getLessonExercises(lessonKey, lang) {
             const isEn = (lang === 'en');
 
-            // 09 පාඩම: වැල් පොලිය (Compound Interest - Exercise 9.2)
+
+            // ==================== 09 පාඩම: වැල් පොලිය (Compound Interest - Exercise 9.2) ====================
             if (lessonKey === 'L09') {
                 const p1 = pick([10000, 15000, 20000, 25000, 30000, 40000, 50000]);
                 const r1 = pick([10, 20]);
@@ -1610,6 +2005,8 @@
                 };
             }
 
+
+            // ==================== 01 පාඩම: තාත්වික සංඛ්‍යා (Real Numbers - L01) ====================
             if (lessonKey === 'L01') {
                 const k = pick([2, 3, 4, 5, 6, 7]), p = pick([2, 3, 5, 7]), rad = k * k * p;
                 const a1 = pick([2, 3, 4, 5]), b1 = pick([4, 5, 6, 7]), c1 = pick([1, 2, 3]);
@@ -1709,7 +2106,8 @@
                 };
             }
 
-            // අනෙකුත් සියලුම පාඩම් (02 සිට 25 දක්වා)
+
+            // ==================== අනෙකුත් සියලුම පාඩම් (02 සිට 25 දක්වා) ====================
             const lessonObj = GRADE_11_LESSONS.find(l => l.num === lessonKey.replace('L', ''));
             const lNum = lessonObj ? lessonObj.num : "02";
             const lTitle = lessonObj ? lessonObj.title : "";
