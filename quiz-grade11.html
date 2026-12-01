@@ -346,8 +346,12 @@
         .problem-text { font-size: 1.04rem; color: var(--dark); font-weight: 500; background-color: #ffffff; padding: 1rem; border-radius: 8px; border: 1px solid #cbd5e1; }
 
         .fraction { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 3px; line-height: 1.1; font-size: 0.92em; font-weight: 700; }
-        .fraction .num { border-bottom: 1.5px solid var(--dark); padding: 0 3px; }
-        .fraction .den { padding: 0 3px; }
+        .fraction .num { border-bottom: 1.5px solid currentColor; padding: 0 4px; }
+        .fraction .den { padding: 0 4px; }
+        .surd { display: inline-flex; align-items: center; font-weight: 700; }
+        .surd-bar { border-top: 1.5px solid currentColor; padding: 0 2px; margin-left: 1px; }
+        .dot-rec { position: relative; display: inline-block; }
+        .dot-rec::after { content: "•"; position: absolute; top: -0.62em; left: 50%; transform: translateX(-50%); font-size: 0.78em; }
 
         .instruction-note { margin-top: 0.85rem; font-size: 0.9rem; color: #1e40af; background-color: #eff6ff; padding: 0.65rem 0.9rem; border-radius: 8px; border: 1px solid #bfdbfe; font-weight: 600; }
 
@@ -528,7 +532,7 @@
                 <!-- ගැටළු 01 සිට 04 දක්වා වෙන වෙනම Cards -->
                 <div class="rb-prob-cards-grid" id="probTabsContainer"></div>
 
-                <!-- පිළිතුරු සැපයීම අරඹන්නට පෙර ප්‍රදර්ශනය වන කොටස -->
+                <!-- පිළිතුරු සැපයීම අරඹන්නට පෙර ප්‍රදර්ශනය වන Ready Screen Card -->
                 <div id="rbStartGate" class="start-gate-card">
                     <div class="start-gate-title" id="rbGateTitle">📘 ගැටළුව 01 - පිළිතුරු සැපයීමට සූදානම් ද?</div>
                     <div class="start-gate-desc" id="rbGateDesc">
@@ -807,7 +811,7 @@
                 quizzes: [
                     {
                         title: "තාත්වික සංඛ්‍යා සහ කරණි (අභ්‍යාස 1.1, 1.2 & 1.3) - Self-Practice Quiz",
-                        info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 3ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර",
+                        info: "මට්ටම් 3 (ගැටළු 30) | අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 3ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර",
                         type: "lessonQuiz",
                         lessonKey: "L01",
                         maxStars: 3
@@ -1240,6 +1244,20 @@
             return parts.join('.');
         }
         function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+        function shuffle(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+        function frac(n, d) {
+            return `<span class="fraction"><span class="num">${n}</span><span class="den">${d}</span></span>`;
+        }
+        function surd(x) {
+            return `<span class="surd">√<span class="surd-bar">${x}</span></span>`;
+        }
         function padZero(n) { return n < 10 ? '0' + n : '' + n; }
 
         function formatTime(sec, lang) {
@@ -2003,99 +2021,395 @@
             }
 
 
-            // ==================== 01 පාඩම: තාත්වික සංඛ්‍යා (Real Numbers - L01) ====================
+            // ==================== 01 පාඩම: තාත්වික සංඛ්‍යා (Real Numbers - L01: ගැටළු 30) ====================
             if (lessonKey === 'L01') {
-                const k = pick([2, 3, 4, 5, 6, 7]), p = pick([2, 3, 5, 7]), rad = k * k * p;
-                const a1 = pick([2, 3, 4, 5]), b1 = pick([4, 5, 6, 7]), c1 = pick([1, 2, 3]);
-                const m = pick([2, 3, 4, 5]);
-                const termType = pick([
-                    { frac: "3/8", isTerm: true, d: 8 },
-                    { frac: "5/12", isTerm: false, d: 12 },
-                    { frac: "7/20", isTerm: true, d: 20 },
-                    { frac: "4/15", isTerm: false, d: 15 }
+                // -----------------------------------------------------------------
+                // මට්ටම 01: අභ්‍යාසය 1.1 - අන්ත දශම හා සමාවර්ත දශම (ගැටළු 10)
+                // -----------------------------------------------------------------
+                const termPool = [
+                    { n: 3, d: 4, factors: "2 × 2", dec: "0.75" },
+                    { n: 7, d: 8, factors: "2 × 2 × 2", dec: "0.875" },
+                    { n: 13, d: 20, factors: "2 × 2 × 5", dec: "0.65" },
+                    { n: 9, d: 25, factors: "5 × 5", dec: "0.36" },
+                    { n: 11, d: 40, factors: "2 × 2 × 2 × 5", dec: "0.275" },
+                    { n: 17, d: 50, factors: "2 × 5 × 5", dec: "0.34" },
+                    { n: 7, d: 32, factors: "2⁵", dec: "0.21875" },
+                    { n: 15, d: 128, factors: "2⁷", dec: "0.1171875" }
+                ];
+                const recPool = [
+                    { n: 5, d: 9, factors: "3 × 3", dec: "0.555...", compact: `0.<span class="dot-rec">5</span>` },
+                    { n: 5, d: 18, factors: "2 × 3 × 3", dec: "0.2777...", compact: `0.2<span class="dot-rec">7</span>` },
+                    { n: 19, d: 33, factors: "3 × 11", dec: "0.575757...", compact: `0.<span class="dot-rec">5</span><span class="dot-rec">7</span>` },
+                    { n: 5, d: 21, factors: "3 × 7", dec: "0.238095238095...", compact: `0.<span class="dot-rec">2</span>3809<span class="dot-rec">5</span>` },
+                    { n: 7, d: 12, factors: "2 × 2 × 3", dec: "0.58333...", compact: `0.58<span class="dot-rec">3</span>` },
+                    { n: 41, d: 360, factors: "2³ × 3² × 5", dec: "0.113888...", compact: `0.113<span class="dot-rec">8</span>` },
+                    { n: 4, d: 15, factors: "3 × 5", dec: "0.2666...", compact: `0.2<span class="dot-rec">6</span>` },
+                    { n: 13, d: 24, factors: "2³ × 3", dec: "0.541666...", compact: `0.541<span class="dot-rec">6</span>` }
+                ];
+
+                const tItems = shuffle(termPool);
+                const rItems = shuffle(recPool);
+
+                const termOpt = isEn ? "Terminating decimal" : "අන්ත දශමයකි";
+                const recOpt = isEn ? "Recurring decimal" : "සමාවර්ත දශමයකි";
+                const irrOpt = isEn ? "Irrational number" : "අපරිමේය සංඛ්‍යාවකි";
+                const intOpt = isEn ? "Whole number" : "පූර්ණ සංඛ්‍යාවකි";
+
+                const q1 = tItems[0], q2 = rItems[0], q3 = tItems[1], q4 = rItems[1], q5 = tItems[2], q6 = rItems[2];
+
+                const compactCases = shuffle([
+                    { d: "0.4444...", c: `0.<span class="dot-rec">4</span>`, w: [`0.4<span class="dot-rec">4</span>`, `0.<span class="dot-rec">4</span>0`, `4.<span class="dot-rec">4</span>`] },
+                    { d: "2.131313...", c: `2.<span class="dot-rec">1</span><span class="dot-rec">3</span>`, w: [`2.1<span class="dot-rec">3</span>`, `2.<span class="dot-rec">1</span>3`, `21.<span class="dot-rec">3</span>`] },
+                    { d: "5.11333...", c: `5.11<span class="dot-rec">3</span>`, w: [`5.<span class="dot-rec">1</span>1<span class="dot-rec">3</span>`, `5.1<span class="dot-rec">1</span><span class="dot-rec">3</span>`, `5.113<span class="dot-rec">3</span>`] },
+                    { d: "3.285714285714...", c: `3.<span class="dot-rec">2</span>8571<span class="dot-rec">4</span>`, w: [`3.28571<span class="dot-rec">4</span>`, `3.<span class="dot-rec">2</span><span class="dot-rec">8</span>5714`, `3.28<span class="dot-rec">5</span>71<span class="dot-rec">4</span>`] }
                 ]);
+
+                const expandCases = shuffle([
+                    { c: `1.<span class="dot-rec">7</span>`, d: "1.7777...", w: ["1.7070...", "1.7700", "0.1717..."] },
+                    { c: `0.<span class="dot-rec">2</span><span class="dot-rec">5</span>`, d: "0.252525...", w: ["0.2555...", "0.2255...", "0.2500"] },
+                    { c: `4.3<span class="dot-rec">6</span>`, d: "4.36666...", w: ["4.363636...", "4.3366...", "4.3600"] },
+                    { c: `0.<span class="dot-rec">1</span>0<span class="dot-rec">8</span>`, d: "0.108108108...", w: ["0.10888...", "0.1008008...", "0.181818..."] }
+                ]);
+
+                const q8c = compactCases[0];
+                const q9c = expandCases[0];
+                const q10Item = rItems[3];
+
+                // -----------------------------------------------------------------
+                // මට්ටම 02: අභ්‍යාසය 1.2 - පරිමේය හා අපරිමේය සංඛ්‍යා (ගැටළු 10)
+                // -----------------------------------------------------------------
+                const nonSq1 = pick([2, 3, 5, 6, 7, 8, 10]);
+                const sq1 = pick([4, 9, 16, 25, 36, 49, 64, 81]);
+                const nonSq2 = pick([11, 12, 13, 14, 15, 17, 19]);
+                const dec1 = (pick([2, 3, 4, 6, 7]) + 0.52).toFixed(2);
+                const fracN = pick([3, 5, 7, 11]), fracD = pick([4, 8, 9, 13]);
+
+                const ratOpt = isEn ? "Rational number (Q)" : "පරිමේය සංඛ්‍යාවකි (Q)";
+                const irrOpt2 = isEn ? "Irrational number (Q')" : "අපරිමේය සංඛ්‍යාවකි (Q')";
+                const trueOpt = isEn ? "True" : "සත්‍ය වේ";
+                const falseOpt = isEn ? "False" : "අසත්‍ය වේ";
+
+                // -----------------------------------------------------------------
+                // මට්ටම 03: අභ්‍යාසය 1.3 - කරණි සුළු කිරීම (ගැටළු 10)
+                // -----------------------------------------------------------------
+                const k1 = pick([2, 3, 4, 5, 6, 7]), p1 = pick([2, 3, 5, 7]), rad1 = k1 * k1 * p1;
+                const k2 = pick([2, 3, 4, 5, 6]), p2 = pick([2, 3, 5, 7, 11]), rad2 = k2 * k2 * p2;
+
+                const c3a = pick([2, 3, 4]), c3b = pick([5, 6, 7, 8]), c3c = pick([1, 2, 3]);
+                const p3 = pick([2, 3, 5, 7]);
+
+                const c4a = pick([3, 4, 5]), c4b = pick([6, 7, 8]), c4c = pick([2, 3, 4]), c4d = pick([1, 2, 3]);
+                const p4 = pick([2, 3]), q4_s = pick([5, 7]);
+
+                const m5a = pick([2, 3, 4, 5]), m5b = pick([2, 3, 4]), p5a = pick([2, 3]), p5b = pick([5, 7]);
+
+                const divK = pick([2, 3, 4]), divBase = pick([2, 3, 5]), divC1 = pick([4, 6, 8]), divC2 = 2;
+                const ans6 = (divC1 * divK) / divC2;
+
+                const ratM = pick([2, 3, 4, 5, 6]), ratP = pick([2, 3, 5, 7]);
+                const ratNum8 = pick([3, 5, 7]), ratDen8 = pick([2, 3, 5]);
+
+                const s9a = pick([2, 3, 4]), s9b = pick([2, 3]), s9p = pick([2, 3, 5]);
+                const ans9 = (2 * s9a) + (3 * s9b);
+
+                const s10a = pick([3, 4, 5]), s10b = pick([2, 3]), s10c = pick([2, 4]), s10p = pick([2, 3]);
+                const ans10 = (3 * s10a) - (2 * s10b) + s10c;
+
                 return {
-                    headingSi: "📘 01 පාඩම: තාත්වික සංඛ්‍යා (Real Numbers)",
-                    headingEn: "📘 Lesson 01: Real Numbers",
+                    headingSi: "🔢 01 පාඩම: තාත්වික සංඛ්‍යා (අභ්‍යාස 1.1, 1.2 & 1.3)",
+                    headingEn: "🔢 Lesson 01: Real Numbers (Exercises 1.1, 1.2 & 1.3)",
                     exercises: [
                         {
                             tabNum: isEn ? "Level 01 • Exercise 1.1" : "මට්ටම 01 • 1.1 අභ්‍යාසය",
-                            tabName: isEn ? "Terminating & Recurring Decimals" : "අන්ත හා සමාවර්ත දශම",
-                            overview: isEn ? "Exercise 1.1: Identify terminating and recurring decimals by inspecting prime factors of the denominator." : "1.1 අභ්‍යාසය: හරයේ ප්‍රථමක සාධක පරීක්ෂා කිරීමෙන් අන්ත දශම සහ සමාවර්ත දශම හඳුනා ගැනීම.",
+                            tabName: isEn ? "Terminating & Recurring Decimals (10 Qs)" : "අන්ත හා සමාවර්ත දශම (ගැටළු 10)",
+                            overview: isEn
+                                ? "By inspecting the prime factors of the denominator of a simplified fraction a/b (b ≠ 0): if the prime factors are ONLY 2 and/or 5, it is a terminating decimal. Otherwise, it is a recurring decimal."
+                                : "සරලම ආකාරයෙන් ඇති a/b (b ≠ 0) පරිමේය සංඛ්‍යාවක හරයේ (b හි) ප්‍රථමක සාධක ලෙස ඇත්තේ 2 හෝ 5 (හෝ 2 හා 5 යන දෙකම) පමණක් නම් එය අන්ත දශමයකි. වෙනත් ප්‍රථමක සාධකයක් ඇත්නම් එය සමාවර්ත දශමයකි.",
                             questions: [
                                 {
-                                    ex: isEn ? "Exercise 1.1 (Q1)" : "1.1 අභ්‍යාසය (1)",
+                                    ex: isEn ? "Exercise 1.1 — Problem 01" : "1.1 අභ්‍යාසය — ගැටළුව 01",
                                     type: "mcq",
-                                    text: isEn ? `1. By inspecting the denominator, determine whether ${termType.frac} is a terminating decimal or a recurring decimal.` : `1. හරය පරීක්ෂා කිරීමෙන් ${termType.frac} යන පරිමේය සංඛ්‍යාව අන්ත දශමයක් ද, සමාවර්ත දශමයක් ද යන්න තෝරන්න.`,
-                                    options: isEn ? ["Terminating decimal", "Recurring decimal", "Irrational number", "Integer"] : ["අන්ත දශමයකි", "සමාවර්ත දශමයකි", "අපරිමේය සංඛ්‍යාවකි", "නිඛිලයකි"],
-                                    correctIdx: termType.isTerm ? 0 : 1,
-                                    hint: isEn ? `💡 Hint: Check prime factors of ${termType.d}. Only 2 and/or 5 means terminating.` : `💡 ඉඟිය: හරය වන ${termType.d} හි ප්‍රථමක සාධක ලෙස ඇත්තේ 2 හෝ 5 පමණක් නම් එය අන්ත දශමයකි.`,
-                                    explanation: isEn ? `${termType.frac} is a <strong>${termType.isTerm ? 'Terminating decimal' : 'Recurring decimal'}</strong>.` : `${termType.frac} යනු <strong>${termType.isTerm ? 'අන්ත දශමයකි' : 'සමාවර්ත දශමයකි'}</strong>.`
+                                    text: isEn ? `1. By inspecting the denominator, determine the decimal type of ${frac(q1.n, q1.d)}.` : `1. හරය පරීක්ෂා කිරීමෙන් ${frac(q1.n, q1.d)} යන පරිමේය සංඛ්‍යාව කුමන දශමයක් වේ දැයි තෝරන්න.`,
+                                    options: [termOpt, recOpt, irrOpt, intOpt],
+                                    correctIdx: 0,
+                                    hint: isEn ? `💡 Hint: Prime factors of ${q1.d} = ${q1.factors}. Only 2 and/or 5!` : `💡 ඉඟිය: හරය වන ${q1.d} = ${q1.factors}. ඇත්තේ 2 සහ/හෝ 5 පමණි.`,
+                                    explanation: isEn ? `${q1.d} = ${q1.factors} ⇒ <strong>${termOpt}</strong> (${q1.dec})` : `${q1.d} = ${q1.factors} බැවින් <strong>${termOpt}</strong> (${q1.dec})`
                                 },
                                 {
-                                    ex: isEn ? "Exercise 1.1 (Q2)" : "1.1 අභ්‍යාසය (2)",
+                                    ex: isEn ? "Exercise 1.1 — Problem 02" : "1.1 අභ්‍යාසය — ගැටළුව 02",
                                     type: "mcq",
-                                    text: isEn ? "2. Which fraction below has a recurring decimal representation?" : "2. පහත භාග අතුරින් සමාවර්ත දශම නිරූපණයක් ඇත්තේ කුමකට ද?",
-                                    options: ["5/18", "3/8", "7/25", "9/40"],
+                                    text: isEn ? `2. By inspecting the denominator, determine the decimal type of ${frac(q2.n, q2.d)}.` : `2. හරය පරීක්ෂා කිරීමෙන් ${frac(q2.n, q2.d)} යන පරිමේය සංඛ්‍යාව කුමන දශමයක් වේ දැයි තෝරන්න.`,
+                                    options: [termOpt, recOpt, irrOpt, intOpt],
+                                    correctIdx: 1,
+                                    hint: isEn ? `💡 Hint: Prime factors of ${q2.d} = ${q2.factors} (contains prime factors other than 2 and 5).` : `💡 ඉඟිය: හරය වන ${q2.d} = ${q2.factors} (2 හා 5 හැර වෙනත් ප්‍රථමක සාධක ඇත).`,
+                                    explanation: isEn ? `${q2.d} = ${q2.factors} ⇒ <strong>${recOpt}</strong> (${q2.dec})` : `${q2.d} = ${q2.factors} බැවින් <strong>${recOpt}</strong> (${q2.dec})`
+                                },
+                                {
+                                    ex: isEn ? "Exercise 1.1 — Problem 03" : "1.1 අභ්‍යාසය — ගැටළුව 03",
+                                    type: "mcq",
+                                    text: isEn ? `3. Identify the decimal representation of ${frac(q3.n, q3.d)}.` : `3. ${frac(q3.n, q3.d)} හි දශම නිරූපණය කුමන වර්ගයට අයත් ද?`,
+                                    options: [termOpt, recOpt, irrOpt, intOpt],
                                     correctIdx: 0,
-                                    hint: isEn ? "💡 Hint: 18 = 2 × 3² (contains prime factor 3)." : "💡 ඉඟිය: 18 = 2 × 3² බැවින් 2 හා 5 හැර 3 යන ප්‍රථමක සාධකය අඩංගු වේ.",
-                                    explanation: isEn ? "<strong>5/18</strong> has 3 as a prime factor in the denominator." : "<strong>5/18</strong> හි හරයේ ප්‍රථමක සාධකයක් ලෙස 3 ඇති බැවින් සමාවර්ත දශමයකි."
+                                    hint: isEn ? `💡 Hint: ${q3.d} = ${q3.factors}.` : `💡 ඉඟිය: හරය ${q3.d} = ${q3.factors}.`,
+                                    explanation: isEn ? `<strong>${termOpt}</strong> (${q3.dec})` : `<strong>${termOpt}</strong> (${q3.dec})`
+                                },
+                                {
+                                    ex: isEn ? "Exercise 1.1 — Problem 04" : "1.1 අභ්‍යාසය — ගැටළුව 04",
+                                    type: "mcq",
+                                    text: isEn ? `4. Identify the decimal representation of ${frac(q4_s.n, q4_s.d)}.` : `4. ${frac(q4_s.n, q4_s.d)} හි දශම නිරූපණය කුමන වර්ගයට අයත් ද?`,
+                                    options: [termOpt, recOpt, irrOpt, intOpt],
+                                    correctIdx: 1,
+                                    hint: isEn ? `💡 Hint: ${q4_s.d} = ${q4_s.factors}.` : `💡 ඉඟිය: හරය ${q4_s.d} = ${q4_s.factors}.`,
+                                    explanation: isEn ? `<strong>${recOpt}</strong> (${q4_s.dec})` : `<strong>${recOpt}</strong> (${q4_s.dec})`
+                                },
+                                {
+                                    ex: isEn ? "Exercise 1.1 — Problem 05" : "1.1 අභ්‍යාසය — ගැටළුව 05",
+                                    type: "mcq",
+                                    text: isEn ? `5. Determine whether ${frac(q5.n, q5.d)} is a terminating or recurring decimal.` : `5. ${frac(q5.n, q5.d)} යනු අන්ත දශමයක් ද සමාවර්ත දශමයක් ද?`,
+                                    options: [termOpt, recOpt, irrOpt, intOpt],
+                                    correctIdx: 0,
+                                    hint: isEn ? `💡 Hint: ${q5.d} = ${q5.factors}.` : `💡 ඉඟිය: ${q5.d} = ${q5.factors}.`,
+                                    explanation: isEn ? `<strong>${termOpt}</strong> (${q5.dec})` : `<strong>${termOpt}</strong> (${q5.dec})`
+                                },
+                                {
+                                    ex: isEn ? "Exercise 1.1 — Problem 06" : "1.1 අභ්‍යාසය — ගැටළුව 06",
+                                    type: "mcq",
+                                    text: isEn ? `6. Determine whether ${frac(q6.n, q6.d)} is a terminating or recurring decimal.` : `6. ${frac(q6.n, q6.d)} යනු අන්ත දශමයක් ද සමාවර්ත දශමයක් ද?`,
+                                    options: [termOpt, recOpt, irrOpt, intOpt],
+                                    correctIdx: 1,
+                                    hint: isEn ? `💡 Hint: ${q6.d} = ${q6.factors}.` : `💡 ඉඟිය: ${q6.d} = ${q6.factors}.`,
+                                    explanation: isEn ? `<strong>${recOpt}</strong> (${q6.dec})` : `<strong>${recOpt}</strong> (${q6.dec})`
+                                },
+                                {
+                                    ex: isEn ? "Exercise 1.1 — Problem 07" : "1.1 අභ්‍යාසය — ගැටළුව 07",
+                                    type: "mcq",
+                                    text: isEn ? `7. Simplify first and inspect: What type of decimal is ${frac(9, 15)}?` : `7. පළමුව සරලම ආකාරයට පත් කර හරය පරීක්ෂා කරන්න: ${frac(9, 15)} යනු කවර දශමයක් ද?`,
+                                    options: [termOpt, recOpt, irrOpt, intOpt],
+                                    correctIdx: 0,
+                                    hint: isEn ? `💡 Hint: 9/15 simplifies to 3/5! The denominator is 5.` : `💡 ඉඟිය: 9/15 සරල කළ විට 3/5 ලැබේ! හරයේ ඇත්තේ 5 පමණි.`,
+                                    explanation: isEn ? `9/15 = 3/5 = 0.6 ⇒ <strong>${termOpt}</strong>` : `9/15 = 3/5 = 0.6 බැවින් <strong>${termOpt}</strong>`
+                                },
+                                {
+                                    ex: isEn ? "Exercise 1.1 — Problem 08" : "1.1 අභ්‍යාසය — ගැටළුව 08",
+                                    type: "mcq",
+                                    text: isEn ? `8. Express the recurring decimal <strong>${q8c.d}</strong> in compact (dot) notation.` : `8. <strong>${q8c.d}</strong> යන සමාවර්ත දශමය කැටි කළ ආකාරයෙන් (තිත් අංකනයෙන්) දක්වන්න.`,
+                                    options: [q8c.c, q8c.w[0], q8c.w[1], q8c.w[2]],
+                                    correctIdx: 0,
+                                    hint: isEn ? `💡 Hint: Place dots above the first and last digits of the repeating block.` : `💡 ඉඟිය: සමාවර්තනය වන සංඛ්‍යාංක ඛණ්ඩයේ පළමු සහ අවසන් සංඛ්‍යාංකයට ඉහළින් තිත් තබන්න.`,
+                                    explanation: isEn ? `Compact form: <strong>${q8c.c}</strong>` : `කැටි කළ ආකාරය: <strong>${q8c.c}</strong>`
+                                },
+                                {
+                                    ex: isEn ? "Exercise 1.1 — Problem 09" : "1.1 අභ්‍යාසය — ගැටළුව 09",
+                                    type: "mcq",
+                                    text: isEn ? `9. Write <strong>${q9c.c}</strong> in expanded recurring decimal form.` : `9. <strong>${q9c.c}</strong> යන කැටි කළ දශමය, සාමාන්‍ය සමාවර්ත දශම ආකාරයෙන් ලියන්න.`,
+                                    options: [q9c.d, q9c.w[0], q9c.w[1], q9c.w[2]],
+                                    correctIdx: 0,
+                                    hint: isEn ? `💡 Hint: Repeat the digits marked with dots infinitely.` : `💡 ඉඟිය: තිත් තබා ඇති සංඛ්‍යාංක ඛණ්ඩය අඛණ්ඩව නැවත නැවත ලියන්න.`,
+                                    explanation: isEn ? `Expanded form: <strong>${q9c.d}</strong>` : `සමාවර්ත දශමය: <strong>${q9c.d}</strong>`
+                                },
+                                {
+                                    ex: isEn ? "Exercise 1.1 — Problem 10" : "1.1 අභ්‍යාසය — ගැටළුව 10",
+                                    type: "mcq",
+                                    text: isEn ? `10. Express ${frac(q10Item.n, q10Item.d)} in compact recurring decimal form.` : `10. ${frac(q10Item.n, q10Item.d)} යන භාගය කැටි කළ සමාවර්ත දශම ආකාරයෙන් දක්වන්න.`,
+                                    options: [q10Item.compact, q10Item.dec, "0.25", "1.25"],
+                                    correctIdx: 0,
+                                    hint: isEn ? `💡 Hint: ${q10Item.n} ÷ ${q10Item.d} = ${q10Item.dec}. Write it with dots.` : `💡 ඉඟිය: ${q10Item.n} ÷ ${q10Item.d} = ${q10Item.dec} වේ. එය තිත් අංකනයෙන් ලියන්න.`,
+                                    explanation: isEn ? `${frac(q10Item.n, q10Item.d)} = ${q10Item.dec} = <strong>${q10Item.compact}</strong>` : `${frac(q10Item.n, q10Item.d)} = ${q10Item.dec} = <strong>${q10Item.compact}</strong>`
                                 }
                             ]
                         },
                         {
                             tabNum: isEn ? "Level 02 • Exercise 1.2" : "මට්ටම 02 • 1.2 අභ්‍යාසය",
-                            tabName: isEn ? "Rational & Irrational Numbers" : "පරිමේය හා අපරිමේය සංඛ්‍යා",
-                            overview: isEn ? "Exercise 1.2: Distinguish between rational and irrational numbers." : "1.2 අභ්‍යාසය: පරිමේය සංඛ්‍යා සහ අපරිමේය සංඛ්‍යා නිර්ණය කිරීම.",
+                            tabName: isEn ? "Rational & Irrational Numbers (10 Qs)" : "පරිමේය හා අපරිමේය සංඛ්‍යා (ගැටළු 10)",
+                            overview: isEn
+                                ? "A rational number (Q) can be written as a/b (a, b ∈ Z, b ≠ 0) and has a terminating or recurring decimal form. An irrational number (Q') has a non-terminating, non-recurring decimal form (such as π and square roots of non-square positive integers)."
+                                : "පරිමේය සංඛ්‍යාවක් (Q) a/b (a, b ∈ Z, b ≠ 0) ආකාරයෙන් ලිවිය හැකි අතර අන්ත හෝ සමාවර්ත දශමයකි. පරිපූර්ණ වර්ගයක් නොවන ධන නිඛිලයක වර්ගමූලය, π වැනි සමාවර්ත නොවන අනන්ත දශම අපරිමේය සංඛ්‍යා (Q') වේ.",
                             questions: [
                                 {
-                                    ex: isEn ? "Exercise 1.2 (Q1)" : "1.2 අභ්‍යාසය (1)",
+                                    ex: isEn ? "Exercise 1.2 — Problem 01" : "1.2 අභ්‍යාසය — ගැටළුව 01",
                                     type: "mcq",
-                                    text: isEn ? `1. Which of the following numbers is an irrational number?` : `1. පහත දැක්වෙන සංඛ්‍යා අතුරින් අපරිමේය සංඛ්‍යාව කුමක් ද?`,
-                                    options: [`√${k * k}`, `√${p}`, `0.${p}${p}${p}...`, `${p}/${k}`],
+                                    text: isEn ? `1. Determine whether ${surd(nonSq1)} is a rational or irrational number.` : `1. ${surd(nonSq1)} යනු පරිමේය සංඛ්‍යාවක් ද අපරිමේය සංඛ්‍යාවක් ද යන්න නිර්ණය කරන්න.`,
+                                    options: [ratOpt, irrOpt],
                                     correctIdx: 1,
-                                    hint: isEn ? "💡 Hint: Square root of a non-square integer is irrational." : "💡 ඉඟිය: පරිපූර්ණ වර්ගයක් නොවන ධන නිඛිලයක වර්ගමූලය අපරිමේය වේ.",
-                                    explanation: isEn ? `<strong>√${p}</strong> is irrational.` : `<strong>√${p}</strong> අපරිමේය සංඛ්‍යාවකි.`
+                                    hint: isEn ? `💡 Hint: ${nonSq1} is not a perfect square, so its square root is irrational.` : `💡 ඉඟිය: ${nonSq1} යනු පරිපූර්ණ වර්ගයක් නොවන බැවින් එහි වර්ගමූලය අපරිමේය වේ.`,
+                                    explanation: isEn ? `${surd(nonSq1)} is an <strong>${irrOpt}</strong>` : `${surd(nonSq1)} යනු <strong>${irrOpt}</strong>`
                                 },
                                 {
-                                    ex: isEn ? "Exercise 1.2 (Q2)" : "1.2 අභ්‍යාසය (2)",
+                                    ex: isEn ? "Exercise 1.2 — Problem 02" : "1.2 අභ්‍යාසය — ගැටළුව 02",
                                     type: "mcq",
-                                    text: isEn ? "2. What type of number is 0.101001000100001...?" : "2. 0.101001000100001... යනු කවර වර්ගයේ සංඛ්‍යාවක් ද?",
-                                    options: isEn ? ["Irrational number", "Rational number", "Integer", "Terminating decimal"] : ["අපරිමේය සංඛ්‍යාවකි", "පරිමේය සංඛ්‍යාවකි", "නිඛිලයකි", "අන්ත දශමයකි"],
+                                    text: isEn ? `2. Determine whether ${surd(sq1)} is a rational or irrational number.` : `2. ${surd(sq1)} යනු පරිමේය සංඛ්‍යාවක් ද අපරිමේය සංඛ්‍යාවක් ද යන්න නිර්ණය කරන්න.`,
+                                    options: [ratOpt, irrOpt],
                                     correctIdx: 0,
-                                    hint: isEn ? "💡 Hint: It is a non-terminating, non-recurring decimal." : "💡 ඉඟිය: සමාවර්තනය වන සංඛ්‍යාංක ඛණ්ඩයක් නොමැති අනන්ත දශමයකි.",
-                                    explanation: isEn ? "<strong>Irrational number</strong>" : "<strong>අපරිමේය සංඛ්‍යාවකි</strong>"
+                                    hint: isEn ? `💡 Hint: ${sq1} is a perfect square (${Math.sqrt(sq1)}² = ${sq1}).` : `💡 ඉඟිය: ${sq1} පරිපූර්ණ වර්ගයක් බැවින් ${surd(sq1)} = ${Math.sqrt(sq1)} (නිඛිලයකි).`,
+                                    explanation: isEn ? `${surd(sq1)} = ${Math.sqrt(sq1)} ⇒ <strong>${ratOpt}</strong>` : `${surd(sq1)} = ${Math.sqrt(sq1)} බැවින් <strong>${ratOpt}</strong>`
+                                },
+                                {
+                                    ex: isEn ? "Exercise 1.2 — Problem 03" : "1.2 අභ්‍යාසය — ගැටළුව 03",
+                                    type: "mcq",
+                                    text: isEn ? `3. Determine whether ${surd(nonSq2)} is a rational or irrational number.` : `3. ${surd(nonSq2)} යනු පරිමේය සංඛ්‍යාවක් ද අපරිමේය සංඛ්‍යාවක් ද යන්න නිර්ණය කරන්න.`,
+                                    options: [ratOpt, irrOpt],
+                                    correctIdx: 1,
+                                    hint: isEn ? `💡 Hint: ${nonSq2} is not a perfect square.` : `💡 ඉඟිය: ${nonSq2} පරිපූර්ණ වර්ගයක් නොවේ.`,
+                                    explanation: isEn ? `<strong>${irrOpt}</strong>` : `<strong>${irrOpt}</strong>`
+                                },
+                                {
+                                    ex: isEn ? "Exercise 1.2 — Problem 04" : "1.2 අභ්‍යාසය — ගැටළුව 04",
+                                    type: "mcq",
+                                    text: isEn ? `4. Determine whether the terminating decimal ${dec1} is rational or irrational.` : `4. ${dec1} යනු පරිමේය සංඛ්‍යාවක් ද අපරිමේය සංඛ්‍යාවක් ද යන්න නිර්ණය කරන්න.`,
+                                    options: [ratOpt, irrOpt],
+                                    correctIdx: 0,
+                                    hint: isEn ? `💡 Hint: Every terminating decimal can be written as a fraction a/b.` : `💡 ඉඟිය: ඕනෑම අන්ත දශමයක් a/b භාගයක් ලෙස ලිවිය හැකි බැවින් පරිමේය වේ.`,
+                                    explanation: isEn ? `${dec1} is a terminating decimal ⇒ <strong>${ratOpt}</strong>` : `${dec1} අන්ත දශමයක් බැවින් <strong>${ratOpt}</strong>`
+                                },
+                                {
+                                    ex: isEn ? "Exercise 1.2 — Problem 05" : "1.2 අභ්‍යාසය — ගැටළුව 05",
+                                    type: "mcq",
+                                    text: isEn ? `5. Classify ${frac(fracN, fracD)} and π respectively:` : `5. ${frac(fracN, fracD)} සහ π යන සංඛ්‍යා දෙක පිළිවෙළින්:`,
+                                    options: isEn
+                                        ? ["Rational, Irrational", "Irrational, Rational", "Both Rational", "Both Irrational"]
+                                        : ["පරිමේය, අපරිමේය", "අපරිමේය, පරිමේය", "දෙකම පරිමේය", "දෙකම අපරිමේය"],
+                                    correctIdx: 0,
+                                    hint: isEn ? `💡 Hint: ${fracN}/${fracD} is a ratio of integers (Q), while π is non-recurring infinite (Q').` : `💡 ඉඟිය: ${fracN}/${fracD} නිඛිල දෙකක අනුපාතයකි (Q); π අපරිමේය සංඛ්‍යාවකි (Q').`,
+                                    explanation: isEn ? `${fracN}/${fracD} ∈ Q, π ∈ Q' ⇒ <strong>Rational, Irrational</strong>` : `${fracN}/${fracD} ∈ Q සහ π ∈ Q' බැවින් <strong>පරිමේය, අපරිමේය</strong>`
+                                },
+                                {
+                                    ex: isEn ? "Exercise 1.2 — Problem 06" : "1.2 අභ්‍යාසය — ගැටළුව 06",
+                                    type: "mcq",
+                                    text: isEn ? `6. Determine whether 0.010110111011110... is rational or irrational.` : `6. 0.010110111011110... යනු පරිමේය සංඛ්‍යාවක් ද අපරිමේය සංඛ්‍යාවක් ද?`,
+                                    options: [ratOpt, irrOpt],
+                                    correctIdx: 1,
+                                    hint: isEn ? `💡 Hint: Even though there is a pattern, no fixed block of digits repeats periodically.` : `💡 ඉඟිය: රටාවක් පැවතියද, එකම සංඛ්‍යාංක ඛණ්ඩයක් සමාවර්තනය නොවන බැවින් අපරිමේය වේ.`,
+                                    explanation: isEn ? `Non-recurring infinite decimal ⇒ <strong>${irrOpt}</strong>` : `සමාවර්ත නොවන අනන්ත දශමයක් බැවින් <strong>${irrOpt}</strong>`
+                                },
+                                {
+                                    ex: isEn ? "Exercise 1.2 — Problem 07" : "1.2 අභ්‍යාසය — ගැටළුව 07",
+                                    type: "mcq",
+                                    text: isEn ? `7. Statement: "Every real number is either a terminating decimal or an infinite decimal."` : `7. ප්‍රකාශය: "ඕනෑම තාත්වික සංඛ්‍යාවක් අන්ත දශමයක් හෝ අනන්ත දශමයක් වේ."`,
+                                    options: [trueOpt, falseOpt],
+                                    correctIdx: 0,
+                                    hint: isEn ? `💡 Hint: Real numbers are either terminating decimals or non-terminating (infinite) decimals.` : `💡 ඉඟිය: තාත්වික සංඛ්‍යාවක දශම නිරූපණය අන්ත දශමයක් හෝ අනන්ත දශමයක් විය යුතුමය.`,
+                                    explanation: isEn ? `<strong>${trueOpt}</strong>` : `<strong>${trueOpt}</strong>`
+                                },
+                                {
+                                    ex: isEn ? "Exercise 1.2 — Problem 08" : "1.2 අභ්‍යාසය — ගැටළුව 08",
+                                    type: "mcq",
+                                    text: isEn ? `8. Statement: "Rational numbers with infinite decimal representations can exist."` : `8. ප්‍රකාශය: "අනන්ත දශම නිරූපණ සහිත පරිමේය සංඛ්‍යා පැවතිය හැකි ය."`,
+                                    options: [trueOpt, falseOpt],
+                                    correctIdx: 0,
+                                    hint: isEn ? `💡 Hint: Think about 1/3 = 0.333... (rational and infinite!).` : `💡 ඉඟිය: 1/3 = 0.333... යනු පරිමේය සංඛ්‍යාවක් වන අතර එය අනන්ත සමාවර්ත දශමයකි.`,
+                                    explanation: isEn ? `<strong>${trueOpt}</strong> (e.g., 1/3 = 0.333...)` : `<strong>${trueOpt}</strong> (උදා: 1/3 = 0.333...)`
+                                },
+                                {
+                                    ex: isEn ? "Exercise 1.2 — Problem 09" : "1.2 අභ්‍යාසය — ගැටළුව 09",
+                                    type: "mcq",
+                                    text: isEn ? `9. Statement: "Every real number is either a recurring decimal or a terminating decimal."` : `9. ප්‍රකාශය: "ඕනෑම තාත්වික සංඛ්‍යාවක් සමාවර්ත දශමයක් හෝ අන්ත දශමයක් වේ."`,
+                                    options: [trueOpt, falseOpt],
+                                    correctIdx: 1,
+                                    hint: isEn ? `💡 Hint: What about irrational numbers like √2? They are neither terminating nor recurring!` : `💡 ඉඟිය: √2 වැනි අපරිමේය සංඛ්‍යා අන්ත දශම හෝ සමාවර්ත දශම නොවේ!`,
+                                    explanation: isEn ? `<strong>${falseOpt}</strong> (Irrational numbers are neither)` : `<strong>${falseOpt}</strong> (අපරිමේය සංඛ්‍යා අන්ත හෝ සමාවර්ත නොවේ)`
+                                },
+                                {
+                                    ex: isEn ? "Exercise 1.2 — Problem 10" : "1.2 අභ්‍යාසය — ගැටළුව 10",
+                                    type: "mcq",
+                                    text: isEn ? `10. Which number set relationship is CORRECT?` : `10. පහත සංඛ්‍යා කුලක අතර නිවැරදි සම්බන්ධතාව කුමක් ද?`,
+                                    options: [
+                                        "ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ",
+                                        "ℝ ⊂ ℚ ⊂ ℤ ⊂ ℕ",
+                                        "ℚ ⊂ ℤ ⊂ ℕ ⊂ ℝ",
+                                        "ℚ' ⊂ ℚ ⊂ ℝ"
+                                    ],
+                                    correctIdx: 0,
+                                    hint: isEn ? `💡 Hint: Natural numbers ⊂ Integers ⊂ Rational numbers ⊂ Real numbers.` : `💡 ඉඟිය: ප්‍රකෘති සංඛ්‍යා (ℕ) ⊂ නිඛිල (ℤ) ⊂ පරිමේය සංඛ්‍යා (ℚ) ⊂ තාත්වික සංඛ්‍යා (ℝ).`,
+                                    explanation: isEn ? `<strong>ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ</strong>` : `<strong>ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ</strong>`
                                 }
                             ]
                         },
                         {
                             tabNum: isEn ? "Level 03 • Exercise 1.3" : "මට්ටම 03 • 1.3 අභ්‍යාසය",
-                            tabName: isEn ? "Simplifying Surds" : "කරණි සුළු කිරීම",
-                            overview: isEn ? "Exercise 1.3: Simplify surds, add/subtract surds, and rationalize denominators." : "1.3 අභ්‍යාසය: කරණි සරලම ආකාරයෙන් ලිවීම, සුළු කිරීම සහ හරය පරිමේය කිරීම.",
+                            tabName: isEn ? "Simplifying Surds (10 Qs)" : "කරණි සුළු කිරීම (ගැටළු 10)",
+                            overview: isEn
+                                ? "Simplify entire surds into a√b form, convert into entire surds, add/subtract like surds, multiply/divide surds, and rationalize denominators. Enter exact whole numbers."
+                                : "අඛිල කරණි සරලම ආකාරයෙන් a√b ලෙස ලිවීම, සජාතීය කරණි එකතු කිරීම/අඩු කිරීම, ගුණ කිරීම/බෙදීම සහ හරය පරිමේය කිරීම ඇසුරෙන් නිවැරදි පූර්ණ සංඛ්‍යාත්මක පිළිතුරු ඇතුළත් කරන්න.",
                             questions: [
                                 {
-                                    ex: isEn ? "Exercise 1.3 (Q1)" : "1.3 අභ්‍යාසය (1)",
+                                    ex: isEn ? "Exercise 1.3 — Problem 01" : "1.3 අභ්‍යාසය — ගැටළුව 01",
                                     type: "num",
-                                    text: isEn ? `1. Express √${rad} in simplest form a√${p}. Find a.` : `1. √${rad} අඛිල කරණිය සරලම ආකාරයෙන් a√${p} ලෙස ලියූ විට a හි අගය සොයන්න.`,
-                                    prefix: "a =", suffix: "", correctValue: k,
-                                    hint: isEn ? `💡 Hint: √${rad} = √(${k * k} × ${p}).` : `💡 ඉඟිය: √${rad} = √(${k * k} × ${p}).`,
-                                    explanation: isEn ? `a = <strong>${k}</strong>` : `a = <strong>${k}</strong>`
+                                    text: isEn ? `1. Express ${surd(rad1)} in simplest surd form a${surd(p1)}. Find the value of <strong>a</strong>.` : `1. ${surd(rad1)} අඛිල කරණිය සරලම ආකාරයෙන් a${surd(p1)} ලෙස ලියූ විට <strong>a</strong> හි අගය සොයන්න.`,
+                                    prefix: "a =", suffix: "", correctValue: k1,
+                                    hint: isEn ? `💡 Hint: ${rad1} = ${k1 * k1} × ${p1}, and √${k1 * k1} = ${k1}.` : `💡 ඉඟිය: ${rad1} = ${k1 * k1} × ${p1} ලෙස සාධක වෙන් කර √${k1 * k1} සොයන්න.`,
+                                    explanation: isEn ? `${surd(rad1)} = ${surd(k1 * k1)} × ${surd(p1)} = <strong>${k1}${surd(p1)}</strong> ⇒ a = <strong>${k1}</strong>` : `${surd(rad1)} = ${surd(k1 * k1)} × ${surd(p1)} = <strong>${k1}${surd(p1)}</strong> ⇒ a = <strong>${k1}</strong>`
                                 },
                                 {
-                                    ex: isEn ? "Exercise 1.3 (Q3)" : "1.3 අභ්‍යාසය (3)",
+                                    ex: isEn ? "Exercise 1.3 — Problem 02" : "1.3 අභ්‍යාසය — ගැටළුව 02",
                                     type: "num",
-                                    text: isEn ? `2. Simplify: ${a1}√${p} + ${b1}√${p} − ${c1}√${p} = n√${p}. Find n.` : `2. සුළු කරන්න: ${a1}√${p} + ${b1}√${p} − ${c1}√${p} = n√${p} නම් n සොයන්න.`,
-                                    prefix: "n =", suffix: "", correctValue: a1 + b1 - c1,
-                                    hint: isEn ? `💡 Hint: (${a1} + ${b1} − ${c1}).` : `💡 ඉඟිය: (${a1} + ${b1} − ${c1}).`,
-                                    explanation: isEn ? `n = <strong>${a1 + b1 - c1}</strong>` : `n = <strong>${a1 + b1 - c1}</strong>`
+                                    text: isEn ? `2. Express ${k2}${surd(p2)} as an entire surd ${surd("n")}. Find the value of <strong>n</strong>.` : `2. ${k2}${surd(p2)} කරණිය ${surd("n")} ලෙස අඛිල කරණියක් බවට පත් කළ විට <strong>n</strong> හි අගය සොයන්න.`,
+                                    prefix: "n =", suffix: "", correctValue: rad2,
+                                    hint: isEn ? `💡 Hint: ${k2} = √${k2 * k2}. Multiply ${k2 * k2} × ${p2}.` : `💡 ඉඟිය: ${k2} = √${k2 * k2} බැවින් ${k2 * k2} × ${p2} ගණනය කරන්න.`,
+                                    explanation: isEn ? `${k2}${surd(p2)} = ${surd(k2 * k2 * p2)} = <strong>${surd(rad2)}</strong> ⇒ n = <strong>${rad2}</strong>` : `${k2}${surd(p2)} = ${surd(k2 * k2 * p2)} = <strong>${surd(rad2)}</strong> ⇒ n = <strong>${rad2}</strong>`
                                 },
                                 {
-                                    ex: isEn ? "Exercise 1.3 (Q4)" : "1.3 අභ්‍යාසය (4)",
+                                    ex: isEn ? "Exercise 1.3 — Problem 03" : "1.3 අභ්‍යාසය — ගැටළුව 03",
                                     type: "num",
-                                    text: isEn ? `3. Rationalize the denominator of ${m * p} / √${p} to get k√${p}. Find k.` : `3. ${m * p} / √${p} හි හරය පරිමේය කර k√${p} ලෙස ලියූ විට k සොයන්න.`,
-                                    prefix: "k =", suffix: "", correctValue: m,
-                                    hint: isEn ? `💡 Hint: (${m * p}√${p}) ÷ ${p}.` : `💡 ඉඟිය: (${m * p}√${p}) ÷ ${p}.`,
-                                    explanation: isEn ? `k = <strong>${m}</strong>` : `k = <strong>${m}</strong>`
+                                    text: isEn ? `3. Simplify: ${c3a}${surd(p3)} + ${c3b}${surd(p3)} − ${c3c}${surd(p3)} = m${surd(p3)}. Find <strong>m</strong>.` : `3. සුළු කරන්න: ${c3a}${surd(p3)} + ${c3b}${surd(p3)} − ${c3c}${surd(p3)} = m${surd(p3)} නම් <strong>m</strong> සොයන්න.`,
+                                    prefix: "m =", suffix: "", correctValue: c3a + c3b - c3c,
+                                    hint: isEn ? `💡 Hint: Combine coefficients: (${c3a} + ${c3b} − ${c3c}).` : `💡 ඉඟිය: සංගුණක සුළු කරන්න: (${c3a} + ${c3b} − ${c3c}).`,
+                                    explanation: isEn ? `(${c3a} + ${c3b} − ${c3c})${surd(p3)} = <strong>${c3a + c3b - c3c}${surd(p3)}</strong> ⇒ m = <strong>${c3a + c3b - c3c}</strong>` : `(${c3a} + ${c3b} − ${c3c})${surd(p3)} = <strong>${c3a + c3b - c3c}${surd(p3)}</strong> ⇒ m = <strong>${c3a + c3b - c3c}</strong>`
+                                },
+                                {
+                                    ex: isEn ? "Exercise 1.3 — Problem 04" : "1.3 අභ්‍යාසය — ගැටළුව 04",
+                                    type: "num",
+                                    text: isEn ? `4. Simplify: ${c4a}${surd(p4)} + ${c4b}${surd(q4_s)} − ${c4c}${surd(p4)} − ${c4d}${surd(q4_s)} = x${surd(p4)} + y${surd(q4_s)}. Find <strong>x + y</strong>.` : `4. සුළු කරන්න: ${c4a}${surd(p4)} + ${c4b}${surd(q4_s)} − ${c4c}${surd(p4)} − ${c4d}${surd(q4_s)} = x${surd(p4)} + y${surd(q4_s)} නම් <strong>x + y</strong> හි අගය සොයන්න.`,
+                                    prefix: "x + y =", suffix: "", correctValue: (c4a - c4c) + (c4b - c4d),
+                                    hint: isEn ? `💡 Hint: x = (${c4a} − ${c4c}) and y = (${c4b} − ${c4d}). Add x + y.` : `💡 ඉඟිය: x = (${c4a} − ${c4c}) සහ y = (${c4b} − ${c4d}) සොයා x + y එකතු කරන්න.`,
+                                    explanation: isEn ? `x = ${c4a - c4c}, y = ${c4b - c4d} ⇒ x + y = <strong>${(c4a - c4c) + (c4b - c4d)}</strong>` : `x = ${c4a - c4c}, y = ${c4b - c4d} ⇒ x + y = <strong>${(c4a - c4c) + (c4b - c4d)}</strong>`
+                                },
+                                {
+                                    ex: isEn ? "Exercise 1.3 — Problem 05" : "1.3 අභ්‍යාසය — ගැටළුව 05",
+                                    type: "num",
+                                    text: isEn ? `5. Simplify: ${m5a}${surd(p5a)} × ${m5b}${surd(p5b)} = k${surd(p5a * p5b)}. Find <strong>k</strong>.` : `5. සුළු කරන්න: ${m5a}${surd(p5a)} × ${m5b}${surd(p5b)} = k${surd(p5a * p5b)} නම් <strong>k</strong> සොයන්න.`,
+                                    prefix: "k =", suffix: "", correctValue: m5a * m5b,
+                                    hint: isEn ? `💡 Hint: Multiply rational parts (${m5a} × ${m5b}) and surd parts (${surd(p5a)} × ${surd(p5b)}).` : `💡 ඉඟිය: පරිමේය කොටස් (${m5a} × ${m5b}) සහ කරණි කොටස් වෙන වෙනම ගුණ කරන්න.`,
+                                    explanation: isEn ? `(${m5a} × ${m5b})${surd(p5a * p5b)} = <strong>${m5a * m5b}${surd(p5a * p5b)}</strong> ⇒ k = <strong>${m5a * m5b}</strong>` : `(${m5a} × ${m5b})${surd(p5a * p5b)} = <strong>${m5a * m5b}${surd(p5a * p5b)}</strong> ⇒ k = <strong>${m5a * m5b}</strong>`
+                                },
+                                {
+                                    ex: isEn ? "Exercise 1.3 — Problem 06" : "1.3 අභ්‍යාසය — ගැටළුව 06",
+                                    type: "num",
+                                    text: isEn ? `6. Simplify: ${divC1}${surd(divK * divK * divBase)} ÷ ${divC2}${surd(divBase)}` : `6. සුළු කරන්න: ${divC1}${surd(divK * divK * divBase)} ÷ ${divC2}${surd(divBase)}`,
+                                    prefix: "", suffix: "", correctValue: ans6,
+                                    hint: isEn ? `💡 Hint: ${surd(divK * divK * divBase)} = ${divK}${surd(divBase)}. Divide (${divC1} × ${divK}) by ${divC2}.` : `💡 ඉඟිය: ${surd(divK * divK * divBase)} = ${divK}${surd(divBase)} ලෙස ලියා බෙදන්න.`,
+                                    explanation: isEn ? `(${divC1} × ${divK}${surd(divBase)}) ÷ (${divC2}${surd(divBase)}) = <strong>${ans6}</strong>` : `(${divC1} × ${divK}${surd(divBase)}) ÷ (${divC2}${surd(divBase)}) = <strong>${ans6}</strong>`
+                                },
+                                {
+                                    ex: isEn ? "Exercise 1.3 — Problem 07" : "1.3 අභ්‍යාසය — ගැටළුව 07",
+                                    type: "num",
+                                    text: isEn ? `7. Rationalize the denominator of ${frac(ratM * ratP, surd(ratP))} to get a${surd(ratP)}. Find <strong>a</strong>.` : `7. ${frac(ratM * ratP, surd(ratP))} හි හරය පරිමේය කර a${surd(ratP)} ලෙස ලියූ විට <strong>a</strong> හි අගය සොයන්න.`,
+                                    prefix: "a =", suffix: "", correctValue: ratM,
+                                    hint: isEn ? `💡 Hint: Multiply numerator and denominator by ${surd(ratP)}: (${ratM * ratP}${surd(ratP)}) ÷ ${ratP}.` : `💡 ඉඟිය: ලවය හා හරය ${surd(ratP)} න් ගුණ කරන්න: (${ratM * ratP}${surd(ratP)}) ÷ ${ratP}.`,
+                                    explanation: isEn ? `(${ratM * ratP}${surd(ratP)}) ÷ ${ratP} = <strong>${ratM}${surd(ratP)}</strong> ⇒ a = <strong>${ratM}</strong>` : `(${ratM * ratP}${surd(ratP)}) ÷ ${ratP} = <strong>${ratM}${surd(ratP)}</strong> ⇒ a = <strong>${ratM}</strong>`
+                                },
+                                {
+                                    ex: isEn ? "Exercise 1.3 — Problem 08" : "1.3 අභ්‍යාසය — ගැටළුව 08",
+                                    type: "num",
+                                    text: isEn ? `8. When the denominator of ${frac(ratNum8, surd(ratDen8))} is rationalized in simplest form, what is the new integer denominator?` : `8. ${frac(ratNum8, surd(ratDen8))} හි හරය පරිමේය කර සරලම ආකාරයෙන් ලියූ විට හරයට ලැබෙන නිඛිලය කුමක් ද?`,
+                                    prefix: "", suffix: "", correctValue: ratDen8,
+                                    hint: isEn ? `💡 Hint: Multiply top and bottom by ${surd(ratDen8)}. Note that ${surd(ratDen8)} × ${surd(ratDen8)} = ${ratDen8}.` : `💡 ඉඟිය: ලවය හා හරය ${surd(ratDen8)} න් ගුණ කළ විට ${surd(ratDen8)} × ${surd(ratDen8)} = ${ratDen8} ලැබේ.`,
+                                    explanation: isEn ? `${frac(ratNum8 + surd(ratDen8), ratDen8)} ⇒ Denominator = <strong>${ratDen8}</strong>` : `${frac(ratNum8 + surd(ratDen8), ratDen8)} ⇒ හරය = <strong>${ratDen8}</strong>`
+                                },
+                                {
+                                    ex: isEn ? "Exercise 1.3 — Problem 09" : "1.3 අභ්‍යාසය — ගැටළුව 09",
+                                    type: "num",
+                                    text: isEn ? `9. Simplify: ${s9a}${surd(4 * s9p)} + ${s9b}${surd(9 * s9p)} = k${surd(s9p)}. Find <strong>k</strong>.` : `9. සුළු කරන්න: ${s9a}${surd(4 * s9p)} + ${s9b}${surd(9 * s9p)} = k${surd(s9p)} නම් <strong>k</strong> සොයන්න.`,
+                                    prefix: "k =", suffix: "", correctValue: ans9,
+                                    hint: isEn ? `💡 Hint: ${surd(4 * s9p)} = 2${surd(s9p)} and ${surd(9 * s9p)} = 3${surd(s9p)}.` : `💡 ඉඟිය: ${surd(4 * s9p)} = 2${surd(s9p)} සහ ${surd(9 * s9p)} = 3${surd(s9p)} ලෙස සකසන්න.`,
+                                    explanation: isEn ? `${2 * s9a}${surd(s9p)} + ${3 * s9b}${surd(s9p)} = <strong>${ans9}${surd(s9p)}</strong> ⇒ k = <strong>${ans9}</strong>` : `${2 * s9a}${surd(s9p)} + ${3 * s9b}${surd(s9p)} = <strong>${ans9}${surd(s9p)}</strong> ⇒ k = <strong>${ans9}</strong>`
+                                },
+                                {
+                                    ex: isEn ? "Exercise 1.3 — Problem 10" : "1.3 අභ්‍යාසය — ගැටළුව 10",
+                                    type: "num",
+                                    text: isEn ? `10. Simplify: ${s10a}${surd(9 * s10p)} − ${s10b}${surd(4 * s10p)} + ${frac(s10c * s10p, surd(s10p))} = n${surd(s10p)}. Find <strong>n</strong>.` : `10. සුළු කරන්න: ${s10a}${surd(9 * s10p)} − ${s10b}${surd(4 * s10p)} + ${frac(s10c * s10p, surd(s10p))} = n${surd(s10p)} නම් <strong>n</strong> සොයන්න.`,
+                                    prefix: "n =", suffix: "", correctValue: ans10,
+                                    hint: isEn ? `💡 Hint: Simplify each term to a multiple of ${surd(s10p)}: (${3 * s10a} − ${2 * s10b} + ${s10c}).` : `💡 ඉඟිය: එක් එක් පදය ${surd(s10p)} හි ගුණාකාරයක් ලෙස ලියන්න: (${3 * s10a} − ${2 * s10b} + ${s10c}).`,
+                                    explanation: isEn ? `${3 * s10a}${surd(s10p)} − ${2 * s10b}${surd(s10p)} + ${s10c}${surd(s10p)} = <strong>${ans10}${surd(s10p)}</strong> ⇒ n = <strong>${ans10}</strong>` : `${3 * s10a}${surd(s10p)} − ${2 * s10b}${surd(s10p)} + ${s10c}${surd(s10p)} = <strong>${ans10}${surd(s10p)}</strong> ⇒ n = <strong>${ans10}</strong>`
                                 }
                             ]
                         }
@@ -2282,6 +2596,19 @@
             if (inp && inp.classList.contains('input-wrong')) inp.classList.remove('input-wrong');
         }
 
+        function handleGqKey(e, i) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                for (let next = i + 1; next < activeExObj.questions.length; next++) {
+                    if (!gqSolved[next]) {
+                        const nxtEl = document.getElementById(`gqInput-${next}`);
+                        if (nxtEl) { nxtEl.focus(); return; }
+                    }
+                }
+                checkGeneralAnswers();
+            }
+        }
+
         function renderGeneralQuizUI(autoStart = false) {
             stopGqMasterTimer();
             const isEn = (gqLang === 'en'), exData = activeExObj, totalQ = exData.questions.length;
@@ -2340,7 +2667,7 @@
             document.getElementById('gqQuestionsContainer').innerHTML = exData.questions.map((q, i) => {
                 let inputHtml = q.type === 'mcq'
                     ? `<div class="mcq-options-grid" id="gqMcqGroup-${i}">${q.options.map((opt, oIdx) => `<button type="button" class="mcq-opt-btn" id="gqOpt-${i}-${oIdx}" onclick="selectMcqOption(${i}, ${oIdx})">${opt}</button>`).join('')}</div>`
-                    : `<div class="short-answer-group">${q.prefix ? `<span class="currency-prefix">${q.prefix}</span>` : ''}<input type="text" class="short-answer-input" id="gqInput-${i}" placeholder="${isEn ? 'Enter whole number' : 'පූර්ණ සංඛ්‍යාව ටයිප් කරන්න'}" onfocus="setGqActiveQuestion(${i})" oninput="onGqInputTyping(${i})" autocomplete="off">${q.suffix ? `<span class="unit-suffix">${q.suffix}</span>` : ''}</div>`;
+                    : `<div class="short-answer-group">${q.prefix ? `<span class="currency-prefix">${q.prefix}</span>` : ''}<input type="text" class="short-answer-input" id="gqInput-${i}" placeholder="${isEn ? 'Enter whole number' : 'පූර්ණ සංඛ්‍යාව ටයිප් කරන්න'}" onfocus="setGqActiveQuestion(${i})" oninput="onGqInputTyping(${i})" onkeydown="handleGqKey(event, ${i})" autocomplete="off">${q.suffix ? `<span class="unit-suffix">${q.suffix}</span>` : ''}</div>`;
                 return `<div class="question-card" id="gqCard-${i}"><div class="q-header-row"><div style="flex:1;"><span class="q-exercise-badge">${q.ex}</span><div class="question-text">${q.text}</div></div><div class="q-timer-badge" id="gqTimer-${i}">⏱️ ${formatTime(0, gqLang)}</div></div>${inputHtml}<div class="explanation-box" id="gqExp-${i}"></div></div>`;
             }).join('');
             updateGqTimersUI();
