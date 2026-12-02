@@ -2093,6 +2093,526 @@
            B. 11 ශ්‍රේණිය එක් එක් පාඩමේ අභ්‍යාස වෙන වෙනම උත්පාදනය කිරීම
            ===================================================================== */
 
+        function buildL01Exercises(lang) {
+            const isEn = (lang === 'en');
+            const LEVEL_META = {
+                si: [
+                    { num: "මට්ටම 01 • 1.1 අභ්‍යාසය", name: "තාත්වික සංඛ්‍යා වර්ගීකරණය", desc: "පරිමේය, අපරිමේය සංඛ්‍යා හා සමාවර්ත දශම (ගැටළු 10)" },
+                    { num: "මට්ටම 02 • 1.2 අභ්‍යාසය", name: "කරණි සරල කිරීම හා එකතු/අඩු කිරීම", desc: "සජාතීය කරණි, a√b ආකාරය හා එකතු/අඩු කිරීම (ගැටළු 10)" },
+                    { num: "මට්ටම 03 • 1.3 අභ්‍යාසය", name: "කරණි ගුණ, බෙදීම හා හරය පරිමේය කිරීම", desc: "ගුණ කිරීම, බෙදීම හා හරය පරිමේය කිරීම (ගැටළු 10)" }
+                ],
+                en: [
+                    { num: "Level 01 • Exercise 1.1", name: "Classification of Real Numbers", desc: "Rational, irrational numbers & recurring decimals (10 Problems)" },
+                    { num: "Level 02 • Exercise 1.2", name: "Simplifying, Adding & Subtracting Surds", desc: "Simplest form a√b, like surds & operations (10 Problems)" },
+                    { num: "Level 03 • Exercise 1.3", name: "Multiplying, Dividing & Rationalizing", desc: "Products, quotients & rationalizing denominators (10 Problems)" }
+                ]
+            };
+
+            function generateLevelData(lang, lvlIdx) {
+                const isEn = (lang === 'en');
+
+                if (lvlIdx === 0) {
+                    const irrPool = pick([
+                        { ans: surd(7), wrongs: [surd(16), frac(22, 7), `0.<span class="dot-rec">3</span>`] },
+                        { ans: surd(11), wrongs: [surd(25), frac(3, 4), `-5`] },
+                        { ans: surd(15), wrongs: [surd(49), `0.25`, frac(7, 9)] },
+                        { ans: surd(19), wrongs: [surd(64), `1.<span class="dot-rec">6</span>`, frac(5, 8)] }
+                    ]);
+                    const q1 = shuffleMcq(irrPool.ans, irrPool.wrongs);
+
+                    const ratPool = pick([
+                        { ans: frac(22, 7), wrongs: [`π`, surd(5), surd(13)] },
+                        { ans: surd(36), wrongs: [`π`, surd(10), surd(21)] },
+                        { ans: `0.<span class="dot-rec">7</span>`, wrongs: [`π`, surd(6), surd(14)] }
+                    ]);
+                    const q2 = shuffleMcq(ratPool.ans, ratPool.wrongs);
+
+                    const termPool = pick([
+                        { ans: frac(3, 8), wrongs: [frac(1, 3), frac(5, 6), frac(2, 7)], factors: "8 = 2³" },
+                        { ans: frac(7, 20), wrongs: [frac(1, 6), frac(4, 9), frac(3, 11)], factors: "20 = 2² × 5" },
+                        { ans: frac(9, 25), wrongs: [frac(2, 3), frac(5, 12), frac(4, 7)], factors: "25 = 5²" }
+                    ]);
+                    const q3 = shuffleMcq(termPool.ans, termPool.wrongs);
+
+                    const rec1 = pick([
+                        { d: 1, num: 1, den: 9, w: [frac(1, 10), frac(1, 3), frac(9, 10)] },
+                        { d: 2, num: 2, den: 9, w: [frac(1, 5), frac(2, 10), frac(2, 3)] },
+                        { d: 3, num: 1, den: 3, w: [frac(3, 10), frac(1, 9), frac(3, 5)] },
+                        { d: 6, num: 2, den: 3, w: [frac(3, 5), frac(6, 10), frac(1, 6)] },
+                        { d: 7, num: 7, den: 9, w: [frac(7, 10), frac(7, 99), frac(9, 7)] }
+                    ]);
+                    const q4 = shuffleMcq(frac(rec1.num, rec1.den), rec1.w);
+
+                    const q5 = shuffleMcq(
+                        isEn ? "Non-terminating and non-recurring decimal" : "අනන්ත හා අසමාවර්ත දශමයකි",
+                        isEn
+                            ? ["Terminating decimal", "Non-terminating recurring decimal", "Whole number"]
+                            : ["අන්ත දශමයකි", "අනන්ත සමාවර්ත දශමයකි", "පූර්ණ සංඛ්‍යාවකි"]
+                    );
+
+                    const a6 = pick([4, 5, 6, 7]), b6 = pick([3, 8, 9]);
+                    const ans6 = a6 + b6;
+
+                    const q7 = shuffleMcq(
+                        "ℕ ⊂ W ⊂ ℤ ⊂ ℚ ⊂ ℝ",
+                        ["ℝ ⊂ ℚ ⊂ ℤ ⊂ W ⊂ ℕ", "ℤ ⊂ ℕ ⊂ W ⊂ ℚ ⊂ ℝ", "ℚ ⊂ ℤ ⊂ ℝ ⊂ ℕ"]
+                    );
+
+                    const rec2 = pick([
+                        { d1: 2, d2: 7, n: 3, d: 11, w: [frac(27, 100), frac(27, 9), frac(9, 11)] },
+                        { d1: 1, d2: 8, n: 2, d: 11, w: [frac(18, 100), frac(1, 11), frac(18, 9)] },
+                        { d1: 3, d2: 6, n: 4, d: 11, w: [frac(36, 100), frac(4, 9), frac(9, 25)] },
+                        { d1: 4, d2: 5, n: 5, d: 11, w: [frac(45, 100), frac(5, 9), frac(9, 20)] }
+                    ]);
+                    const q8 = shuffleMcq(frac(rec2.n, rec2.d), rec2.w);
+
+                    const rngPool = pick([
+                        { k: 20, lo: 4, hi: 5 },
+                        { k: 30, lo: 5, hi: 6 },
+                        { k: 42, lo: 6, hi: 7 },
+                        { k: 56, lo: 7, hi: 8 }
+                    ]);
+                    const q9 = shuffleMcq(
+                        isEn ? `Between ${rngPool.lo} and ${rngPool.hi}` : `${rngPool.lo} සහ ${rngPool.hi} අතර`,
+                        isEn
+                            ? [`Between ${rngPool.lo - 1} and ${rngPool.lo}`, `Between ${rngPool.hi} and ${rngPool.hi + 1}`, `Between ${rngPool.lo + 2} and ${rngPool.hi + 2}`]
+                            : [`${rngPool.lo - 1} සහ ${rngPool.lo} අතර`, `${rngPool.hi} සහ ${rngPool.hi + 1} අතර`, `${rngPool.lo + 2} සහ ${rngPool.hi + 2} අතර`]
+                    );
+
+                    const q10 = shuffleMcq(
+                        isEn ? "π is irrational, while 22/7 is a rational approximation of π" : "π අපරිමේය සංඛ්‍යාවක් වන අතර 22/7 යනු එහි පරිමේය ආසන්න අගයකි",
+                        isEn
+                            ? ["Both π and 22/7 are irrational", "Both π and 22/7 are equal rational numbers", "π is rational and 22/7 is irrational"]
+                            : ["π සහ 22/7 යන දෙකම අපරිමේය වේ", "π සහ 22/7 සමාන පරිමේය සංඛ්‍යා වේ", "π පරිමේය වන අතර 22/7 අපරිමේය වේ"]
+                    );
+
+                    return {
+                        title: isEn
+                            ? "📘 Level 01 (Exercise 1.1): Classification of Real Numbers (10 Problems)"
+                            : "📘 මට්ටම 01 (1.1 අභ්‍යාසය): තාත්වික සංඛ්‍යා වර්ගීකරණය (ගැටළු 10)",
+                        overview: isEn
+                            ? "Real numbers (ℝ) consist of Rational numbers (ℚ = terminating or recurring decimals, p/q) and Irrational numbers (ℚ' = non-terminating, non-recurring decimals like √2, √3, π)."
+                            : "තාත්වික සංඛ්‍යා (ℝ), පරිමේය සංඛ්‍යා (ℚ — අන්ත දශම හෝ සමාවර්ත දශම) සහ අපරිමේය සංඛ්‍යා (ℚ' — අනන්ත අසමාවර්ත දශම) ලෙස වර්ග කෙරේ.",
+                        questions: [
+                            {
+                                ex: isEn ? "Exercise 1.1 — Problem 01" : "1.1 අභ්‍යාසය — ගැටළුව 01",
+                                type: "mcq",
+                                text: isEn ? `1. Which of the following is an <strong>irrational number</strong>?` : `1. පහත සඳහන් සංඛ්‍යා අතරින් <strong>අපරිමේය සංඛ්‍යාව</strong> කුමක් ද?`,
+                                options: q1.options, correctIdx: q1.correctIdx,
+                                hint: isEn ? `💡 Hint: A square root of a non-square positive integer is irrational.` : `💡 ඉඟිය: පූර්ණ වර්ගයක් නොවන සංඛ්‍යාවක වර්ගමූලය අපරිමේය වේ.`,
+                                explanation: isEn ? `<strong>${irrPool.ans}</strong> cannot be written as p/q.` : `<strong>${irrPool.ans}</strong> යනු අපරිමේය සංඛ්‍යාවකි.`
+                            },
+                            {
+                                ex: isEn ? "Exercise 1.1 — Problem 02" : "1.1 අභ්‍යාසය — ගැටළුව 02",
+                                type: "mcq",
+                                text: isEn ? `2. Which of the following is a <strong>rational number</strong>?` : `2. පහත සඳහන් සංඛ්‍යා අතරින් <strong>පරිමේය සංඛ්‍යාව</strong> කුමක් ද?`,
+                                options: q2.options, correctIdx: q2.correctIdx,
+                                hint: isEn ? `💡 Hint: Rational numbers can be written as p/q (including exact roots and recurring decimals).` : `💡 ඉඟිය: p/q ආකාරයෙන් ලිවිය හැකි සංඛ්‍යා (නිශ්චිත මූල හා සමාවර්ත දශම ඇතුළුව) පරිමේය වේ.`,
+                                explanation: isEn ? `<strong>${ratPool.ans}</strong> is rational.` : `<strong>${ratPool.ans}</strong> පරිමේය සංඛ්‍යාවකි.`
+                            },
+                            {
+                                ex: isEn ? "Exercise 1.1 — Problem 03" : "1.1 අභ්‍යාසය — ගැටළුව 03",
+                                type: "mcq",
+                                text: isEn ? `3. Which fraction gives a <strong>terminating decimal</strong>?` : `3. පහත භාග අතරින් <strong>අන්ත දශමයක්</strong> (Terminating decimal) ලබා දෙන භාගය කුමක් ද?`,
+                                options: q3.options, correctIdx: q3.correctIdx,
+                                hint: isEn ? `💡 Hint: A simplified fraction terminates iff its denominator has only prime factors 2 and/or 5.` : `💡 ඉඟිය: සරල කළ භාගයක හරයේ ප්‍රථමක සාධක 2 හෝ 5 පමණක් ඇත්නම් එය අන්ත දශමයකි.`,
+                                explanation: isEn ? `Denominator ${termPool.factors} ⇒ <strong>${termPool.ans}</strong> terminates.` : `හරයේ සාධක ${termPool.factors} බැවින් <strong>${termPool.ans}</strong> අන්ත දශමයකි.`
+                            },
+                            {
+                                ex: isEn ? "Exercise 1.1 — Problem 04" : "1.1 අභ්‍යාසය — ගැටළුව 04",
+                                type: "mcq",
+                                text: isEn ? `4. Express the recurring decimal <strong>0.<span class="dot-rec">${rec1.d}</span></strong> as a fraction in simplest form.` : `4. <strong>0.<span class="dot-rec">${rec1.d}</span></strong> සමාවර්ත දශමය සරලම භාගයක් ලෙස දක්වන්න.`,
+                                options: q4.options, correctIdx: q4.correctIdx,
+                                hint: isEn ? `💡 Hint: Let x = 0.${rec1.d}${rec1.d}${rec1.d}... Then 10x − x = ${rec1.d}.` : `💡 ඉඟිය: x = 0.${rec1.d}${rec1.d}... ලෙස ගෙන 10x − x = ${rec1.d} විසඳන්න.`,
+                                explanation: isEn ? `9x = ${rec1.d} ⇒ x = <strong>${frac(rec1.num, rec1.den)}</strong>` : `9x = ${rec1.d} ⇒ x = <strong>${frac(rec1.num, rec1.den)}</strong>`
+                            },
+                            {
+                                ex: isEn ? "Exercise 1.1 — Problem 05" : "1.1 අභ්‍යාසය — ගැටළුව 05",
+                                type: "mcq",
+                                text: isEn ? `5. What type of decimal is an irrational number?` : `5. අපරිමේය සංඛ්‍යාවක දශම නිරූපණය කවර ආකාරයේ ද?`,
+                                options: q5.options, correctIdx: q5.correctIdx,
+                                hint: isEn ? `💡 Hint: Its digits go on forever without repeating.` : `💡 ඉඟිය: එහි දශම ස්ථාන අවසන් නොවන අතර පුනරාවර්තනය ද නොවේ.`,
+                                explanation: isEn ? `<strong>Non-terminating and non-recurring decimal</strong>.` : `<strong>අනන්ත හා අසමාවර්ත දශමයකි</strong>.`
+                            },
+                            {
+                                ex: isEn ? "Exercise 1.1 — Problem 06" : "1.1 අභ්‍යාසය — ගැටළුව 06",
+                                type: "num",
+                                text: isEn ? `6. Find the value of ${surd(a6 * a6)} + ${surd(b6 * b6)}.` : `6. අගය සොයන්න: ${surd(a6 * a6)} + ${surd(b6 * b6)}`,
+                                prefix: "", suffix: "", correctValue: ans6,
+                                hint: isEn ? `💡 Hint: ${surd(a6 * a6)} = ${a6} and ${surd(b6 * b6)} = ${b6}.` : `💡 ඉඟිය: ${surd(a6 * a6)} = ${a6} සහ ${surd(b6 * b6)} = ${b6} වේ.`,
+                                explanation: isEn ? `${a6} + ${b6} = <strong>${ans6}</strong>` : `${a6} + ${b6} = <strong>${ans6}</strong>`
+                            },
+                            {
+                                ex: isEn ? "Exercise 1.1 — Problem 07" : "1.1 අභ්‍යාසය — ගැටළුව 07",
+                                type: "mcq",
+                                text: isEn ? `7. Which subset chain correctly relates Natural (ℕ), Whole (W), Integers (ℤ), Rational (ℚ), and Real (ℝ) numbers?` : `7. ප්‍රකෘති (ℕ), පූර්ණ (W), නිඛිල (ℤ), පරිමේය (ℚ) සහ තාත්වික (ℝ) සංඛ්‍යා කුලක අතර නිවැරදි උපකුලක සම්බන්ධතාව කුමක් ද?`,
+                                options: q7.options, correctIdx: q7.correctIdx,
+                                hint: isEn ? `💡 Hint: Start from the smallest set ℕ up to ℝ.` : `💡 ඉඟිය: කුඩාම කුලකය වන ℕ සිට විශාලම කුලකය වන ℝ දක්වා පිළිවෙළ බලන්න.`,
+                                explanation: isEn ? `<strong>ℕ ⊂ W ⊂ ℤ ⊂ ℚ ⊂ ℝ</strong>` : `<strong>ℕ ⊂ W ⊂ ℤ ⊂ ℚ ⊂ ℝ</strong>`
+                            },
+                            {
+                                ex: isEn ? "Exercise 1.1 — Problem 08" : "1.1 අභ්‍යාසය — ගැටළුව 08",
+                                type: "mcq",
+                                text: isEn ? `8. Express <strong>0.<span class="dot-rec">${rec2.d1}</span><span class="dot-rec">${rec2.d2}</span></strong> as a fraction in simplest form.` : `8. <strong>0.<span class="dot-rec">${rec2.d1}</span><span class="dot-rec">${rec2.d2}</span></strong> සමාවර්ත දශමය සරලම භාගයක් ලෙස ලියන්න.`,
+                                options: q8.options, correctIdx: q8.correctIdx,
+                                hint: isEn ? `💡 Hint: Since 2 digits repeat, use 100x − x = ${rec2.d1}${rec2.d2} ⇒ x = ${rec2.d1}${rec2.d2}/99, then simplify.` : `💡 ඉඟිය: ඉලක්කම් 2ක් පුනරාවර්තනය වන බැවින් 100x − x = ${rec2.d1}${rec2.d2} ⇒ x = ${rec2.d1}${rec2.d2}/99 සරල කරන්න.`,
+                                explanation: isEn ? `${rec2.d1}${rec2.d2}/99 = <strong>${frac(rec2.n, rec2.d)}</strong>` : `${rec2.d1}${rec2.d2}/99 = <strong>${frac(rec2.n, rec2.d)}</strong>`
+                            },
+                            {
+                                ex: isEn ? "Exercise 1.1 — Problem 09" : "1.1 අභ්‍යාසය — ගැටළුව 09",
+                                type: "mcq",
+                                text: isEn ? `9. Between which two consecutive integers does <strong>${surd(rngPool.k)}</strong> lie?` : `9. <strong>${surd(rngPool.k)}</strong> පිහිටන්නේ කවර අනුයාත නිඛිල දෙක අතර ද?`,
+                                options: q9.options, correctIdx: q9.correctIdx,
+                                hint: isEn ? `💡 Hint: Compare ${rngPool.k} with adjacent square numbers ${rngPool.lo * rngPool.lo} and ${rngPool.hi * rngPool.hi}.` : `💡 ඉඟිය: ${rngPool.k} ආසන්නයේ ඇති පූර්ණ වර්ග සංඛ්‍යා (${rngPool.lo * rngPool.lo} සහ ${rngPool.hi * rngPool.hi}) සමඟ සසඳන්න.`,
+                                explanation: isEn ? `${rngPool.lo}² < ${rngPool.k} < ${rngPool.hi}² ⇒ <strong>Between ${rngPool.lo} and ${rngPool.hi}</strong>` : `${rngPool.lo}² < ${rngPool.k} < ${rngPool.hi}² ⇒ <strong>${rngPool.lo} සහ ${rngPool.hi} අතර</strong>`
+                            },
+                            {
+                                ex: isEn ? "Exercise 1.1 — Problem 10" : "1.1 අභ්‍යාසය — ගැටළුව 10",
+                                type: "mcq",
+                                text: isEn ? `10. Which statement is TRUE about <strong>π</strong> and <strong>${frac(22, 7)}</strong>?` : `10. <strong>π</strong> සහ <strong>${frac(22, 7)}</strong> පිළිබඳව සත්‍ය ප්‍රකාශය කුමක් ද?`,
+                                options: q10.options, correctIdx: q10.correctIdx,
+                                hint: isEn ? `💡 Hint: 22/7 is a fraction p/q, whereas π is a non-terminating non-recurring decimal.` : `💡 ඉඟිය: 22/7 යනු p/q ආකාරයේ භාගයකි; π යනු අනන්ත අසමාවර්ත දශමයකි.`,
+                                explanation: isEn ? `π is irrational and 22/7 is only a rational approximation.` : `π අපරිමේය වන අතර 22/7 යනු පරිමේය ආසන්න අගයකි.`
+                            }
+                        ]
+                    };
+                }
+
+                if (lvlIdx === 1) {
+                    const surdPool1 = pick([
+                        { ans: surd(12), wrongs: [surd(36), surd(81), cubert(27)] },
+                        { ans: surd(18), wrongs: [surd(25), surd(64), cubert(8)] },
+                        { ans: surd(20), wrongs: [surd(49), surd(100), cubert(64)] }
+                    ]);
+                    const q1 = shuffleMcq(surdPool1.ans, surdPool1.wrongs);
+
+                    const simpPool = pick([
+                        { n: 50, a: 5, b: 2, wrongs: [`2${surd(5)}`, `25${surd(2)}`, `10${surd(5)}`] },
+                        { n: 72, a: 6, b: 2, wrongs: [`2${surd(6)}`, `36${surd(2)}`, `3${surd(8)}`] },
+                        { n: 75, a: 5, b: 3, wrongs: [`3${surd(5)}`, `25${surd(3)}`, `15${surd(5)}`] },
+                        { n: 48, a: 4, b: 3, wrongs: [`3${surd(4)}`, `16${surd(3)}`, `2${surd(12)}`] },
+                        { n: 98, a: 7, b: 2, wrongs: [`2${surd(7)}`, `49${surd(2)}`, `14${surd(7)}`] }
+                    ]);
+                    const q2 = shuffleMcq(`${simpPool.a}${surd(simpPool.b)}`, simpPool.wrongs);
+
+                    const entPool = pick([
+                        { a: 3, b: 2, n: 18 },
+                        { a: 4, b: 3, n: 48 },
+                        { a: 5, b: 2, n: 50 },
+                        { a: 2, b: 7, n: 28 },
+                        { a: 3, b: 5, n: 45 }
+                    ]);
+
+                    const likePool = pick([
+                        { target: surd(12), ans: surd(27), wrongs: [surd(18), surd(20), surd(32)], base: 3 },
+                        { target: surd(8), ans: surd(50), wrongs: [surd(12), surd(27), surd(45)], base: 2 },
+                        { target: surd(20), ans: surd(45), wrongs: [surd(24), surd(27), surd(50)], base: 5 }
+                    ]);
+                    const q4 = shuffleMcq(likePool.ans, likePool.wrongs);
+
+                    const b5 = pick([2, 3, 5, 7]), p5 = pick([4, 5, 6]), q5 = pick([3, 4]), r5 = pick([2, 3]);
+                    const ans5 = p5 + q5 - r5;
+
+                    const addPool = pick([
+                        { n1: 12, n2: 27, a1: 2, a2: 3, b: 3 },
+                        { n1: 8, n2: 18, a1: 2, a2: 3, b: 2 },
+                        { n1: 20, n2: 45, a1: 2, a2: 3, b: 5 },
+                        { n1: 32, n2: 50, a1: 4, a2: 5, b: 2 }
+                    ]);
+
+                    const subPool = pick([
+                        { n1: 50, n2: 18, a1: 5, a2: 3, b: 2 },
+                        { n1: 75, n2: 12, a1: 5, a2: 2, b: 3 },
+                        { n1: 80, n2: 20, a1: 4, a2: 2, b: 5 },
+                        { n1: 72, n2: 8, a1: 6, a2: 2, b: 2 }
+                    ]);
+
+                    const triPool = pick([
+                        { n1: 45, n2: 20, n3: 5, ans: 4, b: 5 },
+                        { n1: 48, n2: 27, n3: 12, ans: 5, b: 3 },
+                        { n1: 50, n2: 32, n3: 18, ans: 6, b: 2 }
+                    ]);
+
+                    const l9 = pick([3, 4, 5]), w9 = pick([2, 3, 4]), b9 = pick([2, 3, 5]);
+                    const ans9 = 2 * (l9 + w9);
+
+                    const q10Pool = pick([
+                        { expr: `${surd(18)} + ${surd(32)} − ${surd(8)}`, ans: `5${surd(2)}`, wrongs: [`7${surd(2)}`, `4${surd(2)}`, `${surd(42)}`] },
+                        { expr: `${surd(27)} + ${surd(48)} − ${surd(12)}`, ans: `5${surd(3)}`, wrongs: [`7${surd(3)}`, `3${surd(3)}`, `${surd(63)}`] },
+                        { expr: `${surd(80)} − ${surd(45)} + ${surd(20)}`, ans: `3${surd(5)}`, wrongs: [`5${surd(5)}`, `9${surd(5)}`, `${surd(55)}`] }
+                    ]);
+                    const q10 = shuffleMcq(q10Pool.ans, q10Pool.wrongs);
+
+                    return {
+                        title: isEn
+                            ? "📘 Level 02 (Exercise 1.2): Simplifying, Adding & Subtracting Surds (10 Problems)"
+                            : "📘 මට්ටම 02 (1.2 අභ්‍යාසය): කරණි සරල කිරීම, එකතු කිරීම හා අඩු කිරීම (ගැටළු 10)",
+                        overview: isEn
+                            ? "Simplify surds into the form a√b by factoring out the largest square factor, convert a√b back to √(a²b), and combine like surds (same radicand)."
+                            : "විශාලම පූර්ණ වර්ග සාධකය වෙන් කර කරණි a√b ආකාරයට සරල කරන්න. සජාතීය කරණි පමණක් එකතු හෝ අඩු කළ හැක.",
+                        questions: [
+                            {
+                                ex: isEn ? "Exercise 1.2 — Problem 01" : "1.2 අභ්‍යාසය — ගැටළුව 01",
+                                type: "mcq",
+                                text: isEn ? `1. Which of the following is a <strong>surd</strong>?` : `1. පහත සඳහන් ප්‍රකාශන අතරින් <strong>කරණියක්</strong> (Surd) වන්නේ කුමක් ද?`,
+                                options: q1.options, correctIdx: q1.correctIdx,
+                                hint: isEn ? `💡 Hint: A surd is an irrational root of a rational number.` : `💡 ඉඟිය: පරිමේය සංඛ්‍යාවක අපරිමේය මූලයක් කරණියක් ලෙස හැඳින්වේ.`,
+                                explanation: isEn ? `<strong>${surdPool1.ans}</strong> is irrational, so it is a surd.` : `<strong>${surdPool1.ans}</strong> අපරිමේය බැවින් එය කරණියකි.`
+                            },
+                            {
+                                ex: isEn ? "Exercise 1.2 — Problem 02" : "1.2 අභ්‍යාසය — ගැටළුව 02",
+                                type: "mcq",
+                                text: isEn ? `2. Express <strong>${surd(simpPool.n)}</strong> in simplest form a${surd('b')}.` : `2. <strong>${surd(simpPool.n)}</strong> යන්න a${surd('b')} ආකාරයෙන් සරලම කරණිය ලෙස ලියන්න.`,
+                                options: q2.options, correctIdx: q2.correctIdx,
+                                hint: isEn ? `💡 Hint: Factor ${simpPool.n} as ${simpPool.a * simpPool.a} × ${simpPool.b}.` : `💡 ඉඟිය: ${simpPool.n} යන්න ${simpPool.a * simpPool.a} × ${simpPool.b} ලෙස සාධක වෙන් කරන්න.`,
+                                explanation: isEn ? `${surd(`${simpPool.a * simpPool.a} × ${simpPool.b}`)} = <strong>${simpPool.a}${surd(simpPool.b)}</strong>` : `${surd(`${simpPool.a * simpPool.a} × ${simpPool.b}`)} = <strong>${simpPool.a}${surd(simpPool.b)}</strong>`
+                            },
+                            {
+                                ex: isEn ? "Exercise 1.2 — Problem 03" : "1.2 අභ්‍යාසය — ගැටළුව 03",
+                                type: "num",
+                                text: isEn ? `3. Express <strong>${entPool.a}${surd(entPool.b)}</strong> as an entire surd ${surd('x')}. Find <strong>x</strong>.` : `3. <strong>${entPool.a}${surd(entPool.b)}</strong> යන්න තනි කරණියක් (${surd('x')}) ලෙස ලියූ විට <strong>x</strong> හි අගය සොයන්න.`,
+                                prefix: "x =", suffix: "", correctValue: entPool.n,
+                                hint: isEn ? `💡 Hint: ${entPool.a}${surd(entPool.b)} = ${surd(`${entPool.a}² × ${entPool.b}`)}.` : `💡 ඉඟිය: ${entPool.a}${surd(entPool.b)} = ${surd(`${entPool.a}² × ${entPool.b}`)} වේ.`,
+                                explanation: isEn ? `${entPool.a * entPool.a} × ${entPool.b} = ${entPool.n} ⇒ x = <strong>${entPool.n}</strong>` : `x = <strong>${entPool.n}</strong>`
+                            },
+                            {
+                                ex: isEn ? "Exercise 1.2 — Problem 04" : "1.2 අභ්‍යාසය — ගැටළුව 04",
+                                type: "mcq",
+                                text: isEn ? `4. Which surd is a <strong>like surd</strong> to <strong>${likePool.target}</strong>?` : `4. <strong>${likePool.target}</strong> ට <strong>සජාතීය කරණිය</strong> කුමක් ද?`,
+                                options: q4.options, correctIdx: q4.correctIdx,
+                                hint: isEn ? `💡 Hint: Simplify each surd first; like surds share the same ${surd(likePool.base)}.` : `💡 ඉඟිය: සෑම කරණියක්ම සරල කළ විට එකම මූල කොටස (${surd(likePool.base)}) ඇති කරණි සජාතීය වේ.`,
+                                explanation: isEn ? `Both simplify to multiples of ${surd(likePool.base)} ⇒ <strong>${likePool.ans}</strong>.` : `දෙකෙහිම ${surd(likePool.base)} ඇති බැවින් <strong>${likePool.ans}</strong> සජාතීය වේ.`
+                            },
+                            {
+                                ex: isEn ? "Exercise 1.2 — Problem 05" : "1.2 අභ්‍යාසය — ගැටළුව 05",
+                                type: "num",
+                                text: isEn ? `5. Simplify ${p5}${surd(b5)} + ${q5}${surd(b5)} − ${r5}${surd(b5)} = k${surd(b5)}. Find <strong>k</strong>.` : `5. ${p5}${surd(b5)} + ${q5}${surd(b5)} − ${r5}${surd(b5)} = k${surd(b5)} නම් <strong>k</strong> සොයන්න.`,
+                                prefix: "k =", suffix: "", correctValue: ans5,
+                                hint: isEn ? `💡 Hint: Combine coefficients: ${p5} + ${q5} − ${r5}.` : `💡 ඉඟිය: සංගුණක සුළු කරන්න: ${p5} + ${q5} − ${r5}.`,
+                                explanation: isEn ? `(${p5} + ${q5} − ${r5})${surd(b5)} = ${ans5}${surd(b5)} ⇒ k = <strong>${ans5}</strong>` : `k = <strong>${ans5}</strong>`
+                            },
+                            {
+                                ex: isEn ? "Exercise 1.2 — Problem 06" : "1.2 අභ්‍යාසය — ගැටළුව 06",
+                                type: "num",
+                                text: isEn ? `6. Simplify ${surd(addPool.n1)} + ${surd(addPool.n2)} = k${surd(addPool.b)}. Find <strong>k</strong>.` : `6. ${surd(addPool.n1)} + ${surd(addPool.n2)} = k${surd(addPool.b)} ලෙස සුළු කළ විට <strong>k</strong> සොයන්න.`,
+                                prefix: "k =", suffix: "", correctValue: addPool.a1 + addPool.a2,
+                                hint: isEn ? `💡 Hint: ${surd(addPool.n1)} = ${addPool.a1}${surd(addPool.b)} and ${surd(addPool.n2)} = ${addPool.a2}${surd(addPool.b)}.` : `💡 ඉඟිය: ${surd(addPool.n1)} = ${addPool.a1}${surd(addPool.b)} සහ ${surd(addPool.n2)} = ${addPool.a2}${surd(addPool.b)} වේ.`,
+                                explanation: isEn ? `${addPool.a1} + ${addPool.a2} = <strong>${addPool.a1 + addPool.a2}</strong>` : `k = <strong>${addPool.a1 + addPool.a2}</strong>`
+                            },
+                            {
+                                ex: isEn ? "Exercise 1.2 — Problem 07" : "1.2 අභ්‍යාසය — ගැටළුව 07",
+                                type: "num",
+                                text: isEn ? `7. Simplify ${surd(subPool.n1)} − ${surd(subPool.n2)} = k${surd(subPool.b)}. Find <strong>k</strong>.` : `7. ${surd(subPool.n1)} − ${surd(subPool.n2)} = k${surd(subPool.b)} ලෙස සුළු කළ විට <strong>k</strong> සොයන්න.`,
+                                prefix: "k =", suffix: "", correctValue: subPool.a1 - subPool.a2,
+                                hint: isEn ? `💡 Hint: ${surd(subPool.n1)} = ${subPool.a1}${surd(subPool.b)} and ${surd(subPool.n2)} = ${subPool.a2}${surd(subPool.b)}.` : `💡 ඉඟිය: ${surd(subPool.n1)} = ${subPool.a1}${surd(subPool.b)} සහ ${surd(subPool.n2)} = ${subPool.a2}${surd(subPool.b)} වේ.`,
+                                explanation: isEn ? `${subPool.a1} − ${subPool.a2} = <strong>${subPool.a1 - subPool.a2}</strong>` : `k = <strong>${subPool.a1 - subPool.a2}</strong>`
+                            },
+                            {
+                                ex: isEn ? "Exercise 1.2 — Problem 08" : "1.2 අභ්‍යාසය — ගැටළුව 08",
+                                type: "num",
+                                text: isEn ? `8. Simplify ${surd(triPool.n1)} + ${surd(triPool.n2)} − ${surd(triPool.n3)} = k${surd(triPool.b)}. Find <strong>k</strong>.` : `8. ${surd(triPool.n1)} + ${surd(triPool.n2)} − ${surd(triPool.n3)} = k${surd(triPool.b)} නම් <strong>k</strong> සොයන්න.`,
+                                prefix: "k =", suffix: "", correctValue: triPool.ans,
+                                hint: isEn ? `💡 Hint: Express all three surds in terms of ${surd(triPool.b)}.` : `💡 ඉඟිය: කරණි තුනම ${surd(triPool.b)} ඇසුරෙන් සරල කරන්න.`,
+                                explanation: isEn ? `k = <strong>${triPool.ans}</strong>` : `k = <strong>${triPool.ans}</strong>`
+                            },
+                            {
+                                ex: isEn ? "Exercise 1.2 — Problem 09" : "1.2 අභ්‍යාසය — ගැටළුව 09",
+                                type: "num",
+                                text: isEn ? `9. A rectangle has length ${l9}${surd(b9)} cm and width ${w9}${surd(b9)} cm. Its perimeter is k${surd(b9)} cm. Find <strong>k</strong>.` : `9. සෘජුකෝණාස්‍රයක දිග ${l9}${surd(b9)} cm හා පළල ${w9}${surd(b9)} cm වේ. එහි පරිමිතිය k${surd(b9)} cm නම් <strong>k</strong> සොයන්න.`,
+                                prefix: "k =", suffix: "", correctValue: ans9,
+                                hint: isEn ? `💡 Hint: Perimeter = 2 × (length + width).` : `💡 ඉඟිය: පරිමිතිය = 2 × (දිග + පළල).`,
+                                explanation: isEn ? `2(${l9} + ${w9}) = <strong>${ans9}</strong>` : `2(${l9} + ${w9}) = <strong>${ans9}</strong>`
+                            },
+                            {
+                                ex: isEn ? "Exercise 1.2 — Problem 10" : "1.2 අභ්‍යාසය — ගැටළුව 10",
+                                type: "mcq",
+                                text: isEn ? `10. Simplify: ${q10Pool.expr}` : `10. සුළු කරන්න: ${q10Pool.expr}`,
+                                options: q10.options, correctIdx: q10.correctIdx,
+                                hint: isEn ? `💡 Hint: Simplify each surd to its simplest form first.` : `💡 ඉඟිය: පළමුව එක් එක් කරණිය සරලම ආකාරයට ගෙන සුළු කරන්න.`,
+                                explanation: isEn ? `Result: <strong>${q10Pool.ans}</strong>` : `පිළිතුර: <strong>${q10Pool.ans}</strong>`
+                            }
+                        ]
+                    };
+                }
+
+                const mulPool = pick([
+                    { a: 3, b: 12, ans: 6 },
+                    { a: 2, b: 18, ans: 6 },
+                    { a: 5, b: 20, ans: 10 },
+                    { a: 7, b: 28, ans: 14 },
+                    { a: 3, b: 27, ans: 9 }
+                ]);
+
+                const p2 = pick([2, 3, 4]), q2c = pick([3, 5, 6]), b2 = pick([2, 3, 5]);
+                const ans2 = p2 * q2c * b2;
+
+                const divPool = pick([
+                    { a: 75, b: 3, ans: 5 },
+                    { a: 72, b: 2, ans: 6 },
+                    { a: 98, b: 2, ans: 7 },
+                    { a: 108, b: 3, ans: 6 },
+                    { a: 125, b: 5, ans: 5 }
+                ]);
+
+                const expPool = pick([
+                    { m: 2, n1: 8, n2: 18, ans: 10 },
+                    { m: 3, n1: 12, n2: 27, ans: 15 },
+                    { m: 5, n1: 20, n2: 45, ans: 25 },
+                    { m: 2, n1: 18, n2: 32, ans: 14 }
+                ]);
+
+                const diffSqPool = pick([
+                    { a: 7, b: 3, ans: 4 },
+                    { a: 11, b: 5, ans: 6 },
+                    { a: 10, b: 2, ans: 8 },
+                    { a: 13, b: 6, ans: 7 }
+                ]);
+
+                const ratDen1 = pick([
+                    { n: 6, b: 3, ans: `2${surd(3)}`, wrongs: [`3${surd(3)}`, `6${surd(3)}`, frac(2, surd(3))] },
+                    { n: 10, b: 5, ans: `2${surd(5)}`, wrongs: [`5${surd(5)}`, `10${surd(5)}`, frac(5, surd(5))] },
+                    { n: 14, b: 7, ans: `2${surd(7)}`, wrongs: [`7${surd(7)}`, `14${surd(7)}`, frac(7, surd(7))] },
+                    { n: 8, b: 2, ans: `4${surd(2)}`, wrongs: [`2${surd(2)}`, `8${surd(2)}`, frac(4, surd(2))] }
+                ]);
+                const q6 = shuffleMcq(ratDen1.ans, ratDen1.wrongs);
+
+                const ratDen2 = pick([
+                    { expr: frac(1, `${surd(3)} − ${surd(2)}`), ans: `${surd(3)} + ${surd(2)}`, wrongs: [`${surd(3)} − ${surd(2)}`, frac(`${surd(3)} + ${surd(2)}`, 5), `${surd(5)}`] },
+                    { expr: frac(2, `${surd(5)} − ${surd(3)}`), ans: `${surd(5)} + ${surd(3)}`, wrongs: [`${surd(5)} − ${surd(3)}`, `2(${surd(5)} + ${surd(3)})`, `${surd(2)}`] },
+                    { expr: frac(4, `${surd(5)} − 1`), ans: `${surd(5)} + 1`, wrongs: [`${surd(5)} − 1`, `4(${surd(5)} + 1)`, frac(`${surd(5)} + 1`, 4)] }
+                ]);
+                const q7 = shuffleMcq(ratDen2.ans, ratDen2.wrongs);
+
+                const sqPool = pick([
+                    { a: 3, b: 2, p: 5, prod: 6 },
+                    { a: 5, b: 2, p: 7, prod: 10 },
+                    { a: 5, b: 3, p: 8, prod: 15 },
+                    { a: 7, b: 2, p: 9, prod: 14 }
+                ]);
+
+                const rectPool = pick([
+                    { p: 3, q: 4, b: 2, ans: 24 },
+                    { p: 2, q: 5, b: 3, ans: 30 },
+                    { p: 4, q: 3, b: 5, ans: 60 }
+                ]);
+
+                const hypPool = pick([
+                    { a: 7, b: 9, ans: 4 },
+                    { a: 11, b: 14, ans: 5 },
+                    { a: 19, b: 17, ans: 6 },
+                    { a: 23, b: 26, ans: 7 }
+                ]);
+
+                return {
+                    title: isEn
+                        ? "📘 Level 03 (Exercise 1.3): Multiplying, Dividing & Rationalizing (10 Problems)"
+                        : "📘 මට්ටම 03 (1.3 අභ්‍යාසය): කරණි ගුණ කිරීම, බෙදීම හා හරය පරිමේය කිරීම (ගැටළු 10)",
+                    overview: isEn
+                        ? "Use √a × √b = √(ab), √a × √a = a, √a ÷ √b = √(a/b), and rationalize denominators by multiplying numerator and denominator by the surd or its conjugate."
+                        : "√a × √b = √(ab), √a × √a = a, √a ÷ √b = √(a/b) යන නීති හා හරයේ ඇති කරණියෙන් (හෝ අනුබද්ධයෙන්) ලවය හා හරය ගුණ කර හරය පරිමේය කිරීම සිදු කරන්න.",
+                    questions: [
+                        {
+                            ex: isEn ? "Exercise 1.3 — Problem 01" : "1.3 අභ්‍යාසය — ගැටළුව 01",
+                            type: "num",
+                            text: isEn ? `1. Multiply and simplify: ${surd(mulPool.a)} × ${surd(mulPool.b)}` : `1. ගුණ කර සුළු කරන්න: ${surd(mulPool.a)} × ${surd(mulPool.b)}`,
+                            prefix: "", suffix: "", correctValue: mulPool.ans,
+                            hint: isEn ? `💡 Hint: ${surd(mulPool.a)} × ${surd(mulPool.b)} = ${surd(mulPool.a * mulPool.b)}.` : `💡 ඉඟිය: ${surd(mulPool.a)} × ${surd(mulPool.b)} = ${surd(mulPool.a * mulPool.b)} වේ.`,
+                            explanation: isEn ? `${surd(mulPool.a * mulPool.b)} = <strong>${mulPool.ans}</strong>` : `${surd(mulPool.a * mulPool.b)} = <strong>${mulPool.ans}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 1.3 — Problem 02" : "1.3 අභ්‍යාසය — ගැටළුව 02",
+                            type: "num",
+                            text: isEn ? `2. Find the value of ${p2}${surd(b2)} × ${q2c}${surd(b2)}.` : `2. අගය සොයන්න: ${p2}${surd(b2)} × ${q2c}${surd(b2)}`,
+                            prefix: "", suffix: "", correctValue: ans2,
+                            hint: isEn ? `💡 Hint: (${p2} × ${q2c}) × (${surd(b2)} × ${surd(b2)}) = ${p2 * q2c} × ${b2}.` : `💡 ඉඟිය: (${p2} × ${q2c}) × (${surd(b2)} × ${surd(b2)}) = ${p2 * q2c} × ${b2} ගණනය කරන්න.`,
+                            explanation: isEn ? `${p2 * q2c} × ${b2} = <strong>${ans2}</strong>` : `${p2 * q2c} × ${b2} = <strong>${ans2}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 1.3 — Problem 03" : "1.3 අභ්‍යාසය — ගැටළුව 03",
+                            type: "num",
+                            text: isEn ? `3. Divide and simplify: ${surd(divPool.a)} ÷ ${surd(divPool.b)}` : `3. බෙදා සුළු කරන්න: ${surd(divPool.a)} ÷ ${surd(divPool.b)}`,
+                            prefix: "", suffix: "", correctValue: divPool.ans,
+                            hint: isEn ? `💡 Hint: ${surd(divPool.a)} ÷ ${surd(divPool.b)} = ${surd(`${divPool.a} ÷ ${divPool.b}`)}.` : `💡 ඉඟිය: ${surd(`${divPool.a} ÷ ${divPool.b}`)} සොයන්න.`,
+                            explanation: isEn ? `${surd(divPool.a / divPool.b)} = <strong>${divPool.ans}</strong>` : `${surd(divPool.a / divPool.b)} = <strong>${divPool.ans}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 1.3 — Problem 04" : "1.3 අභ්‍යාසය — ගැටළුව 04",
+                            type: "num",
+                            text: isEn ? `4. Expand and simplify: ${surd(expPool.m)}(${surd(expPool.n1)} + ${surd(expPool.n2)})` : `4. ප්‍රසාරණය කර සුළු කරන්න: ${surd(expPool.m)}(${surd(expPool.n1)} + ${surd(expPool.n2)})`,
+                            prefix: "", suffix: "", correctValue: expPool.ans,
+                            hint: isEn ? `💡 Hint: ${surd(expPool.m * expPool.n1)} + ${surd(expPool.m * expPool.n2)}.` : `💡 ඉඟිය: ${surd(expPool.m * expPool.n1)} + ${surd(expPool.m * expPool.n2)} සුළු කරන්න.`,
+                            explanation: isEn ? `${Math.sqrt(expPool.m * expPool.n1)} + ${Math.sqrt(expPool.m * expPool.n2)} = <strong>${expPool.ans}</strong>` : `<strong>${expPool.ans}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 1.3 — Problem 05" : "1.3 අභ්‍යාසය — ගැටළුව 05",
+                            type: "num",
+                            text: isEn ? `5. Expand and simplify: (${surd(diffSqPool.a)} + ${surd(diffSqPool.b)})(${surd(diffSqPool.a)} − ${surd(diffSqPool.b)})` : `5. ප්‍රසාරණය කර සුළු කරන්න: (${surd(diffSqPool.a)} + ${surd(diffSqPool.b)})(${surd(diffSqPool.a)} − ${surd(diffSqPool.b)})`,
+                            prefix: "", suffix: "", correctValue: diffSqPool.ans,
+                            hint: isEn ? `💡 Hint: Use (A + B)(A − B) = A² − B².` : `💡 ඉඟිය: (A + B)(A − B) = A² − B² භාවිතා කරන්න.`,
+                            explanation: isEn ? `${diffSqPool.a} − ${diffSqPool.b} = <strong>${diffSqPool.ans}</strong>` : `${diffSqPool.a} − ${diffSqPool.b} = <strong>${diffSqPool.ans}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 1.3 — Problem 06" : "1.3 අභ්‍යාසය — ගැටළුව 06",
+                            type: "mcq",
+                            text: isEn ? `6. Rationalize the denominator and simplify: ${frac(ratDen1.n, surd(ratDen1.b))}` : `6. හරය පරිමේය කර සුළු කරන්න: ${frac(ratDen1.n, surd(ratDen1.b))}`,
+                            options: q6.options, correctIdx: q6.correctIdx,
+                            hint: isEn ? `💡 Hint: Multiply numerator and denominator by ${surd(ratDen1.b)}.` : `💡 ඉඟිය: ලවය හා හරය ${surd(ratDen1.b)} න් ගුණ කරන්න.`,
+                            explanation: isEn ? `${frac(`${ratDen1.n}${surd(ratDen1.b)}`, ratDen1.b)} = <strong>${ratDen1.ans}</strong>` : `<strong>${ratDen1.ans}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 1.3 — Problem 07" : "1.3 අභ්‍යාසය — ගැටළුව 07",
+                            type: "mcq",
+                            text: isEn ? `7. Rationalize the denominator and simplify: ${ratDen2.expr}` : `7. හරය පරිමේය කර සුළු කරන්න: ${ratDen2.expr}`,
+                            options: q7.options, correctIdx: q7.correctIdx,
+                            hint: isEn ? `💡 Hint: Multiply top and bottom by the conjugate (change − to +).` : `💡 ඉඟිය: හරයේ අනුබද්ධයෙන් (ලකුණ + කර) ලවය හා හරය ගුණ කරන්න.`,
+                            explanation: isEn ? `Result: <strong>${ratDen2.ans}</strong>` : `පිළිතුර: <strong>${ratDen2.ans}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 1.3 — Problem 08" : "1.3 අභ්‍යාසය — ගැටළුව 08",
+                            type: "num",
+                            text: isEn ? `8. When (${surd(sqPool.a)} + ${surd(sqPool.b)})² is expanded as P + 2${surd(sqPool.prod)}, find <strong>P</strong>.` : `8. (${surd(sqPool.a)} + ${surd(sqPool.b)})² = P + 2${surd(sqPool.prod)} ලෙස ප්‍රසාරණය කළ විට <strong>P</strong> සොයන්න.`,
+                            prefix: "P =", suffix: "", correctValue: sqPool.p,
+                            hint: isEn ? `💡 Hint: (${surd(sqPool.a)})² + (${surd(sqPool.b)})² = ${sqPool.a} + ${sqPool.b}.` : `💡 ඉඟිය: (${surd(sqPool.a)})² + (${surd(sqPool.b)})² = ${sqPool.a} + ${sqPool.b} වේ.`,
+                            explanation: isEn ? `${sqPool.a} + ${sqPool.b} = <strong>${sqPool.p}</strong>` : `P = <strong>${sqPool.p}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 1.3 — Problem 09" : "1.3 අභ්‍යාසය — ගැටළුව 09",
+                            type: "num",
+                            text: isEn ? `9. Find the area of a rectangle of length ${rectPool.p}${surd(rectPool.b)} cm and width ${rectPool.q}${surd(rectPool.b)} cm.` : `9. දිග ${rectPool.p}${surd(rectPool.b)} cm හා පළල ${rectPool.q}${surd(rectPool.b)} cm වූ සෘජුකෝණාස්‍රයක වර්ගඵලය සොයන්න.`,
+                            prefix: "", suffix: "cm²", correctValue: rectPool.ans,
+                            hint: isEn ? `💡 Hint: Area = (${rectPool.p}${surd(rectPool.b)}) × (${rectPool.q}${surd(rectPool.b)}).` : `💡 ඉඟිය: වර්ගඵලය = ${rectPool.p}${surd(rectPool.b)} × ${rectPool.q}${surd(rectPool.b)}.`,
+                            explanation: isEn ? `${rectPool.p * rectPool.q} × ${rectPool.b} = <strong>${rectPool.ans} cm²</strong>` : `<strong>${rectPool.ans} cm²</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 1.3 — Problem 10" : "1.3 අභ්‍යාසය — ගැටළුව 10",
+                            type: "num",
+                            text: isEn ? `10. A right-angled triangle has perpendicular sides ${surd(hypPool.a)} cm and ${surd(hypPool.b)} cm. Find the length of its hypotenuse.` : `10. සෘජුකෝණී ත්‍රිකෝණයක ලම්බ පාද ${surd(hypPool.a)} cm සහ ${surd(hypPool.b)} cm වේ. එහි කර්ණයේ දිග සොයන්න.`,
+                            prefix: "", suffix: "cm", correctValue: hypPool.ans,
+                            hint: isEn ? `💡 Hint: Hypotenuse² = (${surd(hypPool.a)})² + (${surd(hypPool.b)})² = ${hypPool.a} + ${hypPool.b}.` : `💡 ඉඟිය: කර්ණය² = (${surd(hypPool.a)})² + (${surd(hypPool.b)})² = ${hypPool.a} + ${hypPool.b}.`,
+                            explanation: isEn ? `${surd(hypPool.a + hypPool.b)} = <strong>${hypPool.ans} cm</strong>` : `<strong>${hypPool.ans} cm</strong>`
+                        }
+                    ]
+                };
+            }
+
+            const exercises = [];
+            for (let idx = 0; idx < 3; idx++) {
+                const lvl = generateLevelData(lang, idx);
+                const meta = LEVEL_META[lang][idx];
+                exercises.push({
+                    tabNum: meta.num,
+                    tabName: meta.name,
+                    overview: lvl.overview,
+                    questions: lvl.questions
+                });
+            }
+            return {
+                headingSi: '🔢 01 පාඩම: තාත්වික සංඛ්‍යා (අභ්‍යාස 1.1, 1.2 & 1.3)',
+                headingEn: '🔢 Lesson 01: Real Numbers (Exercises 1.1, 1.2 & 1.3)',
+                exercises: exercises
+            };
+        }
+
         function buildL02Exercises(lang) {
             const isEn = (lang === 'en');
             const LEVEL_META = {
@@ -2996,7 +3516,7 @@
                 });
             }
             return {
-                headingSi: '🔢 02 පාඩම: දර්ශක හා ලඝුගණක I (අභ්\u200dයාස 2.1, 2.2, 2.3 & මිශ්\u200dර)',
+                headingSi: '🔢 02 පාඩම: දර්ශක හා ලඝුගණක I (අභ්‍යාස 2.1, 2.2, 2.3 & මිශ්‍ර)',
                 headingEn: '🔢 Lesson 02: Indices & Logarithms I (Exercises 2.1, 2.2, 2.3 & Misc)',
                 exercises: exercises
             };
@@ -3664,7 +4184,7 @@
                 });
             }
             return {
-                headingSi: '🔢 03 පාඩම: දර්ශක හා ලඝුගණක II (පුනරීක්ෂණ සිට මිශ්\u200dර අභ්\u200dයාසය දක්වා)',
+                headingSi: '🔢 03 පාඩම: දර්ශක හා ලඝුගණක II (පුනරීක්ෂණ සිට මිශ්‍ර අභ්‍යාසය දක්වා)',
                 headingEn: '🔢 Lesson 03: Indices & Logarithms II (Revision to Miscellaneous Exercise)',
                 exercises: exercises
             };
@@ -4346,7 +4866,7 @@
                 });
             }
             return {
-                headingSi: '📐 04 පාඩම: ඝන වස්තුවල පෘෂ්ඨ වර්ගඵලය (අභ්\u200dයාස 4.1, 4.2, 4.3 & මිශ්\u200dර අභ්\u200dයාසය)',
+                headingSi: '📐 04 පාඩම: ඝන වස්තුවල පෘෂ්ඨ වර්ගඵලය (අභ්‍යාස 4.1, 4.2, 4.3 & මිශ්‍ර අභ්‍යාසය)',
                 headingEn: '📐 Lesson 04: Surface Area of Solids (Exercises 4.1, 4.2, 4.3 & Misc)',
                 exercises: exercises
             };
@@ -4992,7 +5512,7 @@
                 });
             }
             return {
-                headingSi: '🧊 05 පාඩම: ඝන වස්තුවල පරිමාව (පුනරීක්ෂණ, 5.1, 5.2, 5.3 & මිශ්\u200dර අභ්\u200dයාස)',
+                headingSi: '🧊 05 පාඩම: ඝන වස්තුවල පරිමාව (පුනරීක්ෂණ, 5.1, 5.2, 5.3 & මිශ්‍ර අභ්‍යාස)',
                 headingEn: '🧊 Lesson 05: Volume of Solids (Revision, 5.1, 5.2, 5.3 & Misc Ex)',
                 exercises: exercises
             };
@@ -5655,7 +6175,7 @@
                 });
             }
             return {
-                headingSi: '🧊 06 පාඩම: ද්විපද ප්\u200dරකාශන (පුනරීක්ෂණ හා 6.1 අභ්\u200dයාසය)',
+                headingSi: '🧊 06 පාඩම: ද්විපද ප්‍රකාශන (පුනරීක්ෂණ හා 6.1 අභ්‍යාසය)',
                 headingEn: '🧊 Lesson 06: Binomial Expressions (Revision & Exercise 6.1)',
                 exercises: exercises
             };
@@ -7303,7 +7823,7 @@
                 });
             }
             return {
-                headingSi: '➗ 07 පාඩම: වීජීය භාග (අභ්\u200dයාස 7.1, 7.2 & පුනරීක්ෂණ)',
+                headingSi: '➗ 07 පාඩම: වීජීය භාග (අභ්‍යාස 7.1, 7.2 & පුනරීක්ෂණ)',
                 headingEn: '➗ Lesson 07: Algebraic Fractions (Exercises 7.1, 7.2 & Revision)',
                 exercises: exercises
             };
@@ -7338,7 +7858,7 @@
                 });
             }
             return {
-                headingSi: '📐 08 පාඩම: සමාන්තර රේඛා අතර තල රූපවල වර්ගඵලය (අභ්\u200dයාස 8.1, 8.2, 8.3, 8.4 & මිශ්\u200dර)',
+                headingSi: '📐 08 පාඩම: සමාන්තර රේඛා අතර තල රූපවල වර්ගඵලය (අභ්‍යාස 8.1, 8.2, 8.3, 8.4 & මිශ්‍ර)',
                 headingEn: '📐 Lesson 08: Areas of Plane Figures Between Parallel Lines (Exercises 8.1–8.4 & Mixed)',
                 exercises: exercises
             };
@@ -7373,7 +7893,7 @@
                 });
             }
             return {
-                headingSi: '💹 09 පාඩම: ප්\u200dරතිශත (අභ්\u200dයාස 9.1, 9.2 & මිශ්\u200dර)',
+                headingSi: '💹 09 පාඩම: ප්‍රතිශත (අභ්‍යාස 9.1, 9.2 & මිශ්‍ර)',
                 headingEn: '💹 Lesson 09: Percentages (Exercises 9.1, 9.2 & Mixed)',
                 exercises: exercises
             };
@@ -7408,7 +7928,7 @@
                 });
             }
             return {
-                headingSi: '📈 10 පාඩම: කොටස් වෙළෙඳපොළ (අභ්\u200dයාස 10.1, 10.2 & මිශ්\u200dර)',
+                headingSi: '📈 10 පාඩම: කොටස් වෙළෙඳපොළ (අභ්‍යාස 10.1, 10.2 & මිශ්‍ර)',
                 headingEn: '📈 Lesson 10: Share Market (Exercises 10.1, 10.2 & Mixed)',
                 exercises: exercises
             };
@@ -7443,7 +7963,7 @@
                 });
             }
             return {
-                headingSi: '📏 11 පාඩම: මධ්\u200dය ලක්ෂ්\u200dය ප්\u200dරමේයය (අභ්\u200dයාස 11.1, 11.2, 11.3 & මිශ්\u200dර)',
+                headingSi: '📏 11 පාඩම: මධ්‍ය ලක්ෂ්‍ය ප්‍රමේයය (අභ්‍යාස 11.1, 11.2, 11.3 & මිශ්‍ර)',
                 headingEn: '📏 Lesson 11: Midpoint Theorem (Exercises 11.1–11.3 & Mixed)',
                 exercises: exercises
             };
@@ -7478,7 +7998,7 @@
                 });
             }
             return {
-                headingSi: '📉 12 පාඩම: ප්\u200dරස්තාර (අභ්\u200dයාස 12.1, 12.2, 12.3, 12.4 & මිශ්\u200dර)',
+                headingSi: '📉 12 පාඩම: ප්‍රස්තාර (අභ්‍යාස 12.1, 12.2, 12.3, 12.4 & මිශ්‍ර)',
                 headingEn: '📉 Lesson 12: Graphs (Exercises 12.1–12.4 & Mixed)',
                 exercises: exercises
             };
@@ -7513,7 +8033,7 @@
                 });
             }
             return {
-                headingSi: '⚖️ 13 පාඩම: සමීකරණ (අභ්\u200dයාස 13.1, 13.2, 13.3, 13.4 & මිශ්\u200dර)',
+                headingSi: '⚖️ 13 පාඩම: සමීකරණ (අභ්‍යාස 13.1, 13.2, 13.3, 13.4 & මිශ්‍ර)',
                 headingEn: '⚖️ Lesson 13: Equations (Exercises 13.1–13.4 & Mixed)',
                 exercises: exercises
             };
@@ -7548,7 +8068,7 @@
                 });
             }
             return {
-                headingSi: '🔺 14 පාඩම: සමකෝණික ත්\u200dරිකෝණ (අභ්\u200dයාස 14.1, 14.2, 14.3, 14.4, 14.5, 14.6 & මිශ්\u200dර)',
+                headingSi: '🔺 14 පාඩම: සමකෝණික ත්‍රිකෝණ (අභ්‍යාස 14.1, 14.2, 14.3, 14.4, 14.5, 14.6 & මිශ්‍ර)',
                 headingEn: '🔺 Lesson 14: Equiangular Triangles (Exercises 14.1–14.6 & Mixed)',
                 exercises: exercises
             };
@@ -7583,7 +8103,7 @@
                 });
             }
             return {
-                headingSi: '📊 15 පාඩම: දත්ත නිරූපණය හා අර්ථකථනය (අභ්\u200dයාස 15.1, 15.2, 15.3, 15.4 & මිශ්\u200dර)',
+                headingSi: '📊 15 පාඩම: දත්ත නිරූපණය හා අර්ථකථනය (අභ්‍යාස 15.1, 15.2, 15.3, 15.4 & මිශ්‍ර)',
                 headingEn: '📊 Lesson 15: Representation and Interpretation of Data (Exercises 15.1–15.4 & Mixed)',
                 exercises: exercises
             };
@@ -7618,7 +8138,7 @@
                 });
             }
             return {
-                headingSi: '🔢 16 පාඩම: ගුණෝත්තර ශ්\u200dරේඪි (අභ්\u200dයාස 16.1, 16.2, 16.3, 16.4, 16.5 & මිශ්\u200dර)',
+                headingSi: '🔢 16 පාඩම: ගුණෝත්තර ශ්‍රේඪි (අභ්‍යාස 16.1, 16.2, 16.3, 16.4, 16.5 & මිශ්‍ර)',
                 headingEn: '🔢 Lesson 16: Geometric Progressions (Exercises 16.1–16.5 & Mixed)',
                 exercises: exercises
             };
@@ -11418,6 +11938,7 @@
 
         function getLessonExercises(lessonKey, lang) {
             const isEn = (lang === 'en');
+            if (lessonKey === 'L01') return buildL01Exercises(lang);
             if (lessonKey === 'L02') return buildL02Exercises(lang);
             if (lessonKey === 'L03') return buildL03Exercises(lang);
             if (lessonKey === 'L04') return buildL04Exercises(lang);
