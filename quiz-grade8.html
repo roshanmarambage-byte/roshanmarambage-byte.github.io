@@ -540,6 +540,62 @@
         .smart-switch-light .smart-switch-opt { color: #475569; }
         .smart-switch-light .smart-switch-opt.active { color: #ffffff; }
         .smart-switch-opt:active { transform: scale(0.96); }
+
+        /* ATTRACTIVE LESSON & SUB-EXERCISE CARDS (MATCHING REFERENCE STYLE) */
+        .cat-box { background: #ffffff; border-radius: 16px; padding: 1.6rem; margin-bottom: 2rem; box-shadow: 0 6px 22px rgba(15, 23, 42, 0.06); border: 1px solid #e2e8f0; }
+        .lesson-card { background: #ffffff; border-radius: 12px; padding: 1.25rem 1.4rem; margin-bottom: 1.15rem; border: 1px solid #e2e8f0; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03); }
+        .lesson-card:hover { box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07); }
+        .btn-back { background: #475569; color: #ffffff; border: none; padding: 0.52rem 1.05rem; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.88rem; display: inline-flex; align-items: center; gap: 0.45rem; transition: 0.15s; box-shadow: 0 2px 6px rgba(71, 85, 105, 0.25); }
+        .btn-back:hover { background: #334155; }
+
+        .sub-ex-list { margin-top: 0.9rem; display: flex; flex-direction: column; gap: 0.7rem; }
+        .sub-ex-row {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 0.95rem 1.15rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.85rem;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        .sub-ex-row:hover { border-color: #cbd5e1; box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04); }
+        .sub-ex-row.completed-row { background: #f0fdf4; border-color: #86efac; }
+        .sub-ex-info { display: flex; flex-direction: column; gap: 0.2rem; flex: 1 1 320px; }
+        .sub-ex-title { font-size: 0.96rem; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 0.45rem; line-height: 1.45; }
+        .sub-ex-desc { font-size: 0.82rem; color: #64748b; font-weight: 500; padding-left: 1.5rem; }
+        .sub-star-badge { font-size: 1.05rem; line-height: 1; color: #94a3b8; }
+        .sub-star-badge.starred { color: #f59e0b; }
+        .sub-ex-actions { display: flex; gap: 0.55rem; align-items: center; flex-wrap: wrap; }
+
+        .btn-ex-launch {
+            background: #d97706;
+            color: #ffffff;
+            border: none;
+            padding: 0.54rem 1.15rem;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 0.86rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: background 0.15s ease, transform 0.12s ease;
+            box-shadow: 0 2px 6px rgba(217, 119, 6, 0.25);
+        }
+        .btn-ex-launch:hover { background: #b45309; transform: translateY(-1px); }
+        .btn-ex-launch.btn-ex-en {
+            background: #1d4ed8;
+            box-shadow: 0 2px 6px rgba(29, 78, 216, 0.25);
+        }
+        .btn-ex-launch.btn-ex-en:hover { background: #1e40af; }
+        .btn-ex-launch.btn-ex-form {
+            background: #6d28d9;
+            box-shadow: 0 2px 6px rgba(109, 40, 217, 0.25);
+        }
+        .btn-ex-launch.btn-ex-form:hover { background: #5b21b6; }
     </style>
 </head>
 <body>
@@ -3278,7 +3334,7 @@ function setGlobalMedium(med) {
         : 'Access Google Forms assessments covering Grade 8 lessons to test your knowledge.';
     document.getElementById('hubPurpleAction').textContent = si ? 'Google Forms බලන්න ➔' : 'View Google Forms ➔';
 
-    document.getElementById('btnBackToHub').textContent = si ? '⬅ ප්‍රධාන මෙනුවට' : '⬅ Main Menu';
+    document.getElementById('btnBackToHub').textContent = si ? '🔙 ප්‍රධාන අංශ වෙත' : '🔙 Main Sections';
     document.getElementById('btnBackToLessons').textContent = si ? '⬅ පාඩම් ලැයිස්තුවට' : '⬅ Back to Lessons';
     document.getElementById('btnResetLessonStars').textContent = si ? '🗑️ පාඩමේ තරු Reset' : '🗑️ Reset Lesson Stars';
     document.getElementById('btnRegenLevel').textContent = si ? '🎲 වෙනත් අගයන්' : '🎲 New Numbers';
@@ -3348,8 +3404,8 @@ function renderLessonsList() {
     const si = globalMedium === 'si';
     const isForm = currentCategory === 'forms';
     document.getElementById('listCatTitle').textContent = isForm
-        ? (si ? '📝 Google Forms ඇගයීම් (1 - 30 පාඩම්)' : '📝 Google Forms Assessments (Lessons 1 - 30)')
-        : (si ? '⚡ 8 ශ්‍රේණිය - අන්තර්ක්‍රියාකාරී ප්‍රශ්නාවලි (පාඩම් 1 - 30)' : '⚡ Grade 8 - Interactive Quizzes (Lessons 1 - 30)');
+        ? (si ? '📝 Google Forms ඇගයීම් - 8 ශ්‍රේණිය (1 - 30 පාඩම්)' : '📝 Google Forms Assessments - Grade 8 (Lessons 1 - 30)')
+        : (si ? '🎮 ස්වයං-පුහුණුවීම් (Self-Practice) - 8 ශ්‍රේණිය Interactive Quizzes' : '🎮 Self-Practice - Grade 8 Interactive Quizzes');
 
     const container = document.getElementById('lessonsContainer');
     const filtered = currentTermFilter === 'all'
@@ -3359,10 +3415,10 @@ function renderLessonsList() {
     container.innerHTML = filtered.map(l => {
         const earned = countLessonStars(l);
         const total = l.subs.length;
-        const termLabel = si ? `${l.term} වාරය` : `Term ${l.term}`;
+        const lessonNum = l.id.replace('L', '');
+        const termLabel = si ? `${lessonNum} පාඩම` : `Lesson ${lessonNum}`;
         const borderCls = isForm ? 'b-purple' : 'b-gold';
         const badgeCls = isForm ? 'badge-purple' : 'badge-gold';
-        const lessonNum = l.id.replace('L', '');
 
         let bodyHtml = '';
         if (isForm) {
@@ -3386,17 +3442,20 @@ function renderLessonsList() {
                 const starred = isExerciseStarred(l.id, s.key);
                 const starIcon = starred ? '⭐' : '☆';
                 const starCls = starred ? 'starred' : '';
+                const btnCls = si ? 'btn-ex-launch' : 'btn-ex-launch btn-ex-en';
+                const btnLabel = si ? '🚀 පුහුණු වන්න ➔' : '🌐 Start Quiz ➔';
+                const rowDoneCls = starred ? 'completed-row' : '';
                 return `
-                    <div class="sub-ex-row">
+                    <div class="sub-ex-row ${rowDoneCls}">
                         <div class="sub-ex-info">
                             <span class="sub-ex-title">
                                 <span class="sub-star-badge ${starCls}">${starIcon}</span>
                                 ${si ? s.si : s.en}
                             </span>
-                            <span class="sub-ex-desc">${si ? (s.descSi || "ප්‍රශ්න 10 • අහඹු අගයන් හා පියවරෙන් පියවර විසඳුම්") : (s.descEn || "10 Questions • Randomized Values & Step-by-Step Solutions")}</span>
+                            <span class="sub-ex-desc">${si ? 'ප්‍රශ්න 10 | ස්වයංක්‍රීය අගයන් | ඉඟි සහ පියවරෙන් පියවර විසඳුම් | ගණිතගෙදර' : '10 Randomized Questions | Hints & Step-by-Step Solutions | Ganitha Gedara'}</span>
                         </div>
                         <div class="sub-ex-actions">
-                            <button class="btn-ex-launch" onclick="openQuiz('${l.id}', ${idx})">${si ? 'පුහුණු වන්න ➔' : 'Start Quiz ➔'}</button>
+                            <button class="${btnCls}" onclick="openQuiz('${l.id}', ${idx})">${btnLabel}</button>
                         </div>
                     </div>
                 `;
