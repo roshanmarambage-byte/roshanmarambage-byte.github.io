@@ -419,10 +419,11 @@
         <button type="button" class="medium-pill-btn" id="hdrLangEnBtn" onclick="setGeneralLang('en')">English</button>
     </div>
     <div class="nav-links">
+        <a href="quizzes.html">← නැවත ශ්‍රේණි පිටුවට</a>
+        <a href="index.html">🏠 මුල් පිටුවට</a>
         <button id="headerBackToHubBtn" type="button" onclick="backToMainHub()" style="display:none;">← ප්‍රධාන මෙනුවට</button>
         <button id="headerBackToLessonsBtn" type="button" onclick="backToLessonsList()" style="display:none;">← 10 ශ්‍රේණිය පාඩම් මාලාවට</button>
         <button id="headerToQuizzesBtn" type="button" onclick="openCategory('interactive')">📚 පාඩම් 32 ම</button>
-        <button id="headerToHomeBtn" type="button" onclick="backToMainHub()">🏠 මුල් පිටුව (Home)</button>
     </div>
 </header>
 
@@ -1862,9 +1863,9 @@ G10_QUIZZES.L16 = function(lang) {
                     const svg = `<svg width="170" height="100" viewBox="0 0 170 100"><polygon points="35,20 145,20 125,80 15,80" fill="#fef3c7" stroke="#0f172a" stroke-width="2"/><text x="10" y="92" font-size="11">A (${A}°)</text><text x="122" y="92" font-size="11">B</text><text x="142" y="16" font-size="11">C</text><text x="28" y="16" font-size="11">D</text></svg>`;
                     qs.push(buildNumQ(
                         si ? 'අභ්‍යාසය 16.1' : 'Exercise 16.1',
-                        si ? `ABCD සමාන්තරාස්‍රයේ Â = ${A}° නම්, B̂ හි අගය අංශක කීයද?` : `In parallelogram ABCD, if ∠A = ${A}°, find ∠B.`,
+                        si ? `ABCD සමාන්තරාස්‍රයේ Â = ${A}° නම්, B̂ හි අගය අංශක කීයද?` : `In parallelogram ABCD, if ∠A = ${A}°, find ∠B.`,
                         B, '°',
-                        si ? `මිත්‍ර කෝණ ඓක්‍යය = 180° (AD // BC නිසා Â + B̂ = 180°).` : `Co-interior angles sum to 180°.`,
+                        si ? `මිත්‍ර කෝණ ඓක්‍යය = 180° (AD // BC නිසා Â + B̂ = 180°).` : `Co-interior angles sum to 180°.`,
                         si ? `B̂ = 180° − ${A}° = <b>${B}°</b>` : `∠B = <b>${B}°</b>`,
                         svg
                     ));
