@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>09 පාඩම: වැල් පොලිය - Interactive Quizzes | ගණිතගෙදර</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #7f1d1d;
+            --dark: #0f172a;
+            --accent: #f59e0b;
+            --light: #f8fafc;
+            --blue-primary: #1e3a8a;
+            --blue-light: #3b82f6;
+            --success-bg: #dcfce7;
+            --success-border: #16a34a;
+            --success-text: #15803d;
+            --error-bg: #fee2e2;
+            --error-border: #dc2626;
+            --error-text: #b91c1c;
+            --hint-bg: #fffbeb;
+            --hint-border: #f59e0b;
+            --hint-text: #92400e;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Noto Sans Sinhala', 'Inter', sans-serif; }
+        body { background: var(--light); color: #1e293b; line-height: 1.65; }
+
+        header { background: linear-gradient(135deg, var(--primary), var(--dark)); color: white; text-align: center; padding: 2.2rem 1rem; border-bottom: 4px solid var(--accent); }
+        header h1 { font-size: 1.75rem; font-weight: 800; }
+        header .sub-meta { color: #fcd34d; font-size: 0.98rem; font-weight: 700; margin-top: 0.35rem; }
+        .nav-links { margin-top: 1rem; display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap; }
+        .nav-links a { background: transparent; color: #fcd34d; text-decoration: none; font-size: 0.9rem; font-weight: 600; border: 1px solid var(--accent); padding: 0.4rem 1rem; border-radius: 6px; transition: 0.2s; }
+        .nav-links a:hover { background: var(--accent); color: var(--dark); }
+
+        .global-star-banner {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(252, 211, 77, 0.5);
+            padding: 0.45rem 1.15rem;
+            border-radius: 999px;
+            margin-top: 0.85rem;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #fef3c7;
+        }
+        .global-star-count {
+            background: var(--accent);
+            color: var(--dark);
+            padding: 0.1rem 0.65rem;
+            border-radius: 999px;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+        }
+
+        .container { max-width: 960px; margin: 2rem auto; padding: 0 1.25rem; }
+        .ci-wrapper { background: white; border-radius: 14px; padding: 1.5rem; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06); border: 1px solid #e2e8f0; }
+        .ci-header-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 2px solid #e2e8f0; }
+        .ci-heading { font-size: 1.22rem; font-weight: 800; color: var(--primary); }
+
+        .star-level-bar {
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+            border: 1.5px solid #fcd34d;
+            border-radius: 12px;
+            padding: 0.75rem 1rem;
+            margin-bottom: 1.25rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .star-level-info {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            font-weight: 800;
+            color: #92400e;
+            font-size: 0.96rem;
+        }
+        .stars-visual {
+            font-size: 1.35rem;
+            letter-spacing: 3px;
+            display: inline-flex;
+            align-items: center;
+        }
+        .star-dim { opacity: 0.28; filter: grayscale(100%); }
+        .star-earned { opacity: 1; filter: drop-shadow(0 2px 4px rgba(245, 158, 11, 0.45)); animation: starPop 0.4s ease; }
+        @keyframes starPop {
+            0% { transform: scale(0.6); }
+            60% { transform: scale(1.25); }
+            100% { transform: scale(1); }
+        }
+        .star-level-sub {
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: #b45309;
+            background: #ffffff;
+            padding: 0.3rem 0.75rem;
+            border-radius: 8px;
+            border: 1px solid #fde68a;
+        }
+
+        .lang-switch { display: inline-flex; background: #f1f5f9; padding: 3px; border-radius: 8px; border: 1px solid #cbd5e1; }
+        .lang-btn { border: none; background: transparent; padding: 0.35rem 0.85rem; border-radius: 6px; font-size: 0.84rem; font-weight: 700; color: #475569; cursor: pointer; transition: 0.2s; }
+        .lang-btn.active { background: var(--dark); color: white; }
+
+        .ci-prob-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+        }
+        .ci-prob-card {
+            background: #ffffff;
+            border: 2px solid #cbd5e1;
+            border-top: 5px solid var(--primary);
+            border-radius: 12px;
+            padding: 1.15rem 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+        }
+        .ci-prob-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary);
+            box-shadow: 0 8px 20px rgba(127, 29, 29, 0.12);
+        }
+        .ci-prob-card.active {
+            background: #fef2f2;
+            border-color: var(--primary);
+            box-shadow: 0 6px 18px rgba(127, 29, 29, 0.16);
+        }
+        .ci-prob-card.completed-star { border-top-color: #f59e0b; }
+        .ci-prob-card.en-mode { border-top-color: var(--blue-primary); }
+        .ci-prob-card.en-mode:hover, .ci-prob-card.en-mode.active {
+            border-color: var(--blue-primary);
+            background: #eff6ff;
+        }
+        .ci-pcard-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.4rem;
+            margin-bottom: 0.5rem;
+        }
+        .ci-pcard-badge {
+            display: inline-block;
+            background: #fee2e2;
+            color: var(--primary);
+            font-size: 0.78rem;
+            font-weight: 800;
+            padding: 0.2rem 0.65rem;
+            border-radius: 6px;
+            width: fit-content;
+        }
+        .ci-prob-card.en-mode .ci-pcard-badge {
+            background: #dbeafe;
+            color: var(--blue-primary);
+        }
+        .card-star-status {
+            font-size: 0.82rem;
+            font-weight: 800;
+            padding: 0.15rem 0.5rem;
+            border-radius: 6px;
+            background: #fef3c7;
+            color: #b45309;
+            border: 1px solid #fcd34d;
+        }
+        .card-star-status.pending {
+            background: #f1f5f9;
+            color: #64748b;
+            border-color: #cbd5e1;
+        }
+        .ci-pcard-title {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--dark);
+            line-height: 1.4;
+            margin-bottom: 0.45rem;
+        }
+        .ci-pcard-sub {
+            font-size: 0.82rem;
+            color: #64748b;
+            margin-bottom: 0.85rem;
+        }
+        .ci-pcard-btn {
+            background: var(--primary);
+            color: #ffffff;
+            text-align: center;
+            padding: 0.45rem 0.8rem;
+            border-radius: 7px;
+            font-size: 0.84rem;
+            font-weight: 700;
+        }
+        .ci-prob-card.en-mode .ci-pcard-btn {
+            background: var(--blue-primary);
+        }
+
+        .start-gate-card {
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+            border: 2px dashed #d97706;
+            border-radius: 14px;
+            padding: 2.25rem 1.5rem;
+            text-align: center;
+            margin-top: 0.5rem;
+        }
+        .start-gate-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #92400e;
+            margin-bottom: 0.5rem;
+        }
+        .start-gate-desc {
+            font-size: 0.96rem;
+            color: #78350f;
+            max-width: 620px;
+            margin: 0 auto 1.35rem auto;
+            font-weight: 500;
+        }
+        .btn-begin-quiz {
+            background: linear-gradient(135deg, #059669, #047857);
+            color: #ffffff;
+            border: none;
+            padding: 0.85rem 1.85rem;
+            border-radius: 10px;
+            font-size: 1.05rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            box-shadow: 0 6px 18px rgba(5, 150, 105, 0.3);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .btn-begin-quiz:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(5, 150, 105, 0.4);
+        }
+
+        .status-bar { position: sticky; top: 10px; z-index: 50; background: #ffffff; border: 2px solid #cbd5e1; border-left: 5px solid var(--primary); border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1.25rem; box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; }
+        .status-left { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+        .status-right { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+        .status-pill { background: #f1f5f9; padding: 0.4rem 0.85rem; border-radius: 8px; font-size: 0.9rem; font-weight: 700; color: var(--dark); display: flex; align-items: center; gap: 6px; }
+        .status-val { font-family: 'Fredoka', sans-serif; font-size: 1.05rem; color: var(--primary); }
+
+        .btn-random-top { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #ffffff; border: none; padding: 0.45rem 0.95rem; border-radius: 8px; font-size: 0.85rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: 0.15s; }
+        .btn-random-top:hover { opacity: 0.92; }
+
+        .problem-card { background-color: #f8fafc; border-radius: 12px; padding: 1.25rem; margin-bottom: 1.25rem; border: 1px solid #e2e8f0; border-left: 6px solid var(--blue-primary); }
+        .problem-title { font-size: 1.08rem; font-weight: 800; color: var(--blue-primary); margin-bottom: 0.6rem; }
+        .problem-text { font-size: 1.04rem; color: var(--dark); font-weight: 500; background-color: #ffffff; padding: 1rem; border-radius: 8px; border: 1px solid #cbd5e1; }
+
+        .fraction { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 3px; line-height: 1.1; font-size: 0.92em; font-weight: 700; }
+        .fraction .num { border-bottom: 1.5px solid var(--dark); padding: 0 3px; }
+        .fraction .den { padding: 0 3px; }
+
+        .instruction-note { margin-top: 0.85rem; font-size: 0.9rem; color: #1e40af; background-color: #eff6ff; padding: 0.65rem 0.9rem; border-radius: 8px; border: 1px solid #bfdbfe; font-weight: 600; }
+
+        .question-card { background-color: #ffffff; border-radius: 12px; padding: 1.15rem 1.25rem; margin-bottom: 0.95rem; border: 1px solid #cbd5e1; transition: all 0.2s ease; }
+        .question-card.active-q { border-color: var(--blue-light); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.14); }
+        .q-header-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0.6rem; margin-bottom: 0.85rem; }
+        .question-text { font-size: 1.02rem; font-weight: 700; color: var(--dark); flex: 1; line-height: 1.55; }
+
+        .q-timer-badge { background: #f8fafc; border: 1px solid #cbd5e1; padding: 3px 10px; border-radius: 20px; font-size: 0.82rem; font-weight: 700; color: #475569; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; }
+        .q-timer-badge.running { background: #eff6ff; border-color: #3b82f6; color: #1d4ed8; }
+        .q-timer-badge.done { background: #dcfce7; border-color: #16a34a; color: #15803d; }
+
+        .short-answer-group { display: flex; align-items: center; gap: 0.6rem; max-width: 380px; }
+        .currency-prefix, .unit-suffix { font-size: 1.02rem; font-weight: 700; color: var(--blue-primary); background-color: #eff6ff; padding: 0.55rem 0.95rem; border-radius: 8px; border: 2px solid #bfdbfe; white-space: nowrap; user-select: none; }
+        .short-answer-input { width: 100%; font-size: 1.05rem; font-weight: 600; padding: 0.55rem 0.9rem; border: 2px solid #94a3b8; border-radius: 8px; color: var(--dark); background-color: #f8fafc; transition: all 0.2s ease; outline: none; }
+        .short-answer-input:focus { background-color: #ffffff; border-color: var(--blue-light); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15); }
+        .short-answer-input.input-correct { border-color: var(--success-border) !important; background-color: var(--success-bg) !important; color: var(--success-text) !important; }
+        .short-answer-input.input-wrong { border-color: var(--error-border) !important; background-color: var(--error-bg) !important; color: var(--error-text) !important; }
+
+        .explanation-box { display: none; margin-top: 0.85rem; padding: 0.85rem 1rem; border-radius: 8px; font-size: 0.94rem; animation: fadeIn 0.25s ease-in-out; }
+        .explanation-box.show { display: block; }
+        .explanation-box.is-correct { background-color: #f0fdf4; border-left: 5px solid var(--success-border); }
+        .explanation-box.is-hint { background-color: var(--hint-bg); border-left: 5px solid var(--hint-border); color: var(--hint-text); }
+
+        .status-badge { display: inline-block; font-weight: 800; margin-bottom: 4px; font-size: 0.96rem; }
+        .status-badge.correct { color: var(--success-text); }
+        .status-badge.wrong { color: var(--error-text); }
+        .hint-title { font-weight: 700; color: #b45309; display: block; }
+
+        .actions-bar { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-top: 1.5rem; }
+        .act-btn { font-size: 0.96rem; font-weight: 700; padding: 0.75rem 1.4rem; border: none; border-radius: 8px; cursor: pointer; transition: all 0.2s ease; color: #ffffff; }
+        .act-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+        .btn-submit { background-color: #16a34a; }
+        .btn-recheck { background-color: #d97706; }
+        .btn-random { background-color: #2563eb; }
+        .btn-reset { background-color: #475569; }
+        .btn-next-lvl { background: linear-gradient(135deg, #d97706, #b45309); box-shadow: 0 4px 12px rgba(217, 119, 6, 0.3); }
+
+        .score-card {
+            display: none;
+            background: linear-gradient(135deg, #fffbeb 0%, #f0fdf4 100%);
+            border: 2.5px solid #f59e0b;
+            border-radius: 14px;
+            padding: 1.5rem;
+            text-align: center;
+            margin-bottom: 1.25rem;
+            box-shadow: 0 8px 24px rgba(245, 158, 11, 0.18);
+        }
+        .score-card.show { display: block; animation: fadeIn 0.35s ease; }
+        .reward-star-badge {
+            display: inline-block;
+            background: #fef3c7;
+            border: 2px solid #f59e0b;
+            color: #b45309;
+            font-size: 1.12rem;
+            font-weight: 800;
+            padding: 0.45rem 1.2rem;
+            border-radius: 999px;
+            margin-bottom: 0.65rem;
+            animation: starPop 0.5s ease;
+        }
+        .score-title { font-size: 1.2rem; font-weight: 800; color: var(--success-text); margin-bottom: 4px; }
+        .score-value { font-size: 2rem; font-weight: 800; color: var(--blue-primary); margin-bottom: 6px; }
+        .score-message { font-size: 0.98rem; font-weight: 600; color: var(--dark); margin-bottom: 1rem; }
+        .score-next-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-top: 0.75rem;
+        }
+
+        .alert-msg { display: none; background-color: #fef3c7; color: #92400e; border: 1px solid #f59e0b; padding: 0.75rem 1rem; border-radius: 8px; text-align: center; font-weight: 600; margin-bottom: 1rem; font-size: 0.95rem; }
+
+        footer { background-color: var(--dark); color: #94a3b8; text-align: center; padding: 1.75rem 1rem; font-size: 0.9rem; margin-top: 2rem; }
+        footer strong { color: white; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 600px) {
+            .short-answer-group { max-width: 100%; }
+            .act-btn { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>📝 11 ශ්‍රේණිය - 09 පාඩම: වැල් පොලිය (Compound Interest)</h1>
+        <div class="sub-meta">සැකසුම - රොෂාන් මාරඹගේ | වල්ගම - ගණිතගෙදර</div>
+        <div class="global-star-banner" id="globalStarBanner">
+            <span>⭐ ඔබ උපයාගත් මුළු තරු:</span>
+            <span class="global-star-count" id="globalStarCount">0 / 4 ⭐</span>
+        </div>
+        <div class="nav-links">
+            <a href="quizzes.html">← ශ්‍රේණි ලැයිස්තුවට</a>
+            <a href="index.html">🏠 මුල් පිටුවට</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="ci-wrapper">
+            <div class="ci-header-bar">
+                <div class="ci-heading" id="ciMainTitle">🔢 09 පාඩම: වැල් පොලිය - Interactive Quizzes</div>
+                <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+                    <div class="lang-switch">
+                        <button type="button" class="lang-btn active" id="langBtnSi" onclick="switchMedium('si')">සිංහල</button>
+                        <button type="button" class="lang-btn" id="langBtnEn" onclick="switchMedium('en')">English</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="star-level-bar" id="ciStarLevelBar">
+                <div class="star-level-info">
+                    <span id="ciStarLabel">⭐ වැල් පොලිය තරු මට්ටම:</span>
+                    <span class="stars-visual" id="ciStarsVisual"></span>
+                </div>
+                <div class="star-level-sub" id="ciStarSummary">උපයාගත් තරු: 0 / 4</div>
+            </div>
+
+            <div class="ci-prob-cards-grid" id="probTabsContainer"></div>
+
+            <div id="ciStartGate" class="start-gate-card">
+                <div class="start-gate-title" id="ciGateTitle">📘 ගැටළුව 01 - පිළිතුරු සැපයීමට සූදානම් ද?</div>
+                <div class="start-gate-desc" id="ciGateDesc">
+                    පහත <strong>"පිළිතුරු සැපයීම අරඹන්න"</strong> බොත්තම මත click කළ සැණින් ගැටළුව ප්‍රදර්ශනය වන අතර එම මොහොතේ සිට ම ඔබට ගත වන කාලය ගණනය වීම ආරම්භ වේ.
+                </div>
+                <button type="button" class="btn-begin-quiz" id="ciBeginBtn" onclick="startCiProblemSession()">
+                    ▶️ පිළිතුරු සැපයීම අරඹන්න
+                </button>
+            </div>
+
+            <div id="ciActiveWorkspace" style="display:none;">
+                <div class="status-bar">
+                    <div class="status-left">
+                        <div class="status-pill">
+                            <span id="lblTotalTime">⏱️ මුළු ගත වූ කාලය:</span>
+                            <span class="status-val" id="totalTimeDisplay">00 මි. 00 තත්.</span>
+                        </div>
+                        <div class="status-pill" style="background:#fef2f2; border:1px solid #fecaca;">
+                            <span id="lblScore">🎯 ලකුණු:</span>
+                            <span class="status-val" id="liveScoreDisplay">0 / 5</span>
+                        </div>
+                    </div>
+                    <div class="status-right">
+                        <button type="button" class="btn-random-top" id="topRandomBtn" onclick="randomizeCurrentProblem()">🎲 වෙනත් අගයන්</button>
+                    </div>
+                </div>
+
+                <section class="problem-card">
+                    <div class="problem-title" id="problemTitle"></div>
+                    <div class="problem-text" id="problemText"></div>
+                    <div class="instruction-note" id="instructionNote"></div>
+                </section>
+
+                <div id="scoreCard" class="score-card">
+                    <div class="reward-star-badge" id="ciRewardBadge">⭐ තරුවක් හිමි විය!</div>
+                    <div class="score-title" id="scoreTitle"></div>
+                    <div id="scoreValue" class="score-value"></div>
+                    <div id="scoreMessage" class="score-message"></div>
+                    <div class="score-next-actions">
+                        <button type="button" class="act-btn btn-random" id="ciPracticeAgainBtn" onclick="practiceSameLevelNewValues()">🎲 වෙනත් අගයන් (එම තරු මට්ටමේම පුහුණු වන්න)</button>
+                        <button type="button" class="act-btn btn-next-lvl" id="ciNextLevelBtn" onclick="goToNextCiLevel()">➡️ ඊළඟ මට්ටමට යන්න</button>
+                    </div>
+                </div>
+
+                <div id="alertMsg" class="alert-msg"></div>
+
+                <form id="quizForm" onsubmit="return false;">
+                    <div id="questionsContainer"></div>
+
+                    <div class="actions-bar">
+                        <button type="button" class="act-btn btn-submit" id="submitBtn" onclick="checkAnswers()"></button>
+                        <button type="button" class="act-btn btn-random" id="bottomRandomBtn" onclick="randomizeCurrentProblem()"></button>
+                        <button type="button" class="act-btn btn-reset" id="resetBtn" onclick="resetCurrentAnswers()"></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 <strong>වල්ගම - ගණිතගෙදර</strong> | සැකසුම: <strong>රොෂාන් මාරඹගේ</strong>. සියලුම හිමිකම් ඇවිරිණි.</p>
+    </footer>
+
+    <script>
+        /* =====================================================================
+           තරු ප්‍රදානය කිරීම සහ ප්‍රගතිය සුරැකීම (Star Progression & Storage)
+           ===================================================================== */
+        const STAR_STORAGE_KEY = 'ganithagedara_g11_ci_stars_v1';
+
+        function loadStarData() {
+            try {
+                const raw = localStorage.getItem(STAR_STORAGE_KEY);
+                return raw ? JSON.parse(raw) : { ci: {} };
+            } catch (e) {
+                return { ci: {} };
+            }
+        }
+
+        function saveStarData(data) {
+            try {
+                localStorage.setItem(STAR_STORAGE_KEY, JSON.stringify(data));
+            } catch (e) {}
+            updateGlobalStarHeader();
+        }
+
+        function hasCiStar(slotIdx) {
+            const data = loadStarData();
+            return !!(data.ci && data.ci[slotIdx]);
+        }
+
+        function awardCiStar(slotIdx) {
+            const data = loadStarData();
+            if (!data.ci) data.ci = {};
+            const isNew = !data.ci[slotIdx];
+            data.ci[slotIdx] = true;
+            saveStarData(data);
+            return isNew;
+        }
+
+        function getCiStarCount() {
+            const data = loadStarData();
+            let count = 0;
+            for (let i = 0; i < 4; i++) {
+                if (data.ci && data.ci[i]) count++;
+            }
+            return count;
+        }
+
+        function getNextUnfinishedCiSlot() {
+            for (let i = 0; i < 4; i++) {
+                if (!hasCiStar(i)) return i;
+            }
+            return 0;
+        }
+
+        function updateGlobalStarHeader() {
+            const count = getCiStarCount();
+            const isEn = (currentLang === 'en');
+            const banner = document.getElementById('globalStarBanner');
+            if (banner) {
+                banner.innerHTML = isEn
+                    ? `<span>⭐ Stars Earned (Compound Interest):</span> <span class="global-star-count">${count} / 4 ⭐</span>`
+                    : `<span>⭐ ඔබ උපයාගත් තරු (වැල් පොලිය):</span> <span class="global-star-count">${count} / 4 ⭐</span>`;
+            }
+        }
+
+        function renderStarsHtml(earnedCount, totalCount) {
+            let html = '';
+            for (let i = 0; i < totalCount; i++) {
+                if (i < earnedCount) {
+                    html += `<span class="star-earned">⭐</span>`;
+                } else {
+                    html += `<span class="star-dim">⭐</span>`;
+                }
+            }
+            return html;
+        }
+
+        function fmtNum(n) {
+            const parts = n.toString().split('.');
+            parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+            return parts.join('.');
+        }
+        function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+        function padZero(n) { return n < 10 ? '0' + n : '' + n; }
+
+        function formatTime(sec, lang) {
+            const m = Math.floor(sec / 60);
+            const s = sec % 60;
+            if (lang === 'en') return `${padZero(m)}m ${padZero(s)}s`;
+            return `${padZero(m)} මි. ${padZero(s)} තත්.`;
+        }
+
+        /* =====================================================================
+           09 පාඩම: වැල් පොලිය (Compound Interest) ගැටළු 4
+           සෑම විටම පූර්ණ සංඛ්‍යාත්මක පිළිතුරු ලැබෙන පරිදි ගණිතමය ලෙස සකසා ඇත.
+           ===================================================================== */
+        function generateProblemData(lang, probSlot, useDefault) {
+            const isEn = (lang === 'en');
+
+            /* -----------------------------------------------------------------
+               මට්ටම 01: වසර 2 ක් සඳහා වැල් පොලිය හා මුළු මුදල ගණනය කිරීම
+               ----------------------------------------------------------------- */
+            if (probSlot === 0) {
+                let principal, rate;
+                if (useDefault) {
+                    principal = 25000; rate = 10;
+                } else {
+                    const validSets = [
+                        { principal: 10000, rate: 10 },
+                        { principal: 15000, rate: 10 },
+                        { principal: 20000, rate: 12 },
+                        { principal: 25000, rate: 8 },
+                        { principal: 30000, rate: 10 },
+                        { principal: 40000, rate: 5 },
+                        { principal: 50000, rate: 6 },
+                        { principal: 50000, rate: 12 },
+                        { principal: 60000, rate: 10 },
+                        { principal: 75000, rate: 8 },
+                        { principal: 80000, rate: 5 },
+                        { principal: 100000, rate: 9 }
+                    ];
+                    const chosen = pick(validSets);
+                    principal = chosen.principal; rate = chosen.rate;
+                }
+                const int1 = (principal * rate) / 100;
+                const amt1 = principal + int1;
+                const int2 = (amt1 * rate) / 100;
+                const amt2 = amt1 + int2;
+                const totalInt = int1 + int2;
+
+                return {
+                    title: isEn
+                        ? "📘 Problem 01 (Calculating Compound Interest and Total Amount for 2 Years)"
+                        : "📘 ගැටළුව 01 (වසර 2 ක් සඳහා වැල් පොලිය සහ මුළු මුදල ගණනය කිරීම)",
+                    text: isEn
+                        ? `Nimal invests Rs. ${fmtNum(principal)} in a bank fixed deposit for 2 years at an annual compound interest rate of ${rate}%.`
+                        : `නිමල් ${rate}% ක වාර්ෂික වැල් පොලී අනුපාතිකයක් යටතේ රුපියල් ${fmtNum(principal)} ක මුදලක් බැංකුවක ස්ථාවර තැන්පතුවක් ලෙස වසර 2 ක් සඳහා ආයෝජනය කරයි.`,
+                    questions: [
+                        {
+                            text: isEn ? "(i) What is the interest earned for the first year?" : "(i) පළමු වසර සඳහා හිමි වන පොලිය කොපමණ ද?",
+                            prefix: isEn ? "Rs." : "රු.", suffix: "", correctValue: int1,
+                            hint: isEn
+                                ? `💡 Hint: Find ${rate}% of Rs. ${fmtNum(principal)} (${fmtNum(principal)} × ${rate} ÷ 100).`
+                                : `💡 ඉඟිය: රු. ${fmtNum(principal)} න් ${rate}% ක් සොයන්න (${fmtNum(principal)} × ${rate} ÷ 100).`,
+                            explanation: isEn
+                                ? `<strong>Solution:</strong><br>First year interest = Rs. ${fmtNum(principal)} × ${rate}/100 = <strong>Rs. ${fmtNum(int1)}</strong>`
+                                : `<strong>විසඳුම:</strong><br>පළමු වසර සඳහා පොලිය = රු. ${fmtNum(principal)} × ${rate}/100 = <strong>රු. ${fmtNum(int1)}</strong>`
+                        },
+                        {
+                            text: isEn ? "(ii) Find the total amount in the account at the end of the first year." : "(ii) පළමු වසර අවසානයේ ගිණුමේ පවතින මුළු මුදල සොයන්න.",
+                            prefix: isEn ? "Rs." : "රු.", suffix: "", correctValue: amt1,
+                            hint: isEn
+                                ? `💡 Hint: Add the principal (Rs. ${fmtNum(principal)}) and the first year's interest (Rs. ${fmtNum(int1)}).`
+                                : `💡 ඉඟිය: මුල් තැන්පතු මුදලට (රු. ${fmtNum(principal)}) පළමු වසරේ පොලිය (රු. ${fmtNum(int1)}) එකතු කරන්න.`,
+                            explanation: isEn
+                                ? `<strong>Solution:</strong><br>Amount after 1st year = Rs. ${fmtNum(principal)} + Rs. ${fmtNum(int1)} = <strong>Rs. ${fmtNum(amt1)}</strong>`
+                                : `<strong>විසඳුම:</strong><br>පළමු වසර අවසානයේ මුළු මුදල = රු. ${fmtNum(principal)} + රු. ${fmtNum(int1)} = <strong>රු. ${fmtNum(amt1)}</strong>`
+                        },
+                        {
+                            text: isEn ? "(iii) What is the interest earned for the second year?" : "(iii) දෙවන වසර සඳහා හිමි වන පොලිය කොපමණ ද?",
+                            prefix: isEn ? "Rs." : "රු.", suffix: "", correctValue: int2,
+                            hint: isEn
+                                ? `💡 Hint: Under compound interest, calculate ${rate}% on the total amount at the end of the 1st year (Rs. ${fmtNum(amt1)}).`
+                                : `💡 ඉඟිය: වැල් පොලී ක්‍රමයේදී දෙවන වසරේ පොලිය ගණනය කරන්නේ පළමු වසර අවසානයේ මුළු මුදල (රු. ${fmtNum(amt1)}) සඳහා ය.`,
+                            explanation: isEn
+                                ? `<strong>Solution:</strong><br>Second year interest = Rs. ${fmtNum(amt1)} × ${rate}/100 = <strong>Rs. ${fmtNum(int2)}</strong>`
+                                : `<strong>විසඳුම:</strong><br>දෙවන වසර සඳහා පොලිය = රු. ${fmtNum(amt1)} × ${rate}/100 = <strong>රු. ${fmtNum(int2)}</strong>`
+                        },
+                        {
+                            text: isEn ? "(iv) Find the total amount Nimal receives at the end of 2 years." : "(iv) වසර 2 අවසානයේ නිමල්ට හිමි වන මුළු මුදල සොයන්න.",
+                            prefix: isEn ? "Rs." : "රු.", suffix: "", correctValue: amt2,
+                            hint: isEn
+                                ? `💡 Hint: Add the second year's interest (Rs. ${fmtNum(int2)}) to the amount at the end of the 1st year (Rs. ${fmtNum(amt1)}).`
+                                : `💡 ඉඟිය: පළමු වසර අවසානයේ මුළු මුදලට (රු. ${fmtNum(amt1)}) දෙවන වසරේ පොලිය (රු. ${fmtNum(int2)}) එකතු කරන්න.`,
+                            explanation: isEn
+                                ? `<strong>Solution:</strong><br>Total amount after 2 years = Rs. ${fmtNum(amt1)} + Rs. ${fmtNum(int2)} = <strong>Rs. ${fmtNum(amt2)}</strong>`
+                                : `<strong>විසඳුම:</strong><br>වසර 2 අවසානයේ මුළු මුදල = රු. ${fmtNum(amt1)} + රු. ${fmtNum(int2)} = <strong>රු. ${fmtNum(amt2)}</strong>`
+                        },
+                        {
+                            text: isEn ? "(v) Calculate the total compound interest earned over the 2 years." : "(v) වසර 2 තුළ ලැබුණු මුළු වැල් පොලිය ගණනය කරන්න.",
+                            prefix: isEn ? "Rs." : "රු.", suffix: "", correctValue: totalInt,
+                            hint: isEn
+                                ? `💡 Hint: Add the 1st and 2nd year interests (Rs. ${fmtNum(int1)} + Rs. ${fmtNum(int2)}), or subtract the principal from the final amount.`
+                                : `💡 ඉඟිය: පළමු හා දෙවන වසරවල පොලී එකතු කරන්න (රු. ${fmtNum(int1)} + රු. ${fmtNum(int2)}), නැතහොත් අවසාන මුදලින් මුල් මුදල අඩු කරන්න.`,
+                            explanation: isEn
+                                ? `<strong>Solution:</strong><br>Total compound interest = Rs. ${fmtNum(int1)} + Rs. ${fmtNum(int2)} = <strong>Rs. ${fmtNum(totalInt)}</strong>`
+                                : `<strong>විසඳුම:</strong><br>මුළු වැල් පොලිය = රු. ${fmtNum(int1)} + රු. ${fmtNum(int2)} = <strong>රු. ${fmtNum(totalInt)}</strong>`
+                        }
+                    ]
+                };
+            }
+
+            /* -----------------------------------------------------------------
+               මට්ටම 02: වසර 3 ක් සඳහා වැල් පොලිය සහ සුළු පොලිය සංසන්දනය කිරීම
+               ----------------------------------------------------------------- */
+            if (probSlot === 1) {
+                let principal, rateCi, rateSi;
+                if (useDefault) {
+                    principal = 50000; rateCi = 10; rateSi = 10;
+                } else {
+                    const validSets2 = [
+                        { principal: 20000, rateCi: 10, rateSi: 10 },
+                        { principal: 30000, rateCi: 10, rateSi: 10 },
+                        { principal: 40000, rateCi: 10, rateSi: 12 },
+                        { principal: 50000, rateCi: 10, rateSi: 11 },
+                        { principal: 60000, rateCi: 10, rateSi: 10 },
+                        { principal: 80000, rateCi: 5,  rateSi: 5 },
+                        { principal: 40000, rateCi: 5,  rateSi: 6 },
+                        { principal: 25000, rateCi: 20, rateSi: 20 },
+                        { principal: 50000, rateCi: 20, rateSi: 22 },
+                        { principal: 125000, rateCi: 8, rateSi: 8 },
+                        { principal: 62500, rateCi: 12, rateSi: 15 }
+                    ];
+                    const chosen = pick(validSets2);
+                    principal = chosen.principal; rateCi = chosen.rateCi; rateSi = chosen.rateSi;
+                }
+                const a1 = (principal * (100 + rateCi)) / 100;
+                const a2 = (a1 * (100 + rateCi)) / 100;
+                const a3 = (a2 * (100 + rateCi)) / 100;
+                const siInterest = (principal * rateSi * 3) / 100;
+                const bTotal = principal + siInterest;
+                const diff = Math.abs(a3 - bTotal);
+
+                return {
+                    title: isEn
+                        ? "📘 Problem 02 (Comparing Compound Interest and Simple Interest over 3 Years)"
+                        : "📘 ගැටළුව 02 (වසර 3 ක් සඳහා වැල් පොලිය සහ සුළු පොලිය සංසන්දනය කිරීම)",
+                    text: isEn
+                        ? `Amal deposits Rs. ${fmtNum(principal)} in a bank for 3 years at an annual compound interest rate of ${rateCi}%. On the same day, Kamal deposits Rs. ${fmtNum(principal)} in another bank for 3 years at an annual simple interest rate of ${rateSi}%.`
+                        : `අමල් රුපියල් ${fmtNum(principal)} ක් ${rateCi}% ක වාර්ෂික වැල් පොලී අනුපාතිකයක් යටතේ වසර 3 ක් සඳහා බැංකුවක තැන්පත් කරයි. එම දිනයේ ම කමල් රුපියල් ${fmtNum(principal)} ක් ${rateSi}% ක වාර්ෂික සුළු පොලී අනුපාතිකයක් යටතේ වසර 3 ක් සඳහා වෙනත් බැංකුවක තැන්පත් කරයි.`,
+                    questions: [
+                        {
+                            text: isEn ? "(i) Find the total amount Amal receives at the end of the first year." : "(i) පළමු වසර අවසානයේ අමල්ට හිමි වන මුළු මුදල සොයන්න.",
+                            prefix: isEn ? "Rs." : "රු.", suffix: "", correctValue: a1,
+                            hint: isEn
+                                ? `💡 Hint: Multiply Rs. ${fmtNum(principal)} by ${100 + rateCi}/100.`
+                                : `💡 ඉඟිය: රු. ${fmtNum(principal)} × ${100 + rateCi}/100 මඟින් පළමු වසර අවසානයේ මුළු මුදල සොයන්න.`,
+                            explanation: isEn
+                                ? `<strong>Solution:</strong><br>Amal's amount (Year 1) = Rs. ${fmtNum(principal)} × ${100 + rateCi}/100 = <strong>Rs. ${fmtNum(a1)}</strong>`
+                                : `<strong>විසඳුම:</strong><br>පළමු වසර අවසානයේ මුළු මුදල = රු. ${fmtNum(principal)} × ${100 + rateCi}/100 = <strong>රු. ${fmtNum(a1)}</strong>`
+                        },
+                        {
+                            text: isEn ? "(ii) Find the total amount Amal receives at the end of the second year." : "(ii) දෙවන වසර අවසානයේ අමල්ට හිමි වන මුළු මුදල සොයන්න.",
+                            prefix: isEn ? "Rs." : "රු.", suffix: "", correctValue: a2,
+                            hint: isEn
+                                ? `💡 Hint: Multiply the Year 1 amount (Rs. ${fmtNum(a1)}) by ${100 + rateCi}/100.`
+                                : `💡 ඉඟිය: පළමු වසර අවසානයේ මුදල (රු. ${fmtNum(a1)}) × ${100 + rateCi}/100 ගණනය කරන්න.`,
+                            explanation: isEn
+                                ? `<strong>Solution:</strong><br>Amal's amount (Year 2) = Rs. ${fmtNum(a1)} × ${100 + rateCi}/100 = <strong>Rs. ${fmtNum(a2)}</strong>`
+                                : `<strong>විසඳුම:</strong><br>දෙවන වසර අවසානයේ මුළු මුදල = රු. ${fmtNum(a1)} × ${100 + rateCi}/100 = <strong>රු. ${fmtNum(a2)}</strong>`
+                        },
+                        {
+                            text: isEn ? "(iii) Find the total amount Amal receives at the end of the third year." : "(iii) තෙවන වසර අවසානයේ අමල්ට හිමි වන මුළු මුදල සොයන්න.",
+                            prefix: isEn ? "Rs." : "රු.", suffix: "", correctValue: a3,
+                            hint: isEn
+                                ? `💡 Hint: Multiply the Year 2 amount (Rs. ${fmtNum(a2)}) by ${100 + rateCi}/100.`
+                                : `💡 ඉඟිය: දෙවන වසර අවසානයේ මුදල (රු. ${fmtNum(a2)}) × ${100 + rateCi}/100 ගණනය කරන්න.`,
+                            explanation: isEn
+                                ? `<strong>Solution:</strong><br>Amal's amount (Year 3) = Rs. ${fmtNum(a2)} × ${100 + rateCi}/100 = <strong>Rs. ${fmtNum(a3)}</strong>`
+                                : `<strong>විසඳුම:</strong><br>තෙවන වසර අවසානයේ මුළු මුදල = රු. ${fmtNum(a2)} × ${100 + rateCi}/100 = <strong>රු. ${fmtNum(a3)}</strong>`
+                        },
+                        {
+                            text: isEn ? "(iv) Find the total amount Kamal receives at the end of 3 years." : "(iv) වසර 3 අවසානයේ කමල්ට හිමි වන මුළු මුදල සොයන්න.",
+                            prefix: isEn ? "Rs." : "රු.", suffix: "", correctValue: bTotal,
+                            hint: isEn
+                                ? `💡 Hint: Simple interest for 3 years = Rs. ${fmtNum(principal)} × (${rateSi}/100) × 3 = Rs. ${fmtNum(siInterest)}. Add this to Rs. ${fmtNum(principal)}.`
+                                : `💡 ඉඟිය: වසර 3 ක සුළු පොලිය = රු. ${fmtNum(principal)} × (${rateSi}/100) × 3 = රු. ${fmtNum(siInterest)}. එය මුල් මුදලට එකතු කරන්න.`,
+                            explanation: isEn
+                                ? `<strong>Solution:</strong><br>• Simple interest = Rs. ${fmtNum(siInterest)}<br>• Total amount = Rs. ${fmtNum(principal)} + Rs. ${fmtNum(siInterest)} = <strong>Rs. ${fmtNum(bTotal)}</strong>`
+                                : `<strong>විසඳුම:</strong><br>• වසර 3 ක සුළු පොලිය = රු. ${fmtNum(siInterest)}<br>• මුළු මුදල = රු. ${fmtNum(principal)} + රු. ${fmtNum(siInterest)} = <strong>රු. ${fmtNum(bTotal)}</strong>`
+                        },
+                        {
+                            text: isEn ? "(v) What is the difference between the total amounts received by the two at the end of 3 years?" : "(v) වසර 3 අවසානයේ දෙදෙනාට හිමි වන මුළු මුදල් අතර වෙනස කොපමණ ද?",
+                            prefix: isEn ? "Rs." : "රු.", suffix: "", correctValue: diff,
+                            hint: isEn
+                                ? `💡 Hint: Subtract the smaller total amount from the larger total amount (|${fmtNum(a3)} − ${fmtNum(bTotal)}|).`
+                                : `💡 ඉඟිය: අමල්ට හා කමල්ට හිමි වූ මුළු මුදල් දෙකෙහි අන්තරය සොයන්න (${fmtNum(Math.max(a3, bTotal))} − ${fmtNum(Math.min(a3, bTotal))}).`,
+                            explanation: isEn
+                                ? `<strong>Solution:</strong><br>Difference = Rs. ${fmtNum(Math.max(a3, bTotal))} − Rs. ${fmtNum(Math.min(a3, bTotal))} = <strong>Rs. ${fmtNum(diff)}</strong>`
+                                : `<strong>විසඳුම:</strong><br>මුදල් අතර වෙනස = රු. ${fmtNum(Math.max(a3, bTotal))} − රු. ${fmtNum(Math.min(a3, bTotal))} = <strong>රු. ${fmtNum(diff)}</strong>`
+                        }
+                    ]
+                };
+            }
+
+            /* -----------------------------------------------------------------
+               මට්ටම 03: මාස 6කට වරක් පොලිය ගණනය කරන අර්ධ වාර්ෂික වැල් පොලිය
+               ----------------------------------------------------------------- */
+            if (probSlot === 2) {
+                let principal, rate;
+                if (useDefault) {
+                    principal = 40000; rate = 12;
+                } else {
+                    const validSets3 = [
+                        { principal: 20000, rate: 10 },
+                        { principal: 25000, rate: 8 },
+                        { principal: 30000, rate: 10 },
+                        { principal: 40000, rate: 14 },
+                        { principal: 50000, rate: 8 },
+                        { principal: 50000, rate: 12 },
+                        { principal: 60000, rate: 10 },
+                        { principal: 75000, rate: 8 },
+                        { principal: 80000, rate: 10 },
+                        { principal: 100000, rate: 12 },
+                        { principal: 100000, rate: 16 }
+                    ];
+                    const chosen = pick(validSets3);
+                    principal = chosen.principal; rate = chosen.rate;
+                }
+                const rHalf = rate / 2;
+                const int1 = (principal * rHalf) / 100;
+                const amt1 = principal + int1;
+                const int2 = (amt1 * rHalf) / 100;
+                const amt2 = amt1 + int2;
+
+                return {
+                    title: isEn
+                        ? "📘 Problem 03 (Half-Yearly Compounding — Interest Calculated Every 6 Months)"
+                        : "📘 ගැටළුව 03 (මාස 6 කට වරක් පොලිය එකතු වන වැල් පොලී ගණනය)",
+                    text: isEn
+                        ? `A bank paying an annual compound interest rate of ${rate}% calculates interest every 6 months and adds it to the principal. At the beginning of a year, Sanduni deposits Rs. ${fmtNum(principal)} in this bank.`
+                        : `${rate}% ක වාර්ෂික වැල් පොලී අනුපාතිකයක් ගෙවන බැංකුවක් සෑම මාස 6 කට වරක් ම තැන්පත් මුදල් සඳහා පොලිය ගණනය කර එම පොලිය මුල් මුදලට එකතු කරනු ලැබේ. වසරක් ආරම්භයේ දී සඳුනි රුපියල් ${fmtNum(principal)} ක මුදලක් එම බැංකුවේ තැන්පත් කරයි.`,
+                    questions: [
+                        {
+                            text: isEn ? "(i) What is the interest rate applicable for a 6-month period?" : "(i) මාස 6 ක කාලයක් සඳහා අදාළ වන පොලී අනුපාතිකය කොපමණ ද?",
+                            prefix: "", suffix: "%", correctValue: rHalf,
+                            hint: isEn
+                                ? `💡 Hint: Since 6 months is half a year, divide the annual interest rate (${rate}%) by 2.`
+                                : `💡 ඉඟිය: මාස 6 යනු වසරකින් අඩක් බැවින් වාර්ෂික පොලී අනුපාතිකය (${rate}%) 2 න් බෙදන්න.`,
+                            explanation: isEn
+                                ? `<strong>Solution:</strong><br>Half-yearly interest rate = ${rate}% ÷ 2 = <strong>${rHalf}%</strong>`
+                                : `<strong>විසඳුම:</strong><br>මාස 6 ක් සඳහා පොලී අනුපාතිකය = ${rate}% ÷ 2 = <strong>${rHalf}%</strong>`
+                        },
+                        {
+                            text: isEn ? "(ii) Find the interest earned for the first 6 months." : "(ii) පළමු මාස 6 සඳහා හිමි වන පොලිය සොයන්න.",
+                            prefix: isEn ? "Rs." : "රු.", suffix: "", correctValue: int1,
+                            hint: isEn
+                                ? `💡 Hint: Calculate ${rHalf}% of Rs. ${fmtNum(principal)}.`
+                                : `💡 ඉඟිය: රු. ${fmtNum(principal)} න් ${rHalf}% ක් ගණනය කරන්න.`,
+                            explanation: isEn
+                                ? `<strong>Solution:</strong><br>Interest for 1st 6 months = Rs. ${fmtNum(principal)} × ${rHalf}/100 = <strong>Rs. ${fmtNum(int1)}</strong>`
+                                : `<strong>විසඳුම:</strong><br>පළමු මාස 6 සඳහා පොලිය = රු. ${fmtNum(principal)} × ${rHalf}/100 = <strong>රු. ${fmtNum(int1)}</strong>`
+                        },
+                        {
+                            text: isEn ? "(iii) Find the total amount in the account at the end of the first 6 months." : "(iii) පළමු මාස 6 අවසානයේ ගිණුමේ පවතින මුළු මුදල සොයන්න.",
+                            prefix: isEn ? "Rs." : "රු.", suffix: "", correctValue: amt1,
+                            hint: isEn
+                                ? `💡 Hint: Add Rs. ${fmtNum(int1)} to Rs. ${fmtNum(principal)}.`
+                                : `💡 ඉඟිය: මුල් මුදලට (රු. ${fmtNum(principal)}) පළමු මාස 6 හි පොලිය (රු. ${fmtNum(int1)}) එකතු කරන්න.`,
+                            explanation: isEn
+                                ? `<strong>Solution:</strong><br>Amount after 6 months = Rs. ${fmtNum(principal)} + Rs. ${fmtNum(int1)} = <strong>Rs. ${fmtNum(amt1)}</strong>`
+                                : `<strong>විසඳුම:</strong><br>පළමු මාස 6 අවසානයේ මුළු මුදල = රු. ${fmtNum(principal)} + රු. ${fmtNum(int1)} = <strong>රු. ${fmtNum(amt1)}</strong>`
+                        },
+                        {
+                            text: isEn ? "(iv) Find the interest earned for the second 6 months." : "(iv) දෙවන මාස 6 සඳහා හිමි වන පොලිය සොයන්න.",
+                            prefix: isEn ? "Rs." : "රු.", suffix: "", correctValue: int2,
+                            hint: isEn
+                                ? `💡 Hint: Calculate ${rHalf}% on the amount at the end of the first 6 months (Rs. ${fmtNum(amt1)}).`
+                                : `💡 ඉඟිය: පළමු මාස 6 අවසානයේ මුළු මුදල (රු. ${fmtNum(amt1)}) සඳහා ${rHalf}% ක පොලිය ගණනය කරන්න.`,
+                            explanation: isEn
+                                ? `<strong>Solution:</strong><br>Interest for 2nd 6 months = Rs. ${fmtNum(amt1)} × ${rHalf}/100 = <strong>Rs. ${fmtNum(int2)}</strong>`
+                                : `<strong>විසඳුම:</strong><br>දෙවන මාස 6 සඳහා පොලිය = රු. ${fmtNum(amt1)} × ${rHalf}/100 = <strong>රු. ${fmtNum(int2)}</strong>`
+                        },
+                        {
+                            text: isEn ? "(v) What is the total amount Sanduni receives at the end of the year?" : "(v) වසර අවසානයේ සඳුනිට හිමි වන මුළු මුදල කොපමණ ද?",
+                            prefix: isEn ? "Rs." : "රු.", suffix: "", correctValue: amt2,
+                            hint: isEn
+                                ? `💡 Hint: Add the 2nd 6-month interest (Rs. ${fmtNum(int2)}) to Rs. ${fmtNum(amt1)}.`
+                                : `💡 ඉඟිය: පළමු මාස 6 අවසානයේ මුළු මුදලට (රු. ${fmtNum(amt1)}) දෙවන මාස 6 හි පොලිය (රු. ${fmtNum(int2)}) එකතු කරන්න.`,
+                            explanation: isEn
+                                ? `<strong>Solution:</strong><br>Total amount at year end = Rs. ${fmtNum(amt1)} + Rs. ${fmtNum(int2)} = <strong>Rs. ${fmtNum(amt2)}</strong>`
+                                : `<strong>විසඳුම:</strong><br>වසර අවසානයේ මුළු මුදල = රු. ${fmtNum(amt1)} + රු. ${fmtNum(int2)} = <strong>රු. ${fmtNum(amt2)}</strong>`
+                        }
+                    ]
+                };
+            }
+
+            /* -----------------------------------------------------------------
+               මට්ටම 04: අවුරුදු 2 හා 3 අවසානයේ මුළු මුදල් දී ඇති විට පොලී අනුපාතිකය හා මුල් මුදල සෙවීම
+               ----------------------------------------------------------------- */
+            let principal4, rate4;
+            if (useDefault) {
+                principal4 = 10000; rate4 = 20;
+            } else {
+                const validSets4 = [
+                    { principal: 15000, rate: 20 },
+                    { principal: 20000, rate: 10 },
+                    { principal: 25000, rate: 20 },
+                    { principal: 30000, rate: 10 },
+                    { principal: 40000, rate: 5 },
+                    { principal: 50000, rate: 10 },
+                    { principal: 50000, rate: 20 },
+                    { principal: 62500, rate: 12 },
+                    { principal: 80000, rate: 5 },
+                    { principal: 100000, rate: 10 },
+                    { principal: 125000, rate: 8 }
+                ];
+                const chosen = pick(validSets4);
+                principal4 = chosen.principal; rate4 = chosen.rate;
+            }
+            const amt1_4 = (principal4 * (100 + rate4)) / 100;
+            const amt2_4 = (amt1_4 * (100 + rate4)) / 100;
+            const amt3_4 = (amt2_4 * (100 + rate4)) / 100;
+            const int3_4 = amt3_4 - amt2_4;
+            const totalInt4 = amt3_4 - principal4;
+
+            return {
+                title: isEn
+                    ? "📘 Problem 04 (Finding the Interest Rate and Principal from Consecutive Yearly Totals)"
+                    : "📘 ගැටළුව 04 (වැල් පොලී අනුපාතිකය සහ ණයට ගත් මුල් මුදල සෙවීම)",
+                text: isEn
+                    ? `A businessman borrows a sum of money at a certain annual compound interest rate. To settle the loan in full, he must pay Rs. ${fmtNum(amt2_4)} after 2 years, or Rs. ${fmtNum(amt3_4)} after 3 years.`
+                    : `ව්‍යාපාරිකයෙක් එක්තරා වාර්ෂික වැල් පොලී අනුපාතිකයකට මුදලක් ණයට ගනියි. අවුරුදු 2 කට පසු ණයෙන් නිදහස් වීමට රුපියල් ${fmtNum(amt2_4)} ක් ද, අවුරුදු 3 කට පසු ණයෙන් නිදහස් වීමට රුපියල් ${fmtNum(amt3_4)} ක් ද ගෙවිය යුතු ය.`,
+                questions: [
+                    {
+                        text: isEn ? "(i) What is the interest charged for the third year alone?" : "(i) තෙවන වසර සඳහා පමණක් ගෙවිය යුතු පොලී මුදල කොපමණ ද?",
+                        prefix: isEn ? "Rs." : "රු.", suffix: "", correctValue: int3_4,
+                        hint: isEn
+                            ? `💡 Hint: Subtract the 2-year settlement amount (Rs. ${fmtNum(amt2_4)}) from the 3-year settlement amount (Rs. ${fmtNum(amt3_4)}).`
+                            : `💡 ඉඟිය: අවුරුදු 3 කට පසු ගෙවිය යුතු මුදලින් (රු. ${fmtNum(amt3_4)}) අවුරුදු 2 කට පසු ගෙවිය යුතු මුදල (රු. ${fmtNum(amt2_4)}) අඩු කරන්න.`,
+                        explanation: isEn
+                            ? `<strong>Solution:</strong><br>3rd year interest = Rs. ${fmtNum(amt3_4)} − Rs. ${fmtNum(amt2_4)} = <strong>Rs. ${fmtNum(int3_4)}</strong>`
+                            : `<strong>විසඳුම:</strong><br>තෙවන වසර සඳහා පොලිය = රු. ${fmtNum(amt3_4)} − රු. ${fmtNum(amt2_4)} = <strong>රු. ${fmtNum(int3_4)}</strong>`
+                    },
+                    {
+                        text: isEn ? "(ii) Find the annual compound interest rate." : "(ii) වාර්ෂික වැල් පොලී අනුපාතිකය සොයන්න.",
+                        prefix: "", suffix: "%", correctValue: rate4,
+                        hint: isEn
+                            ? `💡 Hint: The 3rd year interest (Rs. ${fmtNum(int3_4)}) is calculated on the 2nd year total (Rs. ${fmtNum(amt2_4)}). Compute (${fmtNum(int3_4)} ÷ ${fmtNum(amt2_4)}) × 100%.`
+                            : `💡 ඉඟිය: තෙවන වසරේ පොලිය (රු. ${fmtNum(int3_4)}) ගණනය වන්නේ දෙවන වසර අවසානයේ මුදල (රු. ${fmtNum(amt2_4)}) මත ය. (${fmtNum(int3_4)} ÷ ${fmtNum(amt2_4)}) × 100% ගණනය කරන්න.`,
+                        explanation: isEn
+                            ? `<strong>Solution:</strong><br>Annual rate = (${fmtNum(int3_4)} / ${fmtNum(amt2_4)}) × 100% = <strong>${rate4}%</strong>`
+                            : `<strong>විසඳුම:</strong><br>වාර්ෂික පොලී අනුපාතිකය = (${fmtNum(int3_4)} / ${fmtNum(amt2_4)}) × 100% = <strong>${rate4}%</strong>`
+                    },
+                    {
+                        text: isEn ? "(iii) Find the total amount payable at the end of the first year." : "(iii) පළමු වසර අවසානයේ ගෙවිය යුතුව තිබූ මුළු මුදල සොයන්න.",
+                        prefix: isEn ? "Rs." : "රු.", suffix: "", correctValue: amt1_4,
+                        hint: isEn
+                            ? `💡 Hint: Since Year 2 amount = Year 1 amount × (${100 + rate4}/100), calculate Rs. ${fmtNum(amt2_4)} × (100 ÷ ${100 + rate4}).`
+                            : `💡 ඉඟිය: 2 වන වසර අවසාන මුදල = 1 වන වසර අවසාන මුදල × (${100 + rate4}/100) බැවින්, රු. ${fmtNum(amt2_4)} × (100 ÷ ${100 + rate4}) ගණනය කරන්න.`,
+                        explanation: isEn
+                            ? `<strong>Solution:</strong><br>Amount at end of Year 1 = Rs. ${fmtNum(amt2_4)} × 100/${100 + rate4} = <strong>Rs. ${fmtNum(amt1_4)}</strong>`
+                            : `<strong>විසඳුම:</strong><br>පළමු වසර අවසානයේ මුළු මුදල = රු. ${fmtNum(amt2_4)} × 100/${100 + rate4} = <strong>රු. ${fmtNum(amt1_4)}</strong>`
+                    },
+                    {
+                        text: isEn ? "(iv) What was the original principal amount borrowed?" : "(iv) ණයට ගත් මුල් මුදල කොපමණ ද?",
+                        prefix: isEn ? "Rs." : "රු.", suffix: "", correctValue: principal4,
+                        hint: isEn
+                            ? `💡 Hint: Similarly, divide Year 1 amount (Rs. ${fmtNum(amt1_4)}) by (${100 + rate4}/100): Rs. ${fmtNum(amt1_4)} × (100 ÷ ${100 + rate4}).`
+                            : `💡 ඉඟිය: එලෙසම පළමු වසර අවසාන මුදලින් (රු. ${fmtNum(amt1_4)}) මුල් මුදල සෙවීමට රු. ${fmtNum(amt1_4)} × (100 ÷ ${100 + rate4}) ගණනය කරන්න.`,
+                        explanation: isEn
+                            ? `<strong>Solution:</strong><br>Original loan amount = Rs. ${fmtNum(amt1_4)} × 100/${100 + rate4} = <strong>Rs. ${fmtNum(principal4)}</strong>`
+                            : `<strong>විසඳුම:</strong><br>ණයට ගත් මුල් මුදල = රු. ${fmtNum(amt1_4)} × 100/${100 + rate4} = <strong>රු. ${fmtNum(principal4)}</strong>`
+                    },
+                    {
+                        text: isEn ? "(v) Calculate the total interest paid when settling the loan after 3 years." : "(v) වසර 3 අවසානයේ ණයෙන් නිදහස් වීමේදී ගෙවූ මුළු පොලී මුදල සොයන්න.",
+                        prefix: isEn ? "Rs." : "රු.", suffix: "", correctValue: totalInt4,
+                        hint: isEn
+                            ? `💡 Hint: Subtract the original principal (Rs. ${fmtNum(principal4)}) from the 3-year settlement amount (Rs. ${fmtNum(amt3_4)}).`
+                            : `💡 ඉඟිය: වසර 3 අවසානයේ ගෙවූ මුළු මුදලින් (රු. ${fmtNum(amt3_4)}) ණයට ගත් මුල් මුදල (රු. ${fmtNum(principal4)}) අඩු කරන්න.`,
+                        explanation: isEn
+                            ? `<strong>Solution:</strong><br>Total interest paid = Rs. ${fmtNum(amt3_4)} − Rs. ${fmtNum(principal4)} = <strong>Rs. ${fmtNum(totalInt4)}</strong>`
+                            : `<strong>විසඳුම:</strong><br>ගෙවූ මුළු පොලිය = රු. ${fmtNum(amt3_4)} − රු. ${fmtNum(principal4)} = <strong>රු. ${fmtNum(totalInt4)}</strong>`
+                    }
+                ]
+            };
+        }
+
+        const MEDIUM_TABS = {
+            si: [
+                { num: "මට්ටම 01 • ගැටළුව 01", name: "මූලික වැල් පොලිය - (වසර 2)", desc: "ස්ථාවර තැන්පතුවක වසර 2 ක වැල් පොලිය හා මුළු මුදල සෙවීම" },
+                { num: "මට්ටම 02 • ගැටළුව 02", name: "වැල් පොලිය හා සුළු පොලිය - (වසර 3)", desc: "වසර 3 ක් අවසානයේ වැල් පොලී හා සුළු පොලී මුදල් සංසන්දනය" },
+                { num: "මට්ටම 03 • ගැටළුව 03", name: "අර්ධ වාර්ෂික වැල් පොලිය - (මාස 6)", desc: "සෑම මාස 6 කට වරක් ම පොලිය මුල් මුදලට එකතු වන ගැටළු" },
+                { num: "මට්ටම 04 • ගැටළුව 04", name: "පොලී අනුපාතිකය හා මුල් මුදල සෙවීම", desc: "අවුරුදු 2 හා 3 අවසාන මුදල් ඇසුරින් අනුපාතිකය හා ණය මුදල සෙවීම" }
+            ],
+            en: [
+                { num: "Level 01 • Problem 01", name: "Basic Compound Interest - (2 Years)", desc: "Find yearly interest and total amount for a 2-year deposit" },
+                { num: "Level 02 • Problem 02", name: "Compound vs Simple Interest - (3 Years)", desc: "Compare 3-year compound and simple interest earnings" },
+                { num: "Level 03 • Problem 03", name: "Half-Yearly Compounding - (6 Months)", desc: "Interest calculated and added every 6 months" },
+                { num: "Level 04 • Problem 04", name: "Finding Rate & Principal", desc: "Find annual rate and original loan from 2-yr & 3-yr totals" }
+            ]
+        };
+
+        let currentLang = 'si', currentProbSlot = 0, activeProbData = null;
+        let qSeconds = [], qSolved = [], activeQIndex = -1, ciTimerRunning = false, masterTimer = null, ciProblemStarted = false;
+
+        function switchMedium(lang) {
+            if (currentLang === lang) return;
+            currentLang = lang;
+            selectProblem(currentProbSlot, true);
+        }
+
+        function updateCiStarBarUI() {
+            const isEn = (currentLang === 'en');
+            const earned = getCiStarCount();
+            document.getElementById('ciStarLabel').textContent = isEn ? '⭐ Compound Interest Star Level:' : '⭐ වැල් පොලිය තරු මට්ටම:';
+            document.getElementById('ciStarsVisual').innerHTML = renderStarsHtml(earned, 4);
+            document.getElementById('ciStarSummary').textContent = isEn
+                ? `Stars Earned: ${earned} / 4`
+                : `උපයාගත් තරු: ${earned} / 4`;
+            updateGlobalStarHeader();
+        }
+
+        function buildMediumTabs() {
+            const container = document.getElementById('probTabsContainer');
+            const tabs = MEDIUM_TABS[currentLang];
+            const isEn = (currentLang === 'en');
+            container.innerHTML = tabs.map((t, idx) => {
+                const earned = hasCiStar(idx);
+                const activeCls = (idx === currentProbSlot) ? 'active' : '';
+                const starCls = earned ? 'completed-star' : '';
+                const enCls = isEn ? 'en-mode' : '';
+                const starBadge = earned
+                    ? `<span class="card-star-status">⭐ ${isEn ? 'Star Earned' : 'තරුව ලබාගෙන ඇත'}</span>`
+                    : `<span class="card-star-status pending">☆ ${isEn ? '1 Star' : 'තරුවක් සඳහා'}</span>`;
+                return `
+                    <div class="ci-prob-card ${enCls} ${activeCls} ${starCls}" onclick="selectProblem(${idx}, true)">
+                        <div>
+                            <div class="ci-pcard-top">
+                                <span class="ci-pcard-badge">${t.num}</span>
+                                ${starBadge}
+                            </div>
+                            <div class="ci-pcard-title">${t.name}</div>
+                            <div class="ci-pcard-sub">${t.desc}</div>
+                        </div>
+                        <div class="ci-pcard-btn">${isEn ? 'Select Level →' : 'මට්ටම තෝරන්න →'}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function startCiProblemSession() {
+            ciProblemStarted = true;
+            document.getElementById('ciStartGate').style.display = 'none';
+            document.getElementById('ciActiveWorkspace').style.display = 'block';
+
+            ciTimerRunning = true;
+            activeQIndex = 0;
+            startMasterTimer();
+            updateTimersUI();
+
+            const firstInput = document.getElementById('qInput-0');
+            if (firstInput) {
+                setActiveQuestion(0);
+                firstInput.focus();
+            }
+        }
+
+        function startMasterTimer() {
+            if (masterTimer) return;
+            masterTimer = setInterval(() => {
+                if (ciTimerRunning && activeQIndex !== -1 && !qSolved[activeQIndex]) {
+                    qSeconds[activeQIndex]++;
+                    updateTimersUI();
+                }
+            }, 1000);
+        }
+
+        function stopMasterTimer() {
+            ciTimerRunning = false;
+            if (masterTimer) { clearInterval(masterTimer); masterTimer = null; }
+        }
+
+        function updateTimersUI() {
+            let total = 0;
+            for (let i = 0; i < qSeconds.length; i++) {
+                total += qSeconds[i];
+                const badge = document.getElementById(`qTimer-${i}`);
+                if (badge) {
+                    badge.textContent = '⏱️ ' + formatTime(qSeconds[i], currentLang);
+                    badge.classList.remove('running', 'done');
+                    if (qSolved[i]) badge.classList.add('done');
+                    else if (ciTimerRunning && i === activeQIndex) badge.classList.add('running');
+                }
+            }
+            document.getElementById('totalTimeDisplay').textContent = formatTime(total, currentLang);
+        }
+
+        function setActiveQuestion(idx) {
+            if (qSolved[idx]) return;
+            activeQIndex = idx;
+            document.querySelectorAll('#questionsContainer .question-card').forEach((card, i) => card.classList.toggle('active-q', i === idx && !qSolved[i]));
+            updateTimersUI();
+        }
+
+        function renderProblemUI(autoStart = false) {
+            stopMasterTimer();
+            ciProblemStarted = false;
+            const isEn = (currentLang === 'en'), prob = activeProbData;
+            qSeconds = new Array(prob.questions.length).fill(0);
+            qSolved = new Array(prob.questions.length).fill(false);
+            activeQIndex = -1;
+
+            document.getElementById('langBtnSi').classList.toggle('active', !isEn);
+            document.getElementById('langBtnEn').classList.toggle('active', isEn);
+            updateCiStarBarUI();
+            buildMediumTabs();
+
+            document.getElementById('ciMainTitle').textContent = isEn
+                ? '🔢 Lesson 09: Compound Interest - Interactive Quizzes'
+                : '🔢 09 පාඩම: වැල් පොලිය - Interactive Quizzes';
+
+            const tabInfo = MEDIUM_TABS[currentLang][currentProbSlot];
+            const alreadyHasStar = hasCiStar(currentProbSlot);
+            document.getElementById('ciGateTitle').textContent = isEn
+                ? `📘 ${tabInfo.num}: ${tabInfo.name} ${alreadyHasStar ? '(⭐ Star Earned)' : ''}`
+                : `📘 ${tabInfo.num}: ${tabInfo.name} ${alreadyHasStar ? '(⭐ තරුව ලබාගෙන ඇත)' : ''}`;
+            document.getElementById('ciGateDesc').innerHTML = isEn
+                ? 'Click <strong>"Start Answering"</strong> below to reveal the problem. Complete all steps to earn a ⭐ Star for this level!'
+                : 'පහත <strong>"පිළිතුරු සැපයීම අරඹන්න"</strong> මත click කළ පසු ප්‍රශ්නය ප්‍රදර්ශනය වේ. සියලුම පියවර නිවැරදිව විසඳා මෙම මට්ටමට අදාළ ⭐ තරුව දිනාගන්න!';
+            document.getElementById('ciBeginBtn').textContent = isEn ? '▶️ Start Answering' : '▶️ පිළිතුරු සැපයීම අරඹන්න';
+
+            document.getElementById('ciStartGate').style.display = 'block';
+            document.getElementById('ciActiveWorkspace').style.display = 'none';
+
+            document.getElementById('lblTotalTime').textContent = isEn ? '⏱️ Total Time:' : '⏱️ මුළු ගත වූ කාලය:';
+            document.getElementById('lblScore').textContent = isEn ? '🎯 Score:' : '🎯 ලකුණු:';
+            document.getElementById('liveScoreDisplay').textContent = `0 / ${prob.questions.length}`;
+
+            document.getElementById('topRandomBtn').textContent = isEn ? '🎲 New Values' : '🎲 වෙනත් අගයන්';
+            document.getElementById('bottomRandomBtn').textContent = isEn ? '🎲 New Values' : '🎲 වෙනත් අගයන්';
+            document.getElementById('ciPracticeAgainBtn').textContent = isEn
+                ? '🎲 New Values (Practise Same Level)'
+                : '🎲 වෙනත් අගයන් (එම තරු මට්ටමේම පුහුණු වන්න)';
+            document.getElementById('ciNextLevelBtn').textContent = isEn
+                ? '➡️ Go to Next Level'
+                : '➡️ ඊළඟ මට්ටමට යන්න';
+
+            document.getElementById('problemTitle').innerHTML = prob.title;
+            document.getElementById('problemText').innerHTML = prob.text;
+            document.getElementById('instructionNote').innerHTML = isEn
+                ? '✍️ Instructions: Timer is running from the moment the problem appeared! Type your whole-number answers below. Complete all questions to earn your Star!'
+                : '✍️ උපදෙස්: ප්‍රශ්නය දිස් වූ මොහොතේ සිට කාලය ගණනය වෙමින් පවතී! පූර්ණ සංඛ්‍යාමය පිළිතුරු ඇතුළත් කර මෙම මට්ටමේ තරුව (⭐) දිනාගන්න.';
+
+            document.getElementById('scoreCard').classList.remove('show');
+            document.getElementById('alertMsg').style.display = 'none';
+
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.textContent = isEn ? '✅ Check Answers' : '✅ පිළිතුරු පරීක්ෂා කරන්න';
+            submitBtn.className = 'act-btn btn-submit'; submitBtn.disabled = false; submitBtn.style.opacity = '1'; submitBtn.style.cursor = 'pointer';
+            document.getElementById('resetBtn').textContent = isEn ? '🔄 Clear Answers' : '🔄 පිළිතුරු මකන්න';
+
+            document.getElementById('questionsContainer').innerHTML = prob.questions.map((q, i) => `
+                <div class="question-card" id="qCard-${i}">
+                    <div class="q-header-row">
+                        <div class="question-text">${q.text}</div>
+                        <div class="q-timer-badge" id="qTimer-${i}">⏱️ ${formatTime(0, currentLang)}</div>
+                    </div>
+                    <div class="short-answer-group">
+                        ${q.prefix ? `<span class="currency-prefix">${q.prefix}</span>` : ''}
+                        <input type="text" class="short-answer-input" id="qInput-${i}" placeholder="${isEn ? 'Type whole number' : 'පූර්ණ සංඛ්‍යාව ටයිප් කරන්න'}" onfocus="setActiveQuestion(${i})" oninput="onInputTyping(${i})" onkeydown="handleKey(event, ${i})" autocomplete="off">
+                        ${q.suffix ? `<span class="unit-suffix">${q.suffix}</span>` : ''}
+                    </div>
+                    <div class="explanation-box" id="exp-${i}"></div>
+                </div>
+            `).join('');
+            updateTimersUI();
+
+            if (autoStart) {
+                startCiProblemSession();
+            }
+        }
+
+        function selectProblem(slotIdx, useDefault) {
+            currentProbSlot = slotIdx;
+            activeProbData = generateProblemData(currentLang, slotIdx, useDefault);
+            renderProblemUI(false);
+        }
+
+        function practiceSameLevelNewValues() {
+            activeProbData = generateProblemData(currentLang, currentProbSlot, false);
+            renderProblemUI(true);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goToNextCiLevel() {
+            const nextSlot = (currentProbSlot + 1) % 4;
+            selectProblem(nextSlot, true);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function randomizeCurrentProblem() {
+            activeProbData = generateProblemData(currentLang, currentProbSlot, false);
+            renderProblemUI(true);
+        }
+
+        function resetCurrentAnswers() { renderProblemUI(true); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+        function onInputTyping(i) { document.getElementById('alertMsg').style.display = 'none'; setActiveQuestion(i); const inp = document.getElementById(`qInput-${i}`); if (inp.classList.contains('input-wrong')) inp.classList.remove('input-wrong'); }
+        function handleKey(e, i) { if (e.key === 'Enter') { e.preventDefault(); for (let next = i + 1; next < activeProbData.questions.length; next++) { if (!qSolved[next]) { document.getElementById(`qInput-${next}`).focus(); return; } } checkAnswers(); } }
+
+        function parseShortAnswer(rawStr) {
+            if (!rawStr) return NaN;
+            let cleaned = rawStr
+                .replace(/රුපියල්/g, '')
+                .replace(/රු\.?/g, '')
+                .replace(/rupees/gi, '')
+                .replace(/Rs\.?/gi, '')
+                .replace(/LKR/gi, '')
+                .replace(/%/g, '')
+                .replace(/\/=/g, '')
+                .replace(/\/-/g, '')
+                .replace(/[\s,]/g, '')
+                .trim()
+                .replace(/\.$/, '');
+            if (cleaned === '' || !/^-?\d+(\.\d+)?$/.test(cleaned)) return NaN;
+            return Number(cleaned);
+        }
+
+        function checkAnswers() {
+            const isEn = (currentLang === 'en'), prob = activeProbData, totalQ = prob.questions.length;
+            for (let i = 0; i < totalQ; i++) {
+                const inp = document.getElementById(`qInput-${i}`);
+                if (!qSolved[i] && inp.value.trim() === '') {
+                    const alertBox = document.getElementById('alertMsg');
+                    alertBox.textContent = isEn ? `Please enter your answer for question (${i + 1}) before checking!` : `කරුණාකර පිළිතුරු පරීක්ෂා කිරීමට පෙර (${i + 1}) වන ප්‍රශ්නය සඳහා පිළිතුර ඇතුළත් කරන්න!`;
+                    alertBox.style.display = 'block'; alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' }); inp.focus(); return;
+                }
+            }
+            let score = 0, firstWrongIdx = -1;
+            prob.questions.forEach((q, i) => {
+                const inp = document.getElementById(`qInput-${i}`), expBox = document.getElementById(`exp-${i}`), card = document.getElementById(`qCard-${i}`);
+                if (qSolved[i]) { score++; return; }
+                const userVal = parseShortAnswer(inp.value);
+                if (!isNaN(userVal) && Math.abs(userVal - q.correctValue) < 0.001) {
+                    score++; qSolved[i] = true; inp.disabled = true; inp.classList.remove('input-wrong'); inp.classList.add('input-correct'); card.classList.remove('active-q');
+                    expBox.className = 'explanation-box show is-correct';
+                    expBox.innerHTML = `<div class="status-badge correct">${isEn ? '✔ Correct!' : '✔ නිවැරදියි!'} (${formatTime(qSeconds[i], currentLang)})</div><div>${q.explanation}</div>`;
+                } else {
+                    if (firstWrongIdx === -1) firstWrongIdx = i;
+                    inp.classList.remove('input-correct'); inp.classList.add('input-wrong'); expBox.className = 'explanation-box show is-hint';
+                    expBox.innerHTML = `<div class="status-badge wrong">${isEn ? '✘ Incorrect — Try correcting this step!' : '✘ වැරදියි — පහත උපදෙස් අනුව නිවැරදි කරන්න!'}</div><span class="hint-title">${q.hint}</span>`;
+                }
+            });
+            document.getElementById('liveScoreDisplay').textContent = `${score} / ${totalQ}`;
+            const submitBtn = document.getElementById('submitBtn'), scoreCard = document.getElementById('scoreCard');
+            if (score === totalQ) {
+                stopMasterTimer(); activeQIndex = -1; updateTimersUI();
+
+                const isNewStar = awardCiStar(currentProbSlot);
+                updateCiStarBarUI();
+                buildMediumTabs();
+
+                const earnedStars = getCiStarCount();
+                const totalTimeStr = document.getElementById('totalTimeDisplay').textContent;
+                const rewardBadge = document.getElementById('ciRewardBadge');
+
+                if (isNewStar) {
+                    rewardBadge.textContent = isEn
+                        ? `🌟 New Star Earned! (${earnedStars} / 4 Stars)`
+                        : `🌟 සුබ පැතුම්! ඔබට නව තරුවක් හිමි විය! (${earnedStars} / 4 තරු)`;
+                } else {
+                    rewardBadge.textContent = isEn
+                        ? `⭐ Star Level Maintained! (${earnedStars} / 4 Stars)`
+                        : `⭐ තරු මට්ටම තහවුරු කර ගන්නා ලදී! (${earnedStars} / 4 තරු)`;
+                }
+
+                document.getElementById('scoreTitle').textContent = isEn
+                    ? '🎉 Congratulations! Level Completed'
+                    : '🎉 විශිෂ්ටයි! මෙම මට්ටම සම්පූර්ණයි';
+                document.getElementById('scoreValue').textContent = `${score} / ${totalQ}`;
+                document.getElementById('scoreMessage').textContent = isEn
+                    ? `Total time taken: ${totalTimeStr}. Choose "New Values" to practise this same star level again, or move to the next level!`
+                    : `මුළු ගත වූ කාලය: ${totalTimeStr}. මෙම තරු මට්ටමේම තවදුරටත් පුහුණු වීමට "වෙනත් අගයන්" තෝරන්න, නැතහොත් ඊළඟ මට්ටමට යන්න!`;
+
+                const nextBtn = document.getElementById('ciNextLevelBtn');
+                if (currentProbSlot < 3) {
+                    nextBtn.textContent = isEn
+                        ? `➡️ Go to Level 0${currentProbSlot + 2}`
+                        : `➡️ 0${currentProbSlot + 2} වන මට්ටමට යන්න`;
+                } else {
+                    nextBtn.textContent = isEn
+                        ? '🔄 Restart from Level 01'
+                        : '🔄 01 වන මට්ටමේ සිට නැවත පුහුණු වන්න';
+                }
+
+                scoreCard.classList.add('show'); scoreCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                submitBtn.textContent = isEn ? '🏆 Completed!' : '🏆 සම්පූර්ණයි!'; submitBtn.className = 'act-btn btn-submit'; submitBtn.disabled = true; submitBtn.style.opacity = '0.65'; submitBtn.style.cursor = 'not-allowed';
+            } else {
+                submitBtn.textContent = isEn ? '🔄 Re-check Corrected Answers' : '🔄 නිවැරදි කළ පිළිතුරු නැවත පරීක්ෂා කරන්න'; submitBtn.className = 'act-btn btn-recheck';
+                if (firstWrongIdx !== -1) { const w = document.getElementById(`qInput-${firstWrongIdx}`); w.focus(); w.select(); setActiveQuestion(firstWrongIdx); }
+            }
+            updateTimersUI();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            currentProbSlot = getNextUnfinishedCiSlot();
+            selectProblem(currentProbSlot, true);
+        });
+    </script>
+</body>
+</html>
