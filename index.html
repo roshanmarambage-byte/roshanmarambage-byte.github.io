@@ -4,7 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ගණිත ගෙදර | Ganitha Gedara - Roshan Marambage</title>
+    
+    <!-- 1. Google Fonts වේගවත් කිරීම සඳහා Preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
     <style>
         :root { 
             --primary:#7f1d1d; 
@@ -19,7 +24,7 @@
         * { margin:0; padding:0; box-sizing:border-box; font-family:'Noto Sans Sinhala','Poppins',sans-serif; }
         body { background-color:var(--light); color:var(--text-dark); line-height:1.6; }
         
-        /* නව නිල් පැහැති Cover Wrapper */
+        /* Cover Wrapper */
         .cover-wrapper { 
             width:100%; 
             background: linear-gradient(180deg, #0284c7 0%, #0369a1 100%); 
@@ -81,16 +86,16 @@
 <body>
     <!-- Cover Image Section -->
     <div class="cover-wrapper">
-        <img src="cover-blue.jpg" alt="ගණිත ගෙදර - රොෂාන් මාරඹගේ" class="cover-image">
+        <img src="cover-blue.jpg" alt="ගණිත ගෙදර - රොෂාන් මාරඹගේ" class="cover-image" fetchpriority="high">
     </div>
 
     <div class="sub-header">
         <div class="badge">3 සිට 11 ශ්‍රේණිය දක්වා | සිංහල සහ ඉංග්‍රීසි මාධ්‍ය</div>
         <p>පාසල් සිසුන්ගේ ගණිත දැනුම ඉහළ නැංවීම සඳහා සකස් කළ අන්තර්ක්‍රියාකාරී ප්‍රශ්නාවලි, පෙළපොත්, ආදර්ශ ප්‍රශ්න පත්‍ර සහ වීඩියෝ පාඩම් එකම තැනකින්.</p>
         <div class="social-bar">
-            <a href="https://www.youtube.com/@kalabaraganithaya2249" target="_blank" class="social-btn yt">▶ YouTube නාලිකාව</a>
-            <a href="https://www.facebook.com/roshan.marambage.2025/" target="_blank" class="social-btn fb">f Facebook පිටුව</a>
-            <a href="https://whatsapp.com/channel/0029VbE5jpN3GJOpRldP6Q2U" target="_blank" class="social-btn wa">💬 WhatsApp Channel</a>
+            <a href="https://www.youtube.com/@kalabaraganithaya2249" target="_blank" rel="noopener" class="social-btn yt">▶ YouTube නාලිකාව</a>
+            <a href="https://www.facebook.com/roshan.marambage.2025/" target="_blank" rel="noopener" class="social-btn fb">f Facebook පිටුව</a>
+            <a href="https://whatsapp.com/channel/0029VbE5jpN3GJOpRldP6Q2U" target="_blank" rel="noopener" class="social-btn wa">💬 WhatsApp Channel</a>
         </div>
     </div>
 
@@ -100,19 +105,19 @@
             <div class="countdown-title">⏳ 2026 අ.පො.ස. (සා.පෙළ) විභාගයට තව ඉතිරිව ඇත්තේ...</div>
             <div class="countdown-boxes" id="countdown-timer">
                 <div class="time-box">
-                    <span class="time-number" id="days">00</span>
+                    <span class="time-number" id="days">--</span>
                     <span class="time-label">දින</span>
                 </div>
                 <div class="time-box">
-                    <span class="time-number" id="hours">00</span>
+                    <span class="time-number" id="hours">--</span>
                     <span class="time-label">පැය</span>
                 </div>
                 <div class="time-box">
-                    <span class="time-number" id="minutes">00</span>
+                    <span class="time-number" id="minutes">--</span>
                     <span class="time-label">මිනිත්තු</span>
                 </div>
                 <div class="time-box">
-                    <span class="time-number" id="seconds">00</span>
+                    <span class="time-number" id="seconds">--</span>
                     <span class="time-label">තත්පර</span>
                 </div>
             </div>
@@ -144,7 +149,7 @@
             <div class="card gold-border">
                 <div>
                     <h3>📢 විශේෂ දැනුවත් කිරීම් සහ අමතර පාඨමාලා</h3>
-                    <div id="card-weekly-news" class="card-news-highlight"></div>
+                    <div id="card-weekly-news" class="card-news-highlight">නවතම පන්ති විස්තර සහ විශේෂ වැඩමුළු තොරතුරු මෙතනින් බලන්න.</div>
                 </div>
                 <a href="notices.html" class="btn btn-gold">සියලු විස්තර බලන්න</a>
             </div>
@@ -172,11 +177,11 @@
         <p>&copy; 2026 <strong>ගණිත ගෙදර (Ganitha Gedara)</strong> - රොෂාන් මාරඹගේ. සියලුම හිමිකම් ඇවිරිණි.</p>
     </footer>
 
-    <!-- O/L Exam Countdown Script -->
+    <!-- O/L Exam Countdown Script (ක්ෂණිකව යාවත්කාලීන වන ලෙස සකසා ඇත) -->
     <script>
         const examDate = new Date("December 08, 2026 08:30:00").getTime();
 
-        const timerInterval = setInterval(function() {
+        function updateCountdown() {
             const now = new Date().getTime();
             const distance = examDate - now;
 
@@ -196,7 +201,10 @@
             document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
             document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
             document.getElementById("seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
-        }, 1000);
+        }
+
+        updateCountdown(); // පිටුව විවෘත වූ සැණින් ක්‍රියාත්මක වේ
+        const timerInterval = setInterval(updateCountdown, 1000);
     </script>
 
     <!-- පොදු Newsline ගොනුව සම්බන්ධ කිරීම -->
