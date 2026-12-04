@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>06 පාඩම: ද්විපද ප්‍රකාශන - Interactive Quizzes | ගණිතගෙදර</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #7f1d1d;
+            --secondary: #991b1b;
+            --dark: #0f172a;
+            --accent: #f59e0b;
+            --light: #f8fafc;
+            --blue-primary: #1e3a8a;
+            --blue-light: #3b82f6;
+            --success-bg: #dcfce7;
+            --success-border: #16a34a;
+            --success-text: #15803d;
+            --error-bg: #fee2e2;
+            --error-border: #dc2626;
+            --error-text: #b91c1c;
+            --hint-bg: #fffbeb;
+            --hint-border: #f59e0b;
+            --hint-text: #92400e;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Noto Sans Sinhala', 'Inter', sans-serif; }
+        body { background: var(--light); color: #1e293b; line-height: 1.65; }
+
+        header { background: linear-gradient(135deg, var(--primary), var(--dark)); color: white; text-align: center; padding: 2.2rem 1rem; border-bottom: 4px solid var(--accent); }
+        header h1 { font-size: 1.75rem; font-weight: 800; }
+        header .sub-meta { color: #fcd34d; font-size: 0.98rem; font-weight: 700; margin-top: 0.35rem; }
+        .nav-links { margin-top: 1rem; display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap; }
+        .nav-links a, .nav-links button { background: transparent; color: #fcd34d; text-decoration: none; font-size: 0.9rem; font-weight: 600; border: 1px solid var(--accent); padding: 0.4rem 1rem; border-radius: 6px; transition: 0.2s; cursor: pointer; }
+        .nav-links a:hover, .nav-links button:hover { background: var(--accent); color: var(--dark); }
+
+        .global-star-banner {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(252, 211, 77, 0.5);
+            padding: 0.45rem 1.15rem;
+            border-radius: 999px;
+            margin-top: 0.85rem;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #fef3c7;
+        }
+        .global-star-count {
+            background: var(--accent);
+            color: var(--dark);
+            padding: 0.1rem 0.65rem;
+            border-radius: 999px;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+        }
+
+        .container { max-width: 960px; margin: 2rem auto; padding: 0 1.25rem; }
+        .rb-wrapper { background: white; border-radius: 14px; padding: 1.5rem; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06); border: 1px solid #e2e8f0; }
+        .rb-header-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 2px solid #e2e8f0; }
+        .rb-heading { font-size: 1.25rem; font-weight: 800; color: var(--primary); }
+
+        .star-level-bar {
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+            border: 1.5px solid #fcd34d;
+            border-radius: 12px;
+            padding: 0.75rem 1rem;
+            margin-bottom: 1.25rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .star-level-info {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            font-weight: 800;
+            color: #92400e;
+            font-size: 0.96rem;
+        }
+        .stars-visual {
+            font-size: 1.35rem;
+            letter-spacing: 3px;
+            display: inline-flex;
+            align-items: center;
+        }
+        .star-dim { opacity: 0.28; filter: grayscale(100%); }
+        .star-earned { opacity: 1; filter: drop-shadow(0 2px 4px rgba(245, 158, 11, 0.45)); animation: starPop 0.4s ease; }
+        @keyframes starPop {
+            0% { transform: scale(0.6); }
+            60% { transform: scale(1.25); }
+            100% { transform: scale(1); }
+        }
+        .star-level-sub {
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: #b45309;
+            background: #ffffff;
+            padding: 0.3rem 0.75rem;
+            border-radius: 8px;
+            border: 1px solid #fde68a;
+        }
+
+        .lang-switch { display: inline-flex; background: #f1f5f9; padding: 3px; border-radius: 8px; border: 1px solid #cbd5e1; }
+        .lang-btn { border: none; background: transparent; padding: 0.35rem 0.85rem; border-radius: 6px; font-size: 0.84rem; font-weight: 700; color: #475569; cursor: pointer; transition: 0.2s; }
+        .lang-btn.active { background: var(--dark); color: white; }
+
+        /* මට්ටම් 3 සඳහා Cards Grid */
+        .rb-prob-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+        }
+        .rb-prob-card {
+            background: #ffffff;
+            border: 2px solid #cbd5e1;
+            border-top: 5px solid var(--primary);
+            border-radius: 12px;
+            padding: 1.15rem 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+        }
+        .rb-prob-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary);
+            box-shadow: 0 8px 20px rgba(127, 29, 29, 0.12);
+        }
+        .rb-prob-card.active {
+            background: #fef2f2;
+            border-color: var(--primary);
+            box-shadow: 0 6px 18px rgba(127, 29, 29, 0.16);
+        }
+        .rb-prob-card.completed-star { border-top-color: #f59e0b; }
+        .rb-prob-card.en-mode { border-top-color: var(--blue-primary); }
+        .rb-prob-card.en-mode:hover, .rb-prob-card.en-mode.active {
+            border-color: var(--blue-primary);
+            background: #eff6ff;
+        }
+        .rb-pcard-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.4rem;
+            margin-bottom: 0.5rem;
+        }
+        .rb-pcard-badge {
+            display: inline-block;
+            background: #fee2e2;
+            color: var(--primary);
+            font-size: 0.78rem;
+            font-weight: 800;
+            padding: 0.2rem 0.65rem;
+            border-radius: 6px;
+            width: fit-content;
+        }
+        .rb-prob-card.en-mode .rb-pcard-badge {
+            background: #dbeafe;
+            color: var(--blue-primary);
+        }
+        .card-star-status {
+            font-size: 0.82rem;
+            font-weight: 800;
+            padding: 0.15rem 0.5rem;
+            border-radius: 6px;
+            background: #fef3c7;
+            color: #b45309;
+            border: 1px solid #fcd34d;
+        }
+        .card-star-status.pending {
+            background: #f1f5f9;
+            color: #64748b;
+            border-color: #cbd5e1;
+        }
+        .rb-pcard-title {
+            font-size: 1.02rem;
+            font-weight: 800;
+            color: var(--dark);
+            line-height: 1.4;
+            margin-bottom: 0.45rem;
+        }
+        .rb-pcard-sub {
+            font-size: 0.84rem;
+            color: #64748b;
+            margin-bottom: 0.85rem;
+        }
+        .rb-pcard-btn {
+            background: var(--primary);
+            color: #ffffff;
+            text-align: center;
+            padding: 0.48rem 0.8rem;
+            border-radius: 7px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+        .rb-prob-card.en-mode .rb-pcard-btn {
+            background: var(--blue-primary);
+        }
+
+        .start-gate-card {
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+            border: 2px dashed #d97706;
+            border-radius: 14px;
+            padding: 2.25rem 1.5rem;
+            text-align: center;
+            margin-top: 0.5rem;
+        }
+        .start-gate-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #92400e;
+            margin-bottom: 0.5rem;
+        }
+        .start-gate-desc {
+            font-size: 0.96rem;
+            color: #78350f;
+            max-width: 640px;
+            margin: 0 auto 1.35rem auto;
+            font-weight: 500;
+        }
+        .btn-begin-quiz {
+            background: linear-gradient(135deg, #059669, #047857);
+            color: #ffffff;
+            border: none;
+            padding: 0.85rem 1.85rem;
+            border-radius: 10px;
+            font-size: 1.05rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            box-shadow: 0 6px 18px rgba(5, 150, 105, 0.3);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .btn-begin-quiz:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(5, 150, 105, 0.4);
+        }
+
+        .status-bar { position: sticky; top: 10px; z-index: 50; background: #ffffff; border: 2px solid #cbd5e1; border-left: 5px solid var(--primary); border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1.25rem; box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; }
+        .status-left { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+        .status-right { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+        .status-pill { background: #f1f5f9; padding: 0.4rem 0.85rem; border-radius: 8px; font-size: 0.9rem; font-weight: 700; color: var(--dark); display: flex; align-items: center; gap: 6px; }
+        .status-val { font-family: 'Fredoka', sans-serif; font-size: 1.05rem; color: var(--primary); }
+
+        .btn-random-top { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #ffffff; border: none; padding: 0.45rem 0.95rem; border-radius: 8px; font-size: 0.85rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: 0.15s; }
+        .btn-random-top:hover { opacity: 0.92; }
+
+        .problem-card { background-color: #f8fafc; border-radius: 12px; padding: 1.25rem; margin-bottom: 1.25rem; border: 1px solid #e2e8f0; border-left: 6px solid var(--blue-primary); }
+        .problem-title { font-size: 1.08rem; font-weight: 800; color: var(--blue-primary); margin-bottom: 0.6rem; }
+        .problem-text { font-size: 1.02rem; color: var(--dark); font-weight: 500; background-color: #ffffff; padding: 1rem; border-radius: 8px; border: 1px solid #cbd5e1; }
+        .instruction-note { margin-top: 0.85rem; font-size: 0.9rem; color: #1e40af; background-color: #eff6ff; padding: 0.65rem 0.9rem; border-radius: 8px; border: 1px solid #bfdbfe; font-weight: 600; }
+
+        .blank-box { display: inline-block; min-width: 28px; padding: 0 5px; border: 2px solid #2563eb; border-radius: 5px; background: #eff6ff; color: #1d4ed8; text-align: center; font-weight: 800; margin: 0 2px; }
+        .math-expr { font-family: 'Inter', 'Noto Sans Sinhala', sans-serif; font-weight: 700; letter-spacing: 0.2px; }
+
+        .question-card { background-color: #ffffff; border-radius: 12px; padding: 1.15rem 1.25rem; margin-bottom: 0.95rem; border: 1px solid #cbd5e1; transition: all 0.2s ease; }
+        .question-card.active-q { border-color: var(--blue-light); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.14); }
+        .q-header-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0.6rem; margin-bottom: 0.85rem; }
+        .question-text { font-size: 1.02rem; font-weight: 700; color: var(--dark); flex: 1; line-height: 1.6; }
+        .q-exercise-badge { display: inline-block; background: #e0e7ff; color: #1e40af; font-size: 0.76rem; font-weight: 800; padding: 2px 8px; border-radius: 5px; margin-bottom: 4px; }
+
+        .q-timer-badge { background: #f8fafc; border: 1px solid #cbd5e1; padding: 3px 10px; border-radius: 20px; font-size: 0.82rem; font-weight: 700; color: #475569; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; }
+        .q-timer-badge.running { background: #eff6ff; border-color: #3b82f6; color: #1d4ed8; }
+        .q-timer-badge.done { background: #dcfce7; border-color: #16a34a; color: #15803d; }
+
+        .short-answer-group { display: flex; align-items: center; gap: 0.6rem; max-width: 380px; }
+        .currency-prefix, .unit-suffix { font-size: 1.02rem; font-weight: 700; color: var(--blue-primary); background-color: #eff6ff; padding: 0.55rem 0.95rem; border-radius: 8px; border: 2px solid #bfdbfe; white-space: nowrap; user-select: none; }
+        .short-answer-input { width: 100%; font-size: 1.05rem; font-weight: 600; padding: 0.55rem 0.9rem; border: 2px solid #94a3b8; border-radius: 8px; color: var(--dark); background-color: #f8fafc; transition: all 0.2s ease; outline: none; }
+        .short-answer-input:focus { background-color: #ffffff; border-color: var(--blue-light); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15); }
+        .short-answer-input.input-correct { border-color: var(--success-border) !important; background-color: var(--success-bg) !important; color: var(--success-text) !important; }
+        .short-answer-input.input-wrong { border-color: var(--error-border) !important; background-color: var(--error-bg) !important; color: var(--error-text) !important; }
+
+        .mcq-options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.55rem; margin-top: 0.4rem; }
+        .mcq-opt-btn { background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 8px; padding: 0.65rem 0.9rem; text-align: left; font-size: 0.96rem; font-weight: 600; color: var(--dark); cursor: pointer; transition: all 0.15s ease; }
+        .mcq-opt-btn:hover:not(:disabled) { border-color: var(--blue-light); background: #eff6ff; }
+        .mcq-opt-btn.selected { border-color: var(--blue-primary); background: #dbeafe; color: var(--blue-primary); font-weight: 700; }
+        .mcq-opt-btn.opt-correct { border-color: var(--success-border) !important; background: var(--success-bg) !important; color: var(--success-text) !important; font-weight: 800; }
+        .mcq-opt-btn.opt-wrong { border-color: var(--error-border) !important; background: var(--error-bg) !important; color: var(--error-text) !important; }
+
+        .explanation-box { display: none; margin-top: 0.85rem; padding: 0.85rem 1rem; border-radius: 8px; font-size: 0.94rem; animation: fadeIn 0.25s ease-in-out; }
+        .explanation-box.show { display: block; }
+        .explanation-box.is-correct { background-color: #f0fdf4; border-left: 5px solid var(--success-border); }
+        .explanation-box.is-hint { background-color: var(--hint-bg); border-left: 5px solid var(--hint-border); color: var(--hint-text); }
+
+        .status-badge { display: inline-block; font-weight: 800; margin-bottom: 4px; font-size: 0.96rem; }
+        .status-badge.correct { color: var(--success-text); }
+        .status-badge.wrong { color: var(--error-text); }
+        .hint-title { font-weight: 700; color: #b45309; display: block; }
+
+        .actions-bar { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-top: 1.5rem; }
+        .act-btn { font-size: 0.96rem; font-weight: 700; padding: 0.75rem 1.4rem; border: none; border-radius: 8px; cursor: pointer; transition: all 0.2s ease; color: #ffffff; }
+        .act-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+        .btn-submit { background-color: #16a34a; }
+        .btn-recheck { background-color: #d97706; }
+        .btn-random { background-color: #2563eb; }
+        .btn-reset { background-color: #475569; }
+        .btn-next-lvl { background: linear-gradient(135deg, #d97706, #b45309); box-shadow: 0 4px 12px rgba(217, 119, 6, 0.3); }
+
+        .score-card {
+            display: none;
+            background: linear-gradient(135deg, #fffbeb 0%, #f0fdf4 100%);
+            border: 2.5px solid #f59e0b;
+            border-radius: 14px;
+            padding: 1.5rem;
+            text-align: center;
+            margin-bottom: 1.25rem;
+            box-shadow: 0 8px 24px rgba(245, 158, 11, 0.18);
+        }
+        .score-card.show { display: block; animation: fadeIn 0.35s ease; }
+        .reward-star-badge {
+            display: inline-block;
+            background: #fef3c7;
+            border: 2px solid #f59e0b;
+            color: #b45309;
+            font-size: 1.12rem;
+            font-weight: 800;
+            padding: 0.45rem 1.2rem;
+            border-radius: 999px;
+            margin-bottom: 0.65rem;
+            animation: starPop 0.5s ease;
+        }
+        .score-title { font-size: 1.2rem; font-weight: 800; color: var(--success-text); margin-bottom: 4px; }
+        .score-value { font-size: 2rem; font-weight: 800; color: var(--blue-primary); margin-bottom: 6px; }
+        .score-message { font-size: 0.98rem; font-weight: 600; color: var(--dark); margin-bottom: 1rem; }
+        .score-next-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-top: 0.75rem;
+        }
+
+        .alert-msg { display: none; background-color: #fef3c7; color: #92400e; border: 1px solid #f59e0b; padding: 0.75rem 1rem; border-radius: 8px; text-align: center; font-weight: 600; margin-bottom: 1rem; font-size: 0.95rem; }
+
+        footer { background-color: var(--dark); color: #94a3b8; text-align: center; padding: 1.75rem 1rem; font-size: 0.9rem; margin-top: 2rem; }
+        footer strong { color: white; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 600px) {
+            .short-answer-group { max-width: 100%; }
+            .act-btn { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>📝 11 ශ්‍රේණිය - 06 පාඩම: ද්විපද ප්‍රකාශන (Binomial Expressions)</h1>
+        <div class="sub-meta">සැකසුම - රොෂාන් මාරඹගේ | වල්ගම - ගණිතගෙදර</div>
+        <div class="global-star-banner" id="globalStarBanner">
+            <span>⭐ ඔබ උපයාගත් තරු (06 පාඩම):</span>
+            <span class="global-star-count" id="globalStarCount">0 / 3 ⭐</span>
+        </div>
+        <div class="nav-links">
+            <a href="quizzes.html">← ශ්‍රේණි ලැයිස්තුවට</a>
+            <a href="index.html">🏠 මුල් පිටුවට</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="rb-wrapper">
+            <div class="rb-header-bar">
+                <div class="rb-heading" id="l06MainTitle">🧊 06 පාඩම: ද්විපද ප්‍රකාශන (පුනරීක්ෂණ හා 6.1 අභ්‍යාසය)</div>
+                <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+                    <div class="lang-switch">
+                        <button type="button" class="lang-btn active" id="langBtnSi" onclick="switchMedium('si')">සිංහල</button>
+                        <button type="button" class="lang-btn" id="langBtnEn" onclick="switchMedium('en')">English</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- තරු මට්ටම ප්‍රදර්ශනය කරන තීරුව -->
+            <div class="star-level-bar">
+                <div class="star-level-info">
+                    <span id="l06StarLabel">⭐ ද්විපද ප්‍රකාශන තරු මට්ටම:</span>
+                    <span class="stars-visual" id="l06StarsVisual"></span>
+                </div>
+                <div class="star-level-sub" id="l06StarSummary">උපයාගත් තරු: 0 / 3</div>
+            </div>
+
+            <!-- මට්ටම් 01 සිට 03 දක්වා වෙන වෙනම Cards (ගැටළු 10 බැගින්) -->
+            <div class="rb-prob-cards-grid" id="levelCardsContainer"></div>
+
+            <!-- පිළිතුරු සැපයීම අරඹන්නට පෙර ප්‍රදර්ශනය වන Start Gate කොටස -->
+            <div id="l06StartGate" class="start-gate-card">
+                <div class="start-gate-title" id="l06GateTitle">📘 මට්ටම 01 - පිළිතුරු සැපයීමට සූදානම් ද?</div>
+                <div class="start-gate-desc" id="l06GateDesc">
+                    පහත <strong>"පිළිතුරු සැපයීම අරඹන්න"</strong> බොත්තම මත click කළ සැණින් ගැටළු 10 ප්‍රදර්ශනය වන අතර එම මොහොතේ සිට ම ඔබට ගත වන කාලය ගණනය වීම ආරම්භ වේ.
+                </div>
+                <button type="button" class="btn-begin-quiz" id="l06BeginBtn" onclick="startSession()">
+                    ▶️ පිළිතුරු සැපයීම අරඹන්න (ගැටළු 10)
+                </button>
+            </div>
+
+            <!-- "පිළිතුරු සැපයීම අරඹන්න" click කළ පසු දිස්වන සක්‍රීය ප්‍රශ්න කොටස -->
+            <div id="l06ActiveWorkspace" style="display:none;">
+                <div class="status-bar">
+                    <div class="status-left">
+                        <div class="status-pill">
+                            <span id="lblTotalTime">⏱️ මුළු ගත වූ කාලය:</span>
+                            <span class="status-val" id="totalTimeDisplay">00 මි. 00 තත්.</span>
+                        </div>
+                        <div class="status-pill" style="background:#fef2f2; border:1px solid #fecaca;">
+                            <span id="lblScore">🎯 ලකුණු:</span>
+                            <span class="status-val" id="liveScoreDisplay">0 / 10</span>
+                        </div>
+                    </div>
+                    <div class="status-right">
+                        <button type="button" class="btn-random-top" id="topRandomBtn" onclick="randomizeCurrentLevel()">🎲 වෙනත් අගයන්</button>
+                    </div>
+                </div>
+
+                <section class="problem-card">
+                    <div class="problem-title" id="levelTitle"></div>
+                    <div class="problem-text" id="levelOverview"></div>
+                    <div class="instruction-note" id="instructionNote"></div>
+                </section>
+
+                <div id="scoreCard" class="score-card">
+                    <div class="reward-star-badge" id="l06RewardBadge">⭐ තරුවක් හිමි විය!</div>
+                    <div class="score-title" id="scoreTitle"></div>
+                    <div id="scoreValue" class="score-value"></div>
+                    <div id="scoreMessage" class="score-message"></div>
+                    <div class="score-next-actions">
+                        <button type="button" class="act-btn btn-random" id="l06PracticeAgainBtn" onclick="practiceSameLevelNewValues()">🎲 වෙනත් අගයන් (එම තරු මට්ටමේම පුහුණු වන්න)</button>
+                        <button type="button" class="act-btn btn-next-lvl" id="l06NextLevelBtn" onclick="goToNextLevel()">➡️ ඊළඟ මට්ටමට යන්න</button>
+                    </div>
+                </div>
+
+                <div id="alertMsg" class="alert-msg"></div>
+
+                <form id="quizForm" onsubmit="return false;">
+                    <div id="questionsContainer"></div>
+
+                    <div class="actions-bar">
+                        <button type="button" class="act-btn btn-submit" id="submitBtn" onclick="checkAnswers()"></button>
+                        <button type="button" class="act-btn btn-random" id="bottomRandomBtn" onclick="randomizeCurrentLevel()"></button>
+                        <button type="button" class="act-btn btn-reset" id="resetBtn" onclick="resetCurrentAnswers()"></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 <strong>වල්ගම - ගණිතගෙදර</strong> | සැකසුම: <strong>රොෂාන් මාරඹගේ</strong>. සියලුම හිමිකම් ඇවිරිණි.</p>
+    </footer>
+
+    <script>
+        /* =====================================================================
+           තරු ප්‍රගතිය සුරැකීම (Star Storage - Lesson 06: Binomial Expressions)
+           ===================================================================== */
+        const STAR_STORAGE_KEY = 'ganithagedara_g11_l06_stars_v1';
+
+        function loadStars() {
+            try {
+                const raw = localStorage.getItem(STAR_STORAGE_KEY);
+                return raw ? JSON.parse(raw) : {};
+            } catch (e) { return {}; }
+        }
+
+        function saveStars(data) {
+            try { localStorage.setItem(STAR_STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
+            updateStarHeaderUI();
+        }
+
+        function hasStar(lvlIdx) {
+            const d = loadStars();
+            return !!d[lvlIdx];
+        }
+
+        function awardStar(lvlIdx) {
+            const d = loadStars();
+            const isNew = !d[lvlIdx];
+            d[lvlIdx] = true;
+            saveStars(d);
+            return isNew;
+        }
+
+        function getStarCount() {
+            const d = loadStars();
+            let c = 0;
+            for (let i = 0; i < 3; i++) if (d[i]) c++;
+            return c;
+        }
+
+        function renderStarsHtml(earned, total) {
+            let html = '';
+            for (let i = 0; i < total; i++) {
+                html += i < earned ? `<span class="star-earned">⭐</span>` : `<span class="star-dim">⭐</span>`;
+            }
+            return html;
+        }
+
+        function updateStarHeaderUI() {
+            const count = getStarCount();
+            const isEn = (currentLang === 'en');
+            document.getElementById('globalStarBanner').innerHTML = isEn
+                ? `<span>⭐ Stars Earned (Lesson 06):</span> <span class="global-star-count">${count} / 3 ⭐</span>`
+                : `<span>⭐ ඔබ උපයාගත් තරු (06 පාඩම):</span> <span class="global-star-count">${count} / 3 ⭐</span>`;
+            document.getElementById('l06StarLabel').textContent = isEn
+                ? '⭐ Binomial Expressions Star Level:'
+                : '⭐ ද්විපද ප්‍රකාශන තරු මට්ටම:';
+            document.getElementById('l06StarsVisual').innerHTML = renderStarsHtml(count, 3);
+            document.getElementById('l06StarSummary').textContent = isEn
+                ? `Stars Earned: ${count} / 3`
+                : `උපයාගත් තරු: ${count} / 3`;
+        }
+
+        /* =====================================================================
+           සහයක ශ්‍රිත (Helper Functions)
+           ===================================================================== */
+        function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+        function shuffle(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+        function padZero(n) { return n < 10 ? '0' + n : '' + n; }
+        function formatTime(sec, lang) {
+            const m = Math.floor(sec / 60), s = sec % 60;
+            return lang === 'en' ? `${padZero(m)}m ${padZero(s)}s` : `${padZero(m)} මි. ${padZero(s)} තත්.`;
+        }
+        function blank(label = '?') {
+            return `<span class="blank-box">${label}</span>`;
+        }
+        function makeMcq(correctOpt, wrongOpts) {
+            const items = shuffle([
+                { text: correctOpt, ok: true },
+                ...wrongOpts.map(w => ({ text: w, ok: false }))
+            ]);
+            return {
+                options: items.map(it => it.text),
+                correctIdx: items.findIndex(it => it.ok)
+            };
+        }
+
+        /* =====================================================================
+           මට්ටම් 3 සඳහා ගැටළු 10 බැගින් උත්පාදනය කිරීම (10 Questions per Level)
+           ===================================================================== */
+        function generateLevelData(lang, lvlIdx) {
+            const isEn = (lang === 'en');
+
+            // -----------------------------------------------------------------
+            // මට්ටම 01: පුනරීක්ෂණ අභ්‍යාසය - ද්විපද ප්‍රකාශනවල වර්ගායිත (ගැටළු 10)
+            // -----------------------------------------------------------------
+            if (lvlIdx === 0) {
+                const a1 = pick([2, 3, 4, 5, 6, 7]);
+                const a2 = pick([3, 4, 5, 6, 7, 8]);
+                const p3 = pick([2, 3, 4]), q3 = pick([1, 3, 5]);
+                const p4 = pick([2, 3, 4]), q4 = pick([3, 5, 7]);
+                const p5 = pick([2, 3, 4]), q5 = pick([2, 3, 5]);
+                const p6 = pick([2, 3, 5]), q6 = pick([1, 2, 3, 4]);
+                const p7 = pick([2, 3, 4, 5]), q7 = pick([1, 2, 3]);
+                const d8 = pick([2, 3, 4, 5]); // (100 + d8)^2
+                const pair9 = pick([
+                    { b: 20, d: 2 },   // 18^2
+                    { b: 30, d: 1 },   // 29^2
+                    { b: 100, d: 1 },  // 99^2
+                    { b: 100, d: 2 }   // 98^2
+                ]);
+                const p10 = pick([2, 3, 4]), q10 = pick([1, 3, 5]);
+
+                const q3Mcq = makeMcq(
+                    `− ${2 * p3 * q3}x`,
+                    [`+ ${2 * p3 * q3}x`, `− ${p3 * q3}x`, `+ ${p3 * q3}x`]
+                );
+                const q4Mcq = makeMcq(
+                    `${p4 * p4}m<sup>2</sup> + ${2 * p4 * q4}m + ${q4 * q4}`,
+                    [
+                        `${p4 * p4}m<sup>2</sup> + ${p4 * q4}m + ${q4 * q4}`,
+                        `${p4}m<sup>2</sup> + ${2 * p4 * q4}m + ${q4 * q4}`,
+                        `${p4 * p4}m<sup>2</sup> − ${2 * p4 * q4}m + ${q4 * q4}`
+                    ]
+                );
+                const q5Mcq = makeMcq(
+                    `${p5 * p5}a<sup>2</sup> − ${2 * p5 * q5}ab + ${q5 * q5}b<sup>2</sup>`,
+                    [
+                        `${p5 * p5}a<sup>2</sup> − ${2 * p5 * q5}ab − ${q5 * q5}b<sup>2</sup>`,
+                        `${p5 * p5}a<sup>2</sup> − ${p5 * q5}ab + ${q5 * q5}b<sup>2</sup>`,
+                        `${p5}a<sup>2</sup> − ${2 * p5 * q5}ab + ${q5}b<sup>2</sup>`
+                    ]
+                );
+                const q10Mcq = makeMcq(
+                    `(${p10 * p10}x<sup>2</sup> + ${2 * p10 * q10}x + ${q10 * q10}) cm<sup>2</sup>`,
+                    [
+                        `(${p10 * p10}x<sup>2</sup> + ${q10 * q10}) cm<sup>2</sup>`,
+                        `(${p10 * p10}x<sup>2</sup> + ${p10 * q10}x + ${q10 * q10}) cm<sup>2</sup>`,
+                        `(${p10}x<sup>2</sup> + ${2 * p10 * q10}x + ${q10 * q10}) cm<sup>2</sup>`
+                    ]
+                );
+
+                return {
+                    title: isEn
+                        ? "📘 Level 01 (Revision Exercise): Squares of Binomials (10 Problems)"
+                        : "📘 මට්ටම 01 (පුනරීක්ෂණ අභ්‍යාසය): ද්විපද ප්‍රකාශනවල වර්ගායිත (ගැටළු 10)",
+                    overview: isEn
+                        ? "Key Identities: <span class='math-expr'>(x + y)<sup>2</sup> = x<sup>2</sup> + 2xy + y<sup>2</sup></span> and <span class='math-expr'>(x − y)<sup>2</sup> = x<sup>2</sup> − 2xy + y<sup>2</sup></span>. Remember to square the coefficient as well when expanding <span class='math-expr'>(ax ± b)<sup>2</sup></span>."
+                        : "මූලික සූත්‍ර: <span class='math-expr'>(x + y)<sup>2</sup> = x<sup>2</sup> + 2xy + y<sup>2</sup></span> සහ <span class='math-expr'>(x − y)<sup>2</sup> = x<sup>2</sup> − 2xy + y<sup>2</sup></span>. <span class='math-expr'>(ax ± b)<sup>2</sup></span> ප්‍රසාරණයේදී සංගුණකය ද වර්ග කිරීමට සැලකිලිමත් වන්න.",
+                    questions: [
+                        {
+                            ex: isEn ? "Revision Exercise Q1 — Problem 01" : "පුනරීක්ෂණ අභ්‍යාසය 1 — ගැටළුව 01",
+                            type: "num",
+                            text: isEn
+                                ? `1. Fill in the blank: <span class="math-expr">(x + ${a1})<sup>2</sup> = x<sup>2</sup> + ${blank()}x + ${a1 * a1}</span>`
+                                : `1. හිස්තැන පුරවන්න: <span class="math-expr">(x + ${a1})<sup>2</sup> = x<sup>2</sup> + ${blank()}x + ${a1 * a1}</span>`,
+                            prefix: isEn ? "Value =" : "අගය =", suffix: "", correctValue: 2 * a1,
+                            hint: isEn
+                                ? `💡 Hint: The middle term of (x + y)² is 2xy. Here 2 × x × ${a1} = ?`
+                                : `💡 ඉඟිය: (x + y)² හි මැද පදය 2xy වේ. මෙහි 2 × x × ${a1} හි සංගුණකය සොයන්න.`,
+                            explanation: isEn
+                                ? `2 × x × ${a1} = <strong>${2 * a1}x</strong> ⇒ Missing number = <strong>${2 * a1}</strong>`
+                                : `2 × x × ${a1} = <strong>${2 * a1}x</strong> ⇒ හිස්තැන = <strong>${2 * a1}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Revision Exercise Q1 — Problem 02" : "පුනරීක්ෂණ අභ්‍යාසය 1 — ගැටළුව 02",
+                            type: "num",
+                            text: isEn
+                                ? `2. Fill in the blank: <span class="math-expr">(y − ${a2})<sup>2</sup> = y<sup>2</sup> − ${2 * a2}y + ${blank()}</span>`
+                                : `2. හිස්තැන පුරවන්න: <span class="math-expr">(y − ${a2})<sup>2</sup> = y<sup>2</sup> − ${2 * a2}y + ${blank()}</span>`,
+                            prefix: isEn ? "Value =" : "අගය =", suffix: "", correctValue: a2 * a2,
+                            hint: isEn
+                                ? `💡 Hint: The last term is (−${a2})². A negative number squared is always positive!`
+                                : `💡 ඉඟිය: අවසන් පදය (−${a2})² වේ. සෘණ සංඛ්‍යාවක වර්ගය සැමවිටම ධන වේ.`,
+                            explanation: isEn
+                                ? `(−${a2})<sup>2</sup> = <strong>${a2 * a2}</strong>`
+                                : `(−${a2})<sup>2</sup> = <strong>${a2 * a2}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Revision Exercise Q1 — Problem 03" : "පුනරීක්ෂණ අභ්‍යාසය 1 — ගැටළුව 03",
+                            type: "mcq",
+                            text: isEn
+                                ? `3. Which term correctly fills the blank in <span class="math-expr">(${p3}x − ${q3})<sup>2</sup> = ${p3 * p3}x<sup>2</sup> ${blank()} + ${q3 * q3}</span>?`
+                                : `3. <span class="math-expr">(${p3}x − ${q3})<sup>2</sup> = ${p3 * p3}x<sup>2</sup> ${blank()} + ${q3 * q3}</span> හි හිස්තැනට ගැළපෙන පදය තෝරන්න.`,
+                            options: q3Mcq.options,
+                            correctIdx: q3Mcq.correctIdx,
+                            hint: isEn
+                                ? `💡 Hint: Middle term = − 2 × (${p3}x) × (${q3}). Check both sign and coefficient!`
+                                : `💡 ඉඟිය: මැද පදය = − 2 × (${p3}x) × (${q3}) වේ. ලකුණ සහ සංගුණකය දෙකම පරීක්ෂා කරන්න.`,
+                            explanation: isEn
+                                ? `− 2 × ${p3}x × ${q3} = <strong>− ${2 * p3 * q3}x</strong>`
+                                : `− 2 × ${p3}x × ${q3} = <strong>− ${2 * p3 * q3}x</strong>`
+                        },
+                        {
+                            ex: isEn ? "Revision Exercise Q2 — Problem 04" : "පුනරීක්ෂණ අභ්‍යාසය 2 — ගැටළුව 04",
+                            type: "mcq",
+                            text: isEn
+                                ? `4. Expand: <span class="math-expr">(${p4}m + ${q4})<sup>2</sup></span>`
+                                : `4. ප්‍රසාරණය කරන්න: <span class="math-expr">(${p4}m + ${q4})<sup>2</sup></span>`,
+                            options: q4Mcq.options,
+                            correctIdx: q4Mcq.correctIdx,
+                            hint: isEn
+                                ? `💡 Hint: (${p4}m)² + 2(${p4}m)(${q4}) + ${q4}². Remember (${p4}m)² = ${p4 * p4}m².`
+                                : `💡 ඉඟිය: (${p4}m)² + 2(${p4}m)(${q4}) + ${q4}². මෙහි (${p4}m)² = ${p4 * p4}m² බව මතක තබා ගන්න.`,
+                            explanation: isEn
+                                ? `(${p4}m)<sup>2</sup> + 2(${p4}m)(${q4}) + ${q4}<sup>2</sup> = <strong>${p4 * p4}m<sup>2</sup> + ${2 * p4 * q4}m + ${q4 * q4}</strong>`
+                                : `(${p4}m)<sup>2</sup> + 2(${p4}m)(${q4}) + ${q4}<sup>2</sup> = <strong>${p4 * p4}m<sup>2</sup> + ${2 * p4 * q4}m + ${q4 * q4}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Revision Exercise Q2 — Problem 05" : "පුනරීක්ෂණ අභ්‍යාසය 2 — ගැටළුව 05",
+                            type: "mcq",
+                            text: isEn
+                                ? `5. Expand: <span class="math-expr">(${p5}a − ${q5}b)<sup>2</sup></span>`
+                                : `5. ප්‍රසාරණය කරන්න: <span class="math-expr">(${p5}a − ${q5}b)<sup>2</sup></span>`,
+                            options: q5Mcq.options,
+                            correctIdx: q5Mcq.correctIdx,
+                            hint: isEn
+                                ? `💡 Hint: (${p5}a)² − 2(${p5}a)(${q5}b) + (${q5}b)². Note that the last term is +${q5 * q5}b².`
+                                : `💡 ඉඟිය: (${p5}a)² − 2(${p5}a)(${q5}b) + (${q5}b)². අවසන් පදය +${q5 * q5}b² වේ.`,
+                            explanation: isEn
+                                ? `<strong>${p5 * p5}a<sup>2</sup> − ${2 * p5 * q5}ab + ${q5 * q5}b<sup>2</sup></strong>`
+                                : `<strong>${p5 * p5}a<sup>2</sup> − ${2 * p5 * q5}ab + ${q5 * q5}b<sup>2</sup></strong>`
+                        },
+                        {
+                            ex: isEn ? "Revision Exercise Q2 — Problem 06" : "පුනරීක්ෂණ අභ්‍යාසය 2 — ගැටළුව 06",
+                            type: "num",
+                            text: isEn
+                                ? `6. Find the coefficient of <strong>x</strong> in the expansion of <span class="math-expr">(${p6}x − ${q6})<sup>2</sup></span> (include the − sign).`
+                                : `6. <span class="math-expr">(${p6}x − ${q6})<sup>2</sup></span> ප්‍රසාරණයේ <strong>x</strong> හි සංගුණකය සොයන්න (සෘණ ලකුණ සහිතව ලියන්න).`,
+                            prefix: isEn ? "Coeff =" : "සංගුණකය =", suffix: "", correctValue: -2 * p6 * q6,
+                            hint: isEn
+                                ? `💡 Hint: Middle term = −2 × ${p6}x × ${q6}. Write the negative number.`
+                                : `💡 ඉඟිය: මැද පදය = −2 × ${p6}x × ${q6}. සෘණ ලකුණ සමඟ අගය ලියන්න.`,
+                            explanation: isEn
+                                ? `−2 × ${p6} × ${q6} = <strong>${-2 * p6 * q6}</strong>`
+                                : `−2 × ${p6} × ${q6} = <strong>${-2 * p6 * q6}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Revision Exercise Q2 — Problem 07" : "පුනරීක්ෂණ අභ්‍යාසය 2 — ගැටළුව 07",
+                            type: "num",
+                            text: isEn
+                                ? `7. Find the coefficient of <strong>x<sup>2</sup></strong> in the expansion of <span class="math-expr">(${p7}x + ${q7})<sup>2</sup></span>.`
+                                : `7. <span class="math-expr">(${p7}x + ${q7})<sup>2</sup></span> ප්‍රසාරණයේ <strong>x<sup>2</sup></strong> හි සංගුණකය සොයන්න.`,
+                            prefix: isEn ? "Coeff =" : "සංගුණකය =", suffix: "", correctValue: p7 * p7,
+                            hint: isEn
+                                ? `💡 Hint: First term is (${p7}x)² = ${p7}² × x².`
+                                : `💡 ඉඟිය: පළමු පදය (${p7}x)² = ${p7}² × x² වේ.`,
+                            explanation: isEn
+                                ? `(${p7}x)<sup>2</sup> = ${p7 * p7}x<sup>2</sup> ⇒ Coefficient = <strong>${p7 * p7}</strong>`
+                                : `(${p7}x)<sup>2</sup> = ${p7 * p7}x<sup>2</sup> ⇒ සංගුණකය = <strong>${p7 * p7}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Revision Exercise Q3 — Problem 08" : "පුනරීක්ෂණ අභ්‍යාසය 3 — ගැටළුව 08",
+                            type: "num",
+                            text: isEn
+                                ? `8. Evaluate <span class="math-expr">${100 + d8}<sup>2</sup></span> by writing it as <span class="math-expr">(100 + ${d8})<sup>2</sup></span>.`
+                                : `8. ද්විපද ප්‍රකාශනයක වර්ගායිතයක් ලෙස <span class="math-expr">(100 + ${d8})<sup>2</sup></span> ආකාරයෙන් ලියා <span class="math-expr">${100 + d8}<sup>2</sup></span> හි අගය සොයන්න.`,
+                            prefix: `${100 + d8}² =`, suffix: "", correctValue: (100 + d8) ** 2,
+                            hint: isEn
+                                ? `💡 Hint: 100² + 2 × 100 × ${d8} + ${d8}² = 10000 + ${200 * d8} + ${d8 * d8}.`
+                                : `💡 ඉඟිය: 100² + 2 × 100 × ${d8} + ${d8}² = 10000 + ${200 * d8} + ${d8 * d8} එකතු කරන්න.`,
+                            explanation: isEn
+                                ? `10000 + ${200 * d8} + ${d8 * d8} = <strong>${(100 + d8) ** 2}</strong>`
+                                : `10000 + ${200 * d8} + ${d8 * d8} = <strong>${(100 + d8) ** 2}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Revision Exercise Q3 — Problem 09" : "පුනරීක්ෂණ අභ්‍යාසය 3 — ගැටළුව 09",
+                            type: "num",
+                            text: isEn
+                                ? `9. Evaluate <span class="math-expr">${pair9.b - pair9.d}<sup>2</sup></span> by writing it as <span class="math-expr">(${pair9.b} − ${pair9.d})<sup>2</sup></span>.`
+                                : `9. ද්විපද ප්‍රකාශනයක වර්ගායිතයක් ලෙස <span class="math-expr">(${pair9.b} − ${pair9.d})<sup>2</sup></span> ආකාරයෙන් ලියා <span class="math-expr">${pair9.b - pair9.d}<sup>2</sup></span> හි අගය සොයන්න.`,
+                            prefix: `${pair9.b - pair9.d}² =`, suffix: "", correctValue: (pair9.b - pair9.d) ** 2,
+                            hint: isEn
+                                ? `💡 Hint: ${pair9.b}² − 2 × ${pair9.b} × ${pair9.d} + ${pair9.d}² = ${pair9.b ** 2} − ${2 * pair9.b * pair9.d} + ${pair9.d ** 2}.`
+                                : `💡 ඉඟිය: ${pair9.b}² − 2 × ${pair9.b} × ${pair9.d} + ${pair9.d}² = ${pair9.b ** 2} − ${2 * pair9.b * pair9.d} + ${pair9.d ** 2} සුළු කරන්න.`,
+                            explanation: isEn
+                                ? `${pair9.b ** 2} − ${2 * pair9.b * pair9.d} + ${pair9.d ** 2} = <strong>${(pair9.b - pair9.d) ** 2}</strong>`
+                                : `${pair9.b ** 2} − ${2 * pair9.b * pair9.d} + ${pair9.d ** 2} = <strong>${(pair9.b - pair9.d) ** 2}</strong>`
+                        },
+                        {
+                            ex: isEn ? "O/L Model — Problem 10" : "සා/පෙළ ආකෘතිය — ගැටළුව 10",
+                            type: "mcq",
+                            text: isEn
+                                ? `10. The side length of a square is <span class="math-expr">(${p10}x + ${q10}) cm</span>. Which expression gives its area in terms of x?`
+                                : `10. සමචතුරස්‍රයක පැත්තක දිග <span class="math-expr">(${p10}x + ${q10}) cm</span> නම්, එහි වර්ගඵලය x ඇසුරෙන් දක්වන ප්‍රකාශනය කුමක් ද?`,
+                            options: q10Mcq.options,
+                            correctIdx: q10Mcq.correctIdx,
+                            hint: isEn
+                                ? `💡 Hint: Area of a square = (side length)² = (${p10}x + ${q10})².`
+                                : `💡 ඉඟිය: සමචතුරස්‍රයේ වර්ගඵලය = (පැත්තක දිග)² = (${p10}x + ${q10})² වේ.`,
+                            explanation: isEn
+                                ? `(${p10}x + ${q10})<sup>2</sup> = <strong>(${p10 * p10}x<sup>2</sup> + ${2 * p10 * q10}x + ${q10 * q10}) cm<sup>2</sup></strong>`
+                                : `(${p10}x + ${q10})<sup>2</sup> = <strong>(${p10 * p10}x<sup>2</sup> + ${2 * p10 * q10}x + ${q10 * q10}) cm<sup>2</sup></strong>`
+                        }
+                    ]
+                };
+            }
+
+            // -----------------------------------------------------------------
+            // මට්ටම 02: 6.1 අභ්‍යාසය (I කොටස) - ද්විපද ප්‍රකාශනයක ඝනායිතය ප්‍රසාරණය (ගැටළු 10)
+            // -----------------------------------------------------------------
+            if (lvlIdx === 1) {
+                const a2 = pick([2, 3, 4, 5, 6]);
+                const a3 = pick([2, 3, 4, 5]);
+                const a4 = pick([2, 3, 4, 5]);
+                const a5 = pick([2, 3, 4]);
+                const a6 = pick([2, 3, 4, 5]);
+                const k7 = pick([2, 3, 4]);
+                const negMode = pick([0, 1]); // 0: (-k + a)^3 (Ex 6 / Q2k), 1: (-k - b)^3 (Ex 7 / Q2l)
+                const p8 = pick([2, 3, 4, 5]), q8 = pick([2, 3]);
+                const p9 = pick([2, 3, 4]), q9 = pick([2, 3, 5]);
+                const p10 = pick([2, 3, 4]), q10 = pick([2, 3, 5]);
+
+                const q1Mcq = makeMcq(
+                    isEn ? "Three times the product of the square of the first term and the second term" : "මුල් පදයේ වර්ගයේත් දෙවන පදයේත් ගුණිතයේ තුන් ගුණය",
+                    isEn ? [
+                        "Three times the product of the first term and the square of the second term",
+                        "Twice the product of the first term and the second term",
+                        "The cube of the first term plus the cube of the second term"
+                    ] : [
+                        "මුල් පදයේත් දෙවන පදයේ වර්ගයේත් ගුණිතයේ තුන් ගුණය",
+                        "මුල් පදයේත් දෙවන පදයේත් ගුණිතයේ දෙගුණය",
+                        "මුල් පදයේ ඝනයේත් දෙවන පදයේ ඝනයේත් එකතුව"
+                    ]
+                );
+
+                const q5Mcq = makeMcq(
+                    `m<sup>3</sup> + ${3 * a5}m<sup>2</sup> + ${3 * a5 * a5}m + ${a5 ** 3}`,
+                    [
+                        `m<sup>3</sup> + ${a5}m<sup>2</sup> + ${a5 * a5}m + ${a5 ** 3}`,
+                        `m<sup>3</sup> + ${3 * a5}m<sup>2</sup> + ${3 * a5}m + ${a5 ** 3}`,
+                        `m<sup>3</sup> + ${a5 ** 3}`
+                    ]
+                );
+
+                const q6Mcq = makeMcq(
+                    `${a6 ** 3} − ${3 * a6 * a6}t + ${3 * a6}t<sup>2</sup> − t<sup>3</sup>`,
+                    [
+                        `${a6 ** 3} − ${3 * a6 * a6}t − ${3 * a6}t<sup>2</sup> − t<sup>3</sup>`,
+                        `${a6 ** 3} + ${3 * a6 * a6}t − ${3 * a6}t<sup>2</sup> − t<sup>3</sup>`,
+                        `${a6 ** 3} − ${a6 * a6}t + ${a6}t<sup>2</sup> − t<sup>3</sup>`
+                    ]
+                );
+
+                let q7Text, q7Mcq, q7Hint, q7Exp;
+                if (negMode === 0) {
+                    q7Text = isEn
+                        ? `7. Expand: <span class="math-expr">(−${k7} + a)<sup>3</sup></span>`
+                        : `7. ප්‍රසාරණය කරන්න: <span class="math-expr">(−${k7} + a)<sup>3</sup></span>`;
+                    q7Mcq = makeMcq(
+                        `−${k7 ** 3} + ${3 * k7 * k7}a − ${3 * k7}a<sup>2</sup> + a<sup>3</sup>`,
+                        [
+                            `−${k7 ** 3} − ${3 * k7 * k7}a + ${3 * k7}a<sup>2</sup> + a<sup>3</sup>`,
+                            `${k7 ** 3} + ${3 * k7 * k7}a − ${3 * k7}a<sup>2</sup> + a<sup>3</sup>`,
+                            `−${k7 ** 3} + ${3 * k7}a − ${3 * k7 * k7}a<sup>2</sup> + a<sup>3</sup>`
+                        ]
+                    );
+                    q7Hint = isEn
+                        ? `💡 Hint: (−${k7})³ = −${k7 ** 3}, 3(−${k7})²a = +${3 * k7 * k7}a, 3(−${k7})a² = −${3 * k7}a², a³ = +a³.`
+                        : `💡 ඉඟිය: (−${k7})³ = −${k7 ** 3}, 3(−${k7})²a = +${3 * k7 * k7}a, 3(−${k7})a² = −${3 * k7}a² වේ.`;
+                    q7Exp = `<strong>−${k7 ** 3} + ${3 * k7 * k7}a − ${3 * k7}a<sup>2</sup> + a<sup>3</sup></strong>`;
+                } else {
+                    q7Text = isEn
+                        ? `7. Expand: <span class="math-expr">(−${k7} − b)<sup>3</sup></span>`
+                        : `7. ප්‍රසාරණය කරන්න: <span class="math-expr">(−${k7} − b)<sup>3</sup></span>`;
+                    q7Mcq = makeMcq(
+                        `−${k7 ** 3} − ${3 * k7 * k7}b − ${3 * k7}b<sup>2</sup> − b<sup>3</sup>`,
+                        [
+                            `−${k7 ** 3} + ${3 * k7 * k7}b − ${3 * k7}b<sup>2</sup> + b<sup>3</sup>`,
+                            `−${k7 ** 3} − ${3 * k7 * k7}b + ${3 * k7}b<sup>2</sup> − b<sup>3</sup>`,
+                            `${k7 ** 3} − ${3 * k7 * k7}b − ${3 * k7}b<sup>2</sup> − b<sup>3</sup>`
+                        ]
+                    );
+                    q7Hint = isEn
+                        ? `💡 Hint: (−${k7} − b)³ = [−1(${k7} + b)]³ = −(${k7} + b)³. All four terms become negative!`
+                        : `💡 ඉඟිය: (−${k7} − b)³ = [−1(${k7} + b)]³ = −(${k7} + b)³ බැවින් සියලුම පද සෘණ වේ!`;
+                    q7Exp = `<strong>−${k7 ** 3} − ${3 * k7 * k7}b − ${3 * k7}b<sup>2</sup> − b<sup>3</sup></strong>`;
+                }
+
+                return {
+                    title: isEn
+                        ? "📘 Level 02 (Section 6.1 & Exercise 6.1 Q1–Q2): Expanding Cubes of Binomials (10 Problems)"
+                        : "📘 මට්ටම 02 (6.1 කොටස හා 6.1 අභ්‍යාසය 1–2): ද්විපද ප්‍රකාශනයක ඝනායිතය ප්‍රසාරණය (ගැටළු 10)",
+                    overview: isEn
+                        ? "Key Identities: <span class='math-expr'>(x + y)<sup>3</sup> = x<sup>3</sup> + 3x<sup>2</sup>y + 3xy<sup>2</sup> + y<sup>3</sup></span> and <span class='math-expr'>(x − y)<sup>3</sup> = x<sup>3</sup> − 3x<sup>2</sup>y + 3xy<sup>2</sup> − y<sup>3</sup></span>. Pay special attention to powers of negative terms and coefficients."
+                        : "මූලික සූත්‍ර: <span class='math-expr'>(x + y)<sup>3</sup> = x<sup>3</sup> + 3x<sup>2</sup>y + 3xy<sup>2</sup> + y<sup>3</sup></span> සහ <span class='math-expr'>(x − y)<sup>3</sup> = x<sup>3</sup> − 3x<sup>2</sup>y + 3xy<sup>2</sup> − y<sup>3</sup></span>. සෘණ පදවල බල සහ සංගුණක ඝන කිරීමේදී සැලකිලිමත් වන්න.",
+                    questions: [
+                        {
+                            ex: isEn ? "Section 6.1 Concept — Problem 01" : "6.1 සංකල්පය — ගැටළුව 01",
+                            type: "mcq",
+                            text: isEn
+                                ? `1. In the expansion <span class="math-expr">(x + y)<sup>3</sup> = x<sup>3</sup> + 3x<sup>2</sup>y + 3xy<sup>2</sup> + y<sup>3</sup></span>, what does the term <span class="math-expr">3x<sup>2</sup>y</span> represent?`
+                                : `1. <span class="math-expr">(x + y)<sup>3</sup> = x<sup>3</sup> + 3x<sup>2</sup>y + 3xy<sup>2</sup> + y<sup>3</sup></span> ප්‍රසාරණයේ <span class="math-expr">3x<sup>2</sup>y</span> යන පදයෙන් දැක්වෙන්නේ කුමක් ද?`,
+                            options: q1Mcq.options,
+                            correctIdx: q1Mcq.correctIdx,
+                            hint: isEn
+                                ? `💡 Hint: Look at the powers: x is squared (x²), y is to the first power, multiplied by 3.`
+                                : `💡 ඉඟිය: x වර්ග කර (x²), y සමඟ ගුණ කර 3න් ගුණ කර ඇති බව නිරීක්ෂණය කරන්න.`,
+                            explanation: isEn
+                                ? `3x<sup>2</sup>y = <strong>Three times the product of the square of the first term and the second term</strong>.`
+                                : `3x<sup>2</sup>y = <strong>මුල් පදයේ වර්ගයේත් දෙවන පදයේත් ගුණිතයේ තුන් ගුණය</strong>.`
+                        },
+                        {
+                            ex: isEn ? "Exercise 6.1 Q1 — Problem 02" : "6.1 අභ්‍යාසය 1 — ගැටළුව 02",
+                            type: "num",
+                            text: isEn
+                                ? `2. Fill in the blank: <span class="math-expr">(x + ${a2})<sup>3</sup> = x<sup>3</sup> + ${blank()}x<sup>2</sup> + ${3 * a2 * a2}x + ${a2 ** 3}</span>`
+                                : `2. හිස්තැන පුරවන්න: <span class="math-expr">(x + ${a2})<sup>3</sup> = x<sup>3</sup> + ${blank()}x<sup>2</sup> + ${3 * a2 * a2}x + ${a2 ** 3}</span>`,
+                            prefix: isEn ? "Value =" : "අගය =", suffix: "", correctValue: 3 * a2,
+                            hint: isEn
+                                ? `💡 Hint: The x² term is 3 × x² × ${a2}.`
+                                : `💡 ඉඟිය: x² පදය = 3 × x² × ${a2} වේ.`,
+                            explanation: isEn
+                                ? `3 × x<sup>2</sup> × ${a2} = <strong>${3 * a2}x<sup>2</sup></strong> ⇒ Missing number = <strong>${3 * a2}</strong>`
+                                : `3 × x<sup>2</sup> × ${a2} = <strong>${3 * a2}x<sup>2</sup></strong> ⇒ හිස්තැන = <strong>${3 * a2}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 6.1 Q1 — Problem 03" : "6.1 අභ්‍යාසය 1 — ගැටළුව 03",
+                            type: "num",
+                            text: isEn
+                                ? `3. Fill in the blank: <span class="math-expr">(y − ${a3})<sup>3</sup> = y<sup>3</sup> − ${3 * a3}y<sup>2</sup> + ${blank()}y − ${a3 ** 3}</span>`
+                                : `3. හිස්තැන පුරවන්න: <span class="math-expr">(y − ${a3})<sup>3</sup> = y<sup>3</sup> − ${3 * a3}y<sup>2</sup> + ${blank()}y − ${a3 ** 3}</span>`,
+                            prefix: isEn ? "Value =" : "අගය =", suffix: "", correctValue: 3 * a3 * a3,
+                            hint: isEn
+                                ? `💡 Hint: The y term is 3 × y × (−${a3})² = 3 × ${a3 * a3} × y.`
+                                : `💡 ඉඟිය: y පදය = 3 × y × (−${a3})² = 3 × ${a3 * a3} × y වේ.`,
+                            explanation: isEn
+                                ? `3 × y × (−${a3})<sup>2</sup> = <strong>${3 * a3 * a3}y</strong> ⇒ Missing number = <strong>${3 * a3 * a3}</strong>`
+                                : `3 × y × (−${a3})<sup>2</sup> = <strong>${3 * a3 * a3}y</strong> ⇒ හිස්තැන = <strong>${3 * a3 * a3}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 6.1 Q1 — Problem 04" : "6.1 අභ්‍යාසය 1 — ගැටළුව 04",
+                            type: "num",
+                            text: isEn
+                                ? `4. What is the constant term in the expansion of <span class="math-expr">(x − ${a4})<sup>3</sup></span> (include the − sign)?`
+                                : `4. <span class="math-expr">(x − ${a4})<sup>3</sup></span> ප්‍රසාරණයේ නියත පදය (සංඛ්‍යාත්මක අගය) කුමක් ද? (සෘණ ලකුණ සහිතව ලියන්න)`,
+                            prefix: isEn ? "Constant =" : "නියත පදය =", suffix: "", correctValue: -(a4 ** 3),
+                            hint: isEn
+                                ? `💡 Hint: Constant term = (−${a4})³. Since the power is odd (3), the result is negative!`
+                                : `💡 ඉඟිය: නියත පදය = (−${a4})³. බලය ඔත්තේ (3) බැවින් අගය සෘණ වේ.`,
+                            explanation: isEn
+                                ? `(−${a4})<sup>3</sup> = <strong>${-(a4 ** 3)}</strong>`
+                                : `(−${a4})<sup>3</sup> = <strong>${-(a4 ** 3)}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 6.1 Q2 — Problem 05" : "6.1 අභ්‍යාසය 2 — ගැටළුව 05",
+                            type: "mcq",
+                            text: isEn
+                                ? `5. Expand: <span class="math-expr">(m + ${a5})<sup>3</sup></span>`
+                                : `5. ප්‍රසාරණය කරන්න: <span class="math-expr">(m + ${a5})<sup>3</sup></span>`,
+                            options: q5Mcq.options,
+                            correctIdx: q5Mcq.correctIdx,
+                            hint: isEn
+                                ? `💡 Hint: m³ + 3(m²)(${a5}) + 3(m)(${a5}²) + ${a5}³.`
+                                : `💡 ඉඟිය: m³ + 3(m²)(${a5}) + 3(m)(${a5}²) + ${a5}³ ලෙස සුළු කරන්න.`,
+                            explanation: isEn
+                                ? `<strong>m<sup>3</sup> + ${3 * a5}m<sup>2</sup> + ${3 * a5 * a5}m + ${a5 ** 3}</strong>`
+                                : `<strong>m<sup>3</sup> + ${3 * a5}m<sup>2</sup> + ${3 * a5 * a5}m + ${a5 ** 3}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 6.1 Q2 — Problem 06" : "6.1 අභ්‍යාසය 2 — ගැටළුව 06",
+                            type: "mcq",
+                            text: isEn
+                                ? `6. Expand: <span class="math-expr">(${a6} − t)<sup>3</sup></span>`
+                                : `6. ප්‍රසාරණය කරන්න: <span class="math-expr">(${a6} − t)<sup>3</sup></span>`,
+                            options: q6Mcq.options,
+                            correctIdx: q6Mcq.correctIdx,
+                            hint: isEn
+                                ? `💡 Hint: ${a6}³ − 3(${a6}²)(t) + 3(${a6})(t²) − t³. Check the alternating signs (+, −, +, −).`
+                                : `💡 ඉඟිය: ${a6}³ − 3(${a6}²)(t) + 3(${a6})(t²) − t³. ලකුණු මාරුවෙන් මාරුවට (+, −, +, −) පැමිණේ.`,
+                            explanation: isEn
+                                ? `<strong>${a6 ** 3} − ${3 * a6 * a6}t + ${3 * a6}t<sup>2</sup> − t<sup>3</sup></strong>`
+                                : `<strong>${a6 ** 3} − ${3 * a6 * a6}t + ${3 * a6}t<sup>2</sup> − t<sup>3</sup></strong>`
+                        },
+                        {
+                            ex: isEn ? "Examples 6 & 7 / Ex 6.1 Q2 — Problem 07" : "නිදසුන් 6 & 7 / 6.1 අභ්‍යාසය 2 — ගැටළුව 07",
+                            type: "mcq",
+                            text: q7Text,
+                            options: q7Mcq.options,
+                            correctIdx: q7Mcq.correctIdx,
+                            hint: q7Hint,
+                            explanation: q7Exp
+                        },
+                        {
+                            ex: isEn ? "Exercise 6.1 Q2n/o — Problem 08" : "6.1 අභ්‍යාසය 2 — ගැටළුව 08",
+                            type: "num",
+                            text: isEn
+                                ? `8. Find the coefficient of <strong>x<sup>3</sup></strong> in the expansion of <span class="math-expr">(${p8}x + ${q8}y)<sup>3</sup></span>.`
+                                : `8. <span class="math-expr">(${p8}x + ${q8}y)<sup>3</sup></span> ප්‍රසාරණයේ <strong>x<sup>3</sup></strong> හි සංගුණකය සොයන්න.`,
+                            prefix: isEn ? "Coeff =" : "සංගුණකය =", suffix: "", correctValue: p8 ** 3,
+                            hint: isEn
+                                ? `💡 Hint: First term is (${p8}x)³ = ${p8}³ × x³.`
+                                : `💡 ඉඟිය: පළමු පදය (${p8}x)³ = ${p8}³ × x³ වේ.`,
+                            explanation: isEn
+                                ? `(${p8}x)<sup>3</sup> = ${p8 ** 3}x<sup>3</sup> ⇒ Coefficient = <strong>${p8 ** 3}</strong>`
+                                : `(${p8}x)<sup>3</sup> = ${p8 ** 3}x<sup>3</sup> ⇒ සංගුණකය = <strong>${p8 ** 3}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 6.1 Q2n/o — Problem 09" : "6.1 අභ්‍යාසය 2 — ගැටළුව 09",
+                            type: "num",
+                            text: isEn
+                                ? `9. Find the coefficient of <strong>x<sup>2</sup>y</strong> in the expansion of <span class="math-expr">(${p9}x + ${q9}y)<sup>3</sup></span>.`
+                                : `9. <span class="math-expr">(${p9}x + ${q9}y)<sup>3</sup></span> ප්‍රසාරණයේ <strong>x<sup>2</sup>y</strong> හි සංගුණකය සොයන්න.`,
+                            prefix: isEn ? "Coeff =" : "සංගුණකය =", suffix: "", correctValue: 3 * p9 * p9 * q9,
+                            hint: isEn
+                                ? `💡 Hint: Second term = 3 × (${p9}x)² × (${q9}y) = 3 × ${p9 * p9} × ${q9} × x²y.`
+                                : `💡 ඉඟිය: දෙවන පදය = 3 × (${p9}x)² × (${q9}y) = 3 × ${p9 * p9} × ${q9} × x²y වේ.`,
+                            explanation: isEn
+                                ? `3 × ${p9 * p9} × ${q9} = <strong>${3 * p9 * p9 * q9}</strong>`
+                                : `3 × ${p9 * p9} × ${q9} = <strong>${3 * p9 * p9 * q9}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 6.1 Q2p — Problem 10" : "6.1 අභ්‍යාසය 2 — ගැටළුව 10",
+                            type: "num",
+                            text: isEn
+                                ? `10. Find the coefficient of <strong>ab<sup>2</sup></strong> in the expansion of <span class="math-expr">(${p10}a − ${q10}b)<sup>3</sup></span>.`
+                                : `10. <span class="math-expr">(${p10}a − ${q10}b)<sup>3</sup></span> ප්‍රසාරණයේ <strong>ab<sup>2</sup></strong> හි සංගුණකය සොයන්න.`,
+                            prefix: isEn ? "Coeff =" : "සංගුණකය =", suffix: "", correctValue: 3 * p10 * q10 * q10,
+                            hint: isEn
+                                ? `💡 Hint: Third term = 3 × (${p10}a) × (−${q10}b)² = 3 × ${p10} × ${q10 * q10} × ab².`
+                                : `💡 ඉඟිය: තෙවන පදය = 3 × (${p10}a) × (−${q10}b)² = 3 × ${p10} × ${q10 * q10} × ab² වේ.`,
+                            explanation: isEn
+                                ? `3 × ${p10} × (−${q10})<sup>2</sup> = <strong>${3 * p10 * q10 * q10}</strong>`
+                                : `3 × ${p10} × (−${q10})<sup>2</sup> = <strong>${3 * p10 * q10 * q10}</strong>`
+                        }
+                    ]
+                };
+            }
+
+            // -----------------------------------------------------------------
+            // මට්ටම 03: 6.1 අභ්‍යාසය (II කොටස) - සාධක, පරිමාව, සත්‍යාපනය හා අගයන් (ගැටළු 10)
+            // -----------------------------------------------------------------
+            const k1 = pick([2, 3, 4, 5]);
+            const k2 = pick([2, 3, 4, 6]);
+            const k3 = pick([3, 4, 5, 6]);
+            const p4 = pick([2, 3]), q4 = pick([1, 3, 5]);
+            const k5 = pick([2, 3, 4]), x5 = pick([1, 2, 3, 4]);
+            const diffPair6 = pick([
+                { a: 4, b: 3 },
+                { a: 6, b: 5 },
+                { a: 7, b: 5 },
+                { a: 8, b: 5 },
+                { a: 9, b: 7 }
+            ]);
+            const sumPair7 = pick([
+                { a: 7, b: 3 },
+                { a: 6, b: 4 },
+                { a: 12, b: 8 },
+                { a: 15, b: 5 }
+            ]);
+            const n8 = pick([21, 22, 101, 102, 103]);
+            const n9 = pick([17, 18, 19, 98, 99]);
+            const diffPair10 = pick([
+                { p: 25, q: 23 },
+                { p: 35, q: 32 },
+                { p: 47, q: 45 },
+                { p: 54, q: 51 }
+            ]);
+
+            const q1Mcq = makeMcq(
+                `(x + ${k1})<sup>3</sup>`,
+                [`(x + ${k1 * k1})<sup>3</sup>`, `(x − ${k1})<sup>3</sup>`, `(x + ${k1 ** 3})<sup>3</sup>`]
+            );
+            const q2Mcq = makeMcq(
+                `(y − ${k2})<sup>3</sup>`,
+                [`(y + ${k2})<sup>3</sup>`, `(y − ${k2 * k2})<sup>3</sup>`, `(${k2} − y)<sup>3</sup>`]
+            );
+            const q4Mcq = makeMcq(
+                `(${p4 ** 3}a<sup>3</sup> − ${3 * p4 * p4 * q4}a<sup>2</sup> + ${3 * p4 * q4 * q4}a − ${q4 ** 3}) cm<sup>3</sup>`,
+                [
+                    `(${p4 ** 3}a<sup>3</sup> − ${q4 ** 3}) cm<sup>3</sup>`,
+                    `(${p4}a<sup>3</sup> − ${3 * p4 * q4}a<sup>2</sup> + ${3 * p4 * q4}a − ${q4 ** 3}) cm<sup>3</sup>`,
+                    `(${p4 ** 3}a<sup>3</sup> − ${3 * p4 * p4 * q4}a<sup>2</sup> − ${3 * p4 * q4 * q4}a − ${q4 ** 3}) cm<sup>3</sup>`
+                ]
+            );
+
+            return {
+                title: isEn
+                    ? "📘 Level 03 (Exercise 6.1 Q3–Q9 & O/L Applications): Reverse Cubes, Volume & Numerical Values (10 Problems)"
+                    : "📘 මට්ටම 03 (6.1 අභ්‍යාසය 3–9 හා සා/පෙළ ගැටළු): ප්‍රතිලෝම ඝනායිත, පරිමාව හා සංඛ්‍යාත්මක අගයන් (ගැටළු 10)",
+                overview: isEn
+                    ? "Write expanded cubic expressions back as <span class='math-expr'>(x ± y)<sup>3</sup></span>, find the volume of cubes, verify expansions by substitution, and evaluate numerical expressions efficiently using binomial cubes."
+                    : "වීජීය ප්‍රකාශන ද්විපද ප්‍රකාශනයක ඝනායිතයක් ලෙස ලිවීම, ඝනකයක පරිමාව සෙවීම, ආදේශයෙන් සත්‍යාපනය කිරීම සහ ඝනායිත දැනුමෙන් සංඛ්‍යාත්මක ප්‍රකාශන පහසුවෙන් අගය කිරීම.",
+                questions: [
+                    {
+                        ex: isEn ? "Exercise 6.1 Q3 — Problem 01" : "6.1 අභ්‍යාසය 3 — ගැටළුව 01",
+                        type: "mcq",
+                        text: isEn
+                            ? `1. Express <span class="math-expr">x<sup>3</sup> + ${3 * k1}x<sup>2</sup> + ${3 * k1 * k1}x + ${k1 ** 3}</span> as the cube of a binomial.`
+                            : `1. <span class="math-expr">x<sup>3</sup> + ${3 * k1}x<sup>2</sup> + ${3 * k1 * k1}x + ${k1 ** 3}</span> යන වීජීය ප්‍රකාශනය ද්විපද ප්‍රකාශනයක ඝනායිතයක් ලෙස ලියා දක්වන්න.`,
+                        options: q1Mcq.options,
+                        correctIdx: q1Mcq.correctIdx,
+                        hint: isEn
+                            ? `💡 Hint: Check the cube roots of the first term (x³ → x) and last term (${k1 ** 3} → ${k1}).`
+                            : `💡 ඉඟිය: පළමු පදයේ (x³ → x) සහ අවසන් පදයේ (${k1 ** 3} → ${k1}) ඝන මූල සලකන්න.`,
+                        explanation: isEn
+                            ? `x<sup>3</sup> + 3(x<sup>2</sup>)(${k1}) + 3(x)(${k1}<sup>2</sup>) + ${k1}<sup>3</sup> = <strong>(x + ${k1})<sup>3</sup></strong>`
+                            : `x<sup>3</sup> + 3(x<sup>2</sup>)(${k1}) + 3(x)(${k1}<sup>2</sup>) + ${k1}<sup>3</sup> = <strong>(x + ${k1})<sup>3</sup></strong>`
+                    },
+                    {
+                        ex: isEn ? "Exercise 6.1 Q3 — Problem 02" : "6.1 අභ්‍යාසය 3 — ගැටළුව 02",
+                        type: "mcq",
+                        text: isEn
+                            ? `2. Express <span class="math-expr">y<sup>3</sup> − ${3 * k2}y<sup>2</sup> + ${3 * k2 * k2}y − ${k2 ** 3}</span> as the cube of a binomial.`
+                            : `2. <span class="math-expr">y<sup>3</sup> − ${3 * k2}y<sup>2</sup> + ${3 * k2 * k2}y − ${k2 ** 3}</span> යන වීජීය ප්‍රකාශනය ද්විපද ප්‍රකාශනයක ඝනායිතයක් ලෙස ලියා දක්වන්න.`,
+                        options: q2Mcq.options,
+                        correctIdx: q2Mcq.correctIdx,
+                        hint: isEn
+                            ? `💡 Hint: Alternating signs (+, −, +, −) indicate (y − b)³, where b³ = ${k2 ** 3}.`
+                            : `💡 ඉඟිය: ලකුණු (+, −, +, −) ලෙස මාරු වන බැවින් (y − b)³ ආකාරයේ වේ. මෙහි b³ = ${k2 ** 3} වේ.`,
+                        explanation: isEn
+                            ? `y<sup>3</sup> − 3(y<sup>2</sup>)(${k2}) + 3(y)(${k2}<sup>2</sup>) − ${k2}<sup>3</sup> = <strong>(y − ${k2})<sup>3</sup></strong>`
+                            : `y<sup>3</sup> − 3(y<sup>2</sup>)(${k2}) + 3(y)(${k2}<sup>2</sup>) − ${k2}<sup>3</sup> = <strong>(y − ${k2})<sup>3</sup></strong>`
+                    },
+                    {
+                        ex: isEn ? "Exercise 6.1 Q4 — Problem 03" : "6.1 අභ්‍යාසය 4 — ගැටළුව 03",
+                        type: "num",
+                        text: isEn
+                            ? `3. The side length of a cube is <span class="math-expr">(a + ${k3})</span> units. When its volume is expanded as <span class="math-expr">a<sup>3</sup> + pa<sup>2</sup> + qa + r</span>, find the value of <strong>q</strong>.`
+                            : `3. පැත්තක දිග ඒකක <span class="math-expr">(a + ${k3})</span> බැගින් වූ ඝනකයක පරිමාව <span class="math-expr">a<sup>3</sup> + pa<sup>2</sup> + qa + r</span> ලෙස ප්‍රසාරණය කළ විට <strong>q</strong> හි අගය සොයන්න.`,
+                        prefix: "q =", suffix: "", correctValue: 3 * k3 * k3,
+                        hint: isEn
+                            ? `💡 Hint: Volume = (a + ${k3})³. The coefficient of a is 3 × ${k3}².`
+                            : `💡 ඉඟිය: පරිමාව = (a + ${k3})³. මෙහි a හි සංගුණකය q = 3 × ${k3}² වේ.`,
+                        explanation: isEn
+                            ? `3 × a × ${k3}<sup>2</sup> = ${3 * k3 * k3}a ⇒ q = <strong>${3 * k3 * k3}</strong>`
+                            : `3 × a × ${k3}<sup>2</sup> = ${3 * k3 * k3}a ⇒ q = <strong>${3 * k3 * k3}</strong>`
+                    },
+                    {
+                        ex: isEn ? "Exercise 6.1 Q8 — Problem 04" : "6.1 අභ්‍යාසය 8 — ගැටළුව 04",
+                        type: "mcq",
+                        text: isEn
+                            ? `4. Find the volume of a cube of side length <span class="math-expr">(${p4}a − ${q4}) cm</span> in terms of <strong>a</strong>.`
+                            : `4. පැත්තක දිග <span class="math-expr">(${p4}a − ${q4}) cm</span> වූ ඝනකයක පරිමාව <strong>a</strong> ඇසුරෙන් සොයන්න.`,
+                        options: q4Mcq.options,
+                        correctIdx: q4Mcq.correctIdx,
+                        hint: isEn
+                            ? `💡 Hint: Volume = (${p4}a − ${q4})³ = (${p4}a)³ − 3(${p4}a)²(${q4}) + 3(${p4}a)(${q4}²) − ${q4}³.`
+                            : `💡 ඉඟිය: පරිමාව = (${p4}a − ${q4})³ = (${p4}a)³ − 3(${p4}a)²(${q4}) + 3(${p4}a)(${q4}²) − ${q4}³.`,
+                        explanation: isEn
+                            ? `<strong>(${p4 ** 3}a<sup>3</sup> − ${3 * p4 * p4 * q4}a<sup>2</sup> + ${3 * p4 * q4 * q4}a − ${q4 ** 3}) cm<sup>3</sup></strong>`
+                            : `<strong>(${p4 ** 3}a<sup>3</sup> − ${3 * p4 * p4 * q4}a<sup>2</sup> + ${3 * p4 * q4 * q4}a − ${q4 ** 3}) cm<sup>3</sup></strong>`
+                    },
+                    {
+                        ex: isEn ? "Example 8 / Ex 6.1 Q5 — Problem 05" : "නිදසුන 8 / 6.1 අභ්‍යාසය 5 — ගැටළුව 05",
+                        type: "num",
+                        text: isEn
+                            ? `5. In verifying the expansion of <span class="math-expr">(x + ${k5})<sup>3</sup></span> by substituting <span class="math-expr">x = ${x5}</span>, what common value do both LHS and RHS equal?`
+                            : `5. <span class="math-expr">(x + ${k5})<sup>3</sup></span> හි ප්‍රසාරණය ලියා <span class="math-expr">x = ${x5}</span> සඳහා සත්‍යාපනය කිරීමේදී වම් පැත්ත (වම් පැ.) සහ දකුණු පැත්ත (දකුණු පැ.) සමාන වන අගය කුමක් ද?`,
+                        prefix: isEn ? "Value =" : "අගය =", suffix: "", correctValue: (x5 + k5) ** 3,
+                        hint: isEn
+                            ? `💡 Hint: Substitute x = ${x5} into (${x5} + ${k5})³ = ${x5 + k5}³.`
+                            : `💡 ඉඟිය: (${x5} + ${k5})³ = ${x5 + k5}³ ගණනය කරන්න.`,
+                        explanation: isEn
+                            ? `(${x5} + ${k5})<sup>3</sup> = ${x5 + k5}<sup>3</sup> = <strong>${(x5 + k5) ** 3}</strong>`
+                            : `(${x5} + ${k5})<sup>3</sup> = ${x5 + k5}<sup>3</sup> = <strong>${(x5 + k5) ** 3}</strong>`
+                    },
+                    {
+                        ex: isEn ? "Exercise 6.1 Q6 — Problem 06" : "6.1 අභ්‍යාසය 6 — ගැටළුව 06",
+                        type: "num",
+                        text: isEn
+                            ? `6. Using knowledge of cubes, find the value of: <span class="math-expr">${diffPair6.a ** 3} − 3 × ${diffPair6.a ** 2} × ${diffPair6.b} + 3 × ${diffPair6.a} × ${diffPair6.b ** 2} − ${diffPair6.b ** 3}</span>`
+                            : `6. ඝනායිත පිළිබඳ දැනුම භාවිතයෙන් අගය සොයන්න: <span class="math-expr">${diffPair6.a ** 3} − 3 × ${diffPair6.a ** 2} × ${diffPair6.b} + 3 × ${diffPair6.a} × ${diffPair6.b ** 2} − ${diffPair6.b ** 3}</span>`,
+                        prefix: isEn ? "Value =" : "අගය =", suffix: "", correctValue: (diffPair6.a - diffPair6.b) ** 3,
+                        hint: isEn
+                            ? `💡 Hint: Notice this matches x³ − 3x²y + 3xy² − y³ = (x − y)³ with x = ${diffPair6.a} and y = ${diffPair6.b}.`
+                            : `💡 ඉඟිය: මෙය x³ − 3x²y + 3xy² − y³ = (x − y)³ ආකාරයේ වේ (මෙහි x = ${diffPair6.a}, y = ${diffPair6.b}).`,
+                        explanation: isEn
+                            ? `(${diffPair6.a} − ${diffPair6.b})<sup>3</sup> = ${diffPair6.a - diffPair6.b}<sup>3</sup> = <strong>${(diffPair6.a - diffPair6.b) ** 3}</strong>`
+                            : `(${diffPair6.a} − ${diffPair6.b})<sup>3</sup> = ${diffPair6.a - diffPair6.b}<sup>3</sup> = <strong>${(diffPair6.a - diffPair6.b) ** 3}</strong>`
+                    },
+                    {
+                        ex: isEn ? "O/L Model — Problem 07" : "සා/පෙළ ආකෘතිය — ගැටළුව 07",
+                        type: "num",
+                        text: isEn
+                            ? `7. Using knowledge of cubes, find the value of: <span class="math-expr">${sumPair7.a}<sup>3</sup> + 3 × ${sumPair7.a}<sup>2</sup> × ${sumPair7.b} + 3 × ${sumPair7.a} × ${sumPair7.b}<sup>2</sup> + ${sumPair7.b}<sup>3</sup></span>`
+                            : `7. ඝනායිත පිළිබඳ දැනුම භාවිතයෙන් අගය සොයන්න: <span class="math-expr">${sumPair7.a}<sup>3</sup> + 3 × ${sumPair7.a}<sup>2</sup> × ${sumPair7.b} + 3 × ${sumPair7.a} × ${sumPair7.b}<sup>2</sup> + ${sumPair7.b}<sup>3</sup></span>`,
+                        prefix: isEn ? "Value =" : "අගය =", suffix: "", correctValue: (sumPair7.a + sumPair7.b) ** 3,
+                        hint: isEn
+                            ? `💡 Hint: This is of the form x³ + 3x²y + 3xy² + y³ = (x + y)³ with x = ${sumPair7.a} and y = ${sumPair7.b}.`
+                            : `💡 ඉඟිය: මෙය (x + y)³ ආකාරයේ වේ. (${sumPair7.a} + ${sumPair7.b})³ සොයන්න.`,
+                        explanation: isEn
+                            ? `(${sumPair7.a} + ${sumPair7.b})<sup>3</sup> = ${sumPair7.a + sumPair7.b}<sup>3</sup> = <strong>${(sumPair7.a + sumPair7.b) ** 3}</strong>`
+                            : `(${sumPair7.a} + ${sumPair7.b})<sup>3</sup> = ${sumPair7.a + sumPair7.b}<sup>3</sup> = <strong>${(sumPair7.a + sumPair7.b) ** 3}</strong>`
+                    },
+                    {
+                        ex: isEn ? "Exercise 6.1 Q7 — Problem 08" : "6.1 අභ්‍යාසය 7 — ගැටළුව 08",
+                        type: "num",
+                        text: isEn
+                            ? `8. Find the value of <span class="math-expr">${n8}<sup>3</sup></span> by writing it as the cube of a binomial sum.`
+                            : `8. ද්විපද ප්‍රකාශනයක ඝනායිතයක් ලෙස ලියා <span class="math-expr">${n8}<sup>3</sup></span> හි අගය සොයන්න.`,
+                        prefix: `${n8}³ =`, suffix: "", correctValue: n8 ** 3,
+                        hint: isEn
+                            ? `💡 Hint: Write ${n8} = ${n8 >= 100 ? 100 : 20} + ${n8 >= 100 ? n8 - 100 : n8 - 20} and use (x + y)³.`
+                            : `💡 ඉඟිය: ${n8} = ${n8 >= 100 ? 100 : 20} + ${n8 >= 100 ? n8 - 100 : n8 - 20} ලෙස ලියා (x + y)³ සූත්‍රය යොදන්න.`,
+                        explanation: isEn
+                            ? `(${n8 >= 100 ? 100 : 20} + ${n8 >= 100 ? n8 - 100 : n8 - 20})<sup>3</sup> = <strong>${n8 ** 3}</strong>`
+                            : `(${n8 >= 100 ? 100 : 20} + ${n8 >= 100 ? n8 - 100 : n8 - 20})<sup>3</sup> = <strong>${n8 ** 3}</strong>`
+                    },
+                    {
+                        ex: isEn ? "Exercise 6.1 Q7 — Problem 09" : "6.1 අභ්‍යාසය 7 — ගැටළුව 09",
+                        type: "num",
+                        text: isEn
+                            ? `9. Find the value of <span class="math-expr">${n9}<sup>3</sup></span> by writing it as <span class="math-expr">(${n9 >= 90 ? 100 : 20} − ${(n9 >= 90 ? 100 : 20) - n9})<sup>3</sup></span>.`
+                            : `9. <span class="math-expr">(${n9 >= 90 ? 100 : 20} − ${(n9 >= 90 ? 100 : 20) - n9})<sup>3</sup></span> ලෙස ලියා <span class="math-expr">${n9}<sup>3</sup></span> හි අගය සොයන්න.`,
+                        prefix: `${n9}³ =`, suffix: "", correctValue: n9 ** 3,
+                        hint: isEn
+                            ? `💡 Hint: Use (x − y)³ = x³ − 3x²y + 3xy² − y³ with x = ${n9 >= 90 ? 100 : 20} and y = ${(n9 >= 90 ? 100 : 20) - n9}.`
+                            : `💡 ඉඟිය: x = ${n9 >= 90 ? 100 : 20} සහ y = ${(n9 >= 90 ? 100 : 20) - n9} ලෙස ගෙන (x − y)³ සූත්‍රය යොදන්න.`,
+                        explanation: isEn
+                            ? `(${n9 >= 90 ? 100 : 20} − ${(n9 >= 90 ? 100 : 20) - n9})<sup>3</sup> = <strong>${n9 ** 3}</strong>`
+                            : `(${n9 >= 90 ? 100 : 20} − ${(n9 >= 90 ? 100 : 20) - n9})<sup>3</sup> = <strong>${n9 ** 3}</strong>`
+                    },
+                    {
+                        ex: isEn ? "Exercise 6.1 Q9 — Problem 10" : "6.1 අභ්‍යාසය 9 — ගැටළුව 10",
+                        type: "num",
+                        text: isEn
+                            ? `10. By writing <span class="math-expr">x<sup>3</sup> − 3x<sup>2</sup>y + 3xy<sup>2</sup> − y<sup>3</sup></span> as a cube, find the value of <span class="math-expr">${diffPair10.p}<sup>3</sup> − 3 × ${diffPair10.p}<sup>2</sup> × ${diffPair10.q} + 3 × ${diffPair10.p} × ${diffPair10.q}<sup>2</sup> − ${diffPair10.q}<sup>3</sup></span>.`
+                            : `10. <span class="math-expr">x<sup>3</sup> − 3x<sup>2</sup>y + 3xy<sup>2</sup> − y<sup>3</sup></span> යන්න ඝනායිතයක් ලෙස ලියා දක්වා එනයින් <span class="math-expr">${diffPair10.p}<sup>3</sup> − 3 × ${diffPair10.p}<sup>2</sup> × ${diffPair10.q} + 3 × ${diffPair10.p} × ${diffPair10.q}<sup>2</sup> − ${diffPair10.q}<sup>3</sup></span> හි අගය සොයන්න.`,
+                        prefix: isEn ? "Value =" : "අගය =", suffix: "", correctValue: (diffPair10.p - diffPair10.q) ** 3,
+                        hint: isEn
+                            ? `💡 Hint: Substitute x = ${diffPair10.p} and y = ${diffPair10.q} into (x − y)³.`
+                            : `💡 ඉඟිය: (x − y)³ තුළට x = ${diffPair10.p} සහ y = ${diffPair10.q} ආදේශ කරන්න.`,
+                        explanation: isEn
+                            ? `(${diffPair10.p} − ${diffPair10.q})<sup>3</sup> = ${diffPair10.p - diffPair10.q}<sup>3</sup> = <strong>${(diffPair10.p - diffPair10.q) ** 3}</strong>`
+                            : `(${diffPair10.p} − ${diffPair10.q})<sup>3</sup> = ${diffPair10.p - diffPair10.q}<sup>3</sup> = <strong>${(diffPair10.p - diffPair10.q) ** 3}</strong>`
+                    }
+                ]
+            };
+        }
+
+        /* =====================================================================
+           පාලන ක්‍රියාවලිය (State, Timers & UI Rendering)
+           ===================================================================== */
+        const LEVEL_META = {
+            si: [
+                { num: "මට්ටම 01 • පුනරීක්ෂණ අභ්‍යාසය", name: "ද්විපද ප්‍රකාශනවල වර්ගායිත", desc: "හිස්තැන් පිරවීම, ප්‍රසාරණය හා වර්ග අගයන් (ගැටළු 10)" },
+                { num: "මට්ටම 02 • 6.1 අභ්‍යාසය (I)", name: "ද්විපද ප්‍රකාශනයක ඝනායිතය ප්‍රසාරණය", desc: "සූත්‍ර රටාව, සෘණ පද හා සංගුණක (ගැටළු 10)" },
+                { num: "මට්ටම 03 • 6.1 අභ්‍යාසය (II)", name: "ප්‍රතිලෝම ඝනායිත හා යෙදීම්", desc: "පරිමාව, සත්‍යාපනය හා සංඛ්‍යාත්මක අගයන් (ගැටළු 10)" }
+            ],
+            en: [
+                { num: "Level 01 • Revision Exercise", name: "Squares of Binomials", desc: "Fill in blanks, expansion & numerical squares (10 Problems)" },
+                { num: "Level 02 • Exercise 6.1 (Part I)", name: "Expanding Cubes of Binomials", desc: "Cube pattern, negative terms & coefficients (10 Problems)" },
+                { num: "Level 03 • Exercise 6.1 (Part II)", name: "Reverse Cubes & Applications", desc: "Volume, verification & numerical evaluation (10 Problems)" }
+            ]
+        };
+
+        let currentLang = 'si', currentLevelIdx = 0, activeLevelData = null;
+        let qSeconds = [], qSolved = [], qSelectedMcq = [], activeQIndex = -1, timerRunning = false, masterTimer = null;
+
+        function buildLevelCards() {
+            const container = document.getElementById('levelCardsContainer');
+            const isEn = (currentLang === 'en');
+            const cards = LEVEL_META[currentLang];
+            container.innerHTML = cards.map((c, idx) => {
+                const earned = hasStar(idx);
+                const activeCls = (idx === currentLevelIdx) ? 'active' : '';
+                const starCls = earned ? 'completed-star' : '';
+                const enCls = isEn ? 'en-mode' : '';
+                const starBadge = earned
+                    ? `<span class="card-star-status">⭐ ${isEn ? 'Star Earned' : 'තරුව ලබාගෙන ඇත'}</span>`
+                    : `<span class="card-star-status pending">☆ ${isEn ? '1 Star' : 'තරුවක් සඳහා'}</span>`;
+                return `
+                    <div class="rb-prob-card ${enCls} ${activeCls} ${starCls}" onclick="selectLevel(${idx}, false)">
+                        <div>
+                            <div class="rb-pcard-top">
+                                <span class="rb-pcard-badge">${c.num}</span>
+                                ${starBadge}
+                            </div>
+                            <div class="rb-pcard-title">${c.name}</div>
+                            <div class="rb-pcard-sub">${c.desc}</div>
+                        </div>
+                        <div class="rb-pcard-btn">${isEn ? 'Select Level (10 Qs) →' : 'මට්ටම තෝරන්න (ගැටළු 10) →'}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function startSession() {
+            document.getElementById('l06StartGate').style.display = 'none';
+            document.getElementById('l06ActiveWorkspace').style.display = 'block';
+            timerRunning = true;
+            activeQIndex = 0;
+            startMasterTimer();
+            updateTimersUI();
+            const firstInp = document.getElementById('qInput-0');
+            if (firstInp) { setActiveQuestion(0); firstInp.focus(); }
+            else { setActiveQuestion(0); }
+        }
+
+        function startMasterTimer() {
+            if (masterTimer) return;
+            masterTimer = setInterval(() => {
+                if (timerRunning && activeQIndex !== -1 && !qSolved[activeQIndex]) {
+                    qSeconds[activeQIndex]++;
+                    updateTimersUI();
+                }
+            }, 1000);
+        }
+
+        function stopMasterTimer() {
+            timerRunning = false;
+            if (masterTimer) { clearInterval(masterTimer); masterTimer = null; }
+        }
+
+        function updateTimersUI() {
+            let total = 0;
+            for (let i = 0; i < qSeconds.length; i++) {
+                total += qSeconds[i];
+                const badge = document.getElementById(`qTimer-${i}`);
+                if (badge) {
+                    badge.textContent = '⏱️ ' + formatTime(qSeconds[i], currentLang);
+                    badge.classList.remove('running', 'done');
+                    if (qSolved[i]) badge.classList.add('done');
+                    else if (timerRunning && i === activeQIndex) badge.classList.add('running');
+                }
+            }
+            document.getElementById('totalTimeDisplay').textContent = formatTime(total, currentLang);
+        }
+
+        function setActiveQuestion(idx) {
+            if (qSolved[idx]) return;
+            activeQIndex = idx;
+            document.querySelectorAll('#questionsContainer .question-card').forEach((card, i) => {
+                card.classList.toggle('active-q', i === idx && !qSolved[i]);
+            });
+            updateTimersUI();
+        }
+
+        function selectMcqOption(qIdx, optIdx) {
+            if (qSolved[qIdx]) return;
+            document.getElementById('alertMsg').style.display = 'none';
+            setActiveQuestion(qIdx);
+            qSelectedMcq[qIdx] = optIdx;
+            document.querySelectorAll(`#mcqGroup-${qIdx} .mcq-opt-btn`).forEach((btn, idx) => {
+                btn.classList.remove('opt-wrong');
+                btn.classList.toggle('selected', idx === optIdx);
+            });
+        }
+
+        function onInputTyping(i) {
+            document.getElementById('alertMsg').style.display = 'none';
+            setActiveQuestion(i);
+            const inp = document.getElementById(`qInput-${i}`);
+            if (inp && inp.classList.contains('input-wrong')) inp.classList.remove('input-wrong');
+        }
+
+        function handleKey(e, i) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                for (let next = i + 1; next < activeLevelData.questions.length; next++) {
+                    if (!qSolved[next]) {
+                        const nxtEl = document.getElementById(`qInput-${next}`);
+                        if (nxtEl) nxtEl.focus();
+                        return;
+                    }
+                }
+                checkAnswers();
+            }
+        }
+
+        function parseShortAnswer(rawStr) {
+            if (!rawStr) return NaN;
+            let cleaned = rawStr.replace(/[\s,]/g, '').replace(/−/g, '-').trim().replace(/\.$/, '');
+            if (cleaned === '' || !/^-?\d+(\.\d+)?$/.test(cleaned)) return NaN;
+            return Number(cleaned);
+        }
+
+        function renderLevelUI(autoStart = false) {
+            stopMasterTimer();
+            const isEn = (currentLang === 'en');
+            const lvl = activeLevelData;
+            const totalQ = lvl.questions.length;
+
+            qSeconds = new Array(totalQ).fill(0);
+            qSolved = new Array(totalQ).fill(false);
+            qSelectedMcq = new Array(totalQ).fill(-1);
+            activeQIndex = -1;
+
+            document.getElementById('langBtnSi').classList.toggle('active', !isEn);
+            document.getElementById('langBtnEn').classList.toggle('active', isEn);
+            updateStarHeaderUI();
+            buildLevelCards();
+
+            document.getElementById('l06MainTitle').textContent = isEn
+                ? '🧊 Lesson 06: Binomial Expressions (Revision & Exercise 6.1)'
+                : '🧊 06 පාඩම: ද්විපද ප්‍රකාශන (පුනරීක්ෂණ හා 6.1 අභ්‍යාසය)';
+
+            const meta = LEVEL_META[currentLang][currentLevelIdx];
+            const alreadyEarned = hasStar(currentLevelIdx);
+            document.getElementById('l06GateTitle').textContent = isEn
+                ? `📘 ${meta.num}: ${meta.name} ${alreadyEarned ? '(⭐ Star Earned)' : ''}`
+                : `📘 ${meta.num}: ${meta.name} ${alreadyEarned ? '(⭐ තරුව ලබාගෙන ඇත)' : ''}`;
+            document.getElementById('l06GateDesc').innerHTML = isEn
+                ? 'Click <strong>"Start Answering (10 Problems)"</strong> below to reveal all 10 problems. Complete all 10 problems to earn a ⭐ Star for this level!'
+                : 'පහත <strong>"පිළිතුරු සැපයීම අරඹන්න (ගැටළු 10)"</strong> මත click කළ පසු ගැටළු 10 ප්‍රදර්ශනය වේ. ගැටළු 10ම නිවැරදිව විසඳා මෙම මට්ටමට අදාළ ⭐ තරුව දිනාගන්න!';
+            document.getElementById('l06BeginBtn').textContent = isEn
+                ? '▶️ Start Answering (10 Problems)'
+                : '▶️ පිළිතුරු සැපයීම අරඹන්න (ගැටළු 10)';
+
+            document.getElementById('l06StartGate').style.display = 'block';
+            document.getElementById('l06ActiveWorkspace').style.display = 'none';
+
+            document.getElementById('lblTotalTime').textContent = isEn ? '⏱️ Total Time:' : '⏱️ මුළු ගත වූ කාලය:';
+            document.getElementById('lblScore').textContent = isEn ? '🎯 Score:' : '🎯 ලකුණු:';
+            document.getElementById('liveScoreDisplay').textContent = `0 / ${totalQ}`;
+
+            document.getElementById('topRandomBtn').textContent = isEn ? '🎲 New Values' : '🎲 වෙනත් අගයන්';
+            document.getElementById('bottomRandomBtn').textContent = isEn ? '🎲 New Values' : '🎲 වෙනත් අගයන්';
+            document.getElementById('l06PracticeAgainBtn').textContent = isEn
+                ? '🎲 New Values (Practise Same Star Level)'
+                : '🎲 වෙනත් අගයන් (එම තරු මට්ටමේම පුහුණු වන්න)';
+
+            document.getElementById('levelTitle').innerHTML = lvl.title;
+            document.getElementById('levelOverview').innerHTML = lvl.overview;
+            document.getElementById('instructionNote').innerHTML = isEn
+                ? '✍️ Instructions: Timer is running! Answer all 10 problems below to earn your ⭐ Star for this level.'
+                : '✍️ උපදෙස්: ගැටළු දිස් වූ මොහොතේ සිට කාලය ගණනය වේ! ගැටළු 10ටම නිවැරදි පිළිතුරු ලබා දී මෙම මට්ටමේ ⭐ තරුව දිනාගන්න.';
+
+            document.getElementById('scoreCard').classList.remove('show');
+            document.getElementById('alertMsg').style.display = 'none';
+
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.textContent = isEn ? '✅ Check All 10 Answers' : '✅ පිළිතුරු 10 පරීක්ෂා කරන්න';
+            submitBtn.className = 'act-btn btn-submit';
+            submitBtn.disabled = false;
+            submitBtn.style.opacity = '1';
+            submitBtn.style.cursor = 'pointer';
+            document.getElementById('resetBtn').textContent = isEn ? '🔄 Clear Answers' : '🔄 පිළිතුරු මකන්න';
+
+            document.getElementById('questionsContainer').innerHTML = lvl.questions.map((q, i) => {
+                let inputHtml = '';
+                if (q.type === 'mcq') {
+                    inputHtml = `<div class="mcq-options-grid" id="mcqGroup-${i}">
+                        ${q.options.map((opt, oIdx) => `<button type="button" class="mcq-opt-btn" id="opt-${i}-${oIdx}" onclick="selectMcqOption(${i}, ${oIdx})">${opt}</button>`).join('')}
+                    </div>`;
+                } else {
+                    inputHtml = `<div class="short-answer-group">
+                        ${q.prefix ? `<span class="currency-prefix">${q.prefix}</span>` : ''}
+                        <input type="text" class="short-answer-input" id="qInput-${i}" placeholder="${isEn ? 'Type integer (e.g. 12 or -12)' : 'නිඛිලය ටයිප් කරන්න'}" onfocus="setActiveQuestion(${i})" oninput="onInputTyping(${i})" onkeydown="handleKey(event, ${i})" autocomplete="off">
+                        ${q.suffix ? `<span class="unit-suffix">${q.suffix}</span>` : ''}
+                    </div>`;
+                }
+                return `
+                    <div class="question-card" id="qCard-${i}">
+                        <div class="q-header-row">
+                            <div style="flex:1;">
+                                <span class="q-exercise-badge">${q.ex}</span>
+                                <div class="question-text">${q.text}</div>
+                            </div>
+                            <div class="q-timer-badge" id="qTimer-${i}">⏱️ ${formatTime(0, currentLang)}</div>
+                        </div>
+                        ${inputHtml}
+                        <div class="explanation-box" id="exp-${i}"></div>
+                    </div>
+                `;
+            }).join('');
+
+            updateTimersUI();
+            if (autoStart) startSession();
+        }
+
+        function selectLevel(lvlIdx, autoStart = false) {
+            currentLevelIdx = lvlIdx;
+            activeLevelData = generateLevelData(currentLang, lvlIdx);
+            renderLevelUI(autoStart);
+        }
+
+        function switchMedium(lang) {
+            if (currentLang === lang) return;
+            currentLang = lang;
+            selectLevel(currentLevelIdx, false);
+        }
+
+        function randomizeCurrentLevel() {
+            activeLevelData = generateLevelData(currentLang, currentLevelIdx);
+            renderLevelUI(true);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function practiceSameLevelNewValues() {
+            randomizeCurrentLevel();
+        }
+
+        function goToNextLevel() {
+            const nextLvl = (currentLevelIdx + 1) % 3;
+            selectLevel(nextLvl, false);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetCurrentAnswers() {
+            renderLevelUI(true);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function checkAnswers() {
+            const isEn = (currentLang === 'en');
+            const lvl = activeLevelData;
+            const totalQ = lvl.questions.length;
+
+            for (let i = 0; i < totalQ; i++) {
+                if (qSolved[i]) continue;
+                const q = lvl.questions[i];
+                if (q.type === 'mcq' && qSelectedMcq[i] === -1) {
+                    const alertBox = document.getElementById('alertMsg');
+                    alertBox.textContent = isEn
+                        ? `Please select an option for Problem (${i + 1}) before checking!`
+                        : `කරුණාකර පිළිතුරු පරීක්ෂා කිරීමට පෙර (${i + 1}) වන ගැටළුව සඳහා පිළිතුරක් තෝරන්න!`;
+                    alertBox.style.display = 'block';
+                    alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    return;
+                } else if (q.type !== 'mcq') {
+                    const inp = document.getElementById(`qInput-${i}`);
+                    if (inp.value.trim() === '') {
+                        const alertBox = document.getElementById('alertMsg');
+                        alertBox.textContent = isEn
+                            ? `Please enter your answer for Problem (${i + 1}) before checking!`
+                            : `කරුණාකර පිළිතුරු පරීක්ෂා කිරීමට පෙර (${i + 1}) වන ගැටළුව සඳහා පිළිතුර ඇතුළත් කරන්න!`;
+                        alertBox.style.display = 'block';
+                        alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        inp.focus();
+                        return;
+                    }
+                }
+            }
+
+            let score = 0, firstWrongIdx = -1;
+            lvl.questions.forEach((q, i) => {
+                const expBox = document.getElementById(`exp-${i}`);
+                const card = document.getElementById(`qCard-${i}`);
+                if (qSolved[i]) { score++; return; }
+
+                if (q.type === 'mcq') {
+                    const chosen = qSelectedMcq[i];
+                    const opts = document.querySelectorAll(`#mcqGroup-${i} .mcq-opt-btn`);
+                    if (chosen === q.correctIdx) {
+                        score++;
+                        qSolved[i] = true;
+                        card.classList.remove('active-q');
+                        opts.forEach((btn, idx) => {
+                            btn.disabled = true;
+                            btn.classList.remove('selected', 'opt-wrong');
+                            if (idx === q.correctIdx) btn.classList.add('opt-correct');
+                        });
+                        expBox.className = 'explanation-box show is-correct';
+                        expBox.innerHTML = `<div class="status-badge correct">${isEn ? '✔ Correct!' : '✔ නිවැරදියි!'} (${formatTime(qSeconds[i], currentLang)})</div><div>${q.explanation}</div>`;
+                    } else {
+                        if (firstWrongIdx === -1) firstWrongIdx = i;
+                        opts.forEach((btn, idx) => { if (idx === chosen) btn.classList.add('opt-wrong'); });
+                        expBox.className = 'explanation-box show is-hint';
+                        expBox.innerHTML = `<div class="status-badge wrong">${isEn ? '✘ Incorrect — Try another option!' : '✘ වැරදියි — පහත උපදෙස් අනුව නිවැරදි පිළිතුර තෝරන්න!'}</div><span class="hint-title">${q.hint}</span>`;
+                    }
+                } else {
+                    const inp = document.getElementById(`qInput-${i}`);
+                    const userVal = parseShortAnswer(inp.value);
+                    if (!isNaN(userVal) && Math.abs(userVal - q.correctValue) < 0.001) {
+                        score++;
+                        qSolved[i] = true;
+                        inp.disabled = true;
+                        inp.classList.remove('input-wrong');
+                        inp.classList.add('input-correct');
+                        card.classList.remove('active-q');
+                        expBox.className = 'explanation-box show is-correct';
+                        expBox.innerHTML = `<div class="status-badge correct">${isEn ? '✔ Correct!' : '✔ නිවැරදියි!'} (${formatTime(qSeconds[i], currentLang)})</div><div>${q.explanation}</div>`;
+                    } else {
+                        if (firstWrongIdx === -1) firstWrongIdx = i;
+                        inp.classList.remove('input-correct');
+                        inp.classList.add('input-wrong');
+                        expBox.className = 'explanation-box show is-hint';
+                        expBox.innerHTML = `<div class="status-badge wrong">${isEn ? '✘ Incorrect — Try correcting this step!' : '✘ වැරදියි — පහත උපදෙස් අනුව නිවැරදි කරන්න!'}</div><span class="hint-title">${q.hint}</span>`;
+                    }
+                }
+            });
+
+            document.getElementById('liveScoreDisplay').textContent = `${score} / ${totalQ}`;
+            const submitBtn = document.getElementById('submitBtn');
+            const scoreCard = document.getElementById('scoreCard');
+
+            if (score === totalQ) {
+                stopMasterTimer();
+                activeQIndex = -1;
+                updateTimersUI();
+
+                const isNewStar = awardStar(currentLevelIdx);
+                updateStarHeaderUI();
+                buildLevelCards();
+
+                const earnedStars = getStarCount();
+                const totalTimeStr = document.getElementById('totalTimeDisplay').textContent;
+                const rewardBadge = document.getElementById('l06RewardBadge');
+
+                if (isNewStar) {
+                    rewardBadge.textContent = isEn
+                        ? `🌟 New Star Earned! (${earnedStars} / 3 Stars)`
+                        : `🌟 සුබ පැතුම්! ඔබට නව තරුවක් හිමි විය! (${earnedStars} / 3 තරු)`;
+                } else {
+                    rewardBadge.textContent = isEn
+                        ? `⭐ Star Level Maintained! (${earnedStars} / 3 Stars)`
+                        : `⭐ තරු මට්ටම තහවුරු කර ගන්නා ලදී! (${earnedStars} / 3 තරු)`;
+                }
+
+                document.getElementById('scoreTitle').textContent = isEn
+                    ? '🎉 Congratulations! All 10 Problems Completed'
+                    : '🎉 විශිෂ්ටයි! ගැටළු 10ම සම්පූර්ණයි';
+                document.getElementById('scoreValue').textContent = `${score} / ${totalQ}`;
+                document.getElementById('scoreMessage').textContent = isEn
+                    ? `Total time taken: ${totalTimeStr}. Click "New Values" to practise this level again, or move to the next level!`
+                    : `මුළු ගත වූ කාලය: ${totalTimeStr}. මෙම තරු මට්ටමේම තවදුරටත් පුහුණු වීමට "වෙනත් අගයන්" තෝරන්න, නැතහොත් ඊළඟ මට්ටමට යන්න!`;
+
+                const nextBtn = document.getElementById('l06NextLevelBtn');
+                if (currentLevelIdx < 2) {
+                    nextBtn.textContent = isEn
+                        ? `➡️ Go to Level 0${currentLevelIdx + 2}`
+                        : `➡️ 0${currentLevelIdx + 2} වන මට්ටමට යන්න`;
+                } else {
+                    nextBtn.textContent = isEn
+                        ? '🔄 Restart from Level 01'
+                        : '🔄 01 වන මට්ටමේ සිට නැවත පුහුණු වන්න';
+                }
+
+                scoreCard.classList.add('show');
+                scoreCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                submitBtn.textContent = isEn ? '🏆 Completed!' : '🏆 සම්පූර්ණයි!';
+                submitBtn.className = 'act-btn btn-submit';
+                submitBtn.disabled = true;
+                submitBtn.style.opacity = '0.65';
+                submitBtn.style.cursor = 'not-allowed';
+            } else {
+                submitBtn.textContent = isEn ? '🔄 Re-check Corrected Answers' : '🔄 නිවැරදි කළ පිළිතුරු නැවත පරීක්ෂා කරන්න';
+                submitBtn.className = 'act-btn btn-recheck';
+                if (firstWrongIdx !== -1) {
+                    setActiveQuestion(firstWrongIdx);
+                    const w = document.getElementById(`qInput-${firstWrongIdx}`);
+                    if (w) { w.focus(); w.select(); }
+                }
+            }
+            updateTimersUI();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            selectLevel(0, false);
+        });
+    </script>
+</body>
+</html>

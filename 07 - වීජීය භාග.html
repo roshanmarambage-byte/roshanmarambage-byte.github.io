@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>07 පාඩම: වීජීය භාග - Interactive Quizzes | ගණිතගෙදර</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #7f1d1d;
+            --secondary: #991b1b;
+            --dark: #0f172a;
+            --accent: #f59e0b;
+            --light: #f8fafc;
+            --blue-primary: #1e3a8a;
+            --blue-light: #3b82f6;
+            --success-bg: #dcfce7;
+            --success-border: #16a34a;
+            --success-text: #15803d;
+            --error-bg: #fee2e2;
+            --error-border: #dc2626;
+            --error-text: #b91c1c;
+            --hint-bg: #fffbeb;
+            --hint-border: #f59e0b;
+            --hint-text: #92400e;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Noto Sans Sinhala', 'Inter', sans-serif; }
+        body { background: var(--light); color: #1e293b; line-height: 1.65; }
+
+        header { background: linear-gradient(135deg, var(--primary), var(--dark)); color: white; text-align: center; padding: 2.2rem 1rem; border-bottom: 4px solid var(--accent); }
+        header h1 { font-size: 1.75rem; font-weight: 800; }
+        header .sub-meta { color: #fcd34d; font-size: 0.98rem; font-weight: 700; margin-top: 0.35rem; }
+        .nav-links { margin-top: 1rem; display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap; }
+        .nav-links a, .nav-links button { background: transparent; color: #fcd34d; text-decoration: none; font-size: 0.9rem; font-weight: 600; border: 1px solid var(--accent); padding: 0.4rem 1rem; border-radius: 6px; transition: 0.2s; cursor: pointer; }
+        .nav-links a:hover, .nav-links button:hover { background: var(--accent); color: var(--dark); }
+
+        .global-star-banner {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(252, 211, 77, 0.5);
+            padding: 0.45rem 1.15rem;
+            border-radius: 999px;
+            margin-top: 0.85rem;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #fef3c7;
+        }
+        .global-star-count {
+            background: var(--accent);
+            color: var(--dark);
+            padding: 0.1rem 0.65rem;
+            border-radius: 999px;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+        }
+
+        .container { max-width: 960px; margin: 2rem auto; padding: 0 1.25rem; }
+        .rb-wrapper { background: white; border-radius: 14px; padding: 1.5rem; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06); border: 1px solid #e2e8f0; }
+        .rb-header-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 2px solid #e2e8f0; }
+        .rb-heading { font-size: 1.25rem; font-weight: 800; color: var(--primary); }
+
+        .star-level-bar {
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+            border: 1.5px solid #fcd34d;
+            border-radius: 12px;
+            padding: 0.75rem 1rem;
+            margin-bottom: 1.25rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .star-level-info {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            font-weight: 800;
+            color: #92400e;
+            font-size: 0.96rem;
+        }
+        .stars-visual {
+            font-size: 1.35rem;
+            letter-spacing: 3px;
+            display: inline-flex;
+            align-items: center;
+        }
+        .star-dim { opacity: 0.28; filter: grayscale(100%); }
+        .star-earned { opacity: 1; filter: drop-shadow(0 2px 4px rgba(245, 158, 11, 0.45)); animation: starPop 0.4s ease; }
+        @keyframes starPop {
+            0% { transform: scale(0.6); }
+            60% { transform: scale(1.25); }
+            100% { transform: scale(1); }
+        }
+        .star-level-sub {
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: #b45309;
+            background: #ffffff;
+            padding: 0.3rem 0.75rem;
+            border-radius: 8px;
+            border: 1px solid #fde68a;
+        }
+
+        .lang-switch { display: inline-flex; background: #f1f5f9; padding: 3px; border-radius: 8px; border: 1px solid #cbd5e1; }
+        .lang-btn { border: none; background: transparent; padding: 0.35rem 0.85rem; border-radius: 6px; font-size: 0.84rem; font-weight: 700; color: #475569; cursor: pointer; transition: 0.2s; }
+        .lang-btn.active { background: var(--dark); color: white; }
+
+        /* මට්ටම් 3 සඳහා Cards Grid */
+        .rb-prob-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+        }
+        .rb-prob-card {
+            background: #ffffff;
+            border: 2px solid #cbd5e1;
+            border-top: 5px solid var(--primary);
+            border-radius: 12px;
+            padding: 1.15rem 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+        }
+        .rb-prob-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary);
+            box-shadow: 0 8px 20px rgba(127, 29, 29, 0.12);
+        }
+        .rb-prob-card.active {
+            background: #fef2f2;
+            border-color: var(--primary);
+            box-shadow: 0 6px 18px rgba(127, 29, 29, 0.16);
+        }
+        .rb-prob-card.completed-star { border-top-color: #f59e0b; }
+        .rb-prob-card.en-mode { border-top-color: var(--blue-primary); }
+        .rb-prob-card.en-mode:hover, .rb-prob-card.en-mode.active {
+            border-color: var(--blue-primary);
+            background: #eff6ff;
+        }
+        .rb-pcard-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.4rem;
+            margin-bottom: 0.5rem;
+        }
+        .rb-pcard-badge {
+            display: inline-block;
+            background: #fee2e2;
+            color: var(--primary);
+            font-size: 0.78rem;
+            font-weight: 800;
+            padding: 0.2rem 0.65rem;
+            border-radius: 6px;
+            width: fit-content;
+        }
+        .rb-prob-card.en-mode .rb-pcard-badge {
+            background: #dbeafe;
+            color: var(--blue-primary);
+        }
+        .card-star-status {
+            font-size: 0.82rem;
+            font-weight: 800;
+            padding: 0.15rem 0.5rem;
+            border-radius: 6px;
+            background: #fef3c7;
+            color: #b45309;
+            border: 1px solid #fcd34d;
+        }
+        .card-star-status.pending {
+            background: #f1f5f9;
+            color: #64748b;
+            border-color: #cbd5e1;
+        }
+        .rb-pcard-title {
+            font-size: 1.02rem;
+            font-weight: 800;
+            color: var(--dark);
+            line-height: 1.4;
+            margin-bottom: 0.45rem;
+        }
+        .rb-pcard-sub {
+            font-size: 0.84rem;
+            color: #64748b;
+            margin-bottom: 0.85rem;
+        }
+        .rb-pcard-btn {
+            background: var(--primary);
+            color: #ffffff;
+            text-align: center;
+            padding: 0.48rem 0.8rem;
+            border-radius: 7px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+        .rb-prob-card.en-mode .rb-pcard-btn {
+            background: var(--blue-primary);
+        }
+
+        .start-gate-card {
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+            border: 2px dashed #d97706;
+            border-radius: 14px;
+            padding: 2.25rem 1.5rem;
+            text-align: center;
+            margin-top: 0.5rem;
+        }
+        .start-gate-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #92400e;
+            margin-bottom: 0.5rem;
+        }
+        .start-gate-desc {
+            font-size: 0.96rem;
+            color: #78350f;
+            max-width: 640px;
+            margin: 0 auto 1.35rem auto;
+            font-weight: 500;
+        }
+        .btn-begin-quiz {
+            background: linear-gradient(135deg, #059669, #047857);
+            color: #ffffff;
+            border: none;
+            padding: 0.85rem 1.85rem;
+            border-radius: 10px;
+            font-size: 1.05rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            box-shadow: 0 6px 18px rgba(5, 150, 105, 0.3);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .btn-begin-quiz:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(5, 150, 105, 0.4);
+        }
+
+        .status-bar { position: sticky; top: 10px; z-index: 50; background: #ffffff; border: 2px solid #cbd5e1; border-left: 5px solid var(--primary); border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1.25rem; box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; }
+        .status-left { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+        .status-right { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+        .status-pill { background: #f1f5f9; padding: 0.4rem 0.85rem; border-radius: 8px; font-size: 0.9rem; font-weight: 700; color: var(--dark); display: flex; align-items: center; gap: 6px; }
+        .status-val { font-family: 'Fredoka', sans-serif; font-size: 1.05rem; color: var(--primary); }
+
+        .btn-random-top { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #ffffff; border: none; padding: 0.45rem 0.95rem; border-radius: 8px; font-size: 0.85rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: 0.15s; }
+        .btn-random-top:hover { opacity: 0.92; }
+
+        .problem-card { background-color: #f8fafc; border-radius: 12px; padding: 1.25rem; margin-bottom: 1.25rem; border: 1px solid #e2e8f0; border-left: 6px solid var(--blue-primary); }
+        .problem-title { font-size: 1.08rem; font-weight: 800; color: var(--blue-primary); margin-bottom: 0.6rem; }
+        .problem-text { font-size: 1.02rem; color: var(--dark); font-weight: 500; background-color: #ffffff; padding: 1rem; border-radius: 8px; border: 1px solid #cbd5e1; }
+        .instruction-note { margin-top: 0.85rem; font-size: 0.9rem; color: #1e40af; background-color: #eff6ff; padding: 0.65rem 0.9rem; border-radius: 8px; border: 1px solid #bfdbfe; font-weight: 600; }
+
+        .fraction { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 3px; line-height: 1.1; font-size: 0.95em; font-weight: 700; }
+        .fraction .num { border-bottom: 1.5px solid currentColor; padding: 0 4px; }
+        .fraction .den { padding: 0 4px; }
+        .surd { display: inline-flex; align-items: center; font-weight: 700; }
+        .surd-bar { border-top: 1.5px solid currentColor; padding: 0 2px; margin-left: 1px; }
+        .dot-rec { position: relative; display: inline-block; }
+        .dot-rec::after { content: "•"; position: absolute; top: -0.62em; left: 50%; transform: translateX(-50%); font-size: 0.78em; }
+
+        .question-card { background-color: #ffffff; border-radius: 12px; padding: 1.15rem 1.25rem; margin-bottom: 0.95rem; border: 1px solid #cbd5e1; transition: all 0.2s ease; }
+        .question-card.active-q { border-color: var(--blue-light); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.14); }
+        .q-header-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0.6rem; margin-bottom: 0.85rem; }
+        .question-text { font-size: 1.02rem; font-weight: 700; color: var(--dark); flex: 1; line-height: 1.6; }
+        .q-exercise-badge { display: inline-block; background: #e0e7ff; color: #1e40af; font-size: 0.76rem; font-weight: 800; padding: 2px 8px; border-radius: 5px; margin-bottom: 4px; }
+
+        .q-timer-badge { background: #f8fafc; border: 1px solid #cbd5e1; padding: 3px 10px; border-radius: 20px; font-size: 0.82rem; font-weight: 700; color: #475569; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; }
+        .q-timer-badge.running { background: #eff6ff; border-color: #3b82f6; color: #1d4ed8; }
+        .q-timer-badge.done { background: #dcfce7; border-color: #16a34a; color: #15803d; }
+
+        .short-answer-group { display: flex; align-items: center; gap: 0.6rem; max-width: 380px; }
+        .currency-prefix, .unit-suffix { font-size: 1.02rem; font-weight: 700; color: var(--blue-primary); background-color: #eff6ff; padding: 0.55rem 0.95rem; border-radius: 8px; border: 2px solid #bfdbfe; white-space: nowrap; user-select: none; }
+        .short-answer-input { width: 100%; font-size: 1.05rem; font-weight: 600; padding: 0.55rem 0.9rem; border: 2px solid #94a3b8; border-radius: 8px; color: var(--dark); background-color: #f8fafc; transition: all 0.2s ease; outline: none; }
+        .short-answer-input:focus { background-color: #ffffff; border-color: var(--blue-light); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15); }
+        .short-answer-input.input-correct { border-color: var(--success-border) !important; background-color: var(--success-bg) !important; color: var(--success-text) !important; }
+        .short-answer-input.input-wrong { border-color: var(--error-border) !important; background-color: var(--error-bg) !important; color: var(--error-text) !important; }
+
+        .mcq-options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.55rem; margin-top: 0.4rem; }
+        .mcq-opt-btn { background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 8px; padding: 0.65rem 0.9rem; text-align: left; font-size: 0.96rem; font-weight: 600; color: var(--dark); cursor: pointer; transition: all 0.15s ease; }
+        .mcq-opt-btn:hover:not(:disabled) { border-color: var(--blue-light); background: #eff6ff; }
+        .mcq-opt-btn.selected { border-color: var(--blue-primary); background: #dbeafe; color: var(--blue-primary); font-weight: 700; }
+        .mcq-opt-btn.opt-correct { border-color: var(--success-border) !important; background: var(--success-bg) !important; color: var(--success-text) !important; font-weight: 800; }
+        .mcq-opt-btn.opt-wrong { border-color: var(--error-border) !important; background: var(--error-bg) !important; color: var(--error-text) !important; }
+
+        .explanation-box { display: none; margin-top: 0.85rem; padding: 0.85rem 1rem; border-radius: 8px; font-size: 0.94rem; animation: fadeIn 0.25s ease-in-out; }
+        .explanation-box.show { display: block; }
+        .explanation-box.is-correct { background-color: #f0fdf4; border-left: 5px solid var(--success-border); }
+        .explanation-box.is-hint { background-color: var(--hint-bg); border-left: 5px solid var(--hint-border); color: var(--hint-text); }
+
+        .status-badge { display: inline-block; font-weight: 800; margin-bottom: 4px; font-size: 0.96rem; }
+        .status-badge.correct { color: var(--success-text); }
+        .status-badge.wrong { color: var(--error-text); }
+        .hint-title { font-weight: 700; color: #b45309; display: block; }
+
+        .actions-bar { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-top: 1.5rem; }
+        .act-btn { font-size: 0.96rem; font-weight: 700; padding: 0.75rem 1.4rem; border: none; border-radius: 8px; cursor: pointer; transition: all 0.2s ease; color: #ffffff; }
+        .act-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+        .btn-submit { background-color: #16a34a; }
+        .btn-recheck { background-color: #d97706; }
+        .btn-random { background-color: #2563eb; }
+        .btn-reset { background-color: #475569; }
+        .btn-next-lvl { background: linear-gradient(135deg, #d97706, #b45309); box-shadow: 0 4px 12px rgba(217, 119, 6, 0.3); }
+
+        .score-card {
+            display: none;
+            background: linear-gradient(135deg, #fffbeb 0%, #f0fdf4 100%);
+            border: 2.5px solid #f59e0b;
+            border-radius: 14px;
+            padding: 1.5rem;
+            text-align: center;
+            margin-bottom: 1.25rem;
+            box-shadow: 0 8px 24px rgba(245, 158, 11, 0.18);
+        }
+        .score-card.show { display: block; animation: fadeIn 0.35s ease; }
+        .reward-star-badge {
+            display: inline-block;
+            background: #fef3c7;
+            border: 2px solid #f59e0b;
+            color: #b45309;
+            font-size: 1.12rem;
+            font-weight: 800;
+            padding: 0.45rem 1.2rem;
+            border-radius: 999px;
+            margin-bottom: 0.65rem;
+            animation: starPop 0.5s ease;
+        }
+        .score-title { font-size: 1.2rem; font-weight: 800; color: var(--success-text); margin-bottom: 4px; }
+        .score-value { font-size: 2rem; font-weight: 800; color: var(--blue-primary); margin-bottom: 6px; }
+        .score-message { font-size: 0.98rem; font-weight: 600; color: var(--dark); margin-bottom: 1rem; }
+        .score-next-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-top: 0.75rem;
+        }
+
+        .alert-msg { display: none; background-color: #fef3c7; color: #92400e; border: 1px solid #f59e0b; padding: 0.75rem 1rem; border-radius: 8px; text-align: center; font-weight: 600; margin-bottom: 1rem; font-size: 0.95rem; }
+
+        footer { background-color: var(--dark); color: #94a3b8; text-align: center; padding: 1.75rem 1rem; font-size: 0.9rem; margin-top: 2rem; }
+        footer strong { color: white; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 600px) {
+            .short-answer-group { max-width: 100%; }
+            .act-btn { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>📝 11 ශ්‍රේණිය - 07 පාඩම: වීජීය භාග (Algebraic Fractions)</h1>
+        <div class="sub-meta">සැකසුම - රොෂාන් මාරඹගේ | වල්ගම - ගණිතගෙදර</div>
+        <div class="global-star-banner" id="globalStarBanner">
+            <span>⭐ ඔබ උපයාගත් තරු (07 පාඩම):</span>
+            <span class="global-star-count" id="globalStarCount">0 / 3 ⭐</span>
+        </div>
+        <div class="nav-links">
+            <a href="quizzes.html">← ශ්‍රේණි ලැයිස්තුවට</a>
+            <a href="index.html">🏠 මුල් පිටුවට</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="rb-wrapper">
+            <div class="rb-header-bar">
+                <div class="rb-heading" id="l01MainTitle">➗ 07 පාඩම: වීජීය භාග (අභ්‍යාස 7.1, 7.2 & පුනරීක්ෂණ)</div>
+                <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+                    <div class="lang-switch">
+                        <button type="button" class="lang-btn active" id="langBtnSi" onclick="switchMedium('si')">සිංහල</button>
+                        <button type="button" class="lang-btn" id="langBtnEn" onclick="switchMedium('en')">English</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- තරු මට්ටම ප්‍රදර්ශනය කරන තීරුව -->
+            <div class="star-level-bar">
+                <div class="star-level-info">
+                    <span id="l01StarLabel">⭐ වීජීය භාග තරු මට්ටම:</span>
+                    <span class="stars-visual" id="l01StarsVisual"></span>
+                </div>
+                <div class="star-level-sub" id="l01StarSummary">උපයාගත් තරු: 0 / 3</div>
+            </div>
+
+            <!-- මට්ටම් 01 සිට 03 දක්වා වෙන වෙනම Cards (ගැටළු 10 බැගින්) -->
+            <div class="rb-prob-cards-grid" id="levelCardsContainer"></div>
+
+            <!-- පිළිතුරු සැපයීම අරඹන්නට පෙර ප්‍රදර්ශනය වන Start Gate කොටස -->
+            <div id="l01StartGate" class="start-gate-card">
+                <div class="start-gate-title" id="l01GateTitle">📘 මට්ටම 01 - පිළිතුරු සැපයීමට සූදානම් ද?</div>
+                <div class="start-gate-desc" id="l01GateDesc">
+                    පහත <strong>"පිළිතුරු සැපයීම අරඹන්න"</strong> බොත්තම මත click කළ සැණින් ගැටළු 10 ප්‍රදර්ශනය වන අතර එම මොහොතේ සිට ම ඔබට ගත වන කාලය ගණනය වීම ආරම්භ වේ.
+                </div>
+                <button type="button" class="btn-begin-quiz" id="l01BeginBtn" onclick="startSession()">
+                    ▶️ පිළිතුරු සැපයීම අරඹන්න (ගැටළු 10)
+                </button>
+            </div>
+
+            <!-- "පිළිතුරු සැපයීම අරඹන්න" click කළ පසු දිස්වන සක්‍රීය ප්‍රශ්න කොටස -->
+            <div id="l01ActiveWorkspace" style="display:none;">
+                <div class="status-bar">
+                    <div class="status-left">
+                        <div class="status-pill">
+                            <span id="lblTotalTime">⏱️ මුළු ගත වූ කාලය:</span>
+                            <span class="status-val" id="totalTimeDisplay">00 මි. 00 තත්.</span>
+                        </div>
+                        <div class="status-pill" style="background:#fef2f2; border:1px solid #fecaca;">
+                            <span id="lblScore">🎯 ලකුණු:</span>
+                            <span class="status-val" id="liveScoreDisplay">0 / 10</span>
+                        </div>
+                    </div>
+                    <div class="status-right">
+                        <button type="button" class="btn-random-top" id="topRandomBtn" onclick="randomizeCurrentLevel()">🎲 වෙනත් අගයන්</button>
+                    </div>
+                </div>
+
+                <section class="problem-card">
+                    <div class="problem-title" id="levelTitle"></div>
+                    <div class="problem-text" id="levelOverview"></div>
+                    <div class="instruction-note" id="instructionNote"></div>
+                </section>
+
+                <div id="scoreCard" class="score-card">
+                    <div class="reward-star-badge" id="l01RewardBadge">⭐ තරුවක් හිමි විය!</div>
+                    <div class="score-title" id="scoreTitle"></div>
+                    <div id="scoreValue" class="score-value"></div>
+                    <div id="scoreMessage" class="score-message"></div>
+                    <div class="score-next-actions">
+                        <button type="button" class="act-btn btn-random" id="l01PracticeAgainBtn" onclick="practiceSameLevelNewValues()">🎲 වෙනත් අගයන් (එම තරු මට්ටමේම පුහුණු වන්න)</button>
+                        <button type="button" class="act-btn btn-next-lvl" id="l01NextLevelBtn" onclick="goToNextLevel()">➡️ ඊළඟ මට්ටමට යන්න</button>
+                    </div>
+                </div>
+
+                <div id="alertMsg" class="alert-msg"></div>
+
+                <form id="quizForm" onsubmit="return false;">
+                    <div id="questionsContainer"></div>
+
+                    <div class="actions-bar">
+                        <button type="button" class="act-btn btn-submit" id="submitBtn" onclick="checkAnswers()"></button>
+                        <button type="button" class="act-btn btn-random" id="bottomRandomBtn" onclick="randomizeCurrentLevel()"></button>
+                        <button type="button" class="act-btn btn-reset" id="resetBtn" onclick="resetCurrentAnswers()"></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 <strong>වල්ගම - ගණිතගෙදර</strong> | සැකසුම: <strong>රොෂාන් මාරඹගේ</strong>. සියලුම හිමිකම් ඇවිරිණි.</p>
+    </footer>
+
+    <script>
+        /* =====================================================================
+           තරු ප්‍රගතිය සුරැකීම (Star Storage - Lesson 01: Real Numbers)
+           ===================================================================== */
+        const STAR_STORAGE_KEY = 'ganithagedara_g11_l07_stars_v1';
+
+        function loadStars() {
+            try {
+                const raw = localStorage.getItem(STAR_STORAGE_KEY);
+                return raw ? JSON.parse(raw) : {};
+            } catch (e) { return {}; }
+        }
+
+        function saveStars(data) {
+            try { localStorage.setItem(STAR_STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
+            updateStarHeaderUI();
+        }
+
+        function hasStar(lvlIdx) {
+            const d = loadStars();
+            return !!d[lvlIdx];
+        }
+
+        function awardStar(lvlIdx) {
+            const d = loadStars();
+            const isNew = !d[lvlIdx];
+            d[lvlIdx] = true;
+            saveStars(d);
+            return isNew;
+        }
+
+        function getStarCount() {
+            const d = loadStars();
+            let c = 0;
+            for (let i = 0; i < 3; i++) if (d[i]) c++;
+            return c;
+        }
+
+        function renderStarsHtml(earned, total) {
+            let html = '';
+            for (let i = 0; i < total; i++) {
+                html += i < earned ? `<span class="star-earned">⭐</span>` : `<span class="star-dim">⭐</span>`;
+            }
+            return html;
+        }
+
+        function updateStarHeaderUI() {
+            const count = getStarCount();
+            const isEn = (currentLang === 'en');
+            document.getElementById('globalStarBanner').innerHTML = isEn
+                ? `<span>⭐ Stars Earned (Lesson 07):</span> <span class="global-star-count">${count} / 3 ⭐</span>`
+                : `<span>⭐ ඔබ උපයාගත් තරු (07 පාඩම):</span> <span class="global-star-count">${count} / 3 ⭐</span>`;
+            document.getElementById('l01StarLabel').textContent = isEn
+                ? '⭐ Algebraic Fractions Star Level:'
+                : '⭐ වීජීය භාග තරු මට්ටම:';
+            document.getElementById('l01StarsVisual').innerHTML = renderStarsHtml(count, 3);
+            document.getElementById('l01StarSummary').textContent = isEn
+                ? `Stars Earned: ${count} / 3`
+                : `උපයාගත් තරු: ${count} / 3`;
+        }
+
+        /* =====================================================================
+           සහයක ශ්‍රිත (Helper Functions)
+           ===================================================================== */
+        function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+        function shuffle(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+        function padZero(n) { return n < 10 ? '0' + n : '' + n; }
+        function formatTime(sec, lang) {
+            const m = Math.floor(sec / 60), s = sec % 60;
+            return lang === 'en' ? `${padZero(m)}m ${padZero(s)}s` : `${padZero(m)} මි. ${padZero(s)} තත්.`;
+        }
+        function frac(n, d) {
+            return `<span class="fraction"><span class="num">${n}</span><span class="den">${d}</span></span>`;
+        }
+        function surd(x) {
+            return `<span class="surd">√<span class="surd-bar">${x}</span></span>`;
+        }
+
+        /* =====================================================================
+           මට්ටම් 3 සඳහා ගැටළු 10 බැගින් උත්පාදනය කිරීම (10 Questions per Level)
+           ===================================================================== */
+        function generateLevelData(lang, lvlIdx) {
+
+            const isEn = (lang === 'en');
+            if (lvlIdx === 0) {
+                const a1 = pick([2, 3, 4, 5]), d1 = pick([5, 7, 9]);
+                const b2 = pick([7, 8, 9, 10]), c2 = pick([2, 3, 4]);
+                const p3 = pick([2, 3, 5]), q3 = pick([4, 7]);
+                const k4 = pick([2, 3, 4, 5]);
+                const m5 = pick([2, 3, 4]), n5 = pick([2, 3]);
+                const a6 = pick([2, 3, 4]), b6 = pick([3, 5, 7]);
+                const x7 = pick([2, 3, 4]), y7 = pick([3, 5]);
+                const c8 = pick([2, 3, 4]), d8 = pick([3, 5, 7]);
+                const p9 = pick([2, 3, 5]), q9 = pick([2, 3]);
+                const k10 = pick([2, 3, 4]);
+
+                return {
+                    title: isEn
+                        ? "📘 Level 01 (Revision & Ex 7.1): Adding, Subtracting & Simple Multiplication (10 Problems)"
+                        : "📘 මට්ටම 01 (පුනරීක්ෂණ හා 7.1 අභ්‍යාසය): වීජීය භාග එකතු/අඩු කිරීම හා සරල ගුණ කිරීම (ගැටළු 10)",
+                    overview: isEn
+                        ? "Review adding/subtracting algebraic fractions by finding the LCM of denominators, and multiply algebraic fractions by cancelling common factors first."
+                        : "පොදු හරය (කු.පො.ගු.) සොයා වීජීය භාග එකතු කිරීම/අඩු කිරීම සහ පොදු සාධක ඉවත් කරමින් වීජීය භාග ගුණ කිරීම පුහුණු වන්න.",
+                    questions: [
+                        {
+                            ex: isEn ? "Revision — Problem 01" : "පුනරීක්ෂණ — ගැටළුව 01",
+                            type: "mcq",
+                            text: isEn ? `1. Simplify: ${frac('a', d1)} + ${frac(a1 + 'a', d1)}` : `1. සුළු කරන්න: ${frac('a', d1)} + ${frac(a1 + 'a', d1)}`,
+                            options: [frac((a1 + 1) + 'a', d1), frac(a1 + 'a', 2 * d1), frac((a1 + 1) + 'a<sup>2</sup>', d1), frac(a1 + 'a', d1)],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: Both fractions have the same denominator ${d1}. Add the numerators.` : `💡 ඉඟිය: හරයන් සමාන (${d1}) බැවින් ලවයන් පමණක් එකතු කරන්න.`,
+                            explanation: isEn ? `${frac('a + ' + a1 + 'a', d1)} = <strong>${frac((a1 + 1) + 'a', d1)}</strong>` : `${frac('a + ' + a1 + 'a', d1)} = <strong>${frac((a1 + 1) + 'a', d1)}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Revision — Problem 02" : "පුනරීක්ෂණ — ගැටළුව 02",
+                            type: "mcq",
+                            text: isEn ? `2. Simplify: ${frac(b2, 'x')} − ${frac(c2, 'x')}` : `2. සුළු කරන්න: ${frac(b2, 'x')} − ${frac(c2, 'x')}`,
+                            options: [frac(b2 - c2, 'x'), frac(b2 - c2, '2x'), frac(b2 + c2, 'x'), frac(b2 - c2, 'x<sup>2</sup>')],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: Common denominator is x. Subtract ${b2} − ${c2}.` : `💡 ඉඟිය: පොදු හරය x වේ. ${b2} − ${c2} අඩු කරන්න.`,
+                            explanation: isEn ? `<strong>${frac(b2 - c2, 'x')}</strong>` : `<strong>${frac(b2 - c2, 'x')}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Revision — Problem 03" : "පුනරීක්ෂණ — ගැටළුව 03",
+                            type: "mcq",
+                            text: isEn ? `3. Simplify: ${frac(p3, '3m')} + ${frac(q3, '4m')}` : `3. සුළු කරන්න: ${frac(p3, '3m')} + ${frac(q3, '4m')}`,
+                            options: [frac(4 * p3 + 3 * q3, '12m'), frac(p3 + q3, '7m'), frac(4 * p3 + 3 * q3, '7m'), frac(3 * p3 + 4 * q3, '12m')],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: LCM of 3m and 4m is 12m.` : `💡 ඉඟිය: 3m සහ 4m හි කු.පො.ගු. 12m වේ.`,
+                            explanation: isEn ? `${frac(4*p3, '12m')} + ${frac(3*q3, '12m')} = <strong>${frac(4*p3 + 3*q3, '12m')}</strong>` : `${frac(4*p3, '12m')} + ${frac(3*q3, '12m')} = <strong>${frac(4*p3 + 3*q3, '12m')}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Revision — Problem 04" : "පුනරීක්ෂණ — ගැටළුව 04",
+                            type: "mcq",
+                            text: isEn ? `4. Simplify: ${frac(1, 'm + 2')} − ${frac(2, 'm + 3')}` : `4. සුළු කරන්න: ${frac(1, 'm + 2')} − ${frac(2, 'm + 3')}`,
+                            options: [
+                                frac('−m − 1', '(m + 2)(m + 3)'),
+                                frac('m + 1', '(m + 2)(m + 3)'),
+                                frac('−1', '(m + 2)(m + 3)'),
+                                frac('3m + 7', '(m + 2)(m + 3)')
+                            ],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: Common denominator is (m+2)(m+3). Numerator is (m+3) − 2(m+2).` : `💡 ඉඟිය: පොදු හරය (m+2)(m+3) වේ. ලවය = (m+3) − 2(m+2).`,
+                            explanation: isEn ? `(m + 3 − 2m − 4) / (m+2)(m+3) = <strong>${frac('−m − 1', '(m + 2)(m + 3)')}</strong>` : `(m + 3 − 2m − 4) / (m+2)(m+3) = <strong>${frac('−m − 1', '(m + 2)(m + 3)')}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Revision — Problem 05" : "පුනරීක්ෂණ — ගැටළුව 05",
+                            type: "mcq",
+                            text: isEn ? `5. Simplify: ${frac('a + 3', 'a<sup>2</sup> − 4')} + ${frac(1, 'a + 2')}` : `5. සුළු කරන්න: ${frac('a + 3', 'a<sup>2</sup> − 4')} + ${frac(1, 'a + 2')}`,
+                            options: [
+                                frac('2a + 1', '(a − 2)(a + 2)'),
+                                frac('a + 4', '(a − 2)(a + 2)'),
+                                frac('2a + 5', '(a − 2)(a + 2)'),
+                                frac('2a + 1', 'a + 2')
+                            ],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: Factorize a² − 4 = (a − 2)(a + 2). Then LCM is (a − 2)(a + 2).` : `💡 ඉඟිය: a² − 4 = (a − 2)(a + 2) ලෙස සාධක වෙන් කර පොදු හරය ගන්න.`,
+                            explanation: isEn ? `${frac('(a + 3) + (a − 2)', '(a − 2)(a + 2)')} = <strong>${frac('2a + 1', '(a − 2)(a + 2)')}</strong>` : `${frac('(a + 3) + (a − 2)', '(a − 2)(a + 2)')} = <strong>${frac('2a + 1', '(a − 2)(a + 2)')}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 7.1 — Problem 06" : "7.1 අභ්‍යාසය — ගැටළුව 06",
+                            type: "mcq",
+                            text: isEn ? `6. Multiply and simplify: ${frac(2 * a6, 'x')} × ${frac(b6, '2x')}` : `6. ගුණ කර සුළු කරන්න: ${frac(2 * a6, 'x')} × ${frac(b6, '2x')}`,
+                            options: [frac(a6 * b6, 'x<sup>2</sup>'), frac(2 * a6 * b6, 'x'), frac(a6 * b6, '2x<sup>2</sup>'), frac(a6 + b6, 'x<sup>2</sup>')],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: Cancel common factor 2, then multiply numerators and denominators.` : `💡 ඉඟිය: පොදු සාධකය 2 ඉවත් කර ලව හා හර වෙන වෙනම ගුණ කරන්න.`,
+                            explanation: isEn ? `${frac(a6, 'x')} × ${frac(b6, 'x')} = <strong>${frac(a6 * b6, 'x<sup>2</sup>')}</strong>` : `${frac(a6, 'x')} × ${frac(b6, 'x')} = <strong>${frac(a6 * b6, 'x<sup>2</sup>')}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 7.1 — Problem 07" : "7.1 අභ්‍යාසය — ගැටළුව 07",
+                            type: "mcq",
+                            text: isEn ? `7. Multiply and simplify: ${frac('x', x7)} × ${frac(y7, 'xy')}` : `7. ගුණ කර සුළු කරන්න: ${frac('x', x7)} × ${frac(y7, 'xy')}`,
+                            options: [frac(y7, x7 + 'y'), frac(y7, x7 + 'x'), frac(x7 * y7, 'y'), frac('1', x7 + 'y')],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: Cancel the common factor x in numerator and denominator.` : `💡 ඉඟිය: ලවයේ හා හරයේ ඇති පොදු සාධකය x කපා හරින්න.`,
+                            explanation: isEn ? `<strong>${frac(y7, x7 + 'y')}</strong>` : `<strong>${frac(y7, x7 + 'y')}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 7.1 — Problem 08" : "7.1 අභ්‍යාසය — ගැටළුව 08",
+                            type: "num",
+                            text: isEn ? `8. When ${frac(2 * c8, 'a')} × ${frac(d8, '2b')} is written as ${frac('k', 'ab')}, find the value of <strong>k</strong>.` : `8. ${frac(2 * c8, 'a')} × ${frac(d8, '2b')} සුළු කළ විට ${frac('k', 'ab')} ලැබේ නම් <strong>k</strong> හි අගය සොයන්න.`,
+                            prefix: "k =", suffix: "", correctValue: c8 * d8,
+                            hint: isEn ? `💡 Hint: Cancel 2 from numerator and denominator, then multiply ${c8} × ${d8}.` : `💡 ඉඟිය: 2 ඉවත් කර ${c8} × ${d8} ගණනය කරන්න.`,
+                            explanation: isEn ? `${frac(c8 * d8, 'ab')} ⇒ k = <strong>${c8 * d8}</strong>` : `${frac(c8 * d8, 'ab')} ⇒ k = <strong>${c8 * d8}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 7.1 — Problem 09" : "7.1 අභ්‍යාසය — ගැටළුව 09",
+                            type: "mcq",
+                            text: isEn ? `9. Multiply and simplify: ${frac(2 * p9 + 'm', '5n')} × ${frac(5, q9 + 'm')}` : `9. ගුණ කර සුළු කරන්න: ${frac(2 * p9 + 'm', '5n')} × ${frac(5, q9 + 'm')}`,
+                            options: [frac(2 * p9, q9 + 'n'), frac(2 * p9 + 'm', q9 + 'n'), frac(10 * p9, q9 + 'n'), frac(2 * p9, '5n')],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: Cancel common factors m and 5.` : `💡 ඉඟිය: m සහ 5 යන පොදු සාධක ඉවත් කරන්න.`,
+                            explanation: isEn ? `<strong>${frac(2 * p9, q9 + 'n')}</strong>` : `<strong>${frac(2 * p9, q9 + 'n')}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 7.1 — Problem 10" : "7.1 අභ්‍යාසය — ගැටළුව 10",
+                            type: "mcq",
+                            text: isEn ? `10. Simplify: ${frac('x + 1', 4 * k10)} × ${frac(k10 + 'x', 'x + 1')}` : `10. සුළු කරන්න: ${frac('x + 1', 4 * k10)} × ${frac(k10 + 'x', 'x + 1')}`,
+                            options: [frac('x', 4), frac('x + 1', 4), frac('x', 4 * k10), frac(k10 + 'x', 4)],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: Cancel (x + 1) and ${k10}.` : `💡 ඉඟිය: (x + 1) සහ ${k10} යන පොදු සාධක ඉවත් කරන්න.`,
+                            explanation: isEn ? `<strong>${frac('x', 4)}</strong>` : `<strong>${frac('x', 4)}</strong>`
+                        }
+                    ]
+                };
+            }
+
+            if (lvlIdx === 1) {
+                const a1 = pick([2, 3, 4, 5]), b1 = pick([2, 3, 5]);
+                const k2 = pick([2, 3, 4]);
+                const m3 = pick([2, 3, 4]);
+                const r4 = pick([2, 3, 4, 5, 7]);
+                const c5 = pick([3, 5, 7]);
+                const d6 = pick([2, 3, 4, 5]);
+                const a7 = pick([2, 3, 5]), b7 = pick([2, 3]);
+                const n8 = pick([2, 3, 4]);
+                const p9 = pick([2, 3, 5]);
+                const q10 = pick([2, 3, 4]);
+
+                return {
+                    title: isEn
+                        ? "📘 Level 02 (Ex 7.1 & 7.2): Factorizing Products, Reciprocals & Simple Division (10 Problems)"
+                        : "📘 මට්ටම 02 (7.1 & 7.2 අභ්‍යාස): සාධක සහිත ගුණ කිරීම, පරස්පරය හා සරල බෙදීම (ගැටළු 10)",
+                    overview: isEn
+                        ? "Factorize algebraic expressions before multiplying, find reciprocals of algebraic fractions, and divide by multiplying by the reciprocal."
+                        : "වීජීය ප්‍රකාශන සාධක වලට වෙන් කර ගුණ කිරීම, වීජීය භාගයක පරස්පරය සෙවීම සහ පරස්පරයෙන් ගුණ කර බෙදීම සිදු කරන්න.",
+                    questions: [
+                        {
+                            ex: isEn ? "Exercise 7.1 — Problem 01" : "7.1 අභ්‍යාසය — ගැටළුව 01",
+                            type: "mcq",
+                            text: isEn ? `1. Simplify: ${frac(b1, 'x + ' + a1)} × ${frac('x<sup>2</sup> + ' + a1 + 'x', 5)}` : `1. සුළු කරන්න: ${frac(b1, 'x + ' + a1)} × ${frac('x<sup>2</sup> + ' + a1 + 'x', 5)}`,
+                            options: [frac(b1 + 'x', 5), frac(b1, 5), frac('x', 5), frac(b1 + '(x + ' + a1 + ')', 5)],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: Factorize x² + ${a1}x = x(x + ${a1}) first.` : `💡 ඉඟිය: පළමුව x² + ${a1}x = x(x + ${a1}) ලෙස සාධක වෙන් කරන්න.`,
+                            explanation: isEn ? `Cancel (x + ${a1}) ⇒ <strong>${frac(b1 + 'x', 5)}</strong>` : `(x + ${a1}) ඉවත් කළ විට ⇒ <strong>${frac(b1 + 'x', 5)}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 7.1 — Problem 02" : "7.1 අභ්‍යාසය — ගැටළුව 02",
+                            type: "mcq",
+                            text: isEn ? `2. Simplify: ${frac('3a − ' + (3 * k2), '3a')} × ${frac('1', 'a − ' + k2)}` : `2. සුළු කරන්න: ${frac('3a − ' + (3 * k2), '3a')} × ${frac('1', 'a − ' + k2)}`,
+                            options: [frac('1', 'a'), frac('3', 'a'), frac('a − ' + k2, 'a'), frac('1', '3a')],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: Factorize 3a − ${3 * k2} = 3(a − ${k2}) and cancel 3 and (a − ${k2}).` : `💡 ඉඟිය: 3a − ${3 * k2} = 3(a − ${k2}) ලෙස සාධක වෙන් කර පොදු සාධක ඉවත් කරන්න.`,
+                            explanation: isEn ? `3(a−${k2}) / [3a(a−${k2})] = <strong>${frac('1', 'a')}</strong>` : `3(a−${k2}) / [3a(a−${k2})] = <strong>${frac('1', 'a')}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 7.1 — Problem 03" : "7.1 අභ්‍යාසය — ගැටළුව 03",
+                            type: "mcq",
+                            text: isEn ? `3. Simplify: ${frac('m<sup>2</sup> − 4', 'm + 1')} × ${frac('m<sup>2</sup> + 2m + 1', 'm + 2')}` : `3. සුළු කරන්න: ${frac('m<sup>2</sup> − 4', 'm + 1')} × ${frac('m<sup>2</sup> + 2m + 1', 'm + 2')}`,
+                            options: ['(m − 2)(m + 1)', '(m + 2)(m + 1)', '(m − 2)(m − 1)', 'm<sup>2</sup> − 4'],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: m² − 4 = (m − 2)(m + 2) and m² + 2m + 1 = (m + 1)².` : `💡 ඉඟිය: m² − 4 = (m − 2)(m + 2) සහ m² + 2m + 1 = (m + 1)² වේ.`,
+                            explanation: isEn ? `After cancelling (m+2) and (m+1): <strong>(m − 2)(m + 1)</strong>` : `(m+2) සහ (m+1) ඉවත් කළ විට: <strong>(m − 2)(m + 1)</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 7.1 — Problem 04" : "7.1 අභ්‍යාසය — ගැටළුව 04",
+                            type: "mcq",
+                            text: isEn ? `4. Simplify: ${frac('a<sup>2</sup> − b<sup>2</sup>', 'a<sup>2</sup> − 2ab + b<sup>2</sup>')} × ${frac('2a − 2b', 'a<sup>2</sup> + ab')}` : `4. සුළු කරන්න: ${frac('a<sup>2</sup> − b<sup>2</sup>', 'a<sup>2</sup> − 2ab + b<sup>2</sup>')} × ${frac('2a − 2b', 'a<sup>2</sup> + ab')}`,
+                            options: [frac('2', 'a'), frac('2(a + b)', 'a'), frac('2', 'a − b'), frac('a + b', '2a')],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: a²−b² = (a−b)(a+b), a²−2ab+b² = (a−b)², 2a−2b = 2(a−b), a²+ab = a(a+b).` : `💡 ඉඟිය: සියලුම වීජීය ප්‍රකාශන සාධක වලට වෙන් කර පොදු සාධක කපා හරින්න.`,
+                            explanation: isEn ? `All (a−b) and (a+b) factors cancel ⇒ <strong>${frac('2', 'a')}</strong>` : `සියලුම (a−b) සහ (a+b) සාධක ඉවත් වේ ⇒ <strong>${frac('2', 'a')}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 7.2 — Problem 05" : "7.2 අභ්‍යාසය — ගැටළුව 05",
+                            type: "mcq",
+                            text: isEn ? `5. What is the reciprocal of ${frac('x − ' + r4, 'x<sup>2</sup> + 5x + 6')}?` : `5. ${frac('x − ' + r4, 'x<sup>2</sup> + 5x + 6')} හි පරස්පරය කුමක් ද?`,
+                            options: [
+                                frac('x<sup>2</sup> + 5x + 6', 'x − ' + r4),
+                                frac('x − ' + r4, 'x<sup>2</sup> + 5x + 6'),
+                                frac('x + ' + r4, 'x<sup>2</sup> + 5x + 6'),
+                                frac('−(x<sup>2</sup> + 5x + 6)', 'x − ' + r4)
+                            ],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: Swap the numerator and the denominator.` : `💡 ඉඟිය: වීජීය භාගයක පරස්පරය ලබා ගැනීමට ලවය හා හරය හුවමාරු කරන්න.`,
+                            explanation: isEn ? `<strong>${frac('x<sup>2</sup> + 5x + 6', 'x − ' + r4)}</strong>` : `<strong>${frac('x<sup>2</sup> + 5x + 6', 'x − ' + r4)}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 7.2 — Problem 06" : "7.2 අභ්‍යාසය — ගැටළුව 06",
+                            type: "mcq",
+                            text: isEn ? `6. Simplify: ${frac(c5, 'x')} ÷ ${frac(2 * c5, 'x')}` : `6. සුළු කරන්න: ${frac(c5, 'x')} ÷ ${frac(2 * c5, 'x')}`,
+                            options: [frac('1', '2'), frac('2', '1'), frac('1', '2x'), frac('x', '2')],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: Multiply ${frac(c5, 'x')} by the reciprocal ${frac('x', 2 * c5)}.` : `💡 ඉඟිය: ${frac(c5, 'x')} යන්න පරස්පරය වන ${frac('x', 2 * c5)} න් ගුණ කරන්න.`,
+                            explanation: isEn ? `${frac(c5, 'x')} × ${frac('x', 2 * c5)} = <strong>${frac('1', '2')}</strong>` : `${frac(c5, 'x')} × ${frac('x', 2 * c5)} = <strong>${frac('1', '2')}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 7.2 — Problem 07" : "7.2 අභ්‍යාසය — ගැටළුව 07",
+                            type: "mcq",
+                            text: isEn ? `7. Simplify: ${frac('a', 'b')} ÷ ${frac('ab', d6)}` : `7. සුළු කරන්න: ${frac('a', 'b')} ÷ ${frac('ab', d6)}`,
+                            options: [frac(d6, 'b<sup>2</sup>'), frac('a<sup>2</sup>', d6), frac(d6, 'b'), frac('b<sup>2</sup>', d6)],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: ${frac('a', 'b')} × ${frac(d6, 'ab')}. Cancel 'a'.` : `💡 ඉඟිය: ${frac('a', 'b')} × ${frac(d6, 'ab')} ලෙස ලියා 'a' ඉවත් කරන්න.`,
+                            explanation: isEn ? `<strong>${frac(d6, 'b<sup>2</sup>')}</strong>` : `<strong>${frac(d6, 'b<sup>2</sup>')}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 7.2 — Problem 08" : "7.2 අභ්‍යාසය — ගැටළුව 08",
+                            type: "mcq",
+                            text: isEn ? `8. Simplify: ${frac('m', '3n')} ÷ ${frac('m', '2n<sup>2</sup>')}` : `8. සුළු කරන්න: ${frac('m', '3n')} ÷ ${frac('m', '2n<sup>2</sup>')}`,
+                            options: [frac('2n', '3'), frac('3', '2n'), frac('2m', '3n'), frac('2n<sup>2</sup>', '3')],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: ${frac('m', '3n')} × ${frac('2n<sup>2</sup>', 'm')}. Cancel m and n.` : `💡 ඉඟිය: ${frac('m', '3n')} × ${frac('2n<sup>2</sup>', 'm')} ලෙස ලියා m සහ n ඉවත් කරන්න.`,
+                            explanation: isEn ? `<strong>${frac('2n', '3')}</strong>` : `<strong>${frac('2n', '3')}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 7.2 — Problem 09" : "7.2 අභ්‍යාසය — ගැටළුව 09",
+                            type: "mcq",
+                            text: isEn ? `9. Simplify: ${frac('x + 1', 'y')} ÷ ${frac('2(x + 1)', 'x')}` : `9. සුළු කරන්න: ${frac('x + 1', 'y')} ÷ ${frac('2(x + 1)', 'x')}`,
+                            options: [frac('x', '2y'), frac('2y', 'x'), frac('x(x+1)', '2y'), frac('1', '2xy')],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: Multiply by ${frac('x', '2(x + 1)')} and cancel (x + 1).` : `💡 ඉඟිය: ${frac('x', '2(x + 1)')} න් ගුණ කර (x + 1) කපා හරින්න.`,
+                            explanation: isEn ? `<strong>${frac('x', '2y')}</strong>` : `<strong>${frac('x', '2y')}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 7.2 — Problem 10" : "7.2 අභ්‍යාසය — ගැටළුව 10",
+                            type: "num",
+                            text: isEn ? `10. Simplify ${frac(q10 + 'a − ' + (2 * q10), '2a')} ÷ ${frac('a − 2', '3')} to get ${frac('k', '2a')}. Find <strong>k</strong>.` : `10. ${frac(q10 + 'a − ' + (2 * q10), '2a')} ÷ ${frac('a − 2', '3')} සුළු කළ විට ${frac('k', '2a')} ලැබේ නම් <strong>k</strong> සොයන්න.`,
+                            prefix: "k =", suffix: "", correctValue: 3 * q10,
+                            hint: isEn ? `💡 Hint: Factorize ${q10}a − ${2 * q10} = ${q10}(a − 2) and multiply by ${frac('3', 'a − 2')}.` : `💡 ඉඟිය: ${q10}a − ${2 * q10} = ${q10}(a − 2) ලෙස සාධක වෙන් කර ${frac('3', 'a − 2')} න් ගුණ කරන්න.`,
+                            explanation: isEn ? `${frac(3 * q10, '2a')} ⇒ k = <strong>${3 * q10}</strong>` : `${frac(3 * q10, '2a')} ⇒ k = <strong>${3 * q10}</strong>`
+                        }
+                    ]
+                };
+            }
+
+            // Level 03: Complex Division & O/L Mixed
+            const k1 = pick([2, 3, 4]), k2 = pick([3, 5, 7]);
+            return {
+                title: isEn
+                    ? "📘 Level 03 (Ex 7.2 & O/L Exam Style): Complex Algebraic Division & Combined Operations (10 Problems)"
+                    : "📘 මට්ටම 03 (7.2 අභ්‍යාසය හා සා/පෙළ ගැටළු): සංකීර්ණ බෙදීම හා ඒකාබද්ධ සුළු කිරීම (ගැටළු 10)",
+                overview: isEn
+                    ? "Solve O/L exam-style problems involving quadratic factorizations, difference of two squares, and combined multiplication and division of algebraic fractions."
+                    : "වර්ගජ ප්‍රකාශන, වර්ග දෙකක අන්තරය සහ ගුණ කිරීම/බෙදීම ඒකාබද්ධ වූ සා/පෙළ විභාග මට්ටමේ ගැටළු විසඳන්න.",
+                questions: [
+                    {
+                        ex: isEn ? "Exercise 7.2 — Problem 01" : "7.2 අභ්‍යාසය — ගැටළුව 01",
+                        type: "mcq",
+                        text: isEn ? `1. Simplify: ${frac('3x', 'x<sup>2</sup> + 2x')} ÷ ${frac('5x', 'x<sup>2</sup> − 4')}` : `1. සුළු කරන්න: ${frac('3x', 'x<sup>2</sup> + 2x')} ÷ ${frac('5x', 'x<sup>2</sup> − 4')}`,
+                        options: [frac('3(x − 2)', '5x'), frac('3(x + 2)', '5x'), frac('5x', '3(x − 2)'), frac('3(x − 2)', '5')],
+                        correctIdx: 0,
+                        hint: isEn ? `💡 Hint: x²+2x = x(x+2) and x²−4 = (x−2)(x+2).` : `💡 ඉඟිය: x²+2x = x(x+2) සහ x²−4 = (x−2)(x+2) ලෙස සාධක වෙන් කරන්න.`,
+                        explanation: isEn ? `${frac('3x', 'x(x+2)')} × ${frac('(x−2)(x+2)', '5x')} = <strong>${frac('3(x − 2)', '5x')}</strong>` : `${frac('3x', 'x(x+2)')} × ${frac('(x−2)(x+2)', '5x')} = <strong>${frac('3(x − 2)', '5x')}</strong>`
+                    },
+                    {
+                        ex: isEn ? "Exercise 7.2 — Problem 02" : "7.2 අභ්‍යාසය — ගැටළුව 02",
+                        type: "mcq",
+                        text: isEn ? `2. Simplify: ${frac('x<sup>2</sup> + 3x − 10', 'x')} ÷ ${frac('x<sup>2</sup> − 25', 'x<sup>2</sup> − 5x')}` : `2. සුළු කරන්න: ${frac('x<sup>2</sup> + 3x − 10', 'x')} ÷ ${frac('x<sup>2</sup> − 25', 'x<sup>2</sup> − 5x')}`,
+                        options: ['x − 2', 'x + 2', 'x − 5', 'x + 5'],
+                        correctIdx: 0,
+                        hint: isEn ? `💡 Hint: x²+3x−10 = (x+5)(x−2), x²−25 = (x−5)(x+5), x²−5x = x(x−5).` : `💡 ඉඟිය: x²+3x−10 = (x+5)(x−2), x²−25 = (x−5)(x+5), x²−5x = x(x−5) වේ.`,
+                        explanation: isEn ? `All factors except (x − 2) cancel ⇒ <strong>x − 2</strong>` : `(x − 2) හැර අනෙක් සියලු සාධක කැපී යයි ⇒ <strong>x − 2</strong>`
+                    },
+                    {
+                        ex: isEn ? "Exercise 7.2(e) — Problem 03" : "7.2(e) අභ්‍යාසය — ගැටළුව 03",
+                        type: "mcq",
+                        text: isEn ? `3. Simplify: ${frac('x<sup>2</sup> + 4x', '3y')} ÷ ${frac('x<sup>2</sup> − 16', '12y<sup>2</sup>')}` : `3. සුළු කරන්න: ${frac('x<sup>2</sup> + 4x', '3y')} ÷ ${frac('x<sup>2</sup> − 16', '12y<sup>2</sup>')}`,
+                        options: [frac('4xy', 'x − 4'), frac('4xy', 'x + 4'), frac('xy', '4(x − 4)'), frac('4y', 'x − 4')],
+                        correctIdx: 0,
+                        hint: isEn ? `💡 Hint: x²+4x = x(x+4) and x²−16 = (x−4)(x+4).` : `💡 ඉඟිය: x²+4x = x(x+4) සහ x²−16 = (x−4)(x+4) වේ.`,
+                        explanation: isEn ? `${frac('x(x+4)', '3y')} × ${frac('12y<sup>2</sup>', '(x−4)(x+4)')} = <strong>${frac('4xy', 'x − 4')}</strong>` : `${frac('x(x+4)', '3y')} × ${frac('12y<sup>2</sup>', '(x−4)(x+4)')} = <strong>${frac('4xy', 'x − 4')}</strong>`
+                    },
+                    {
+                        ex: isEn ? "Exercise 7.2(f) — Problem 04" : "7.2(f) අභ්‍යාසය — ගැටළුව 04",
+                        type: "mcq",
+                        text: isEn ? `4. Simplify: ${frac('p<sup>2</sup> + pq', 'p<sup>2</sup> − pr')} ÷ ${frac('p<sup>2</sup> − q<sup>2</sup>', 'p<sup>2</sup> − r<sup>2</sup>')}` : `4. සුළු කරන්න: ${frac('p<sup>2</sup> + pq', 'p<sup>2</sup> − pr')} ÷ ${frac('p<sup>2</sup> − q<sup>2</sup>', 'p<sup>2</sup> − r<sup>2</sup>')}`,
+                        options: [frac('p + r', 'p − q'), frac('p − r', 'p + q'), frac('p + q', 'p − r'), frac('p', 'p − q')],
+                        correctIdx: 0,
+                        hint: isEn ? `💡 Hint: Factor out p from p²+pq and p²−pr, and use difference of squares.` : `💡 ඉඟිය: p²+pq හා p²−pr වලින් p පොදු සාධකය ගෙන වර්ග දෙකක අන්තරය යොදන්න.`,
+                        explanation: isEn ? `${frac('p(p+q)', 'p(p−r)')} × ${frac('(p−r)(p+r)', '(p−q)(p+q)')} = <strong>${frac('p + r', 'p − q')}</strong>` : `${frac('p(p+q)', 'p(p−r)')} × ${frac('(p−r)(p+r)', '(p−q)(p+q)')} = <strong>${frac('p + r', 'p − q')}</strong>`
+                    },
+                    {
+                        ex: isEn ? "Exercise 7.2(g) — Problem 05" : "7.2(g) අභ්‍යාසය — ගැටළුව 05",
+                        type: "mcq",
+                        text: isEn ? `5. Simplify: ${frac('m<sup>2</sup> − 4', 'm + 1')} ÷ ${frac('m + 2', 'm<sup>2</sup> + 2m + 1')}` : `5. සුළු කරන්න: ${frac('m<sup>2</sup> − 4', 'm + 1')} ÷ ${frac('m + 2', 'm<sup>2</sup> + 2m + 1')}`,
+                        options: ['(m − 2)(m + 1)', '(m + 2)(m + 1)', 'm − 2', frac('m − 2', 'm + 1')],
+                        correctIdx: 0,
+                        hint: isEn ? `💡 Hint: Multiply by ${frac('(m + 1)<sup>2</sup>', 'm + 2')}.` : `💡 ඉඟිය: ${frac('(m + 1)<sup>2</sup>', 'm + 2')} න් ගුණ කර සුළු කරන්න.`,
+                        explanation: isEn ? `<strong>(m − 2)(m + 1)</strong>` : `<strong>(m − 2)(m + 1)</strong>`
+                    },
+                    {
+                        ex: isEn ? "Exercise 7.2(h) — Problem 06" : "7.2(h) අභ්‍යාසය — ගැටළුව 06",
+                        type: "mcq",
+                        text: isEn ? `6. Simplify: ${frac('x<sup>2</sup>y<sup>2</sup> + 3xy', '4x<sup>2</sup> − 1')} ÷ ${frac('xy + 3', '2x + 1')}` : `6. සුළු කරන්න: ${frac('x<sup>2</sup>y<sup>2</sup> + 3xy', '4x<sup>2</sup> − 1')} ÷ ${frac('xy + 3', '2x + 1')}`,
+                        options: [frac('xy', '2x − 1'), frac('xy', '2x + 1'), frac('1', '2x − 1'), frac('xy(2x+1)', '2x − 1')],
+                        correctIdx: 0,
+                        hint: isEn ? `💡 Hint: x²y² + 3xy = xy(xy + 3) and 4x² − 1 = (2x − 1)(2x + 1).` : `💡 ඉඟිය: x²y² + 3xy = xy(xy + 3) සහ 4x² − 1 = (2x − 1)(2x + 1) වේ.`,
+                        explanation: isEn ? `<strong>${frac('xy', '2x − 1')}</strong>` : `<strong>${frac('xy', '2x − 1')}</strong>`
+                    },
+                    {
+                        ex: isEn ? "Exercise 7.2(i) — Problem 07" : "7.2(i) අභ්‍යාසය — ගැටළුව 07",
+                        type: "mcq",
+                        text: isEn ? `7. Simplify: ${frac('a<sup>2</sup> − 5a', 'a<sup>2</sup> − 4a − 5')} ÷ ${frac('a<sup>2</sup> − a − 2', 'a<sup>2</sup> + 2a + 1')}` : `7. සුළු කරන්න: ${frac('a<sup>2</sup> − 5a', 'a<sup>2</sup> − 4a − 5')} ÷ ${frac('a<sup>2</sup> − a − 2', 'a<sup>2</sup> + 2a + 1')}`,
+                        options: [frac('a', 'a − 2'), frac('a + 1', 'a − 2'), frac('a', 'a + 1'), frac('a − 5', 'a − 2')],
+                        correctIdx: 0,
+                        hint: isEn ? `💡 Hint: a²−4a−5 = (a−5)(a+1), a²−a−2 = (a−2)(a+1), a²+2a+1 = (a+1)².` : `💡 ඉඟිය: a²−4a−5 = (a−5)(a+1), a²−a−2 = (a−2)(a+1), a²+2a+1 = (a+1)² වේ.`,
+                        explanation: isEn ? `${frac('a(a−5)', '(a−5)(a+1)')} × ${frac('(a+1)<sup>2</sup>', '(a−2)(a+1)')} = <strong>${frac('a', 'a − 2')}</strong>` : `${frac('a(a−5)', '(a−5)(a+1)')} × ${frac('(a+1)<sup>2</sup>', '(a−2)(a+1)')} = <strong>${frac('a', 'a − 2')}</strong>`
+                    },
+                    {
+                        ex: isEn ? "Exercise 7.2(j) — Problem 08" : "7.2(j) අභ්‍යාසය — ගැටළුව 08",
+                        type: "mcq",
+                        text: isEn ? `8. Simplify: ${frac('x<sup>2</sup> − 8x', 'x<sup>2</sup> − 4x − 5')} × ${frac('x<sup>2</sup> + 2x + 1', 'x<sup>3</sup> − 8x<sup>2</sup>')} ÷ ${frac('x<sup>2</sup> + 2x − 3', 'x − 5')}` : `8. සුළු කරන්න: ${frac('x<sup>2</sup> − 8x', 'x<sup>2</sup> − 4x − 5')} × ${frac('x<sup>2</sup> + 2x + 1', 'x<sup>3</sup> − 8x<sup>2</sup>')} ÷ ${frac('x<sup>2</sup> + 2x − 3', 'x − 5')}`,
+                        options: [frac('x + 1', 'x(x + 3)(x − 1)'), frac('1', 'x(x + 3)'), frac('x + 1', 'x(x − 1)'), frac('x − 5', 'x(x + 3)')],
+                        correctIdx: 0,
+                        hint: isEn ? `💡 Hint: x³−8x² = x²(x−8), x²−4x−5 = (x−5)(x+1), x²+2x+1 = (x+1)², x²+2x−3 = (x+3)(x−1).` : `💡 ඉඟිය: x³−8x² = x²(x−8), x²−4x−5 = (x−5)(x+1), x²+2x+1 = (x+1)², x²+2x−3 = (x+3)(x−1) ලෙස සාධක වෙන් කරන්න.`,
+                        explanation: isEn ? `<strong>${frac('x + 1', 'x(x + 3)(x − 1)')}</strong>` : `<strong>${frac('x + 1', 'x(x + 3)(x − 1)')}</strong>`
+                    },
+                    {
+                        ex: isEn ? "O/L Exam Style — Problem 09" : "සා/පෙළ ආකෘතිය — ගැටළුව 09",
+                        type: "num",
+                        text: isEn ? `9. If ${frac(k1 + 'x<sup>2</sup> − ' + k1, 'x + 1')} ÷ ${frac('x − 1', k2)} = A, find the numerical value of <strong>A</strong> (for x ≠ ±1).` : `9. ${frac(k1 + 'x<sup>2</sup> − ' + k1, 'x + 1')} ÷ ${frac('x − 1', k2)} = A නම් (x ≠ ±1) <strong>A</strong> හි සංඛ්‍යාත්මක අගය සොයන්න.`,
+                        prefix: "A =", suffix: "", correctValue: k1 * k2,
+                        hint: isEn ? `💡 Hint: ${k1}x² − ${k1} = ${k1}(x − 1)(x + 1). All x terms cancel!` : `💡 ඉඟිය: ${k1}x² − ${k1} = ${k1}(x − 1)(x + 1) ලෙස සාධක වෙන් කරන්න. සියලු x පද කැපී යයි!`,
+                        explanation: isEn ? `${k1} × ${k2} = <strong>${k1 * k2}</strong>` : `${k1} × ${k2} = <strong>${k1 * k2}</strong>`
+                    },
+                    {
+                        ex: isEn ? "O/L Exam Style — Problem 10" : "සා/පෙළ ආකෘතිය — ගැටළුව 10",
+                        type: "num",
+                        text: isEn ? `10. Simplify ${frac('x<sup>2</sup> − 9', '2x + 6')} × ${frac('4', 'x − 3')}. What constant integer value do you get?` : `10. ${frac('x<sup>2</sup> − 9', '2x + 6')} × ${frac('4', 'x − 3')} සුළු කළ විට ලැබෙන නියත පූර්ණ සංඛ්‍යාව කුමක් ද?`,
+                        prefix: "", suffix: "", correctValue: 2,
+                        hint: isEn ? `💡 Hint: x² − 9 = (x − 3)(x + 3) and 2x + 6 = 2(x + 3).` : `💡 ඉඟිය: x² − 9 = (x − 3)(x + 3) සහ 2x + 6 = 2(x + 3) වේ.`,
+                        explanation: isEn ? `${frac('(x−3)(x+3)', '2(x+3)')} × ${frac('4', 'x−3')} = 4 ÷ 2 = <strong>2</strong>` : `${frac('(x−3)(x+3)', '2(x+3)')} × ${frac('4', 'x−3')} = 4 ÷ 2 = <strong>2</strong>`
+                    }
+                ]
+            };
+
+        }
+
+        /* =====================================================================
+           පාලන ක්‍රියාවලිය (State, Timers & UI Rendering)
+           ===================================================================== */
+        const LEVEL_META = {
+            si: [
+                { num: "මට්ටම 01 • පුනරීක්ෂණ & 7.1", name: "එකතු/අඩු කිරීම හා සරල ගුණ කිරීම", desc: "වීජීය භාග එකතු/අඩු කිරීම හා ඒකපද ගුණ කිරීම (ගැටළු 10)" },
+                { num: "මට්ටම 02 • 7.1 & 7.2 අභ්‍යාස", name: "සාධක සහිත ගුණ කිරීම හා පරස්පරය", desc: "සාධක වෙන් කර ගුණ කිරීම, පරස්පරය හා සරල බෙදීම (ගැටළු 10)" },
+                { num: "මට්ටම 03 • 7.2 & මිශ්‍ර", name: "සංකීර්ණ බෙදීම හා සා/පෙළ ගැටළු", desc: "වර්ගජ ප්‍රකාශන බෙදීම, ඒකාබද්ධ සුළු කිරීම (ගැටළු 10)" }
+            ],
+            en: [
+                { num: "Level 01 • Revision & 7.1", name: "Addition/Subtraction & Simple Multiplication", desc: "Adding/subtracting algebraic fractions & simple products (10 Problems)" },
+                { num: "Level 02 • Ex 7.1 & 7.2", name: "Factorizing Products & Reciprocals", desc: "Factoring numerators/denominators, reciprocals & division (10 Problems)" },
+                { num: "Level 03 • Ex 7.2 & Mixed", name: "Complex Division & O/L Problems", desc: "Quadratic expressions, combined operations & O/L style (10 Problems)" }
+            ]
+        };
+
+        let currentLang = 'si', currentLevelIdx = 0, activeLevelData = null;
+        let qSeconds = [], qSolved = [], qSelectedMcq = [], activeQIndex = -1, timerRunning = false, masterTimer = null;
+
+        function buildLevelCards() {
+            const container = document.getElementById('levelCardsContainer');
+            const isEn = (currentLang === 'en');
+            const cards = LEVEL_META[currentLang];
+            container.innerHTML = cards.map((c, idx) => {
+                const earned = hasStar(idx);
+                const activeCls = (idx === currentLevelIdx) ? 'active' : '';
+                const starCls = earned ? 'completed-star' : '';
+                const enCls = isEn ? 'en-mode' : '';
+                const starBadge = earned
+                    ? `<span class="card-star-status">⭐ ${isEn ? 'Star Earned' : 'තරුව ලබාගෙන ඇත'}</span>`
+                    : `<span class="card-star-status pending">☆ ${isEn ? '1 Star' : 'තරුවක් සඳහා'}</span>`;
+                return `
+                    <div class="rb-prob-card ${enCls} ${activeCls} ${starCls}" onclick="selectLevel(${idx}, false)">
+                        <div>
+                            <div class="rb-pcard-top">
+                                <span class="rb-pcard-badge">${c.num}</span>
+                                ${starBadge}
+                            </div>
+                            <div class="rb-pcard-title">${c.name}</div>
+                            <div class="rb-pcard-sub">${c.desc}</div>
+                        </div>
+                        <div class="rb-pcard-btn">${isEn ? 'Select Level (10 Qs) →' : 'මට්ටම තෝරන්න (ගැටළු 10) →'}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function startSession() {
+            document.getElementById('l01StartGate').style.display = 'none';
+            document.getElementById('l01ActiveWorkspace').style.display = 'block';
+            timerRunning = true;
+            activeQIndex = 0;
+            startMasterTimer();
+            updateTimersUI();
+            const firstInp = document.getElementById('qInput-0');
+            if (firstInp) { setActiveQuestion(0); firstInp.focus(); }
+            else { setActiveQuestion(0); }
+        }
+
+        function startMasterTimer() {
+            if (masterTimer) return;
+            masterTimer = setInterval(() => {
+                if (timerRunning && activeQIndex !== -1 && !qSolved[activeQIndex]) {
+                    qSeconds[activeQIndex]++;
+                    updateTimersUI();
+                }
+            }, 1000);
+        }
+
+        function stopMasterTimer() {
+            timerRunning = false;
+            if (masterTimer) { clearInterval(masterTimer); masterTimer = null; }
+        }
+
+        function updateTimersUI() {
+            let total = 0;
+            for (let i = 0; i < qSeconds.length; i++) {
+                total += qSeconds[i];
+                const badge = document.getElementById(`qTimer-${i}`);
+                if (badge) {
+                    badge.textContent = '⏱️ ' + formatTime(qSeconds[i], currentLang);
+                    badge.classList.remove('running', 'done');
+                    if (qSolved[i]) badge.classList.add('done');
+                    else if (timerRunning && i === activeQIndex) badge.classList.add('running');
+                }
+            }
+            document.getElementById('totalTimeDisplay').textContent = formatTime(total, currentLang);
+        }
+
+        function setActiveQuestion(idx) {
+            if (qSolved[idx]) return;
+            activeQIndex = idx;
+            document.querySelectorAll('#questionsContainer .question-card').forEach((card, i) => {
+                card.classList.toggle('active-q', i === idx && !qSolved[i]);
+            });
+            updateTimersUI();
+        }
+
+        function selectMcqOption(qIdx, optIdx) {
+            if (qSolved[qIdx]) return;
+            document.getElementById('alertMsg').style.display = 'none';
+            setActiveQuestion(qIdx);
+            qSelectedMcq[qIdx] = optIdx;
+            document.querySelectorAll(`#mcqGroup-${qIdx} .mcq-opt-btn`).forEach((btn, idx) => {
+                btn.classList.remove('opt-wrong');
+                btn.classList.toggle('selected', idx === optIdx);
+            });
+        }
+
+        function onInputTyping(i) {
+            document.getElementById('alertMsg').style.display = 'none';
+            setActiveQuestion(i);
+            const inp = document.getElementById(`qInput-${i}`);
+            if (inp && inp.classList.contains('input-wrong')) inp.classList.remove('input-wrong');
+        }
+
+        function handleKey(e, i) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                for (let next = i + 1; next < activeLevelData.questions.length; next++) {
+                    if (!qSolved[next]) {
+                        const nxtEl = document.getElementById(`qInput-${next}`);
+                        if (nxtEl) nxtEl.focus();
+                        return;
+                    }
+                }
+                checkAnswers();
+            }
+        }
+
+        function parseShortAnswer(rawStr) {
+            if (!rawStr) return NaN;
+            let cleaned = rawStr.replace(/[\s,]/g, '').replace(/−/g, '-').trim().replace(/\.$/, '');
+            if (cleaned === '' || !/^-?\d+(\.\d+)?$/.test(cleaned)) return NaN;
+            return Number(cleaned);
+        }
+
+        function renderLevelUI(autoStart = false) {
+            stopMasterTimer();
+            const isEn = (currentLang === 'en');
+            const lvl = activeLevelData;
+            const totalQ = lvl.questions.length;
+
+            qSeconds = new Array(totalQ).fill(0);
+            qSolved = new Array(totalQ).fill(false);
+            qSelectedMcq = new Array(totalQ).fill(-1);
+            activeQIndex = -1;
+
+            document.getElementById('langBtnSi').classList.toggle('active', !isEn);
+            document.getElementById('langBtnEn').classList.toggle('active', isEn);
+            updateStarHeaderUI();
+            buildLevelCards();
+
+            document.getElementById('l01MainTitle').textContent = isEn
+                ? '➗ Lesson 07: Algebraic Fractions (Exercises 7.1, 7.2 & Revision)'
+                : '➗ 07 පාඩම: වීජීය භාග (අභ්‍යාස 7.1, 7.2 & පුනරීක්ෂණ)';
+
+            const meta = LEVEL_META[currentLang][currentLevelIdx];
+            const alreadyEarned = hasStar(currentLevelIdx);
+            document.getElementById('l01GateTitle').textContent = isEn
+                ? `📘 ${meta.num}: ${meta.name} ${alreadyEarned ? '(⭐ Star Earned)' : ''}`
+                : `📘 ${meta.num}: ${meta.name} ${alreadyEarned ? '(⭐ තරුව ලබාගෙන ඇත)' : ''}`;
+            document.getElementById('l01GateDesc').innerHTML = isEn
+                ? 'Click <strong>"Start Answering (10 Problems)"</strong> below to reveal all 10 problems. Complete all 10 problems to earn a ⭐ Star for this level!'
+                : 'පහත <strong>"පිළිතුරු සැපයීම අරඹන්න (ගැටළු 10)"</strong> මත click කළ පසු ගැටළු 10 ප්‍රදර්ශනය වේ. ගැටළු 10ම නිවැරදිව විසඳා මෙම මට්ටමට අදාළ ⭐ තරුව දිනාගන්න!';
+            document.getElementById('l01BeginBtn').textContent = isEn
+                ? '▶️ Start Answering (10 Problems)'
+                : '▶️ පිළිතුරු සැපයීම අරඹන්න (ගැටළු 10)';
+
+            document.getElementById('l01StartGate').style.display = 'block';
+            document.getElementById('l01ActiveWorkspace').style.display = 'none';
+
+            document.getElementById('lblTotalTime').textContent = isEn ? '⏱️ Total Time:' : '⏱️ මුළු ගත වූ කාලය:';
+            document.getElementById('lblScore').textContent = isEn ? '🎯 Score:' : '🎯 ලකුණු:';
+            document.getElementById('liveScoreDisplay').textContent = `0 / ${totalQ}`;
+
+            document.getElementById('topRandomBtn').textContent = isEn ? '🎲 New Values' : '🎲 වෙනත් අගයන්';
+            document.getElementById('bottomRandomBtn').textContent = isEn ? '🎲 New Values' : '🎲 වෙනත් අගයන්';
+            document.getElementById('l01PracticeAgainBtn').textContent = isEn
+                ? '🎲 New Values (Practise Same Star Level)'
+                : '🎲 වෙනත් අගයන් (එම තරු මට්ටමේම පුහුණු වන්න)';
+
+            document.getElementById('levelTitle').innerHTML = lvl.title;
+            document.getElementById('levelOverview').innerHTML = lvl.overview;
+            document.getElementById('instructionNote').innerHTML = isEn
+                ? '✍️ Instructions: Timer is running! Answer all 10 problems below to earn your ⭐ Star for this level.'
+                : '✍️ උපදෙස්: ගැටළු දිස් වූ මොහොතේ සිට කාලය ගණනය වේ! ගැටළු 10ටම නිවැරදි පිළිතුරු ලබා දී මෙම මට්ටමේ ⭐ තරුව දිනාගන්න.';
+
+            document.getElementById('scoreCard').classList.remove('show');
+            document.getElementById('alertMsg').style.display = 'none';
+
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.textContent = isEn ? '✅ Check All 10 Answers' : '✅ පිළිතුරු 10 පරීක්ෂා කරන්න';
+            submitBtn.className = 'act-btn btn-submit';
+            submitBtn.disabled = false;
+            submitBtn.style.opacity = '1';
+            submitBtn.style.cursor = 'pointer';
+            document.getElementById('resetBtn').textContent = isEn ? '🔄 Clear Answers' : '🔄 පිළිතුරු මකන්න';
+
+            document.getElementById('questionsContainer').innerHTML = lvl.questions.map((q, i) => {
+                let inputHtml = '';
+                if (q.type === 'mcq') {
+                    inputHtml = `<div class="mcq-options-grid" id="mcqGroup-${i}">
+                        ${q.options.map((opt, oIdx) => `<button type="button" class="mcq-opt-btn" id="opt-${i}-${oIdx}" onclick="selectMcqOption(${i}, ${oIdx})">${opt}</button>`).join('')}
+                    </div>`;
+                } else {
+                    inputHtml = `<div class="short-answer-group">
+                        ${q.prefix ? `<span class="currency-prefix">${q.prefix}</span>` : ''}
+                        <input type="text" class="short-answer-input" id="qInput-${i}" placeholder="${isEn ? 'Type whole number' : 'පූර්ණ සංඛ්‍යාව ටයිප් කරන්න'}" onfocus="setActiveQuestion(${i})" oninput="onInputTyping(${i})" onkeydown="handleKey(event, ${i})" autocomplete="off">
+                        ${q.suffix ? `<span class="unit-suffix">${q.suffix}</span>` : ''}
+                    </div>`;
+                }
+                return `
+                    <div class="question-card" id="qCard-${i}">
+                        <div class="q-header-row">
+                            <div style="flex:1;">
+                                <span class="q-exercise-badge">${q.ex}</span>
+                                <div class="question-text">${q.text}</div>
+                            </div>
+                            <div class="q-timer-badge" id="qTimer-${i}">⏱️ ${formatTime(0, currentLang)}</div>
+                        </div>
+                        ${inputHtml}
+                        <div class="explanation-box" id="exp-${i}"></div>
+                    </div>
+                `;
+            }).join('');
+
+            updateTimersUI();
+            if (autoStart) startSession();
+        }
+
+        function selectLevel(lvlIdx, autoStart = false) {
+            currentLevelIdx = lvlIdx;
+            activeLevelData = generateLevelData(currentLang, lvlIdx);
+            renderLevelUI(autoStart);
+        }
+
+        function switchMedium(lang) {
+            if (currentLang === lang) return;
+            currentLang = lang;
+            selectLevel(currentLevelIdx, false);
+        }
+
+        function randomizeCurrentLevel() {
+            activeLevelData = generateLevelData(currentLang, currentLevelIdx);
+            renderLevelUI(true);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function practiceSameLevelNewValues() {
+            randomizeCurrentLevel();
+        }
+
+        function goToNextLevel() {
+            const nextLvl = (currentLevelIdx + 1) % 3;
+            selectLevel(nextLvl, false);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetCurrentAnswers() {
+            renderLevelUI(true);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function checkAnswers() {
+            const isEn = (currentLang === 'en');
+            const lvl = activeLevelData;
+            const totalQ = lvl.questions.length;
+
+            for (let i = 0; i < totalQ; i++) {
+                if (qSolved[i]) continue;
+                const q = lvl.questions[i];
+                if (q.type === 'mcq' && qSelectedMcq[i] === -1) {
+                    const alertBox = document.getElementById('alertMsg');
+                    alertBox.textContent = isEn
+                        ? `Please select an option for Problem (${i + 1}) before checking!`
+                        : `කරුණාකර පිළිතුරු පරීක්ෂා කිරීමට පෙර (${i + 1}) වන ගැටළුව සඳහා පිළිතුරක් තෝරන්න!`;
+                    alertBox.style.display = 'block';
+                    alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    return;
+                } else if (q.type !== 'mcq') {
+                    const inp = document.getElementById(`qInput-${i}`);
+                    if (inp.value.trim() === '') {
+                        const alertBox = document.getElementById('alertMsg');
+                        alertBox.textContent = isEn
+                            ? `Please enter your answer for Problem (${i + 1}) before checking!`
+                            : `කරුණාකර පිළිතුරු පරීක්ෂා කිරීමට පෙර (${i + 1}) වන ගැටළුව සඳහා පිළිතුර ඇතුළත් කරන්න!`;
+                        alertBox.style.display = 'block';
+                        alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        inp.focus();
+                        return;
+                    }
+                }
+            }
+
+            let score = 0, firstWrongIdx = -1;
+            lvl.questions.forEach((q, i) => {
+                const expBox = document.getElementById(`exp-${i}`);
+                const card = document.getElementById(`qCard-${i}`);
+                if (qSolved[i]) { score++; return; }
+
+                if (q.type === 'mcq') {
+                    const chosen = qSelectedMcq[i];
+                    const opts = document.querySelectorAll(`#mcqGroup-${i} .mcq-opt-btn`);
+                    if (chosen === q.correctIdx) {
+                        score++;
+                        qSolved[i] = true;
+                        card.classList.remove('active-q');
+                        opts.forEach((btn, idx) => {
+                            btn.disabled = true;
+                            btn.classList.remove('selected', 'opt-wrong');
+                            if (idx === q.correctIdx) btn.classList.add('opt-correct');
+                        });
+                        expBox.className = 'explanation-box show is-correct';
+                        expBox.innerHTML = `<div class="status-badge correct">${isEn ? '✔ Correct!' : '✔ නිවැරදියි!'} (${formatTime(qSeconds[i], currentLang)})</div><div>${q.explanation}</div>`;
+                    } else {
+                        if (firstWrongIdx === -1) firstWrongIdx = i;
+                        opts.forEach((btn, idx) => { if (idx === chosen) btn.classList.add('opt-wrong'); });
+                        expBox.className = 'explanation-box show is-hint';
+                        expBox.innerHTML = `<div class="status-badge wrong">${isEn ? '✘ Incorrect — Try another option!' : '✘ වැරදියි — පහත උපදෙස් අනුව නිවැරදි පිළිතුර තෝරන්න!'}</div><span class="hint-title">${q.hint}</span>`;
+                    }
+                } else {
+                    const inp = document.getElementById(`qInput-${i}`);
+                    const userVal = parseShortAnswer(inp.value);
+                    if (!isNaN(userVal) && Math.abs(userVal - q.correctValue) < 0.001) {
+                        score++;
+                        qSolved[i] = true;
+                        inp.disabled = true;
+                        inp.classList.remove('input-wrong');
+                        inp.classList.add('input-correct');
+                        card.classList.remove('active-q');
+                        expBox.className = 'explanation-box show is-correct';
+                        expBox.innerHTML = `<div class="status-badge correct">${isEn ? '✔ Correct!' : '✔ නිවැරදියි!'} (${formatTime(qSeconds[i], currentLang)})</div><div>${q.explanation}</div>`;
+                    } else {
+                        if (firstWrongIdx === -1) firstWrongIdx = i;
+                        inp.classList.remove('input-correct');
+                        inp.classList.add('input-wrong');
+                        expBox.className = 'explanation-box show is-hint';
+                        expBox.innerHTML = `<div class="status-badge wrong">${isEn ? '✘ Incorrect — Try correcting this step!' : '✘ වැරදියි — පහත උපදෙස් අනුව නිවැරදි කරන්න!'}</div><span class="hint-title">${q.hint}</span>`;
+                    }
+                }
+            });
+
+            document.getElementById('liveScoreDisplay').textContent = `${score} / ${totalQ}`;
+            const submitBtn = document.getElementById('submitBtn');
+            const scoreCard = document.getElementById('scoreCard');
+
+            if (score === totalQ) {
+                stopMasterTimer();
+                activeQIndex = -1;
+                updateTimersUI();
+
+                const isNewStar = awardStar(currentLevelIdx);
+                updateStarHeaderUI();
+                buildLevelCards();
+
+                const earnedStars = getStarCount();
+                const totalTimeStr = document.getElementById('totalTimeDisplay').textContent;
+                const rewardBadge = document.getElementById('l01RewardBadge');
+
+                if (isNewStar) {
+                    rewardBadge.textContent = isEn
+                        ? `🌟 New Star Earned! (${earnedStars} / 3 Stars)`
+                        : `🌟 සුබ පැතුම්! ඔබට නව තරුවක් හිමි විය! (${earnedStars} / 3 තරු)`;
+                } else {
+                    rewardBadge.textContent = isEn
+                        ? `⭐ Star Level Maintained! (${earnedStars} / 3 Stars)`
+                        : `⭐ තරු මට්ටම තහවුරු කර ගන්නා ලදී! (${earnedStars} / 3 තරු)`;
+                }
+
+                document.getElementById('scoreTitle').textContent = isEn
+                    ? '🎉 Congratulations! All 10 Problems Completed'
+                    : '🎉 විශිෂ්ටයි! ගැටළු 10ම සම්පූර්ණයි';
+                document.getElementById('scoreValue').textContent = `${score} / ${totalQ}`;
+                document.getElementById('scoreMessage').textContent = isEn
+                    ? `Total time taken: ${totalTimeStr}. Click "New Values" to practise this level again, or move to the next level!`
+                    : `මුළු ගත වූ කාලය: ${totalTimeStr}. මෙම තරු මට්ටමේම තවදුරටත් පුහුණු වීමට "වෙනත් අගයන්" තෝරන්න, නැතහොත් ඊළඟ මට්ටමට යන්න!`;
+
+                const nextBtn = document.getElementById('l01NextLevelBtn');
+                if (currentLevelIdx < 2) {
+                    nextBtn.textContent = isEn
+                        ? `➡️ Go to Level 0${currentLevelIdx + 2}`
+                        : `➡️ 0${currentLevelIdx + 2} වන මට්ටමට යන්න`;
+                } else {
+                    nextBtn.textContent = isEn
+                        ? '🔄 Restart from Level 01'
+                        : '🔄 01 වන මට්ටමේ සිට නැවත පුහුණු වන්න';
+                }
+
+                scoreCard.classList.add('show');
+                scoreCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                submitBtn.textContent = isEn ? '🏆 Completed!' : '🏆 සම්පූර්ණයි!';
+                submitBtn.className = 'act-btn btn-submit';
+                submitBtn.disabled = true;
+                submitBtn.style.opacity = '0.65';
+                submitBtn.style.cursor = 'not-allowed';
+            } else {
+                submitBtn.textContent = isEn ? '🔄 Re-check Corrected Answers' : '🔄 නිවැරදි කළ පිළිතුරු නැවත පරීක්ෂා කරන්න';
+                submitBtn.className = 'act-btn btn-recheck';
+                if (firstWrongIdx !== -1) {
+                    setActiveQuestion(firstWrongIdx);
+                    const w = document.getElementById(`qInput-${firstWrongIdx}`);
+                    if (w) { w.focus(); w.select(); }
+                }
+            }
+            updateTimersUI();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            selectLevel(0, false);
+        });
+    </script>
+</body>
+</html>

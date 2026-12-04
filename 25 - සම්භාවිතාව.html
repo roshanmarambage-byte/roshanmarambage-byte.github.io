@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>25 පාඩම: සම්භාවිතාව - Interactive Quizzes | ගණිතගෙදර</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #7f1d1d;
+            --secondary: #991b1b;
+            --dark: #0f172a;
+            --accent: #f59e0b;
+            --light: #f8fafc;
+            --blue-primary: #1e3a8a;
+            --blue-light: #3b82f6;
+            --success-bg: #dcfce7;
+            --success-border: #16a34a;
+            --success-text: #15803d;
+            --error-bg: #fee2e2;
+            --error-border: #dc2626;
+            --error-text: #b91c1c;
+            --hint-bg: #fffbeb;
+            --hint-border: #f59e0b;
+            --hint-text: #92400e;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Noto Sans Sinhala', 'Inter', sans-serif; }
+        body { background: var(--light); color: #1e293b; line-height: 1.65; }
+
+        header { background: linear-gradient(135deg, var(--primary), var(--dark)); color: white; text-align: center; padding: 2.2rem 1rem; border-bottom: 4px solid var(--accent); }
+        header h1 { font-size: 1.75rem; font-weight: 800; }
+        header .sub-meta { color: #fcd34d; font-size: 0.98rem; font-weight: 700; margin-top: 0.35rem; }
+        .nav-links { margin-top: 1rem; display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap; }
+        .nav-links a, .nav-links button { background: transparent; color: #fcd34d; text-decoration: none; font-size: 0.9rem; font-weight: 600; border: 1px solid var(--accent); padding: 0.4rem 1rem; border-radius: 6px; transition: 0.2s; cursor: pointer; }
+        .nav-links a:hover, .nav-links button:hover { background: var(--accent); color: var(--dark); }
+
+        .global-star-banner {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(252, 211, 77, 0.5);
+            padding: 0.45rem 1.15rem;
+            border-radius: 999px;
+            margin-top: 0.85rem;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #fef3c7;
+        }
+        .global-star-count {
+            background: var(--accent);
+            color: var(--dark);
+            padding: 0.1rem 0.65rem;
+            border-radius: 999px;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+        }
+
+        .container { max-width: 960px; margin: 2rem auto; padding: 0 1.25rem; }
+        .rb-wrapper { background: white; border-radius: 14px; padding: 1.5rem; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06); border: 1px solid #e2e8f0; }
+        .rb-header-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 2px solid #e2e8f0; }
+        .rb-heading { font-size: 1.25rem; font-weight: 800; color: var(--primary); }
+
+        .star-level-bar {
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+            border: 1.5px solid #fcd34d;
+            border-radius: 12px;
+            padding: 0.75rem 1rem;
+            margin-bottom: 1.25rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .star-level-info {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            font-weight: 800;
+            color: #92400e;
+            font-size: 0.96rem;
+        }
+        .stars-visual {
+            font-size: 1.35rem;
+            letter-spacing: 3px;
+            display: inline-flex;
+            align-items: center;
+        }
+        .star-dim { opacity: 0.28; filter: grayscale(100%); }
+        .star-earned { opacity: 1; filter: drop-shadow(0 2px 4px rgba(245, 158, 11, 0.45)); animation: starPop 0.4s ease; }
+        @keyframes starPop {
+            0% { transform: scale(0.6); }
+            60% { transform: scale(1.25); }
+            100% { transform: scale(1); }
+        }
+        .star-level-sub {
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: #b45309;
+            background: #ffffff;
+            padding: 0.3rem 0.75rem;
+            border-radius: 8px;
+            border: 1px solid #fde68a;
+        }
+
+        .lang-switch { display: inline-flex; background: #f1f5f9; padding: 3px; border-radius: 8px; border: 1px solid #cbd5e1; }
+        .lang-btn { border: none; background: transparent; padding: 0.35rem 0.85rem; border-radius: 6px; font-size: 0.84rem; font-weight: 700; color: #475569; cursor: pointer; transition: 0.2s; }
+        .lang-btn.active { background: var(--dark); color: white; }
+
+        /* මට්ටම් 3 සඳහා Cards Grid */
+        .rb-prob-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+        }
+        .rb-prob-card {
+            background: #ffffff;
+            border: 2px solid #cbd5e1;
+            border-top: 5px solid var(--primary);
+            border-radius: 12px;
+            padding: 1.15rem 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+        }
+        .rb-prob-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary);
+            box-shadow: 0 8px 20px rgba(127, 29, 29, 0.12);
+        }
+        .rb-prob-card.active {
+            background: #fef2f2;
+            border-color: var(--primary);
+            box-shadow: 0 6px 18px rgba(127, 29, 29, 0.16);
+        }
+        .rb-prob-card.completed-star { border-top-color: #f59e0b; }
+        .rb-prob-card.en-mode { border-top-color: var(--blue-primary); }
+        .rb-prob-card.en-mode:hover, .rb-prob-card.en-mode.active {
+            border-color: var(--blue-primary);
+            background: #eff6ff;
+        }
+        .rb-pcard-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.4rem;
+            margin-bottom: 0.5rem;
+        }
+        .rb-pcard-badge {
+            display: inline-block;
+            background: #fee2e2;
+            color: var(--primary);
+            font-size: 0.78rem;
+            font-weight: 800;
+            padding: 0.2rem 0.65rem;
+            border-radius: 6px;
+            width: fit-content;
+        }
+        .rb-prob-card.en-mode .rb-pcard-badge {
+            background: #dbeafe;
+            color: var(--blue-primary);
+        }
+        .card-star-status {
+            font-size: 0.82rem;
+            font-weight: 800;
+            padding: 0.15rem 0.5rem;
+            border-radius: 6px;
+            background: #fef3c7;
+            color: #b45309;
+            border: 1px solid #fcd34d;
+        }
+        .card-star-status.pending {
+            background: #f1f5f9;
+            color: #64748b;
+            border-color: #cbd5e1;
+        }
+        .rb-pcard-title {
+            font-size: 1.02rem;
+            font-weight: 800;
+            color: var(--dark);
+            line-height: 1.4;
+            margin-bottom: 0.45rem;
+        }
+        .rb-pcard-sub {
+            font-size: 0.84rem;
+            color: #64748b;
+            margin-bottom: 0.85rem;
+        }
+        .rb-pcard-btn {
+            background: var(--primary);
+            color: #ffffff;
+            text-align: center;
+            padding: 0.48rem 0.8rem;
+            border-radius: 7px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+        .rb-prob-card.en-mode .rb-pcard-btn {
+            background: var(--blue-primary);
+        }
+
+        .start-gate-card {
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+            border: 2px dashed #d97706;
+            border-radius: 14px;
+            padding: 2.25rem 1.5rem;
+            text-align: center;
+            margin-top: 0.5rem;
+        }
+        .start-gate-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #92400e;
+            margin-bottom: 0.5rem;
+        }
+        .start-gate-desc {
+            font-size: 0.96rem;
+            color: #78350f;
+            max-width: 640px;
+            margin: 0 auto 1.35rem auto;
+            font-weight: 500;
+        }
+        .btn-begin-quiz {
+            background: linear-gradient(135deg, #059669, #047857);
+            color: #ffffff;
+            border: none;
+            padding: 0.85rem 1.85rem;
+            border-radius: 10px;
+            font-size: 1.05rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            box-shadow: 0 6px 18px rgba(5, 150, 105, 0.3);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .btn-begin-quiz:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(5, 150, 105, 0.4);
+        }
+
+        .status-bar { position: sticky; top: 10px; z-index: 50; background: #ffffff; border: 2px solid #cbd5e1; border-left: 5px solid var(--primary); border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1.25rem; box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; }
+        .status-left { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+        .status-right { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+        .status-pill { background: #f1f5f9; padding: 0.4rem 0.85rem; border-radius: 8px; font-size: 0.9rem; font-weight: 700; color: var(--dark); display: flex; align-items: center; gap: 6px; }
+        .status-val { font-family: 'Fredoka', sans-serif; font-size: 1.05rem; color: var(--primary); }
+
+        .btn-random-top { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #ffffff; border: none; padding: 0.45rem 0.95rem; border-radius: 8px; font-size: 0.85rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: 0.15s; }
+        .btn-random-top:hover { opacity: 0.92; }
+
+        .problem-card { background-color: #f8fafc; border-radius: 12px; padding: 1.25rem; margin-bottom: 1.25rem; border: 1px solid #e2e8f0; border-left: 6px solid var(--blue-primary); }
+        .problem-title { font-size: 1.08rem; font-weight: 800; color: var(--blue-primary); margin-bottom: 0.6rem; }
+        .problem-text { font-size: 1.02rem; color: var(--dark); font-weight: 500; background-color: #ffffff; padding: 1rem; border-radius: 8px; border: 1px solid #cbd5e1; }
+        .instruction-note { margin-top: 0.85rem; font-size: 0.9rem; color: #1e40af; background-color: #eff6ff; padding: 0.65rem 0.9rem; border-radius: 8px; border: 1px solid #bfdbfe; font-weight: 600; }
+
+        .fraction { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 3px; line-height: 1.1; font-size: 0.95em; font-weight: 700; }
+        .fraction .num { border-bottom: 1.5px solid currentColor; padding: 0 4px; }
+        .fraction .den { padding: 0 4px; }
+        .surd { display: inline-flex; align-items: center; font-weight: 700; }
+        .surd-bar { border-top: 1.5px solid currentColor; padding: 0 2px; margin-left: 1px; }
+        .dot-rec { position: relative; display: inline-block; }
+        .dot-rec::after { content: "•"; position: absolute; top: -0.62em; left: 50%; transform: translateX(-50%); font-size: 0.78em; }
+
+        .question-card { background-color: #ffffff; border-radius: 12px; padding: 1.15rem 1.25rem; margin-bottom: 0.95rem; border: 1px solid #cbd5e1; transition: all 0.2s ease; }
+        .question-card.active-q { border-color: var(--blue-light); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.14); }
+        .q-header-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0.6rem; margin-bottom: 0.85rem; }
+        .question-text { font-size: 1.02rem; font-weight: 700; color: var(--dark); flex: 1; line-height: 1.6; }
+        .q-exercise-badge { display: inline-block; background: #e0e7ff; color: #1e40af; font-size: 0.76rem; font-weight: 800; padding: 2px 8px; border-radius: 5px; margin-bottom: 4px; }
+
+        .q-timer-badge { background: #f8fafc; border: 1px solid #cbd5e1; padding: 3px 10px; border-radius: 20px; font-size: 0.82rem; font-weight: 700; color: #475569; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; }
+        .q-timer-badge.running { background: #eff6ff; border-color: #3b82f6; color: #1d4ed8; }
+        .q-timer-badge.done { background: #dcfce7; border-color: #16a34a; color: #15803d; }
+
+        .short-answer-group { display: flex; align-items: center; gap: 0.6rem; max-width: 380px; }
+        .currency-prefix, .unit-suffix { font-size: 1.02rem; font-weight: 700; color: var(--blue-primary); background-color: #eff6ff; padding: 0.55rem 0.95rem; border-radius: 8px; border: 2px solid #bfdbfe; white-space: nowrap; user-select: none; }
+        .short-answer-input { width: 100%; font-size: 1.05rem; font-weight: 600; padding: 0.55rem 0.9rem; border: 2px solid #94a3b8; border-radius: 8px; color: var(--dark); background-color: #f8fafc; transition: all 0.2s ease; outline: none; }
+        .short-answer-input:focus { background-color: #ffffff; border-color: var(--blue-light); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15); }
+        .short-answer-input.input-correct { border-color: var(--success-border) !important; background-color: var(--success-bg) !important; color: var(--success-text) !important; }
+        .short-answer-input.input-wrong { border-color: var(--error-border) !important; background-color: var(--error-bg) !important; color: var(--error-text) !important; }
+
+        .mcq-options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.55rem; margin-top: 0.4rem; }
+        .mcq-opt-btn { background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 8px; padding: 0.65rem 0.9rem; text-align: left; font-size: 0.96rem; font-weight: 600; color: var(--dark); cursor: pointer; transition: all 0.15s ease; }
+        .mcq-opt-btn:hover:not(:disabled) { border-color: var(--blue-light); background: #eff6ff; }
+        .mcq-opt-btn.selected { border-color: var(--blue-primary); background: #dbeafe; color: var(--blue-primary); font-weight: 700; }
+        .mcq-opt-btn.opt-correct { border-color: var(--success-border) !important; background: var(--success-bg) !important; color: var(--success-text) !important; font-weight: 800; }
+        .mcq-opt-btn.opt-wrong { border-color: var(--error-border) !important; background: var(--error-bg) !important; color: var(--error-text) !important; }
+
+        .explanation-box { display: none; margin-top: 0.85rem; padding: 0.85rem 1rem; border-radius: 8px; font-size: 0.94rem; animation: fadeIn 0.25s ease-in-out; }
+        .explanation-box.show { display: block; }
+        .explanation-box.is-correct { background-color: #f0fdf4; border-left: 5px solid var(--success-border); }
+        .explanation-box.is-hint { background-color: var(--hint-bg); border-left: 5px solid var(--hint-border); color: var(--hint-text); }
+
+        .status-badge { display: inline-block; font-weight: 800; margin-bottom: 4px; font-size: 0.96rem; }
+        .status-badge.correct { color: var(--success-text); }
+        .status-badge.wrong { color: var(--error-text); }
+        .hint-title { font-weight: 700; color: #b45309; display: block; }
+
+        .actions-bar { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-top: 1.5rem; }
+        .act-btn { font-size: 0.96rem; font-weight: 700; padding: 0.75rem 1.4rem; border: none; border-radius: 8px; cursor: pointer; transition: all 0.2s ease; color: #ffffff; }
+        .act-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+        .btn-submit { background-color: #16a34a; }
+        .btn-recheck { background-color: #d97706; }
+        .btn-random { background-color: #2563eb; }
+        .btn-reset { background-color: #475569; }
+        .btn-next-lvl { background: linear-gradient(135deg, #d97706, #b45309); box-shadow: 0 4px 12px rgba(217, 119, 6, 0.3); }
+
+        .score-card {
+            display: none;
+            background: linear-gradient(135deg, #fffbeb 0%, #f0fdf4 100%);
+            border: 2.5px solid #f59e0b;
+            border-radius: 14px;
+            padding: 1.5rem;
+            text-align: center;
+            margin-bottom: 1.25rem;
+            box-shadow: 0 8px 24px rgba(245, 158, 11, 0.18);
+        }
+        .score-card.show { display: block; animation: fadeIn 0.35s ease; }
+        .reward-star-badge {
+            display: inline-block;
+            background: #fef3c7;
+            border: 2px solid #f59e0b;
+            color: #b45309;
+            font-size: 1.12rem;
+            font-weight: 800;
+            padding: 0.45rem 1.2rem;
+            border-radius: 999px;
+            margin-bottom: 0.65rem;
+            animation: starPop 0.5s ease;
+        }
+        .score-title { font-size: 1.2rem; font-weight: 800; color: var(--success-text); margin-bottom: 4px; }
+        .score-value { font-size: 2rem; font-weight: 800; color: var(--blue-primary); margin-bottom: 6px; }
+        .score-message { font-size: 0.98rem; font-weight: 600; color: var(--dark); margin-bottom: 1rem; }
+        .score-next-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-top: 0.75rem;
+        }
+
+        .alert-msg { display: none; background-color: #fef3c7; color: #92400e; border: 1px solid #f59e0b; padding: 0.75rem 1rem; border-radius: 8px; text-align: center; font-weight: 600; margin-bottom: 1rem; font-size: 0.95rem; }
+
+        footer { background-color: var(--dark); color: #94a3b8; text-align: center; padding: 1.75rem 1rem; font-size: 0.9rem; margin-top: 2rem; }
+        footer strong { color: white; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 600px) {
+            .short-answer-group { max-width: 100%; }
+            .act-btn { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>📝 11 ශ්‍රේණිය - 25 පාඩම: සම්භාවිතාව (Probability)</h1>
+        <div class="sub-meta">සැකසුම - රොෂාන් මාරඹගේ | වල්ගම - ගණිතගෙදර</div>
+        <div class="global-star-banner" id="globalStarBanner">
+            <span>⭐ ඔබ උපයාගත් තරු (25 පාඩම):</span>
+            <span class="global-star-count" id="globalStarCount">0 / 3 ⭐</span>
+        </div>
+        <div class="nav-links">
+            <a href="quizzes.html">← ශ්‍රේණි ලැයිස්තුවට</a>
+            <a href="index.html">🏠 මුල් පිටුවට</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="rb-wrapper">
+            <div class="rb-header-bar">
+                <div class="rb-heading" id="l01MainTitle">🎲 25 පාඩම: සම්භාවිතාව (අභ්‍යාස 25.1, 25.2 & මිශ්‍ර)</div>
+                <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+                    <div class="lang-switch">
+                        <button type="button" class="lang-btn active" id="langBtnSi" onclick="switchMedium('si')">සිංහල</button>
+                        <button type="button" class="lang-btn" id="langBtnEn" onclick="switchMedium('en')">English</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- තරු මට්ටම ප්‍රදර්ශනය කරන තීරුව -->
+            <div class="star-level-bar">
+                <div class="star-level-info">
+                    <span id="l01StarLabel">⭐ සම්භාවිතාව තරු මට්ටම:</span>
+                    <span class="stars-visual" id="l01StarsVisual"></span>
+                </div>
+                <div class="star-level-sub" id="l01StarSummary">උපයාගත් තරු: 0 / 3</div>
+            </div>
+
+            <!-- මට්ටම් 01 සිට 03 දක්වා වෙන වෙනම Cards (ගැටළු 10 බැගින්) -->
+            <div class="rb-prob-cards-grid" id="levelCardsContainer"></div>
+
+            <!-- පිළිතුරු සැපයීම අරඹන්නට පෙර ප්‍රදර්ශනය වන Start Gate කොටස -->
+            <div id="l01StartGate" class="start-gate-card">
+                <div class="start-gate-title" id="l01GateTitle">📘 මට්ටම 01 - පිළිතුරු සැපයීමට සූදානම් ද?</div>
+                <div class="start-gate-desc" id="l01GateDesc">
+                    පහත <strong>"පිළිතුරු සැපයීම අරඹන්න"</strong> බොත්තම මත click කළ සැණින් ගැටළු 10 ප්‍රදර්ශනය වන අතර එම මොහොතේ සිට ම ඔබට ගත වන කාලය ගණනය වීම ආරම්භ වේ.
+                </div>
+                <button type="button" class="btn-begin-quiz" id="l01BeginBtn" onclick="startSession()">
+                    ▶️ පිළිතුරු සැපයීම අරඹන්න (ගැටළු 10)
+                </button>
+            </div>
+
+            <!-- "පිළිතුරු සැපයීම අරඹන්න" click කළ පසු දිස්වන සක්‍රීය ප්‍රශ්න කොටස -->
+            <div id="l01ActiveWorkspace" style="display:none;">
+                <div class="status-bar">
+                    <div class="status-left">
+                        <div class="status-pill">
+                            <span id="lblTotalTime">⏱️ මුළු ගත වූ කාලය:</span>
+                            <span class="status-val" id="totalTimeDisplay">00 මි. 00 තත්.</span>
+                        </div>
+                        <div class="status-pill" style="background:#fef2f2; border:1px solid #fecaca;">
+                            <span id="lblScore">🎯 ලකුණු:</span>
+                            <span class="status-val" id="liveScoreDisplay">0 / 10</span>
+                        </div>
+                    </div>
+                    <div class="status-right">
+                        <button type="button" class="btn-random-top" id="topRandomBtn" onclick="randomizeCurrentLevel()">🎲 වෙනත් අගයන්</button>
+                    </div>
+                </div>
+
+                <section class="problem-card">
+                    <div class="problem-title" id="levelTitle"></div>
+                    <div class="problem-text" id="levelOverview"></div>
+                    <div class="instruction-note" id="instructionNote"></div>
+                </section>
+
+                <div id="scoreCard" class="score-card">
+                    <div class="reward-star-badge" id="l01RewardBadge">⭐ තරුවක් හිමි විය!</div>
+                    <div class="score-title" id="scoreTitle"></div>
+                    <div id="scoreValue" class="score-value"></div>
+                    <div id="scoreMessage" class="score-message"></div>
+                    <div class="score-next-actions">
+                        <button type="button" class="act-btn btn-random" id="l01PracticeAgainBtn" onclick="practiceSameLevelNewValues()">🎲 වෙනත් අගයන් (එම තරු මට්ටමේම පුහුණු වන්න)</button>
+                        <button type="button" class="act-btn btn-next-lvl" id="l01NextLevelBtn" onclick="goToNextLevel()">➡️ ඊළඟ මට්ටමට යන්න</button>
+                    </div>
+                </div>
+
+                <div id="alertMsg" class="alert-msg"></div>
+
+                <form id="quizForm" onsubmit="return false;">
+                    <div id="questionsContainer"></div>
+
+                    <div class="actions-bar">
+                        <button type="button" class="act-btn btn-submit" id="submitBtn" onclick="checkAnswers()"></button>
+                        <button type="button" class="act-btn btn-random" id="bottomRandomBtn" onclick="randomizeCurrentLevel()"></button>
+                        <button type="button" class="act-btn btn-reset" id="resetBtn" onclick="resetCurrentAnswers()"></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 <strong>වල්ගම - ගණිතගෙදර</strong> | සැකසුම: <strong>රොෂාන් මාරඹගේ</strong>. සියලුම හිමිකම් ඇවිරිණි.</p>
+    </footer>
+
+    <script>
+        /* =====================================================================
+           තරු ප්‍රගතිය සුරැකීම (Star Storage - Lesson 01: Real Numbers)
+           ===================================================================== */
+        const STAR_STORAGE_KEY = 'ganithagedara_g11_l25_stars_v1';
+
+        function loadStars() {
+            try {
+                const raw = localStorage.getItem(STAR_STORAGE_KEY);
+                return raw ? JSON.parse(raw) : {};
+            } catch (e) { return {}; }
+        }
+
+        function saveStars(data) {
+            try { localStorage.setItem(STAR_STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
+            updateStarHeaderUI();
+        }
+
+        function hasStar(lvlIdx) {
+            const d = loadStars();
+            return !!d[lvlIdx];
+        }
+
+        function awardStar(lvlIdx) {
+            const d = loadStars();
+            const isNew = !d[lvlIdx];
+            d[lvlIdx] = true;
+            saveStars(d);
+            return isNew;
+        }
+
+        function getStarCount() {
+            const d = loadStars();
+            let c = 0;
+            for (let i = 0; i < 3; i++) if (d[i]) c++;
+            return c;
+        }
+
+        function renderStarsHtml(earned, total) {
+            let html = '';
+            for (let i = 0; i < total; i++) {
+                html += i < earned ? `<span class="star-earned">⭐</span>` : `<span class="star-dim">⭐</span>`;
+            }
+            return html;
+        }
+
+        function updateStarHeaderUI() {
+            const count = getStarCount();
+            const isEn = (currentLang === 'en');
+            document.getElementById('globalStarBanner').innerHTML = isEn
+                ? `<span>⭐ Stars Earned (Lesson 25):</span> <span class="global-star-count">${count} / 3 ⭐</span>`
+                : `<span>⭐ ඔබ උපයාගත් තරු (25 පාඩම):</span> <span class="global-star-count">${count} / 3 ⭐</span>`;
+            document.getElementById('l01StarLabel').textContent = isEn
+                ? '⭐ Probability Star Level:'
+                : '⭐ සම්භාවිතාව තරු මට්ටම:';
+            document.getElementById('l01StarsVisual').innerHTML = renderStarsHtml(count, 3);
+            document.getElementById('l01StarSummary').textContent = isEn
+                ? `Stars Earned: ${count} / 3`
+                : `උපයාගත් තරු: ${count} / 3`;
+        }
+
+        /* =====================================================================
+           සහයක ශ්‍රිත (Helper Functions)
+           ===================================================================== */
+        function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+        function shuffle(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+        function padZero(n) { return n < 10 ? '0' + n : '' + n; }
+        function formatTime(sec, lang) {
+            const m = Math.floor(sec / 60), s = sec % 60;
+            return lang === 'en' ? `${padZero(m)}m ${padZero(s)}s` : `${padZero(m)} මි. ${padZero(s)} තත්.`;
+        }
+        function frac(n, d) {
+            return `<span class="fraction"><span class="num">${n}</span><span class="den">${d}</span></span>`;
+        }
+        function surd(x) {
+            return `<span class="surd">√<span class="surd-bar">${x}</span></span>`;
+        }
+
+        /* =====================================================================
+           මට්ටම් 3 සඳහා ගැටළු 10 බැගින් උත්පාදනය කිරීම (10 Questions per Level)
+           ===================================================================== */
+
+        function svgTree2() {
+            return `<div style="text-align:center;margin:10px 0;"><svg width="260" height="120" viewBox="0 0 260 120" style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;">
+                <line x1="20" y1="60" x2="105" y2="30" stroke="#2563eb" stroke-width="2"/>
+                <line x1="20" y1="60" x2="105" y2="90" stroke="#dc2626" stroke-width="2"/>
+                <line x1="105" y1="30" x2="205" y2="15" stroke="#2563eb" stroke-width="1.5"/>
+                <line x1="105" y1="30" x2="205" y2="45" stroke="#dc2626" stroke-width="1.5"/>
+                <line x1="105" y1="90" x2="205" y2="75" stroke="#2563eb" stroke-width="1.5"/>
+                <line x1="105" y1="90" x2="205" y2="105" stroke="#dc2626" stroke-width="1.5"/>
+                <text x="110" y="34" font-size="11" font-weight="bold" fill="#2563eb">R</text>
+                <text x="110" y="94" font-size="11" font-weight="bold" fill="#dc2626">B</text>
+                <text x="212" y="19" font-size="11" font-weight="bold">RR</text>
+                <text x="212" y="49" font-size="11" font-weight="bold">RB</text>
+                <text x="212" y="79" font-size="11" font-weight="bold">BR</text>
+                <text x="212" y="109" font-size="11" font-weight="bold">BB</text>
+            </svg></div>`;
+        }
+
+
+        function generateLevelData(lang, lvlIdx) {
+
+            const isEn = (lang === 'en');
+            if (lvlIdx === 0) {
+                return {
+                    title: isEn
+                        ? "📘 Level 01 (Ex 25.1): Sample Space (With & Without Replacement) (10 Problems)"
+                        : "📘 මට්ටම 01 (25.1 අභ්‍යාසය): නියැදි අවකාශය (ගැටළු 10)",
+                    overview: isEn
+                        ? "Distinguish independent vs dependent events, count outcomes in sample space grids with and without replacement, and compute probabilities."
+                        : "ස්වායත්ත හා පරායත්ත සිද්ධි හඳුනාගෙන ප්‍රතිස්ථාපනය සහිත හා රහිත නියැදි අවකාශවල සම්භාවිතා ගණනය කරන්න.",
+                    questions: [
+                        {
+                            ex: isEn ? "Exercise 25.1 — Problem 01" : "25.1 අභ්‍යාසය — ගැටළුව 01",
+                            type: "num",
+                            text: isEn
+                                ? `1. Two fair 6-sided dice are rolled together. How many outcomes are in the sample space?`
+                                : `1. සමබර දාදු කැට දෙකක් එකවර දැමූ විට නියැදි අවකාශයේ ඇති මුළු ප්‍රතිඵල ගණන කීයද?`,
+                            prefix: "", suffix: "", correctValue: 36,
+                            hint: isEn ? `💡 Hint: 6 × 6.` : `💡 ඉඟිය: 6 × 6.`,
+                            explanation: isEn ? `6 × 6 = <strong>36</strong>.` : `<strong>36</strong>.`
+                        },
+                        {
+                            ex: isEn ? "Exercise 25.1 — Problem 02" : "25.1 අභ්‍යාසය — ගැටළුව 02",
+                            type: "mcq",
+                            text: isEn
+                                ? `2. Two fair dice are rolled. What is the probability of getting a sum of 7?`
+                                : `2. දාදු කැට දෙකක් දැමූ විට ලැබෙන අංකවල එකතුව 7 වීමේ සම්භාවිතාව කීයද?`,
+                            options: [frac(1, 6), frac(1, 12), frac(7, 36), frac(5, 36)],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: Pairs summing to 7: (1,6),(2,5),(3,4),(4,3),(5,2),(6,1) — 6 out of 36.` : `💡 ඉඟිය: එකතුව 7 වන යුගල 6 ක් ඇත (36 න් 6).`,
+                            explanation: isEn ? `6/36 = <strong>1/6</strong>.` : `<strong>1/6</strong>.`
+                        },
+                        {
+                            ex: isEn ? "Exercise 25.1 — Problem 03" : "25.1 අභ්‍යාසය — ගැටළුව 03",
+                            type: "num",
+                            text: isEn
+                                ? `3. A bag has 5 cards numbered 1 to 5. Two cards are drawn one after another WITHOUT replacement. How many outcomes are in the sample space?`
+                                : `3. 1 සිට 5 දක්වා අංකිත කාඩ්පත් 5 කින් ප්‍රතිස්ථාපනයකින් තොරව කාඩ්පත් 2 ක් එකින් එක ගනී. නියැදි අවකාශයේ ප්‍රතිඵල ගණන කීයද?`,
+                            prefix: "", suffix: "", correctValue: 20,
+                            hint: isEn ? `💡 Hint: 5 × 4 (the diagonal (1,1), (2,2), etc. is excluded).` : `💡 ඉඟිය: 5 × 4.`,
+                            explanation: isEn ? `5 × 4 = <strong>20</strong>.` : `<strong>20</strong>.`
+                        },
+                        {
+                            ex: isEn ? "Exercise 25.1 — Problem 04" : "25.1 අභ්‍යාසය — ගැටළුව 04",
+                            type: "mcq",
+                            text: isEn
+                                ? `4. Two fair coins are tossed. What is the probability of getting at least one Head?`
+                                : `4. සමබර කාසි දෙකක් උඩ දැමූ විට අවම වශයෙන් එක් සිරසක්වත් (Head) ලැබීමේ සම්භාවිතාව කීයද?`,
+                            options: [frac(3, 4), frac(1, 2), frac(1, 4), "1"],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: {HH, HT, TH, TT} — 3 out of 4.` : `💡 ඉඟිය: {HH, HT, TH, TT} — 4 න් 3 කි.`,
+                            explanation: isEn ? `<strong>3/4</strong>.` : `<strong>3/4</strong>.`
+                        },
+                        {
+                            ex: isEn ? "Exercise 25.1 — Problem 05" : "25.1 අභ්‍යාසය — ගැටළුව 05",
+                            type: "mcq",
+                            text: isEn
+                                ? `5. Drawing a ball from a bag and NOT replacing it before the second draw makes the two events:`
+                                : `5. මල්ලකින් බෝලයක් ගෙන එය නැවත නොදමා දෙවන බෝලය ගැනීමේදී සිද්ධි දෙක:` ,
+                            options: [
+                                isEn ? "Dependent events" : "පරායත්ත සිද්ධි වේ",
+                                isEn ? "Independent events" : "ස්වායත්ත සිද්ධි වේ",
+                                isEn ? "Impossible events" : "සිදුවිය නොහැකි සිද්ධි වේ",
+                                isEn ? "Certain events" : "නියත සිද්ධි වේ"
+                            ],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: The first draw changes the remaining balls for the second draw.` : `💡 ඉඟිය: පළමු ගැනීම දෙවන ගැනීමේ සම්භාවිතාවට බලපායි.`,
+                            explanation: isEn ? `<strong>Dependent events</strong>.` : `<strong>පරායත්ත සිද්ධි වේ</strong>.`
+                        },
+                        {
+                            ex: isEn ? "Exercise 25.1 — Problem 06" : "25.1 අභ්‍යාසය — ගැටළුව 06",
+                            type: "mcq",
+                            text: isEn
+                                ? `6. A bag has 3 red and 2 blue pens. One is drawn, replaced, and another is drawn. Find P(both red).`
+                                : `6. රතු පෑන් 3 ක් හා නිල් පෑන් 2 ක් ඇත. එකක් ගෙන නැවත දමා (ප්‍රතිස්ථාපනය සහිතව) තවත් එකක් ගනී. දෙකම රතු වීමේ සම්භාවිතාව කීයද?`,
+                            options: [frac(9, 25), frac(3, 10), frac(6, 25), frac(3, 5)],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: (3/5) × (3/5).` : `💡 ඉඟිය: (3/5) × (3/5).`,
+                            explanation: isEn ? `<strong>9/25</strong>.` : `<strong>9/25</strong>.`
+                        },
+                        {
+                            ex: isEn ? "Exercise 25.1 — Problem 07" : "25.1 අභ්‍යාසය — ගැටළුව 07",
+                            type: "mcq",
+                            text: isEn
+                                ? `7. In Problem 6 (3 red, 2 blue), if the first pen is NOT replaced, find P(both red).`
+                                : `7. 6 වන ගැටළුවේ පළමු පෑන නැවත නොදමා (ප්‍රතිස්ථාපනය රහිතව) ගත් විට දෙකම රතු වීමේ සම්භාවිතාව කීයද?`,
+                            options: [frac(3, 10), frac(9, 25), frac(2, 5), frac(1, 5)],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: (3/5) × (2/4) = 6/20.` : `💡 ඉඟිය: (3/5) × (2/4).`,
+                            explanation: isEn ? `6/20 = <strong>3/10</strong>.` : `<strong>3/10</strong>.`
+                        },
+                        {
+                            ex: isEn ? "Exercise 25.1 — Problem 08" : "25.1 අභ්‍යාසය — ගැටළුව 08",
+                            type: "mcq",
+                            text: isEn
+                                ? `8. Two fair dice are rolled. Find the probability of getting a doublet (both numbers equal).`
+                                : `8. දාදු කැට දෙකක් දැමූ විට දෙකේම සමාන අංක ලැබීමේ සම්භාවිතාව කීයද?`,
+                            options: [frac(1, 6), frac(1, 36), frac(1, 12), frac(5, 36)],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: (1,1), (2,2), ..., (6,6) — 6 out of 36.` : `💡 ඉඟිය: 36 න් 6 කි.`,
+                            explanation: isEn ? `6/36 = <strong>1/6</strong>.` : `<strong>1/6</strong>.`
+                        },
+                        {
+                            ex: isEn ? "Exercise 25.1 — Problem 09" : "25.1 අභ්‍යාසය — ගැටළුව 09",
+                            type: "num",
+                            text: isEn
+                                ? `9. A fair die is rolled and a fair coin is tossed. How many outcomes are in the combined sample space?`
+                                : `9. දාදු කැටයක් හා කාසියක් එකවර දැමූ විට මුළු ප්‍රතිඵල ගණන කීයද?`,
+                            prefix: "", suffix: "", correctValue: 12,
+                            hint: isEn ? `💡 Hint: 6 × 2.` : `💡 ඉඟිය: 6 × 2.`,
+                            explanation: isEn ? `<strong>12</strong>.` : `<strong>12</strong>.`
+                        },
+                        {
+                            ex: isEn ? "Exercise 25.1 — Problem 10" : "25.1 අභ්‍යාසය — ගැටළුව 10",
+                            type: "mcq",
+                            text: isEn
+                                ? `10. If A and B are independent events with P(A) = 0.4 and P(B) = 0.5, what is P(A and B)?`
+                                : `10. A හා B ස්වායත්ත සිද්ධි වන අතර P(A) = 0.4, P(B) = 0.5 නම් P(A හා B) කීයද?`,
+                            options: ["0.2", "0.9", "0.1", "0.45"],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: P(A ∩ B) = P(A) × P(B).` : `💡 ඉඟිය: P(A ∩ B) = P(A) × P(B).`,
+                            explanation: isEn ? `0.4 × 0.5 = <strong>0.2</strong>.` : `<strong>0.2</strong>.`
+                        }
+                    ]
+                };
+            } else if (lvlIdx === 1) {
+                return {
+                    title: isEn
+                        ? "📘 Level 02 (Ex 25.2): Tree Diagrams (10 Problems)"
+                        : "📘 මට්ටම 02 (25.2 අභ්‍යාසය): රුක් සටහන් (ගැටළු 10)",
+                    overview: isEn
+                        ? "Use 2-stage tree diagrams by multiplying probabilities along branches and adding probabilities of favourable paths."
+                        : "පියවර දෙකේ රුක් සටහන්වල ශාඛා දිගේ සම්භාවිතා ගුණ කිරීම හා අදාළ ප්‍රතිඵල එකතු කිරීම පුහුණු වන්න.",
+                    questions: [
+                        {
+                            ex: isEn ? "Exercise 25.2 — Problem 01" : "25.2 අභ්‍යාසය — ගැටළුව 01",
+                            type: "mcq",
+                            text: (isEn
+                                ? `1. A box has 4 red (R) and 6 blue (B) balls. Two balls are drawn with replacement. From the tree diagram, find P(RB).`
+                                : `1. පෙට්ටියක රතු (R) 4 හා නිල් (B) 6 ඇත. ප්‍රතිස්ථාපනය සහිතව 2 ක් ගනී. රුක් සටහන අනුව P(RB) සොයන්න.`) + svgTree2(),
+                            options: [frac(6, 25), frac(12, 25), frac(4, 25), frac(9, 25)],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: (4/10) × (6/10) = 24/100.` : `💡 ඉඟිය: (4/10) × (6/10) = 24/100.`,
+                            explanation: isEn ? `24/100 = <strong>6/25</strong>.` : `<strong>6/25</strong>.`
+                        },
+                        {
+                            ex: isEn ? "Exercise 25.2 — Problem 02" : "25.2 අභ්‍යාසය — ගැටළුව 02",
+                            type: "mcq",
+                            text: isEn
+                                ? `2. In Problem 1 (4 red, 6 blue, with replacement), find the probability that the two balls are of DIFFERENT colours.`
+                                : `2. 1 වන ගැටළුවේම බෝල දෙක වෙනස් වර්ණවලින් වීමේ සම්භාවිතාව කීයද?`,
+                            options: [frac(12, 25), frac(6, 25), frac(13, 25), frac(1, 2)],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: P(RB) + P(BR) = 6/25 + 6/25.` : `💡 ඉඟිය: P(RB) + P(BR).`,
+                            explanation: isEn ? `<strong>12/25</strong>.` : `<strong>12/25</strong>.`
+                        },
+                        {
+                            ex: isEn ? "Exercise 25.2 — Problem 03" : "25.2 අභ්‍යාසය — ගැටළුව 03",
+                            type: "mcq",
+                            text: isEn
+                                ? `3. In Problem 1 (4 red, 6 blue), if drawn WITHOUT replacement, what is the probability on the second branch for B given the first was R?`
+                                : `3. රතු 4 හා නිල් 6 කින් ප්‍රතිස්ථාපනය රහිතව ගන්නා විට, පළමුව රතු ලැබුණේ නම් දෙවන වර නිල් ලැබීමේ ශාඛා සම්භාවිතාව කීයද?`,
+                            options: [frac(2, 3), frac(3, 5), frac(1, 3), frac(4, 9)],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: 6 blue remain out of 9 total balls.` : `💡 ඉඟිය: ඉතිරි බෝල 9 න් 6 ක් නිල් වේ.`,
+                            explanation: isEn ? `6/9 = <strong>2/3</strong>.` : `<strong>2/3</strong>.`
+                        },
+                        {
+                            ex: isEn ? "Exercise 25.2 — Problem 04" : "25.2 අභ්‍යාසය — ගැටළුව 04",
+                            type: "mcq",
+                            text: isEn
+                                ? `4. In a tree diagram, the probabilities on branches coming out of any single node must always sum to:`
+                                : `4. රුක් සටහනක එක් ලක්ෂ්‍යයකින් පිටතට විහිදෙන ශාඛාවල සම්භාවිතා එකතුව සැමවිටම කීයද?`,
+                            options: ["1", "0.5", "2", "0"],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: Total probability of all possible outcomes at a stage.` : `💡 ඉඟිය: සියලු සිද්ධිවල සම්භාවිතා එකතුව.`,
+                            explanation: isEn ? `<strong>1</strong>.` : `<strong>1</strong>.`
+                        },
+                        {
+                            ex: isEn ? "Exercise 25.2 — Problem 05" : "25.2 අභ්‍යාසය — ගැටළුව 05",
+                            type: "mcq",
+                            text: isEn
+                                ? `5. Probability of rain today is 0.3. If it rains, P(late) = 0.6. If it doesn't rain, P(late) = 0.2. Find P(rain AND late).`
+                                : `5. අද වැසි වැසීමේ සම්භාවිතාව 0.3 කි. වැස්සොත් ප්‍රමාද වීම 0.6 කි. වැසි ඇතිව ප්‍රමාද වීමේ සම්භාවිතාව කීයද?`,
+                            options: ["0.18", "0.9", "0.14", "0.32"],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: 0.3 × 0.6.` : `💡 ඉඟිය: 0.3 × 0.6.`,
+                            explanation: isEn ? `<strong>0.18</strong>.` : `<strong>0.18</strong>.`
+                        },
+                        {
+                            ex: isEn ? "Exercise 25.2 — Problem 06" : "25.2 අභ්‍යාසය — ගැටළුව 06",
+                            type: "mcq",
+                            text: isEn
+                                ? `6. Using Problem 5 (P(rain)=0.3, P(late|rain)=0.6, P(late|no rain)=0.2), find the total probability P(late).`
+                                : `6. 5 වන ගැටළුවේ (වැස්ස නැති විට ප්‍රමාද වීම 0.2 නම්) මුළු ප්‍රමාද වීමේ සම්භාවිතාව P(late) කීයද?`,
+                            options: ["0.32", "0.18", "0.14", "0.80"],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: 0.3×0.6 + 0.7×0.2 = 0.18 + 0.14.` : `💡 ඉඟිය: 0.3×0.6 + 0.7×0.2.`,
+                            explanation: isEn ? `0.18 + 0.14 = <strong>0.32</strong>.` : `<strong>0.32</strong>.`
+                        },
+                        {
+                            ex: isEn ? "Exercise 25.2 — Problem 07" : "25.2 අභ්‍යාසය — ගැටළුව 07",
+                            type: "mcq",
+                            text: isEn
+                                ? `7. A biased coin has P(Head) = 2/3. It is tossed twice. Find P(both Tails).`
+                                : `7. අසමබර කාසියක සිරස ලැබීමේ සම්භාවිතාව 2/3 කි. එය දෙවරක් උඩ දැමූ විට දෙවරම අගය (Tail) ලැබීමේ සම්භාවිතාව කීයද?`,
+                            options: [frac(1, 9), frac(4, 9), frac(2, 9), frac(1, 3)],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: P(Tail) = 1/3, so (1/3) × (1/3).` : `💡 ඉඟිය: P(Tail) = 1/3.`,
+                            explanation: isEn ? `<strong>1/9</strong>.` : `<strong>1/9</strong>.`
+                        },
+                        {
+                            ex: isEn ? "Exercise 25.2 — Problem 08" : "25.2 අභ්‍යාසය — ගැටළුව 08",
+                            type: "mcq",
+                            text: isEn
+                                ? `8. Bag A has 2 white, 3 black balls. Bag B has 4 white, 1 black. A bag is chosen at random (½ each) and 1 ball is drawn. Find P(white).`
+                                : `8. A මල්ලේ සුදු 2, කළු 3 ද B මල්ලේ සුදු 4, කළු 1 ද ඇත. මල්ලක් අහඹුව තෝරා (½ බැගින්) බෝලයක් ගනී. සුදු බෝලයක් ලැබීමේ සම්භාවිතාව කීයද?`,
+                            options: [frac(3, 5), frac(2, 5), frac(1, 2), frac(4, 5)],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: ½(2/5) + ½(4/5) = 1/5 + 2/5.` : `💡 ඉඟිය: ½(2/5) + ½(4/5).`,
+                            explanation: isEn ? `<strong>3/5</strong>.` : `<strong>3/5</strong>.`
+                        },
+                        {
+                            ex: isEn ? "Exercise 25.2 — Problem 09" : "25.2 අභ්‍යාසය — ගැටළුව 09",
+                            type: "mcq",
+                            text: isEn
+                                ? `9. A box has 5 good bulbs and 2 defective bulbs. Two bulbs are picked without replacement. Find P(both defective).`
+                                : `9. හොඳ බල්බ 5 ක් හා දෝෂ සහිත 2 ක් ඇත. ප්‍රතිස්ථාපනය රහිතව 2 ක් ගත් විට දෙකම දෝෂ සහිත වීමේ සම්භාවිතාව කීයද?`,
+                            options: [frac(1, 21), frac(4, 49), frac(2, 21), frac(1, 7)],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: (2/7) × (1/6).` : `💡 ඉඟිය: (2/7) × (1/6).`,
+                            explanation: isEn ? `2/42 = <strong>1/21</strong>.` : `<strong>1/21</strong>.`
+                        },
+                        {
+                            ex: isEn ? "Exercise 25.2 — Problem 10" : "25.2 අභ්‍යාසය — ගැටළුව 10",
+                            type: "mcq",
+                            text: isEn
+                                ? `10. Which operation is used along a single path of a tree diagram from root to leaf?`
+                                : `10. රුක් සටහනක මූලයේ සිට කෙළවර දක්වා එක් මාර්ගයක් දිගේ සම්භාවිතා සම්බන්ධ කරන්නේ කුමන ගණිත කර්මයෙන්ද?`,
+                            options: [
+                                isEn ? "Multiplication" : "ගුණ කිරීම",
+                                isEn ? "Addition" : "එකතු කිරීම",
+                                isEn ? "Subtraction" : "අඩු කිරීම",
+                                isEn ? "Division" : "බෙදීම"
+                            ],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: Multiply along branches, add across different paths.` : `💡 ඉඟිය: ශාඛා දිගේ ගුණ කර, වෙනස් මාර්ග එකතු කරයි.`,
+                            explanation: isEn ? `<strong>Multiplication</strong>.` : `<strong>ගුණ කිරීම</strong>.`
+                        }
+                    ]
+                };
+            } else {
+                return {
+                    title: isEn
+                        ? "📘 Level 03 (Mixed Exercises): O/L Probability Problems (10 Problems)"
+                        : "📘 මට්ටම 03 (මිශ්‍ර අභ්‍යාස): සා/පෙළ සම්භාවිතා ගැටළු (ගැටළු 10)",
+                    overview: isEn
+                        ? "Solve O/L Part II probability problems using complementary events (1 − P), tree diagrams, and conditional steps."
+                        : "අනුපූරක සිද්ධි (1 − P), රුක් සටහන් හා කොටු දැල් ඒකාබද්ධ කළ සා/පෙළ II කොටසේ සම්භාවිතා ගැටළු විසඳන්න.",
+                    questions: [
+                        {
+                            ex: isEn ? "Mixed — O/L Problem 01" : "මිශ්‍ර — සා/පෙළ ගැටළුව 01",
+                            type: "mcq",
+                            text: isEn
+                                ? `1. A bag has 3 red and 5 blue marbles. Two are drawn without replacement. Find P(at least one red).`
+                                : `1. රතු 3 හා නිල් 5 ඇති මල්ලකින් ප්‍රතිස්ථාපනය රහිතව 2 ක් ගනී. අවම වශයෙන් එක් රතු බෝලයක්වත් ලැබීමේ සම්භාවිතාව කීයද?`,
+                            options: [frac(11, 14), frac(5, 14), frac(3, 14), frac(15, 28)],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: 1 − P(both blue) = 1 − (5/8 × 4/7) = 1 − 5/14.` : `💡 ඉඟිය: 1 − P(දෙකම නිල්) = 1 − (5/8 × 4/7).`,
+                            explanation: isEn ? `1 − 5/14 = <strong>11/14</strong>.` : `<strong>11/14</strong>.`
+                        },
+                        {
+                            ex: isEn ? "Mixed — O/L Problem 02" : "මිශ්‍ර — සා/පෙළ ගැටළුව 02",
+                            type: "mcq",
+                            text: isEn
+                                ? `2. Kamal's probability of passing Maths is 4/5 and passing Science is 3/4 (independent). Find P(passes AT LEAST ONE).`
+                                : `2. කමල් ගණිතය සමත් වීම 4/5 හා විද්‍යාව සමත් වීම 3/4 වේ. අවම වශයෙන් එක් විෂයක්වත් සමත් වීමේ සම්භාවිතාව කීයද?`,
+                            options: [frac(19, 20), frac(3, 5), frac(1, 20), frac(17, 20)],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: 1 − P(fails both) = 1 − (1/5 × 1/4).` : `💡 ඉඟිය: 1 − (1/5 × 1/4).`,
+                            explanation: isEn ? `1 − 1/20 = <strong>19/20</strong>.` : `<strong>19/20</strong>.`
+                        },
+                        {
+                            ex: isEn ? "Mixed — O/L Problem 03" : "මිශ්‍ර — සා/පෙළ ගැටළුව 03",
+                            type: "mcq",
+                            text: isEn
+                                ? `3. In Problem 2 (P(Maths)=4/5, P(Science)=3/4), find P(passes EXACTLY ONE subject).`
+                                : `3. 2 වන ගැටළුවේ හරියටම එක් විෂයක් පමණක් සමත් වීමේ සම්භාවිතාව කීයද?`,
+                            options: [frac(7, 20), frac(3, 5), frac(1, 5), frac(3, 20)],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: (4/5 × 1/4) + (1/5 × 3/4).` : `💡 ඉඟිය: (4/5 × 1/4) + (1/5 × 3/4).`,
+                            explanation: isEn ? `4/20 + 3/20 = <strong>7/20</strong>.` : `<strong>7/20</strong>.`
+                        },
+                        {
+                            ex: isEn ? "Mixed — O/L Problem 04" : "මිශ්‍ර — සා/පෙළ ගැටළුව 04",
+                            type: "mcq",
+                            text: isEn
+                                ? `4. Two fair dice are rolled. Find the probability that the product of the two numbers is greater than 20.`
+                                : `4. සමබර දාදු කැට දෙකක් දැමූ විට ලැබෙන අංක දෙකේ ගුණිතය 20 ට වඩා වැඩි වීමේ සම්භාවිතාව කීයද?`,
+                            options: [frac(1, 6), frac(5, 36), frac(7, 36), frac(1, 9)],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: (4,6), (5,5), (5,6), (6,4), (6,5), (6,6) — 6 outcomes out of 36.` : `💡 ඉඟිය: (4,6),(5,5),(5,6),(6,4),(6,5),(6,6) — 36 න් 6 කි.`,
+                            explanation: isEn ? `6/36 = <strong>1/6</strong>.` : `<strong>1/6</strong>.`
+                        },
+                        {
+                            ex: isEn ? "Mixed — O/L Problem 05" : "මිශ්‍ර — සා/පෙළ ගැටළුව 05",
+                            type: "num",
+                            text: isEn
+                                ? `5. A box contains 4 green and x yellow pens. Two pens are drawn without replacement, and P(both green) = 2/15. Find the total number of pens initially.`
+                                : `5. කොළ පෑන් 4 ක් හා කහ පෑන් x ක් ඇත. ප්‍රතිස්ථාපනය රහිතව 2 ක් ගත් විට දෙකම කොළ වීමේ සම්භාවිතාව 2/15 නම් මුලින් තිබූ මුළු පෑන් ගණන කීයද?`,
+                            prefix: "", suffix: "", correctValue: 10,
+                            hint: isEn ? `💡 Hint: (4/n) × (3/(n−1)) = 2/15 ⇒ n(n−1) = 90.` : `💡 ඉඟිය: 12 / (n(n−1)) = 2/15 ⇒ n(n−1) = 90.`,
+                            explanation: isEn ? `10 × 9 = 90 ⇒ <strong>10</strong>.` : `<strong>10</strong>.`
+                        },
+                        {
+                            ex: isEn ? "Mixed — O/L Problem 06" : "මිශ්‍ර — සා/පෙළ ගැටළුව 06",
+                            type: "mcq",
+                            text: isEn
+                                ? `6. A spinner has 4 equal sectors: 1, 2, 3, 4. It is spun twice. Find P(sum is even).`
+                                : `6. 1, 2, 3, 4 සමාන කොටස් 4 ක් ඇති භ්‍රමකයක් දෙවරක් කරකවයි. අංක දෙකේ එකතුව ඉරට්ටේ වීමේ සම්භාවිතාව කීයද?`,
+                            options: [frac(1, 2), frac(1, 4), frac(3, 4), frac(3, 8)],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: Even+Even (2×2=4) + Odd+Odd (2×2=4) = 8 out of 16.` : `💡 ඉඟිය: 16 න් 8 කි.`,
+                            explanation: isEn ? `8/16 = <strong>1/2</strong>.` : `<strong>1/2</strong>.`
+                        },
+                        {
+                            ex: isEn ? "Mixed — O/L Problem 07" : "මිශ්‍ර — සා/පෙළ ගැටළුව 07",
+                            type: "mcq",
+                            text: isEn
+                                ? `7. Three fair coins are tossed together. Find P(all three show the same face).`
+                                : `7. සමබර කාසි තුනක් එකවර උඩ දැමූ විට තුනේම එකම මුහුණත ලැබීමේ සම්භාවිතාව කීයද?`,
+                            options: [frac(1, 4), frac(1, 8), frac(3, 8), frac(1, 2)],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: {HHH, TTT} — 2 out of 8.` : `💡 ඉඟිය: {HHH, TTT} — 8 න් 2 කි.`,
+                            explanation: isEn ? `2/8 = <strong>1/4</strong>.` : `<strong>1/4</strong>.`
+                        },
+                        {
+                            ex: isEn ? "Mixed — O/L Problem 08" : "මිශ්‍ර — සා/පෙළ ගැටළුව 08",
+                            type: "num",
+                            text: isEn
+                                ? `8. A game is played 200 times. If the probability of winning is 0.35, how many wins are expected?`
+                                : `8. ක්‍රීඩාවක් වාර 200 ක් ක්‍රීඩා කරයි. ජයග්‍රහණය කිරීමේ සම්භාවිතාව 0.35 නම් අපේක්ෂිත ජයග්‍රහණ ගණන කීයද?`,
+                            prefix: "", suffix: "", correctValue: 70,
+                            hint: isEn ? `💡 Hint: Expected frequency = n × P.` : `💡 ඉඟිය: 200 × 0.35.`,
+                            explanation: isEn ? `200 × 0.35 = <strong>70</strong>.` : `<strong>70</strong>.`
+                        },
+                        {
+                            ex: isEn ? "Mixed — O/L Problem 09" : "මිශ්‍ර — සා/පෙළ ගැටළුව 09",
+                            type: "mcq",
+                            text: isEn
+                                ? `9. A card is drawn from 1 to 10. Find P(number is prime OR even).`
+                                : `9. 1 සිට 10 දක්වා අංකිත කාඩ්පත් අතරින් එකක් ගත් විට එය ප්‍රථමක හෝ ඉරට්ටේ සංඛ්‍යාවක් වීමේ සම්භාවිතාව කීයද?`,
+                            options: [frac(4, 5), frac(9, 10), frac(7, 10), frac(3, 5)],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: Primes = {2,3,5,7}, Evens = {2,4,6,8,10}. Union has 8 numbers.` : `💡 ඉඟිය: {2,3,4,5,6,7,8,10} — 10 න් 8 කි.`,
+                            explanation: isEn ? `8/10 = <strong>4/5</strong>.` : `<strong>4/5</strong>.`
+                        },
+                        {
+                            ex: isEn ? "Mixed — O/L Problem 10" : "මිශ්‍ර — සා/පෙළ ගැටළුව 10",
+                            type: "mcq",
+                            text: isEn
+                                ? `10. If P(A) = 0.65, what is the probability of the complementary event A'?`
+                                : `10. P(A) = 0.65 නම් අනුපූරක සිද්ධිය A' හි සම්භාවිතාව P(A') කීයද?`,
+                            options: ["0.35", "0.65", "1.35", "0.25"],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: P(A') = 1 − P(A).` : `💡 ඉඟිය: P(A') = 1 − P(A).`,
+                            explanation: isEn ? `1 − 0.65 = <strong>0.35</strong>.` : `<strong>0.35</strong>.`
+                        }
+                    ]
+                };
+            }
+
+        }
+
+        /* =====================================================================
+           පාලන ක්‍රියාවලිය (State, Timers & UI Rendering)
+           ===================================================================== */
+        const LEVEL_META = {
+            si: [
+                { num: "මට්ටම 01 • 25.1 අභ්‍යාසය", name: "නියැදි අවකාශය (ප්‍රතිස්ථාපනය සහිත/රහිත)", desc: "ස්වායත්ත හා පරායත්ත සිද්ධි, කොටු දැල හා නියැදි අවකාශය (ගැටළු 10)" },
+                { num: "මට්ටම 02 • 25.2 අභ්‍යාසය", name: "රුක් සටහන් (Tree Diagrams)", desc: "පියවර දෙකේ රුක් සටහන්, ශාඛා සම්භාවිතා ගුණ කිරීම හා එකතු කිරීම (ගැටළු 10)" },
+                { num: "මට්ටම 03 • මිශ්‍ර අභ්‍යාස", name: "සා/පෙළ සම්භාවිතා ගැටළු", desc: "අනුපූරක සිද්ධි (1 − P), බහු-අවස්ථා හා ප්‍රායෝගික සා/පෙළ ගැටළු (ගැටළු 10)" }
+            ],
+            en: [
+                { num: "Level 01 • Ex 25.1", name: "Sample Space (With & Without Replacement)", desc: "Independent vs dependent events & sample space grids (10 Problems)" },
+                { num: "Level 02 • Ex 25.2", name: "Tree Diagrams", desc: "2-stage tree diagrams, multiplying along branches & adding outcomes (10 Problems)" },
+                { num: "Level 03 • Mixed Exercises", name: "O/L Probability Problems", desc: "Complementary events (1 − P), multi-stage & O/L word problems (10 Problems)" }
+            ]
+        };
+
+        let currentLang = 'si', currentLevelIdx = 0, activeLevelData = null;
+        let qSeconds = [], qSolved = [], qSelectedMcq = [], activeQIndex = -1, timerRunning = false, masterTimer = null;
+
+        function buildLevelCards() {
+            const container = document.getElementById('levelCardsContainer');
+            const isEn = (currentLang === 'en');
+            const cards = LEVEL_META[currentLang];
+            container.innerHTML = cards.map((c, idx) => {
+                const earned = hasStar(idx);
+                const activeCls = (idx === currentLevelIdx) ? 'active' : '';
+                const starCls = earned ? 'completed-star' : '';
+                const enCls = isEn ? 'en-mode' : '';
+                const starBadge = earned
+                    ? `<span class="card-star-status">⭐ ${isEn ? 'Star Earned' : 'තරුව ලබාගෙන ඇත'}</span>`
+                    : `<span class="card-star-status pending">☆ ${isEn ? '1 Star' : 'තරුවක් සඳහා'}</span>`;
+                return `
+                    <div class="rb-prob-card ${enCls} ${activeCls} ${starCls}" onclick="selectLevel(${idx}, false)">
+                        <div>
+                            <div class="rb-pcard-top">
+                                <span class="rb-pcard-badge">${c.num}</span>
+                                ${starBadge}
+                            </div>
+                            <div class="rb-pcard-title">${c.name}</div>
+                            <div class="rb-pcard-sub">${c.desc}</div>
+                        </div>
+                        <div class="rb-pcard-btn">${isEn ? 'Select Level (10 Qs) →' : 'මට්ටම තෝරන්න (ගැටළු 10) →'}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function startSession() {
+            document.getElementById('l01StartGate').style.display = 'none';
+            document.getElementById('l01ActiveWorkspace').style.display = 'block';
+            timerRunning = true;
+            activeQIndex = 0;
+            startMasterTimer();
+            updateTimersUI();
+            const firstInp = document.getElementById('qInput-0');
+            if (firstInp) { setActiveQuestion(0); firstInp.focus(); }
+            else { setActiveQuestion(0); }
+        }
+
+        function startMasterTimer() {
+            if (masterTimer) return;
+            masterTimer = setInterval(() => {
+                if (timerRunning && activeQIndex !== -1 && !qSolved[activeQIndex]) {
+                    qSeconds[activeQIndex]++;
+                    updateTimersUI();
+                }
+            }, 1000);
+        }
+
+        function stopMasterTimer() {
+            timerRunning = false;
+            if (masterTimer) { clearInterval(masterTimer); masterTimer = null; }
+        }
+
+        function updateTimersUI() {
+            let total = 0;
+            for (let i = 0; i < qSeconds.length; i++) {
+                total += qSeconds[i];
+                const badge = document.getElementById(`qTimer-${i}`);
+                if (badge) {
+                    badge.textContent = '⏱️ ' + formatTime(qSeconds[i], currentLang);
+                    badge.classList.remove('running', 'done');
+                    if (qSolved[i]) badge.classList.add('done');
+                    else if (timerRunning && i === activeQIndex) badge.classList.add('running');
+                }
+            }
+            document.getElementById('totalTimeDisplay').textContent = formatTime(total, currentLang);
+        }
+
+        function setActiveQuestion(idx) {
+            if (qSolved[idx]) return;
+            activeQIndex = idx;
+            document.querySelectorAll('#questionsContainer .question-card').forEach((card, i) => {
+                card.classList.toggle('active-q', i === idx && !qSolved[i]);
+            });
+            updateTimersUI();
+        }
+
+        function selectMcqOption(qIdx, optIdx) {
+            if (qSolved[qIdx]) return;
+            document.getElementById('alertMsg').style.display = 'none';
+            setActiveQuestion(qIdx);
+            qSelectedMcq[qIdx] = optIdx;
+            document.querySelectorAll(`#mcqGroup-${qIdx} .mcq-opt-btn`).forEach((btn, idx) => {
+                btn.classList.remove('opt-wrong');
+                btn.classList.toggle('selected', idx === optIdx);
+            });
+        }
+
+        function onInputTyping(i) {
+            document.getElementById('alertMsg').style.display = 'none';
+            setActiveQuestion(i);
+            const inp = document.getElementById(`qInput-${i}`);
+            if (inp && inp.classList.contains('input-wrong')) inp.classList.remove('input-wrong');
+        }
+
+        function handleKey(e, i) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                for (let next = i + 1; next < activeLevelData.questions.length; next++) {
+                    if (!qSolved[next]) {
+                        const nxtEl = document.getElementById(`qInput-${next}`);
+                        if (nxtEl) nxtEl.focus();
+                        return;
+                    }
+                }
+                checkAnswers();
+            }
+        }
+
+        function parseShortAnswer(rawStr) {
+            if (!rawStr) return NaN;
+            let cleaned = rawStr.replace(/−/g, '-').replace(/[\s,]/g, '').trim().replace(/\.$/, '');
+            if (cleaned === '' || !/^-?\d+(\.\d+)?$/.test(cleaned)) return NaN;
+            return Number(cleaned);
+        }
+
+        function renderLevelUI(autoStart = false) {
+            stopMasterTimer();
+            const isEn = (currentLang === 'en');
+            const lvl = activeLevelData;
+            const totalQ = lvl.questions.length;
+
+            qSeconds = new Array(totalQ).fill(0);
+            qSolved = new Array(totalQ).fill(false);
+            qSelectedMcq = new Array(totalQ).fill(-1);
+            activeQIndex = -1;
+
+            document.getElementById('langBtnSi').classList.toggle('active', !isEn);
+            document.getElementById('langBtnEn').classList.toggle('active', isEn);
+            updateStarHeaderUI();
+            buildLevelCards();
+
+            document.getElementById('l01MainTitle').textContent = isEn
+                ? '🎲 Lesson 25: Probability (Exercises 25.1, 25.2 & Mixed)'
+                : '🎲 25 පාඩම: සම්භාවිතාව (අභ්‍යාස 25.1, 25.2 & මිශ්‍ර)';
+
+            const meta = LEVEL_META[currentLang][currentLevelIdx];
+            const alreadyEarned = hasStar(currentLevelIdx);
+            document.getElementById('l01GateTitle').textContent = isEn
+                ? `📘 ${meta.num}: ${meta.name} ${alreadyEarned ? '(⭐ Star Earned)' : ''}`
+                : `📘 ${meta.num}: ${meta.name} ${alreadyEarned ? '(⭐ තරුව ලබාගෙන ඇත)' : ''}`;
+            document.getElementById('l01GateDesc').innerHTML = isEn
+                ? 'Click <strong>"Start Answering (10 Problems)"</strong> below to reveal all 10 problems. Complete all 10 problems to earn a ⭐ Star for this level!'
+                : 'පහත <strong>"පිළිතුරු සැපයීම අරඹන්න (ගැටළු 10)"</strong> මත click කළ පසු ගැටළු 10 ප්‍රදර්ශනය වේ. ගැටළු 10ම නිවැරදිව විසඳා මෙම මට්ටමට අදාළ ⭐ තරුව දිනාගන්න!';
+            document.getElementById('l01BeginBtn').textContent = isEn
+                ? '▶️ Start Answering (10 Problems)'
+                : '▶️ පිළිතුරු සැපයීම අරඹන්න (ගැටළු 10)';
+
+            document.getElementById('l01StartGate').style.display = 'block';
+            document.getElementById('l01ActiveWorkspace').style.display = 'none';
+
+            document.getElementById('lblTotalTime').textContent = isEn ? '⏱️ Total Time:' : '⏱️ මුළු ගත වූ කාලය:';
+            document.getElementById('lblScore').textContent = isEn ? '🎯 Score:' : '🎯 ලකුණු:';
+            document.getElementById('liveScoreDisplay').textContent = `0 / ${totalQ}`;
+
+            document.getElementById('topRandomBtn').textContent = isEn ? '🎲 New Values' : '🎲 වෙනත් අගයන්';
+            document.getElementById('bottomRandomBtn').textContent = isEn ? '🎲 New Values' : '🎲 වෙනත් අගයන්';
+            document.getElementById('l01PracticeAgainBtn').textContent = isEn
+                ? '🎲 New Values (Practise Same Star Level)'
+                : '🎲 වෙනත් අගයන් (එම තරු මට්ටමේම පුහුණු වන්න)';
+
+            document.getElementById('levelTitle').innerHTML = lvl.title;
+            document.getElementById('levelOverview').innerHTML = lvl.overview;
+            document.getElementById('instructionNote').innerHTML = isEn
+                ? '✍️ Instructions: Timer is running! Answer all 10 problems below to earn your ⭐ Star for this level.'
+                : '✍️ උපදෙස්: ගැටළු දිස් වූ මොහොතේ සිට කාලය ගණනය වේ! ගැටළු 10ටම නිවැරදි පිළිතුරු ලබා දී මෙම මට්ටමේ ⭐ තරුව දිනාගන්න.';
+
+            document.getElementById('scoreCard').classList.remove('show');
+            document.getElementById('alertMsg').style.display = 'none';
+
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.textContent = isEn ? '✅ Check All 10 Answers' : '✅ පිළිතුරු 10 පරීක්ෂා කරන්න';
+            submitBtn.className = 'act-btn btn-submit';
+            submitBtn.disabled = false;
+            submitBtn.style.opacity = '1';
+            submitBtn.style.cursor = 'pointer';
+            document.getElementById('resetBtn').textContent = isEn ? '🔄 Clear Answers' : '🔄 පිළිතුරු මකන්න';
+
+            document.getElementById('questionsContainer').innerHTML = lvl.questions.map((q, i) => {
+                let inputHtml = '';
+                if (q.type === 'mcq') {
+                    inputHtml = `<div class="mcq-options-grid" id="mcqGroup-${i}">
+                        ${q.options.map((opt, oIdx) => `<button type="button" class="mcq-opt-btn" id="opt-${i}-${oIdx}" onclick="selectMcqOption(${i}, ${oIdx})">${opt}</button>`).join('')}
+                    </div>`;
+                } else {
+                    inputHtml = `<div class="short-answer-group">
+                        ${q.prefix ? `<span class="currency-prefix">${q.prefix}</span>` : ''}
+                        <input type="text" class="short-answer-input" id="qInput-${i}" placeholder="${isEn ? 'Type whole number' : 'පූර්ණ සංඛ්‍යාව ටයිප් කරන්න'}" onfocus="setActiveQuestion(${i})" oninput="onInputTyping(${i})" onkeydown="handleKey(event, ${i})" autocomplete="off">
+                        ${q.suffix ? `<span class="unit-suffix">${q.suffix}</span>` : ''}
+                    </div>`;
+                }
+                return `
+                    <div class="question-card" id="qCard-${i}">
+                        <div class="q-header-row">
+                            <div style="flex:1;">
+                                <span class="q-exercise-badge">${q.ex}</span>
+                                <div class="question-text">${q.text}</div>
+                            </div>
+                            <div class="q-timer-badge" id="qTimer-${i}">⏱️ ${formatTime(0, currentLang)}</div>
+                        </div>
+                        ${inputHtml}
+                        <div class="explanation-box" id="exp-${i}"></div>
+                    </div>
+                `;
+            }).join('');
+
+            updateTimersUI();
+            if (autoStart) startSession();
+        }
+
+        function selectLevel(lvlIdx, autoStart = false) {
+            currentLevelIdx = lvlIdx;
+            activeLevelData = generateLevelData(currentLang, lvlIdx);
+            renderLevelUI(autoStart);
+        }
+
+        function switchMedium(lang) {
+            if (currentLang === lang) return;
+            currentLang = lang;
+            document.documentElement.lang = lang;
+            selectLevel(currentLevelIdx, false);
+        }
+
+        function randomizeCurrentLevel() {
+            activeLevelData = generateLevelData(currentLang, currentLevelIdx);
+            renderLevelUI(true);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function practiceSameLevelNewValues() {
+            randomizeCurrentLevel();
+        }
+
+        function goToNextLevel() {
+            const nextLvl = (currentLevelIdx + 1) % 3;
+            selectLevel(nextLvl, false);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetCurrentAnswers() {
+            renderLevelUI(true);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function checkAnswers() {
+            const isEn = (currentLang === 'en');
+            const lvl = activeLevelData;
+            const totalQ = lvl.questions.length;
+
+            for (let i = 0; i < totalQ; i++) {
+                if (qSolved[i]) continue;
+                const q = lvl.questions[i];
+                if (q.type === 'mcq' && qSelectedMcq[i] === -1) {
+                    const alertBox = document.getElementById('alertMsg');
+                    alertBox.textContent = isEn
+                        ? `Please select an option for Problem (${i + 1}) before checking!`
+                        : `කරුණාකර පිළිතුරු පරීක්ෂා කිරීමට පෙර (${i + 1}) වන ගැටළුව සඳහා පිළිතුරක් තෝරන්න!`;
+                    alertBox.style.display = 'block';
+                    alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    return;
+                } else if (q.type !== 'mcq') {
+                    const inp = document.getElementById(`qInput-${i}`);
+                    if (inp.value.trim() === '') {
+                        const alertBox = document.getElementById('alertMsg');
+                        alertBox.textContent = isEn
+                            ? `Please enter your answer for Problem (${i + 1}) before checking!`
+                            : `කරුණාකර පිළිතුරු පරීක්ෂා කිරීමට පෙර (${i + 1}) වන ගැටළුව සඳහා පිළිතුර ඇතුළත් කරන්න!`;
+                        alertBox.style.display = 'block';
+                        alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        inp.focus();
+                        return;
+                    }
+                }
+            }
+
+            let score = 0, firstWrongIdx = -1;
+            lvl.questions.forEach((q, i) => {
+                const expBox = document.getElementById(`exp-${i}`);
+                const card = document.getElementById(`qCard-${i}`);
+                if (qSolved[i]) { score++; return; }
+
+                if (q.type === 'mcq') {
+                    const chosen = qSelectedMcq[i];
+                    const opts = document.querySelectorAll(`#mcqGroup-${i} .mcq-opt-btn`);
+                    if (chosen === q.correctIdx) {
+                        score++;
+                        qSolved[i] = true;
+                        card.classList.remove('active-q');
+                        opts.forEach((btn, idx) => {
+                            btn.disabled = true;
+                            btn.classList.remove('selected', 'opt-wrong');
+                            if (idx === q.correctIdx) btn.classList.add('opt-correct');
+                        });
+                        expBox.className = 'explanation-box show is-correct';
+                        expBox.innerHTML = `<div class="status-badge correct">${isEn ? '✔ Correct!' : '✔ නිවැරදියි!'} (${formatTime(qSeconds[i], currentLang)})</div><div>${q.explanation}</div>`;
+                    } else {
+                        if (firstWrongIdx === -1) firstWrongIdx = i;
+                        opts.forEach((btn, idx) => { if (idx === chosen) btn.classList.add('opt-wrong'); });
+                        expBox.className = 'explanation-box show is-hint';
+                        expBox.innerHTML = `<div class="status-badge wrong">${isEn ? '✘ Incorrect — Try another option!' : '✘ වැරදියි — පහත උපදෙස් අනුව නිවැරදි පිළිතුර තෝරන්න!'}</div><span class="hint-title">${q.hint}</span>`;
+                    }
+                } else {
+                    const inp = document.getElementById(`qInput-${i}`);
+                    const userVal = parseShortAnswer(inp.value);
+                    if (!isNaN(userVal) && Math.abs(userVal - q.correctValue) < 0.001) {
+                        score++;
+                        qSolved[i] = true;
+                        inp.disabled = true;
+                        inp.classList.remove('input-wrong');
+                        inp.classList.add('input-correct');
+                        card.classList.remove('active-q');
+                        expBox.className = 'explanation-box show is-correct';
+                        expBox.innerHTML = `<div class="status-badge correct">${isEn ? '✔ Correct!' : '✔ නිවැරදියි!'} (${formatTime(qSeconds[i], currentLang)})</div><div>${q.explanation}</div>`;
+                    } else {
+                        if (firstWrongIdx === -1) firstWrongIdx = i;
+                        inp.classList.remove('input-correct');
+                        inp.classList.add('input-wrong');
+                        expBox.className = 'explanation-box show is-hint';
+                        expBox.innerHTML = `<div class="status-badge wrong">${isEn ? '✘ Incorrect — Try correcting this step!' : '✘ වැරදියි — පහත උපදෙස් අනුව නිවැරදි කරන්න!'}</div><span class="hint-title">${q.hint}</span>`;
+                    }
+                }
+            });
+
+            document.getElementById('liveScoreDisplay').textContent = `${score} / ${totalQ}`;
+            const submitBtn = document.getElementById('submitBtn');
+            const scoreCard = document.getElementById('scoreCard');
+
+            if (score === totalQ) {
+                stopMasterTimer();
+                activeQIndex = -1;
+                updateTimersUI();
+
+                const isNewStar = awardStar(currentLevelIdx);
+                updateStarHeaderUI();
+                buildLevelCards();
+
+                const earnedStars = getStarCount();
+                const totalTimeStr = document.getElementById('totalTimeDisplay').textContent;
+                const rewardBadge = document.getElementById('l01RewardBadge');
+
+                if (isNewStar) {
+                    rewardBadge.textContent = isEn
+                        ? `🌟 New Star Earned! (${earnedStars} / 3 Stars)`
+                        : `🌟 සුබ පැතුම්! ඔබට නව තරුවක් හිමි විය! (${earnedStars} / 3 තරු)`;
+                } else {
+                    rewardBadge.textContent = isEn
+                        ? `⭐ Star Level Maintained! (${earnedStars} / 3 Stars)`
+                        : `⭐ තරු මට්ටම තහවුරු කර ගන්නා ලදී! (${earnedStars} / 3 තරු)`;
+                }
+
+                document.getElementById('scoreTitle').textContent = isEn
+                    ? '🎉 Congratulations! All 10 Problems Completed'
+                    : '🎉 විශිෂ්ටයි! ගැටළු 10ම සම්පූර්ණයි';
+                document.getElementById('scoreValue').textContent = `${score} / ${totalQ}`;
+                document.getElementById('scoreMessage').textContent = isEn
+                    ? `Total time taken: ${totalTimeStr}. Click "New Values" to practise this level again, or move to the next level!`
+                    : `මුළු ගත වූ කාලය: ${totalTimeStr}. මෙම තරු මට්ටමේම තවදුරටත් පුහුණු වීමට "වෙනත් අගයන්" තෝරන්න, නැතහොත් ඊළඟ මට්ටමට යන්න!`;
+
+                const nextBtn = document.getElementById('l01NextLevelBtn');
+                if (currentLevelIdx < 2) {
+                    nextBtn.textContent = isEn
+                        ? `➡️ Go to Level 0${currentLevelIdx + 2}`
+                        : `➡️ 0${currentLevelIdx + 2} වන මට්ටමට යන්න`;
+                } else {
+                    nextBtn.textContent = isEn
+                        ? '🔄 Restart from Level 01'
+                        : '🔄 01 වන මට්ටමේ සිට නැවත පුහුණු වන්න';
+                }
+
+                scoreCard.classList.add('show');
+                scoreCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                submitBtn.textContent = isEn ? '🏆 Completed!' : '🏆 සම්පූර්ණයි!';
+                submitBtn.className = 'act-btn btn-submit';
+                submitBtn.disabled = true;
+                submitBtn.style.opacity = '0.65';
+                submitBtn.style.cursor = 'not-allowed';
+            } else {
+                submitBtn.textContent = isEn ? '🔄 Re-check Corrected Answers' : '🔄 නිවැරදි කළ පිළිතුරු නැවත පරීක්ෂා කරන්න';
+                submitBtn.className = 'act-btn btn-recheck';
+                if (firstWrongIdx !== -1) {
+                    setActiveQuestion(firstWrongIdx);
+                    const w = document.getElementById(`qInput-${firstWrongIdx}`);
+                    if (w) { w.focus(); w.select(); }
+                }
+            }
+            updateTimersUI();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            selectLevel(0, false);
+        });
+    </script>
+</body>
+</html>

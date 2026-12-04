@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>05 පාඩම: ඝන වස්තුවල පරිමාව - Interactive Quizzes | ගණිතගෙදර</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #7f1d1d;
+            --secondary: #991b1b;
+            --dark: #0f172a;
+            --accent: #f59e0b;
+            --light: #f8fafc;
+            --blue-primary: #1e3a8a;
+            --blue-light: #3b82f6;
+            --success-bg: #dcfce7;
+            --success-border: #16a34a;
+            --success-text: #15803d;
+            --error-bg: #fee2e2;
+            --error-border: #dc2626;
+            --error-text: #b91c1c;
+            --hint-bg: #fffbeb;
+            --hint-border: #f59e0b;
+            --hint-text: #92400e;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Noto Sans Sinhala', 'Inter', sans-serif; }
+        body { background: var(--light); color: #1e293b; line-height: 1.65; }
+
+        header { background: linear-gradient(135deg, var(--primary), var(--dark)); color: white; text-align: center; padding: 2.2rem 1rem; border-bottom: 4px solid var(--accent); }
+        header h1 { font-size: 1.75rem; font-weight: 800; }
+        header .sub-meta { color: #fcd34d; font-size: 0.98rem; font-weight: 700; margin-top: 0.35rem; }
+        .nav-links { margin-top: 1rem; display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap; }
+        .nav-links a, .nav-links button { background: transparent; color: #fcd34d; text-decoration: none; font-size: 0.9rem; font-weight: 600; border: 1px solid var(--accent); padding: 0.4rem 1rem; border-radius: 6px; transition: 0.2s; cursor: pointer; }
+        .nav-links a:hover, .nav-links button:hover { background: var(--accent); color: var(--dark); }
+
+        .global-star-banner {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(252, 211, 77, 0.5);
+            padding: 0.45rem 1.15rem;
+            border-radius: 999px;
+            margin-top: 0.85rem;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #fef3c7;
+        }
+        .global-star-count {
+            background: var(--accent);
+            color: var(--dark);
+            padding: 0.1rem 0.65rem;
+            border-radius: 999px;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+        }
+
+        .container { max-width: 960px; margin: 2rem auto; padding: 0 1.25rem; }
+        .rb-wrapper { background: white; border-radius: 14px; padding: 1.5rem; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06); border: 1px solid #e2e8f0; }
+        .rb-header-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 2px solid #e2e8f0; }
+        .rb-heading { font-size: 1.25rem; font-weight: 800; color: var(--primary); }
+
+        .star-level-bar {
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+            border: 1.5px solid #fcd34d;
+            border-radius: 12px;
+            padding: 0.75rem 1rem;
+            margin-bottom: 1.25rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .star-level-info {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            font-weight: 800;
+            color: #92400e;
+            font-size: 0.96rem;
+        }
+        .stars-visual {
+            font-size: 1.35rem;
+            letter-spacing: 3px;
+            display: inline-flex;
+            align-items: center;
+        }
+        .star-dim { opacity: 0.28; filter: grayscale(100%); }
+        .star-earned { opacity: 1; filter: drop-shadow(0 2px 4px rgba(245, 158, 11, 0.45)); animation: starPop 0.4s ease; }
+        @keyframes starPop {
+            0% { transform: scale(0.6); }
+            60% { transform: scale(1.25); }
+            100% { transform: scale(1); }
+        }
+        .star-level-sub {
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: #b45309;
+            background: #ffffff;
+            padding: 0.3rem 0.75rem;
+            border-radius: 8px;
+            border: 1px solid #fde68a;
+        }
+
+        .lang-switch { display: inline-flex; background: #f1f5f9; padding: 3px; border-radius: 8px; border: 1px solid #cbd5e1; }
+        .lang-btn { border: none; background: transparent; padding: 0.35rem 0.85rem; border-radius: 6px; font-size: 0.84rem; font-weight: 700; color: #475569; cursor: pointer; transition: 0.2s; }
+        .lang-btn.active { background: var(--dark); color: white; }
+
+        .rb-prob-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+        }
+        .rb-prob-card {
+            background: #ffffff;
+            border: 2px solid #cbd5e1;
+            border-top: 5px solid var(--primary);
+            border-radius: 12px;
+            padding: 1.15rem 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+        }
+        .rb-prob-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary);
+            box-shadow: 0 8px 20px rgba(127, 29, 29, 0.12);
+        }
+        .rb-prob-card.active {
+            background: #fef2f2;
+            border-color: var(--primary);
+            box-shadow: 0 6px 18px rgba(127, 29, 29, 0.16);
+        }
+        .rb-prob-card.completed-star { border-top-color: #f59e0b; }
+        .rb-prob-card.en-mode { border-top-color: var(--blue-primary); }
+        .rb-prob-card.en-mode:hover, .rb-prob-card.en-mode.active {
+            border-color: var(--blue-primary);
+            background: #eff6ff;
+        }
+        .rb-pcard-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.4rem;
+            margin-bottom: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .rb-pcard-badge {
+            display: inline-block;
+            background: #fee2e2;
+            color: var(--primary);
+            font-size: 0.76rem;
+            font-weight: 800;
+            padding: 0.2rem 0.6rem;
+            border-radius: 6px;
+            width: fit-content;
+        }
+        .rb-prob-card.en-mode .rb-pcard-badge {
+            background: #dbeafe;
+            color: var(--blue-primary);
+        }
+        .card-star-status {
+            font-size: 0.78rem;
+            font-weight: 800;
+            padding: 0.15rem 0.45rem;
+            border-radius: 6px;
+            background: #fef3c7;
+            color: #b45309;
+            border: 1px solid #fcd34d;
+        }
+        .card-star-status.pending {
+            background: #f1f5f9;
+            color: #64748b;
+            border-color: #cbd5e1;
+        }
+        .rb-pcard-title {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--dark);
+            line-height: 1.4;
+            margin-bottom: 0.45rem;
+        }
+        .rb-pcard-sub {
+            font-size: 0.82rem;
+            color: #64748b;
+            margin-bottom: 0.85rem;
+        }
+        .rb-pcard-btn {
+            background: var(--primary);
+            color: #ffffff;
+            text-align: center;
+            padding: 0.48rem 0.8rem;
+            border-radius: 7px;
+            font-size: 0.84rem;
+            font-weight: 700;
+        }
+        .rb-prob-card.en-mode .rb-pcard-btn {
+            background: var(--blue-primary);
+        }
+
+        .start-gate-card {
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+            border: 2px dashed #d97706;
+            border-radius: 14px;
+            padding: 2.25rem 1.5rem;
+            text-align: center;
+            margin-top: 0.5rem;
+        }
+        .start-gate-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #92400e;
+            margin-bottom: 0.5rem;
+        }
+        .start-gate-desc {
+            font-size: 0.96rem;
+            color: #78350f;
+            max-width: 640px;
+            margin: 0 auto 1.35rem auto;
+            font-weight: 500;
+        }
+        .btn-begin-quiz {
+            background: linear-gradient(135deg, #059669, #047857);
+            color: #ffffff;
+            border: none;
+            padding: 0.85rem 1.85rem;
+            border-radius: 10px;
+            font-size: 1.05rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            box-shadow: 0 6px 18px rgba(5, 150, 105, 0.3);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .btn-begin-quiz:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(5, 150, 105, 0.4);
+        }
+
+        .status-bar { position: sticky; top: 10px; z-index: 50; background: #ffffff; border: 2px solid #cbd5e1; border-left: 5px solid var(--primary); border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1.25rem; box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; }
+        .status-left { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+        .status-right { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+        .status-pill { background: #f1f5f9; padding: 0.4rem 0.85rem; border-radius: 8px; font-size: 0.9rem; font-weight: 700; color: var(--dark); display: flex; align-items: center; gap: 6px; }
+        .status-val { font-family: 'Fredoka', sans-serif; font-size: 1.05rem; color: var(--primary); }
+
+        .btn-random-top { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #ffffff; border: none; padding: 0.45rem 0.95rem; border-radius: 8px; font-size: 0.85rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: 0.15s; }
+        .btn-random-top:hover { opacity: 0.92; }
+
+        .problem-card { background-color: #f8fafc; border-radius: 12px; padding: 1.25rem; margin-bottom: 1.25rem; border: 1px solid #e2e8f0; border-left: 6px solid var(--blue-primary); }
+        .problem-title { font-size: 1.08rem; font-weight: 800; color: var(--blue-primary); margin-bottom: 0.6rem; }
+        .problem-text { font-size: 1.02rem; color: var(--dark); font-weight: 500; background-color: #ffffff; padding: 1rem; border-radius: 8px; border: 1px solid #cbd5e1; }
+        .instruction-note { margin-top: 0.85rem; font-size: 0.9rem; color: #1e40af; background-color: #eff6ff; padding: 0.65rem 0.9rem; border-radius: 8px; border: 1px solid #bfdbfe; font-weight: 600; }
+
+        .fraction { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 3px; line-height: 1.1; font-size: 0.95em; font-weight: 700; }
+        .fraction .num { border-bottom: 1.5px solid currentColor; padding: 0 4px; }
+        .fraction .den { padding: 0 4px; }
+
+        .question-card { background-color: #ffffff; border-radius: 12px; padding: 1.15rem 1.25rem; margin-bottom: 0.95rem; border: 1px solid #cbd5e1; transition: all 0.2s ease; }
+        .question-card.active-q { border-color: var(--blue-light); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.14); }
+        .q-header-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0.6rem; margin-bottom: 0.85rem; }
+        .question-text { font-size: 1.02rem; font-weight: 700; color: var(--dark); flex: 1; line-height: 1.6; }
+        .q-exercise-badge { display: inline-block; background: #e0e7ff; color: #1e40af; font-size: 0.76rem; font-weight: 800; padding: 2px 8px; border-radius: 5px; margin-bottom: 4px; }
+
+        .q-timer-badge { background: #f8fafc; border: 1px solid #cbd5e1; padding: 3px 10px; border-radius: 20px; font-size: 0.82rem; font-weight: 700; color: #475569; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; }
+        .q-timer-badge.running { background: #eff6ff; border-color: #3b82f6; color: #1d4ed8; }
+        .q-timer-badge.done { background: #dcfce7; border-color: #16a34a; color: #15803d; }
+
+        .short-answer-group { display: flex; align-items: center; gap: 0.6rem; max-width: 400px; }
+        .currency-prefix, .unit-suffix { font-size: 1.02rem; font-weight: 700; color: var(--blue-primary); background-color: #eff6ff; padding: 0.55rem 0.95rem; border-radius: 8px; border: 2px solid #bfdbfe; white-space: nowrap; user-select: none; }
+        .short-answer-input { width: 100%; font-size: 1.05rem; font-weight: 600; padding: 0.55rem 0.9rem; border: 2px solid #94a3b8; border-radius: 8px; color: var(--dark); background-color: #f8fafc; transition: all 0.2s ease; outline: none; }
+        .short-answer-input:focus { background-color: #ffffff; border-color: var(--blue-light); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15); }
+        .short-answer-input.input-correct { border-color: var(--success-border) !important; background-color: var(--success-bg) !important; color: var(--success-text) !important; }
+        .short-answer-input.input-wrong { border-color: var(--error-border) !important; background-color: var(--error-bg) !important; color: var(--error-text) !important; }
+
+        .mcq-options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.55rem; margin-top: 0.4rem; }
+        .mcq-opt-btn { background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 8px; padding: 0.65rem 0.9rem; text-align: left; font-size: 0.96rem; font-weight: 600; color: var(--dark); cursor: pointer; transition: all 0.15s ease; }
+        .mcq-opt-btn:hover:not(:disabled) { border-color: var(--blue-light); background: #eff6ff; }
+        .mcq-opt-btn.selected { border-color: var(--blue-primary); background: #dbeafe; color: var(--blue-primary); font-weight: 700; }
+        .mcq-opt-btn.opt-correct { border-color: var(--success-border) !important; background: var(--success-bg) !important; color: var(--success-text) !important; font-weight: 800; }
+        .mcq-opt-btn.opt-wrong { border-color: var(--error-border) !important; background: var(--error-bg) !important; color: var(--error-text) !important; }
+
+        .explanation-box { display: none; margin-top: 0.85rem; padding: 0.85rem 1rem; border-radius: 8px; font-size: 0.94rem; animation: fadeIn 0.25s ease-in-out; }
+        .explanation-box.show { display: block; }
+        .explanation-box.is-correct { background-color: #f0fdf4; border-left: 5px solid var(--success-border); }
+        .explanation-box.is-hint { background-color: var(--hint-bg); border-left: 5px solid var(--hint-border); color: var(--hint-text); }
+
+        .status-badge { display: inline-block; font-weight: 800; margin-bottom: 4px; font-size: 0.96rem; }
+        .status-badge.correct { color: var(--success-text); }
+        .status-badge.wrong { color: var(--error-text); }
+        .hint-title { font-weight: 700; color: #b45309; display: block; }
+
+        .actions-bar { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-top: 1.5rem; }
+        .act-btn { font-size: 0.96rem; font-weight: 700; padding: 0.75rem 1.4rem; border: none; border-radius: 8px; cursor: pointer; transition: all 0.2s ease; color: #ffffff; }
+        .act-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+        .btn-submit { background-color: #16a34a; }
+        .btn-recheck { background-color: #d97706; }
+        .btn-random { background-color: #2563eb; }
+        .btn-reset { background-color: #475569; }
+        .btn-next-lvl { background: linear-gradient(135deg, #d97706, #b45309); box-shadow: 0 4px 12px rgba(217, 119, 6, 0.3); }
+
+        .score-card {
+            display: none;
+            background: linear-gradient(135deg, #fffbeb 0%, #f0fdf4 100%);
+            border: 2.5px solid #f59e0b;
+            border-radius: 14px;
+            padding: 1.5rem;
+            text-align: center;
+            margin-bottom: 1.25rem;
+            box-shadow: 0 8px 24px rgba(245, 158, 11, 0.18);
+        }
+        .score-card.show { display: block; animation: fadeIn 0.35s ease; }
+        .reward-star-badge {
+            display: inline-block;
+            background: #fef3c7;
+            border: 2px solid #f59e0b;
+            color: #b45309;
+            font-size: 1.12rem;
+            font-weight: 800;
+            padding: 0.45rem 1.2rem;
+            border-radius: 999px;
+            margin-bottom: 0.65rem;
+            animation: starPop 0.5s ease;
+        }
+        .score-title { font-size: 1.2rem; font-weight: 800; color: var(--success-text); margin-bottom: 4px; }
+        .score-value { font-size: 2rem; font-weight: 800; color: var(--blue-primary); margin-bottom: 6px; }
+        .score-message { font-size: 0.98rem; font-weight: 600; color: var(--dark); margin-bottom: 1rem; }
+        .score-next-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-top: 0.75rem;
+        }
+
+        .alert-msg { display: none; background-color: #fef3c7; color: #92400e; border: 1px solid #f59e0b; padding: 0.75rem 1rem; border-radius: 8px; text-align: center; font-weight: 600; margin-bottom: 1rem; font-size: 0.95rem; }
+
+        footer { background-color: var(--dark); color: #94a3b8; text-align: center; padding: 1.75rem 1rem; font-size: 0.9rem; margin-top: 2rem; }
+        footer strong { color: white; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 600px) {
+            .short-answer-group { max-width: 100%; }
+            .act-btn { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>📝 11 ශ්‍රේණිය - 05 පාඩම: ඝන වස්තුවල පරිමාව (Volume of Solids)</h1>
+        <div class="sub-meta">සැකසුම - රොෂාන් මාරඹගේ | වල්ගම - ගණිතගෙදර</div>
+        <div class="global-star-banner" id="globalStarBanner">
+            <span>⭐ ඔබ උපයාගත් තරු (05 පාඩම):</span>
+            <span class="global-star-count" id="globalStarCount">0 / 4 ⭐</span>
+        </div>
+        <div class="nav-links">
+            <a href="quizzes.html">← ශ්‍රේණි ලැයිස්තුවට</a>
+            <a href="index.html">🏠 මුල් පිටුවට</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="rb-wrapper">
+            <div class="rb-header-bar">
+                <div class="rb-heading" id="l05MainTitle">🧊 05 පාඩම: ඝන වස්තුවල පරිමාව (පුනරීක්ෂණ, 5.1, 5.2, 5.3 & මිශ්‍ර අභ්‍යාස)</div>
+                <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+                    <div class="lang-switch">
+                        <button type="button" class="lang-btn active" id="langBtnSi" onclick="switchMedium('si')">සිංහල</button>
+                        <button type="button" class="lang-btn" id="langBtnEn" onclick="switchMedium('en')">English</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- තරු මට්ටම ප්‍රදර්ශනය කරන තීරුව -->
+            <div class="star-level-bar">
+                <div class="star-level-info">
+                    <span id="l05StarLabel">⭐ ඝන වස්තුවල පරිමාව තරු මට්ටම:</span>
+                    <span class="stars-visual" id="l05StarsVisual"></span>
+                </div>
+                <div class="star-level-sub" id="l05StarSummary">උපයාගත් තරු: 0 / 4</div>
+            </div>
+
+            <!-- මට්ටම් 01 සිට 04 දක්වා වෙන වෙනම Cards (ගැටළු 10 බැගින්) -->
+            <div class="rb-prob-cards-grid" id="levelCardsContainer"></div>
+
+            <!-- පිළිතුරු සැපයීම අරඹන්නට පෙර ප්‍රදර්ශනය වන Start Gate කොටස -->
+            <div id="l05StartGate" class="start-gate-card">
+                <div class="start-gate-title" id="l05GateTitle">📘 මට්ටම 01 - පිළිතුරු සැපයීමට සූදානම් ද?</div>
+                <div class="start-gate-desc" id="l05GateDesc">
+                    පහත <strong>"පිළිතුරු සැපයීම අරඹන්න"</strong> බොත්තම මත click කළ සැණින් ගැටළු 10 ප්‍රදර්ශනය වන අතර එම මොහොතේ සිට ම ඔබට ගත වන කාලය ගණනය වීම ආරම්භ වේ.
+                </div>
+                <button type="button" class="btn-begin-quiz" id="l05BeginBtn" onclick="startSession()">
+                    ▶️ පිළිතුරු සැපයීම අරඹන්න (ගැටළු 10)
+                </button>
+            </div>
+
+            <!-- "පිළිතුරු සැපයීම අරඹන්න" click කළ පසු දිස්වන සක්‍රීය ප්‍රශ්න කොටස -->
+            <div id="l05ActiveWorkspace" style="display:none;">
+                <div class="status-bar">
+                    <div class="status-left">
+                        <div class="status-pill">
+                            <span id="lblTotalTime">⏱️ මුළු ගත වූ කාලය:</span>
+                            <span class="status-val" id="totalTimeDisplay">00 මි. 00 තත්.</span>
+                        </div>
+                        <div class="status-pill" style="background:#fef2f2; border:1px solid #fecaca;">
+                            <span id="lblScore">🎯 ලකුණු:</span>
+                            <span class="status-val" id="liveScoreDisplay">0 / 10</span>
+                        </div>
+                    </div>
+                    <div class="status-right">
+                        <button type="button" class="btn-random-top" id="topRandomBtn" onclick="randomizeCurrentLevel()">🎲 වෙනත් අගයන්</button>
+                    </div>
+                </div>
+
+                <section class="problem-card">
+                    <div class="problem-title" id="levelTitle"></div>
+                    <div class="problem-text" id="levelOverview"></div>
+                    <div class="instruction-note" id="instructionNote"></div>
+                </section>
+
+                <div id="scoreCard" class="score-card">
+                    <div class="reward-star-badge" id="l05RewardBadge">⭐ තරුවක් හිමි විය!</div>
+                    <div class="score-title" id="scoreTitle"></div>
+                    <div id="scoreValue" class="score-value"></div>
+                    <div id="scoreMessage" class="score-message"></div>
+                    <div class="score-next-actions">
+                        <button type="button" class="act-btn btn-random" id="l05PracticeAgainBtn" onclick="practiceSameLevelNewValues()">🎲 වෙනත් අගයන් (එම තරු මට්ටමේම පුහුණු වන්න)</button>
+                        <button type="button" class="act-btn btn-next-lvl" id="l05NextLevelBtn" onclick="goToNextLevel()">➡️ ඊළඟ මට්ටමට යන්න</button>
+                    </div>
+                </div>
+
+                <div id="alertMsg" class="alert-msg"></div>
+
+                <form id="quizForm" onsubmit="return false;">
+                    <div id="questionsContainer"></div>
+
+                    <div class="actions-bar">
+                        <button type="button" class="act-btn btn-submit" id="submitBtn" onclick="checkAnswers()"></button>
+                        <button type="button" class="act-btn btn-random" id="bottomRandomBtn" onclick="randomizeCurrentLevel()"></button>
+                        <button type="button" class="act-btn btn-reset" id="resetBtn" onclick="resetCurrentAnswers()"></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 <strong>වල්ගම - ගණිතගෙදර</strong> | සැකසුම: <strong>රොෂාන් මාරඹගේ</strong>. සියලුම හිමිකම් ඇවිරිණි.</p>
+    </footer>
+
+    <script>
+        /* =====================================================================
+           තරු ප්‍රගතිය සුරැකීම (Star Storage - Lesson 05: Volume of Solids)
+           ===================================================================== */
+        const STAR_STORAGE_KEY = 'ganithagedara_g11_l05_stars_v1';
+        const TOTAL_LEVELS = 4;
+
+        function loadStars() {
+            try {
+                const raw = localStorage.getItem(STAR_STORAGE_KEY);
+                return raw ? JSON.parse(raw) : {};
+            } catch (e) { return {}; }
+        }
+
+        function saveStars(data) {
+            try { localStorage.setItem(STAR_STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
+            updateStarHeaderUI();
+        }
+
+        function hasStar(lvlIdx) {
+            const d = loadStars();
+            return !!d[lvlIdx];
+        }
+
+        function awardStar(lvlIdx) {
+            const d = loadStars();
+            const isNew = !d[lvlIdx];
+            d[lvlIdx] = true;
+            saveStars(d);
+            return isNew;
+        }
+
+        function getStarCount() {
+            const d = loadStars();
+            let c = 0;
+            for (let i = 0; i < TOTAL_LEVELS; i++) if (d[i]) c++;
+            return c;
+        }
+
+        function renderStarsHtml(earned, total) {
+            let html = '';
+            for (let i = 0; i < total; i++) {
+                html += i < earned ? `<span class="star-earned">⭐</span>` : `<span class="star-dim">⭐</span>`;
+            }
+            return html;
+        }
+
+        function updateStarHeaderUI() {
+            const count = getStarCount();
+            const isEn = (currentLang === 'en');
+            document.getElementById('globalStarBanner').innerHTML = isEn
+                ? `<span>⭐ Stars Earned (Lesson 05):</span> <span class="global-star-count">${count} / ${TOTAL_LEVELS} ⭐</span>`
+                : `<span>⭐ ඔබ උපයාගත් තරු (05 පාඩම):</span> <span class="global-star-count">${count} / ${TOTAL_LEVELS} ⭐</span>`;
+            document.getElementById('l05StarLabel').textContent = isEn
+                ? '⭐ Volume of Solids Star Level:'
+                : '⭐ ඝන වස්තුවල පරිමාව තරු මට්ටම:';
+            document.getElementById('l05StarsVisual').innerHTML = renderStarsHtml(count, TOTAL_LEVELS);
+            document.getElementById('l05StarSummary').textContent = isEn
+                ? `Stars Earned: ${count} / ${TOTAL_LEVELS}`
+                : `උපයාගත් තරු: ${count} / ${TOTAL_LEVELS}`;
+        }
+
+        /* =====================================================================
+           සහයක ශ්‍රිත (Helper Functions)
+           ===================================================================== */
+        function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+        function shuffle(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+        function padZero(n) { return n < 10 ? '0' + n : '' + n; }
+        function formatTime(sec, lang) {
+            const m = Math.floor(sec / 60), s = sec % 60;
+            return lang === 'en' ? `${padZero(m)}m ${padZero(s)}s` : `${padZero(m)} මි. ${padZero(s)} තත්.`;
+        }
+        function frac(n, d) {
+            return `<span class="fraction"><span class="num">${n}</span><span class="den">${d}</span></span>`;
+        }
+
+        /* =====================================================================
+           මට්ටම් 4 සඳහා ගැටළු 10 බැගින් උත්පාදනය කිරීම (10 Questions per Level)
+           ===================================================================== */
+        function generateLevelData(lang, lvlIdx) {
+            const isEn = (lang === 'en');
+
+            // -----------------------------------------------------------------
+            // මට්ටම 01: පුනරීක්ෂණ අභ්‍යාසය & 5.1 පිරමීඩ (ගැටළු 10)
+            // -----------------------------------------------------------------
+            if (lvlIdx === 0) {
+                // Q1: පුනරීක්ෂණ - සූත්‍ර හඳුනාගැනීම (ප්‍රිස්මය/පිරමීඩය)
+                const cubeA = pick([5, 6, 8, 10, 12]);
+                const cubeVol = cubeA * cubeA * cubeA;
+
+                const cubL = pick([12, 15, 18, 20]), cubB = pick([8, 10, 12]), cubH = pick([5, 6, 8]);
+                const cubVol = cubL * cubB * cubH;
+
+                const cylR = pick([7, 14]), cylH = pick([10, 15, 20]);
+                const cylVol = (22 / 7) * cylR * cylR * cylH;
+
+                const priA = pick([6, 8, 10]), priH = pick([4, 6, 9]), priL = pick([10, 12, 15]);
+                const priVol = 0.5 * priA * priH * priL;
+
+                // Q6: පිරමීඩ පරිමාව (සෘජුව a, h දී ඇත)
+                const pyr6A = pick([6, 9, 12, 15]), pyr6H = pick([5, 8, 10, 14]);
+                const pyr6Vol = (pyr6A * pyr6A * pyr6H) / 3;
+
+                // Q7: ආධාරකයේ වර්ගඵලය A සහ උස h දී ඇති විට පරිමාව
+                const pyr7Area = pick([24, 36, 45, 48, 60]), pyr7H = pick([5, 7, 10, 11]);
+                const pyr7Vol = (pyr7Area * pyr7H) / 3;
+
+                // Q8: පරිමාව සහ උස දී ඇති විට ආධාරකයේ පැත්තක දිග (a) සෙවීම
+                const pyr8A = pick([6, 8, 9, 10, 12]), pyr8H = pick([6, 9, 12, 15]);
+                const pyr8Vol = (pyr8A * pyr8A * pyr8H) / 3;
+
+                // Q9: පරිමාව සහ පැත්තක දිග දී ඇති විට උස (h) සෙවීම
+                const pyr9A = pick([6, 9, 12]), pyr9H = pick([7, 8, 10, 11, 14]);
+                const pyr9Vol = (pyr9A * pyr9A * pyr9H) / 3;
+
+                // Q10: ඇල උස (l) සහ ආධාරකයේ පැත්තක දිග (a) දී ඇති විට ලම්බ උස (h) සෙවීම (පයිතගරස් ත්‍රික)
+                const pythTriples = [
+                    { halfA: 3, h: 4, l: 5 },   // a = 6, h = 4, l = 5
+                    { halfA: 6, h: 8, l: 10 },  // a = 12, h = 8, l = 10
+                    { halfA: 5, h: 12, l: 13 }, // a = 10, h = 12, l = 13
+                    { halfA: 8, h: 15, l: 17 }  // a = 16, h = 15, l = 17
+                ];
+                const pt = pick(pythTriples);
+                const pyr10A = pt.halfA * 2;
+                const pyr10Vol = (pyr10A * pyr10A * pt.h) / 3;
+
+                return {
+                    title: isEn
+                        ? "📘 Level 01 (Revision & Ex 5.1): Prisms, Cylinders & Square-based Right Pyramids (10 Problems)"
+                        : "📘 මට්ටම 01 (පුනරීක්ෂණ & 5.1 අභ්‍යාසය): ප්‍රිස්ම, සිලින්ඩර හා සමචතුරස්‍රාකාර ඍජු පිරමීඩ (ගැටළු 10)",
+                    overview: isEn
+                        ? "Volume of a right prism/cylinder = Cross-sectional area × length (or height). Volume of a square-based right pyramid of base side a and perpendicular height h is V = ⅓ a²h (Take π = 22/7)."
+                        : "ඒකාකාර හරස්කඩක් ඇති ඝන වස්තුවක පරිමාව = හරස්කඩ වර්ගඵලය × දිග (හෝ උස). ආධාරකයේ පැත්තක දිග a හා ලම්බ උස h වූ සමචතුරස්‍රාකාර ඍජු පිරමීඩයක පරිමාව V = ⅓ a²h වේ (π = 22/7 ලෙස ගන්න).",
+                    questions: [
+                        {
+                            ex: isEn ? "Revision — Problem 01" : "පුනරීක්ෂණ අභ්‍යාසය — ගැටළුව 01",
+                            type: "mcq",
+                            text: isEn
+                                ? "1. If a hollow cuboid and a hollow right pyramid have identical square bases and equal heights, how many times must the pyramid be filled with sand to completely fill the cuboid?"
+                                : "1. සමාන සමචතුරස්‍රාකාර පතුල් හා සමාන උස සහිත කුහර ඝනකාභයක් සම්පූර්ණයෙන් පිරවීමට, එම මිනුම් සහිත පිරමීඩාකාර භාජනයෙන් කී වාරයක් සිහින් වැලි පුරවා දැමිය යුතු ද?",
+                            options: isEn
+                                ? ["3 times", "2 times", "4 times", "6 times"]
+                                : ["තුන් වාරයක් (3)", "දෙවාරයක් (2)", "හතර වාරයක් (4)", "හය වාරයක් (6)"],
+                            correctIdx: 0,
+                            hint: isEn ? "💡 Hint: Pyramid volume = ⅓ × Cuboid volume." : "💡 ඉඟිය: පිරමීඩයේ පරිමාව = ⅓ × ඝනකාභයේ පරිමාව.",
+                            explanation: isEn ? "Since V_pyramid = ⅓ V_cuboid, it takes <strong>3 times</strong>." : "පිරමීඩයේ පරිමාව ඝනකාභයේ පරිමාවෙන් ⅓ ක් බැවින් <strong>තුන් වාරයක් (3)</strong> දැමිය යුතුය."
+                        },
+                        {
+                            ex: isEn ? "Revision — Problem 02" : "පුනරීක්ෂණ අභ්‍යාසය — ගැටළුව 02",
+                            type: "num",
+                            text: isEn
+                                ? `2. Calculate the volume of a cube of side length ${cubeA} cm.`
+                                : `2. පැත්තක දිග ${cubeA} cm වූ ඝනකයක පරිමාව ගණනය කරන්න.`,
+                            prefix: "", suffix: "cm³", correctValue: cubeVol,
+                            hint: isEn ? `💡 Hint: Volume of a cube = a³ = ${cubeA} × ${cubeA} × ${cubeA}.` : `💡 ඉඟිය: ඝනකයේ පරිමාව = a³ = ${cubeA} × ${cubeA} × ${cubeA}.`,
+                            explanation: isEn ? `${cubeA} × ${cubeA} × ${cubeA} = <strong>${cubeVol} cm³</strong>` : `${cubeA} × ${cubeA} × ${cubeA} = <strong>${cubeVol} cm³</strong>`
+                        },
+                        {
+                            ex: isEn ? "Revision — Problem 03" : "පුනරීක්ෂණ අභ්‍යාසය — ගැටළුව 03",
+                            type: "num",
+                            text: isEn
+                                ? `3. Find the volume of a cuboid of length ${cubL} cm, breadth ${cubB} cm, and height ${cubH} cm.`
+                                : `3. දිග ${cubL} cm ද, පළල ${cubB} cm ද, උස ${cubH} cm ද වූ ඝනකාභයක පරිමාව සොයන්න.`,
+                            prefix: "", suffix: "cm³", correctValue: cubVol,
+                            hint: isEn ? `💡 Hint: Volume = length × breadth × height = ${cubL} × ${cubB} × ${cubH}.` : `💡 ඉඟිය: පරිමාව = දිග × පළල × උස = ${cubL} × ${cubB} × ${cubH}.`,
+                            explanation: isEn ? `${cubL} × ${cubB} × ${cubH} = <strong>${cubVol} cm³</strong>` : `${cubL} × ${cubB} × ${cubH} = <strong>${cubVol} cm³</strong>`
+                        },
+                        {
+                            ex: isEn ? "Revision — Problem 04" : "පුනරීක්ෂණ අභ්‍යාසය — ගැටළුව 04",
+                            type: "num",
+                            text: isEn
+                                ? `4. Calculate the volume of a cylinder of radius ${cylR} cm and height ${cylH} cm.`
+                                : `4. අරය ${cylR} cm ද උස ${cylH} cm ද වන සිලින්ඩරයක පරිමාව ගණනය කරන්න.`,
+                            prefix: "", suffix: "cm³", correctValue: cylVol,
+                            hint: isEn ? `💡 Hint: V = πr²h = (22/7) × ${cylR} × ${cylR} × ${cylH}.` : `💡 ඉඟිය: V = πr²h = ${frac(22, 7)} × ${cylR} × ${cylR} × ${cylH}.`,
+                            explanation: isEn ? `${frac(22, 7)} × ${cylR}² × ${cylH} = <strong>${cylVol} cm³</strong>` : `${frac(22, 7)} × ${cylR}² × ${cylH} = <strong>${cylVol} cm³</strong>`
+                        },
+                        {
+                            ex: isEn ? "Revision — Problem 05" : "පුනරීක්ෂණ අභ්‍යාසය — ගැටළුව 05",
+                            type: "num",
+                            text: isEn
+                                ? `5. A triangular prism has a cross-section of base ${priA} cm, triangle height ${priH} cm, and prism length ${priL} cm. Find its volume.`
+                                : `5. ත්‍රිකෝණාකාර හරස්කඩක ආධාරකය ${priA} cm හා ත්‍රිකෝණයේ උස ${priH} cm ද, ප්‍රිස්මයේ දිග ${priL} cm ද නම් ප්‍රිස්මයේ පරිමාව සොයන්න.`,
+                            prefix: "", suffix: "cm³", correctValue: priVol,
+                            hint: isEn ? `💡 Hint: Cross-sectional area = ½ × ${priA} × ${priH}. Multiply by length ${priL}.` : `💡 ඉඟිය: ත්‍රිකෝණාකාර හරස්කඩ වර්ගඵලය = ½ × ${priA} × ${priH}. එය දිග (${priL}) න් ගුණ කරන්න.`,
+                            explanation: isEn ? `(½ × ${priA} × ${priH}) × ${priL} = <strong>${priVol} cm³</strong>` : `(½ × ${priA} × ${priH}) × ${priL} = <strong>${priVol} cm³</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 5.1 — Problem 06" : "5.1 අභ්‍යාසය — ගැටළුව 06",
+                            type: "num",
+                            text: isEn
+                                ? `6. Calculate the volume of a square-based right pyramid of base side ${pyr6A} cm and perpendicular height ${pyr6H} cm.`
+                                : `6. සමචතුරස්‍රාකාර ආධාරකයේ පැත්තක දිග ${pyr6A} cm වූ පිරමීඩයක උස ${pyr6H} cm නම්, එහි පරිමාව ගණනය කරන්න.`,
+                            prefix: "", suffix: "cm³", correctValue: pyr6Vol,
+                            hint: isEn ? `💡 Hint: V = ⅓ × a² × h = ⅓ × ${pyr6A} × ${pyr6A} × ${pyr6H}.` : `💡 ඉඟිය: V = ${frac(1, 3)} × a² × h = ${frac(1, 3)} × ${pyr6A} × ${pyr6A} × ${pyr6H}.`,
+                            explanation: isEn ? `${frac(1, 3)} × ${pyr6A} × ${pyr6A} × ${pyr6H} = <strong>${pyr6Vol} cm³</strong>` : `${frac(1, 3)} × ${pyr6A} × ${pyr6A} × ${pyr6H} = <strong>${pyr6Vol} cm³</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 5.1 — Problem 07" : "5.1 අභ්‍යාසය — ගැටළුව 07",
+                            type: "num",
+                            text: isEn
+                                ? `7. The base area of a right pyramid is ${pyr7Area} cm² and its height is ${pyr7H} cm. Find its volume.`
+                                : `7. සමචතුරස්‍රාකාර ආධාරකයේ වර්ගඵලය ${pyr7Area} cm² වූ පිරමීඩයක උස ${pyr7H} cm නම්, එහි පරිමාව ගණනය කරන්න.`,
+                            prefix: "", suffix: "cm³", correctValue: pyr7Vol,
+                            hint: isEn ? `💡 Hint: V = ⅓ × Base Area × h = ⅓ × ${pyr7Area} × ${pyr7H}.` : `💡 ඉඟිය: V = ${frac(1, 3)} × ආධාරකයේ වර්ගඵලය × උස = ${frac(1, 3)} × ${pyr7Area} × ${pyr7H}.`,
+                            explanation: isEn ? `${frac(1, 3)} × ${pyr7Area} × ${pyr7H} = <strong>${pyr7Vol} cm³</strong>` : `${frac(1, 3)} × ${pyr7Area} × ${pyr7H} = <strong>${pyr7Vol} cm³</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 5.1 — Problem 08" : "5.1 අභ්‍යාසය — ගැටළුව 08",
+                            type: "num",
+                            text: isEn
+                                ? `8. The volume of a square-based pyramid is ${pyr8Vol} cm³ and its height is ${pyr8H} cm. Find the length of a side of its base.`
+                                : `8. සමචතුරස්‍රාකාර පිරමීඩයක පරිමාව ${pyr8Vol} cm³ කි. එහි උස ${pyr8H} cm නම් ආධාරකයේ පැත්තක දිග සොයන්න.`,
+                            prefix: "", suffix: "cm", correctValue: pyr8A,
+                            hint: isEn ? `💡 Hint: ⅓ × a² × ${pyr8H} = ${pyr8Vol} ⇒ a² = (${pyr8Vol} × 3) ÷ ${pyr8H}.` : `💡 ඉඟිය: ${frac(1, 3)} × a² × ${pyr8H} = ${pyr8Vol} ⇒ a² = (${pyr8Vol} × 3) ÷ ${pyr8H}.`,
+                            explanation: isEn ? `a² = ${pyr8A * pyr8A} ⇒ a = <strong>${pyr8A} cm</strong>` : `a² = ${pyr8A * pyr8A} ⇒ ආධාරකයේ පැත්තක දිග = <strong>${pyr8A} cm</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 5.1 — Problem 09" : "5.1 අභ්‍යාසය — ගැටළුව 09",
+                            type: "num",
+                            text: isEn
+                                ? `9. A square-based pyramid has a base side of ${pyr9A} cm and a volume of ${pyr9Vol} cm³. Calculate its height.`
+                                : `9. ආධාරකයේ පැත්තක දිග ${pyr9A} cm වූ සමචතුරස්‍රාකාර පිරමීඩයක පරිමාව ${pyr9Vol} cm³ නම්, එහි උස ගණනය කරන්න.`,
+                            prefix: "", suffix: "cm", correctValue: pyr9H,
+                            hint: isEn ? `💡 Hint: ⅓ × ${pyr9A}² × h = ${pyr9Vol} ⇒ h = (${pyr9Vol} × 3) ÷ ${pyr9A * pyr9A}.` : `💡 ඉඟිය: ${frac(1, 3)} × ${pyr9A}² × h = ${pyr9Vol} ⇒ h = (${pyr9Vol} × 3) ÷ ${pyr9A * pyr9A}.`,
+                            explanation: isEn ? `h = (${pyr9Vol} × 3) ÷ ${pyr9A * pyr9A} = <strong>${pyr9H} cm</strong>` : `h = (${pyr9Vol} × 3) ÷ ${pyr9A * pyr9A} = <strong>${pyr9H} cm</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 5.1 — Problem 10" : "5.1 අභ්‍යාසය — ගැටළුව 10",
+                            type: "num",
+                            text: isEn
+                                ? `10. A right pyramid has a square base of side ${pyr10A} cm and a slant height of ${pt.l} cm. Calculate the volume of the pyramid (First find perpendicular height h using Pythagoras' theorem).`
+                                : `10. සමචතුරස්‍රාකාර ආධාරකයක් සහිත පිරමීඩයක ආධාරකයේ පැත්තක දිග ${pyr10A} cm ද ඇල උස ${pt.l} cm ද වේ. පිරමීඩයේ පරිමාව ගණනය කරන්න (පළමුව ලම්බ උස h සොයන්න).`,
+                            prefix: "", suffix: "cm³", correctValue: pyr10Vol,
+                            hint: isEn ? `💡 Hint: Half of base = ${pt.halfA} cm. By Pythagoras: h² + ${pt.halfA}² = ${pt.l}² ⇒ h = ${pt.h} cm. Then V = ⅓ × ${pyr10A}² × ${pt.h}.` : `💡 ඉඟිය: පැත්තකින් අඩක් = ${pt.halfA} cm. පයිතගරස් ප්‍රමේයයෙන් h² + ${pt.halfA}² = ${pt.l}² ⇒ h = ${pt.h} cm. පසුව V = ${frac(1, 3)} × ${pyr10A}² × ${pt.h}.`,
+                            explanation: isEn ? `h = ${pt.h} cm ⇒ V = ${frac(1, 3)} × ${pyr10A} × ${pyr10A} × ${pt.h} = <strong>${pyr10Vol} cm³</strong>` : `ලම්බ උස h = ${pt.h} cm ⇒ පරිමාව = ${frac(1, 3)} × ${pyr10A} × ${pyr10A} × ${pt.h} = <strong>${pyr10Vol} cm³</strong>`
+                        }
+                    ]
+                };
+            }
+
+            // -----------------------------------------------------------------
+            // මට්ටම 02: 5.2 ඍජු වෘත්ත කේතුවක පරිමාව (ගැටළු 10)
+            // -----------------------------------------------------------------
+            if (lvlIdx === 1) {
+                // Q2: අරය r සහ උස h දී ඇති කේතුවක පරිමාව
+                const c2R = pick([7, 14]), c2H = pick([6, 9, 12, 15]);
+                const c2Vol = (22 * c2R * c2R * c2H) / (7 * 3);
+
+                // Q3: විෂ්කම්භය d සහ උස h දී ඇති කේතුවක පරිමාව
+                const c3R = pick([7, 14]), c3D = c3R * 2, c3H = pick([9, 12, 18]);
+                const c3Vol = (22 * c3R * c3R * c3H) / (7 * 3);
+
+                // Q4: පතුලේ පරිධිය සහ උස දී ඇති කේතුවක පරිමාව (නිදසුන 2)
+                const c4Mul = pick([1, 2]);
+                const c4R = 7 * c4Mul, c4Circ = 44 * c4Mul, c4H = pick([9, 12, 15, 21]);
+                const c4Vol = (22 * c4R * c4R * c4H) / (7 * 3);
+
+                // Q5: ඇල උස l සහ අරය r දී ඇති විට ලම්බ උස h සෙවීම (නිදසුන 3(i))
+                const coneTriples = [
+                    { r: 7, h: 24, l: 25 },
+                    { r: 5, h: 12, l: 13 },
+                    { r: 6, h: 8, l: 10 },
+                    { r: 8, h: 15, l: 17 }
+                ];
+                const ct5 = pick(coneTriples);
+
+                // Q6: අරය 7 cm සහ ඇල උස 25 cm වූ කේතුවක පරිමාව (නිදසුන 3(ii) / අභ්‍යාසය 5.2-7)
+                const c6Vol = (22 * 7 * 7 * 24) / (7 * 3); // 1232
+
+                // Q7: පරිමාව සහ අරය (3.5 cm හෝ 7 cm) දී ඇති විට උස සෙවීම (නිදසුන 4)
+                const c7H = pick([6, 9, 12, 15, 18]);
+                const c7Vol = (22 * 7 * 7 * c7H) / (7 * 3);
+
+                // Q8: පරිමාව සහ උස දී ඇති විට අරය සෙවීම (අභ්‍යාසය 5.2-5)
+                const c8R = pick([7, 14]), c8H = pick([6, 12, 15]);
+                const c8Vol = (22 * c8R * c8R * c8H) / (7 * 3);
+
+                // Q9: සිලින්ඩරයක් උණු කර කේතු සෑදීම (අභ්‍යාසය 5.2-9)
+                const ratioR = pick([2, 3]), ratioH = pick([2, 3]);
+                const coneCount = 3 * ratioR * ratioR * ratioH;
+                const smallR = 7, smallH = 10;
+                const bigR = smallR * ratioR, bigH = smallH * ratioH;
+
+                // Q10: උසින් හරි අඩක් ජලය පුරවා ඇති කේතු බඳුන (අභ්‍යාසය 5.2-10)
+                // V_total = (1/3) * (22/7) * 12 * 12 * 21 = 3168 cm³
+                // V_water = (1/3) * (22/7) * 6 * 6 * 10.5 = 396 cm³
+                // Remaining = 3168 - 396 = 2772 cm³
+                const c10Rem = 2772;
+
+                return {
+                    title: isEn
+                        ? "📘 Level 02 (Exercise 5.2): Volume of a Right Circular Cone (10 Problems)"
+                        : "📘 මට්ටම 02 (5.2 අභ්‍යාසය): ඍජු වෘත්ත කේතුවක පරිමාව (ගැටළු 10)",
+                    overview: isEn
+                        ? "Volume of a right circular cone of base radius r and perpendicular height h is V = ⅓ πr²h (1/3 of a cylinder with equal base and height). Note that l² = r² + h² where l is the slant height (Take π = 22/7)."
+                        : "ආධාරකයේ අරය r හා ලම්බ උස h වූ ඍජු වෘත්ත කේතුවක පරිමාව V = ⅓ πr²h වේ (එය සමාන අරය හා උස ඇති සිලින්ඩරයක පරිමාවෙන් ⅓ කි). ඇල උස l නම් l² = r² + h² වේ (π = 22/7 ලෙස ගන්න).",
+                    questions: [
+                        {
+                            ex: isEn ? "Activity 5.2 — Problem 01" : "5.2 ක්‍රියාකාරකම — ගැටළුව 01",
+                            type: "mcq",
+                            text: isEn
+                                ? "1. If the volume of a cylinder is 900 cm³, what is the volume of a right circular cone with the same base radius and same height?"
+                                : "1. සිලින්ඩරයක පරිමාව 900 cm³ නම්, එම අරයට සමාන අරයකින් හා එම උසට සමාන උසකින් යුත් ඍජු වෘත්ත කේතුවක පරිමාව කොපමණ ද?",
+                            options: ["300 cm³", "450 cm³", "600 cm³", "2700 cm³"],
+                            correctIdx: 0,
+                            hint: isEn ? "💡 Hint: Volume of cone = ⅓ × Volume of cylinder." : "💡 ඉඟිය: කේතුවේ පරිමාව = ⅓ × සිලින්ඩරයේ පරිමාව.",
+                            explanation: isEn ? "⅓ × 900 cm³ = <strong>300 cm³</strong>" : "⅓ × 900 cm³ = <strong>300 cm³</strong>"
+                        },
+                        {
+                            ex: isEn ? "Exercise 5.2 — Problem 02" : "5.2 අභ්‍යාසය — ගැටළුව 02",
+                            type: "num",
+                            text: isEn
+                                ? `2. Calculate the volume of a cone of base radius ${c2R} cm and perpendicular height ${c2H} cm.`
+                                : `2. අරය ${c2R} cm ද උස ${c2H} cm ද වන කේතුවක පරිමාව ගණනය කරන්න.`,
+                            prefix: "", suffix: "cm³", correctValue: c2Vol,
+                            hint: isEn ? `💡 Hint: V = ⅓ × (22/7) × ${c2R} × ${c2R} × ${c2H}.` : `💡 ඉඟිය: V = ${frac(1, 3)} × ${frac(22, 7)} × ${c2R} × ${c2R} × ${c2H}.`,
+                            explanation: isEn ? `${frac(1, 3)} × ${frac(22, 7)} × ${c2R}² × ${c2H} = <strong>${c2Vol} cm³</strong>` : `${frac(1, 3)} × ${frac(22, 7)} × ${c2R}² × ${c2H} = <strong>${c2Vol} cm³</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 5.2 — Problem 03" : "5.2 අභ්‍යාසය — ගැටළුව 03",
+                            type: "num",
+                            text: isEn
+                                ? `3. Find the volume of a cone with base diameter ${c3D} cm and height ${c3H} cm.`
+                                : `3. විෂ්කම්භය ${c3D} cm ද උස ${c3H} cm ද වූ කේතුවක පරිමාව ගණනය කරන්න.`,
+                            prefix: "", suffix: "cm³", correctValue: c3Vol,
+                            hint: isEn ? `💡 Hint: Radius r = diameter ÷ 2 = ${c3R} cm. Then use V = ⅓ πr²h.` : `💡 ඉඟිය: අරය r = විෂ්කම්භය ÷ 2 = ${c3R} cm. පසුව V = ⅓ πr²h යොදන්න.`,
+                            explanation: isEn ? `r = ${c3R} cm ⇒ V = ${frac(1, 3)} × ${frac(22, 7)} × ${c3R}² × ${c3H} = <strong>${c3Vol} cm³</strong>` : `r = ${c3R} cm ⇒ V = ${frac(1, 3)} × ${frac(22, 7)} × ${c3R}² × ${c3H} = <strong>${c3Vol} cm³</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 5.2 — Problem 04" : "5.2 අභ්‍යාසය — ගැටළුව 04",
+                            type: "num",
+                            text: isEn
+                                ? `4. The circumference of the base of a cone is ${c4Circ} cm and its perpendicular height is ${c4H} cm. Find the volume of the cone.`
+                                : `4. ආධාරකයේ පරිධිය ${c4Circ} cm වූ කේතුවක ලම්බ උස ${c4H} cm නම් කේතුවේ පරිමාව සොයන්න.`,
+                            prefix: "", suffix: "cm³", correctValue: c4Vol,
+                            hint: isEn ? `💡 Hint: 2πr = ${c4Circ} ⇒ r = ${c4R} cm. Then V = ⅓ πr²h.` : `💡 ඉඟිය: 2 × ${frac(22, 7)} × r = ${c4Circ} ⇒ r = ${c4R} cm. පසුව V = ⅓ πr²h සොයන්න.`,
+                            explanation: isEn ? `r = ${c4R} cm ⇒ V = ${frac(1, 3)} × ${frac(22, 7)} × ${c4R}² × ${c4H} = <strong>${c4Vol} cm³</strong>` : `r = ${c4R} cm ⇒ V = ${frac(1, 3)} × ${frac(22, 7)} × ${c4R}² × ${c4H} = <strong>${c4Vol} cm³</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 5.2 — Problem 05" : "5.2 අභ්‍යාසය — ගැටළුව 05",
+                            type: "num",
+                            text: isEn
+                                ? `5. A right circular cone has a base radius of ${ct5.r} cm and a slant height of ${ct5.l} cm. Find its perpendicular height (h).`
+                                : `5. අරය ${ct5.r} cm ද ඇල උස ${ct5.l} cm ද වූ කේතුවක ලම්බ උස (h) සොයන්න.`,
+                            prefix: "h =", suffix: "cm", correctValue: ct5.h,
+                            hint: isEn ? `💡 Hint: By Pythagoras' theorem, h² + ${ct5.r}² = ${ct5.l}².` : `💡 ඉඟිය: පයිතගරස් ප්‍රමේයය අනුව h² + ${ct5.r}² = ${ct5.l}².`,
+                            explanation: isEn ? `h = √(${ct5.l}² − ${ct5.r}²) = <strong>${ct5.h} cm</strong>` : `h = √(${ct5.l}² − ${ct5.r}²) = <strong>${ct5.h} cm</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 5.2 — Problem 06" : "5.2 අභ්‍යාසය — ගැටළුව 06",
+                            type: "num",
+                            text: isEn
+                                ? "6. The base circumference of a right cone is 44 cm and its slant height is 25 cm. Calculate the volume of the cone."
+                                : "6. පතුලේ පරිධිය 44 cm වූ ඍජු කේතුවක ඇල උස 25 cm කි. කේතුවේ පරිමාව ගණනය කරන්න.",
+                            prefix: "", suffix: "cm³", correctValue: c6Vol,
+                            hint: isEn ? "💡 Hint: 2πr = 44 ⇒ r = 7 cm. Then h = √(25² − 7²) = 24 cm. Find V = ⅓ πr²h." : "💡 ඉඟිය: 2πr = 44 ⇒ r = 7 cm. පසුව h = √(25² − 7²) = 24 cm. දැන් V = ⅓ πr²h සොයන්න.",
+                            explanation: isEn ? `r = 7 cm, h = 24 cm ⇒ V = ${frac(1, 3)} × ${frac(22, 7)} × 7 × 7 × 24 = <strong>1232 cm³</strong>` : `r = 7 cm, h = 24 cm ⇒ V = ${frac(1, 3)} × ${frac(22, 7)} × 7 × 7 × 24 = <strong>1232 cm³</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 5.2 — Problem 07" : "5.2 අභ්‍යාසය — ගැටළුව 07",
+                            type: "num",
+                            text: isEn
+                                ? `7. The volume of a cone of radius 7 cm is ${c7Vol} cm³. Find its perpendicular height.`
+                                : `7. අරය 7 cm ද පරිමාව ${c7Vol} cm³ ද වූ කේතුවක ඍජු උස සොයන්න.`,
+                            prefix: "", suffix: "cm", correctValue: c7H,
+                            hint: isEn ? `💡 Hint: ⅓ × (22/7) × 7 × 7 × h = ${c7Vol} ⇒ (154/3) × h = ${c7Vol}.` : `💡 ඉඟිය: ${frac(1, 3)} × ${frac(22, 7)} × 7 × 7 × h = ${c7Vol}.`,
+                            explanation: isEn ? `h = (${c7Vol} × 3) ÷ 154 = <strong>${c7H} cm</strong>` : `h = (${c7Vol} × 3) ÷ 154 = <strong>${c7H} cm</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 5.2 — Problem 08" : "5.2 අභ්‍යාසය — ගැටළුව 08",
+                            type: "num",
+                            text: isEn
+                                ? `8. The volume of a cone is ${c8Vol} cm³ and its height is ${c8H} cm. Calculate the radius of the cone.`
+                                : `8. පරිමාව ${c8Vol} cm³ වූ කේතුවක උස ${c8H} cm නම් කේතුවේ අරය ගණනය කරන්න.`,
+                            prefix: "", suffix: "cm", correctValue: c8R,
+                            hint: isEn ? `💡 Hint: ⅓ × (22/7) × r² × ${c8H} = ${c8Vol}. Solve for r² first.` : `💡 ඉඟිය: ${frac(1, 3)} × ${frac(22, 7)} × r² × ${c8H} = ${c8Vol} මගින් r² සොයන්න.`,
+                            explanation: isEn ? `r² = ${c8R * c8R} ⇒ r = <strong>${c8R} cm</strong>` : `r² = ${c8R * c8R} ⇒ අරය = <strong>${c8R} cm</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 5.2 — Problem 09" : "5.2 අභ්‍යාසය — ගැටළුව 09",
+                            type: "num",
+                            text: isEn
+                                ? `9. A solid metal cylinder of radius ${bigR} cm and height ${bigH} cm is melted to make solid metal cones of radius ${smallR} cm and height ${smallH} cm. How many cones can be made?`
+                                : `9. අරය ${bigR} cm ද උස ${bigH} cm ද වූ ඝන ලෝහ සිලින්ඩරයක් උණු කර, අරය ${smallR} cm වූ ද උස ${smallH} cm වූ ද ඝන ලෝහ කේතු කීයක් සෑදිය හැකි ද?`,
+                            prefix: "", suffix: isEn ? "cones" : "කේතු", correctValue: coneCount,
+                            hint: isEn ? `💡 Hint: Number of cones = Volume of cylinder ÷ Volume of one cone = (π × ${bigR}² × ${bigH}) ÷ (⅓ π × ${smallR}² × ${smallH}).` : `💡 ඉඟිය: කේතු ගණන = සිලින්ඩරයේ පරිමාව ÷ කේතුවක පරිමාව = (π × ${bigR}² × ${bigH}) ÷ (${frac(1, 3)} π × ${smallR}² × ${smallH}).`,
+                            explanation: isEn ? `3 × (${bigR}/${smallR})² × (${bigH}/${smallH}) = 3 × ${ratioR * ratioR} × ${ratioH} = <strong>${coneCount}</strong>` : `3 × (${bigR}/${smallR})² × (${bigH}/${smallH}) = 3 × ${ratioR * ratioR} × ${ratioH} = <strong>${coneCount}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 5.2 — Problem 10" : "5.2 අභ්‍යාසය — ගැටළුව 10",
+                            type: "num",
+                            text: isEn
+                                ? "10. A vessel in the shape of a right cone has radius 12 cm and height 21 cm. If it is filled with water up to half of its height (radius of water surface = 6 cm, depth = 10.5 cm), how much more water is needed to fill it completely?"
+                                : "10. ඍජු කේතුවක ආකාරයේ වූ බඳුනක අරය 12 cm ද උස 21 cm ද වේ. එහි උසින් හරි අඩක් ජලයෙන් පුරවා ඇත්නම් (ජල කේතුවේ අරය 6 cm, උස 10.5 cm), බඳුන සම්පූර්ණයෙන් පිරවීමට තව කොපමණ ජල පරිමාවක් දැමිය යුතු ද?",
+                            prefix: "", suffix: "cm³", correctValue: c10Rem,
+                            hint: isEn ? "💡 Hint: Full volume = ⅓ × (22/7) × 12² × 21 = 3168 cm³. Water volume = ⅓ × (22/7) × 6² × 10.5 = 396 cm³. Subtract!" : "💡 ඉඟිය: මුළු පරිමාව = ⅓ × (22/7) × 12² × 21 = 3168 cm³. ජල පරිමාව = ⅓ × (22/7) × 6² × 10.5 = 396 cm³. අඩු කරන්න!",
+                            explanation: isEn ? `3168 − 396 = <strong>2772 cm³</strong>` : `3168 − 396 = <strong>2772 cm³</strong>`
+                        }
+                    ]
+                };
+            }
+
+            // -----------------------------------------------------------------
+            // මට්ටම 03: 5.3 ගෝලයක පරිමාව (ගැටළු 10)
+            // -----------------------------------------------------------------
+            if (lvlIdx === 2) {
+                // Q2: අරය 7, 14, 21 වූ ගෝලයක පරිමාව
+                const s2R = pick([10.5, 21, 42]);
+                const s2Vol = (4 * 22 * s2R * s2R * s2R) / (3 * 7);
+
+                // Q3: විෂ්කම්භය 14, 28, 42 වූ ගෝලයක පරිමාව
+                const s3R = pick([10.5, 21, 42]), s3D = s3R * 2;
+                const s3Vol = (4 * 22 * s3R * s3R * s3R) / (3 * 7);
+
+                // Q4: අරය 10.5 cm වූ ඝන අර්ධ ගෝලයක පරිමාව (අභ්‍යාසය 5.3-4)
+                // (2/3) * (22/7) * (21/2) * (21/2) * (21/2) = 2425.5 cm³
+                const s4Vol = 2425.5;
+
+                // Q5: ගෝලාකාර ග්‍රහ වස්තුවක අරය 2.1 km (අභ්‍යාසය 5.3-3)
+                // (4/3) * (22/7) * 2.1 * 2.1 * 2.1 = 38.808 km³
+                const s5Vol = 38.808;
+
+                // Q6: පරිමාව 113 1/7 (792/7) -> r = 3; හෝ 38808 -> r = 21; හෝ 11498 2/3 (34496/3) -> r = 14
+                const revSpheres = [
+                    { r: 3, textSi: "113 1/7", textEn: "113 1/7" },
+                    { r: 14, textSi: "11498 2/3", textEn: "11498 2/3" },
+                    { r: 21, textSi: "38808", textEn: "38808" }
+                ];
+                const rs6 = pick(revSpheres);
+
+                // Q7: කුඩා ගෝල 8ක් හෝ 27ක් උණු කර තනි ගෝලයක් සෑදීම (අභ්‍යාසය 5.3-6)
+                const meltCases = [
+                    { r: 7, count: 8, factor: 2, bigR: 14 },
+                    { r: 5, count: 8, factor: 2, bigR: 10 },
+                    { r: 4, count: 27, factor: 3, bigR: 12 },
+                    { r: 3, count: 27, factor: 3, bigR: 9 }
+                ];
+                const mc7 = pick(meltCases);
+
+                // Q8: අර්ධ ගෝලයක් උණු කර කුඩා ගෝල සෑදීම (අභ්‍යාසය 5.3-7)
+                // R = 12, r = 3 -> (2/3)pi(12^3) / (4/3)pi(3^3) = (1/2) * (4^3) = 32
+                const hemiCases = [
+                    { bigR: 12, smallR: 3, count: 32 },
+                    { bigR: 6, smallR: 3, count: 4 },
+                    { bigR: 10, smallR: 5, count: 4 },
+                    { bigR: 14, smallR: 7, count: 4 }
+                ];
+                const hc8 = pick(hemiCases);
+
+                // Q9: පරිසිලින්ඩරය (Circumcylinder) සම්බන්ධ ගැටළුව
+                const cyl9Vol = pick([300, 600, 900, 1200]);
+                const sph9Vol = (2 * cyl9Vol) / 3;
+
+                // Q10: අරය 21 cm වූ අර්ධ ගෝලයක පරිමාව
+                const s10R = pick([21, 42]);
+                const s10Vol = (2 * 22 * s10R * s10R * s10R) / (3 * 7);
+
+                return {
+                    title: isEn
+                        ? "📘 Level 03 (Exercise 5.3): Volume of a Sphere & Hemisphere (10 Problems)"
+                        : "📘 මට්ටම 03 (5.3 අභ්‍යාසය): ගෝලයක හා අර්ධ ගෝලයක පරිමාව (ගැටළු 10)",
+                    overview: isEn
+                        ? "By Archimedes' circumcylinder principle: Volume of a sphere of radius r is V = (4/3)πr³, and volume of a solid hemisphere is V = (2/3)πr³ (Take π = 22/7)."
+                        : "ආකිමිඩිස්ගේ 'පරිසිලින්ඩරය' සිද්ධාන්තයට අනුව, අරය r වූ ගෝලයක පරිමාව V = (4/3)πr³ ද, ඝන අර්ධ ගෝලයක පරිමාව V = (2/3)πr³ ද වේ (π = 22/7 ලෙස ගන්න).",
+                    questions: [
+                        {
+                            ex: isEn ? "Activity 5.3 — Problem 01" : "5.3 ක්‍රියාකාරකම — ගැටළුව 01",
+                            type: "mcq",
+                            text: isEn
+                                ? "1. A sphere of radius r fits tightly inside a circumcylinder of radius r and height 2r. Which relationship is TRUE?"
+                                : "1. අරය r වූ ගෝලයක්, අරය r හා උස 2r වූ පරිසිලින්ඩරයක් තුළට නිවැරදිව බහා ඇති විට පහත කුමන සම්බන්ධතාව සත්‍ය වේ ද?",
+                            options: isEn
+                                ? [
+                                    "Volume of sphere = ⅔ × Volume of circumcylinder",
+                                    "Volume of sphere = ½ × Volume of circumcylinder",
+                                    "Volume of sphere = ⅓ × Volume of circumcylinder",
+                                    "Volume of sphere = ¾ × Volume of circumcylinder"
+                                ]
+                                : [
+                                    "ගෝලයේ පරිමාව = ⅔ × පරිසිලින්ඩරයේ පරිමාව",
+                                    "ගෝලයේ පරිමාව = ½ × පරිසිලින්ඩරයේ පරිමාව",
+                                    "ගෝලයේ පරිමාව = ⅓ × පරිසිලින්ඩරයේ පරිමාව",
+                                    "ගෝලයේ පරිමාව = ¾ × පරිසිලින්ඩරයේ පරිමාව"
+                                ],
+                            correctIdx: 0,
+                            hint: isEn ? "💡 Hint: Empty space equals a cone of radius r and height 2r (⅓ of cylinder)." : "💡 ඉඟිය: හිස් අවකාශය පරිසිලින්ඩරයෙන් ⅓ ක් වන කේතුවකට සමාන වේ.",
+                            explanation: isEn ? "πr²(2r) − ⅓πr²(2r) = <strong>⅔ × Volume of circumcylinder</strong>." : "පරිසිලින්ඩරයේ පරිමාව − කේතුවේ පරිමාව = <strong>⅔ × පරිසිලින්ඩරයේ පරිමාව</strong>."
+                        },
+                        {
+                            ex: isEn ? "Exercise 5.3 — Problem 02" : "5.3 අභ්‍යාසය — ගැටළුව 02",
+                            type: "num",
+                            text: isEn
+                                ? `2. Find the volume of a sphere of radius ${s2R} cm.`
+                                : `2. අරය ${s2R} cm වූ ගෝලයක පරිමාව සොයන්න.`,
+                            prefix: "", suffix: "cm³", correctValue: s2Vol,
+                            hint: isEn ? `💡 Hint: V = (4/3) × (22/7) × ${s2R} × ${s2R} × ${s2R}.` : `💡 ඉඟිය: V = ${frac(4, 3)} × ${frac(22, 7)} × ${s2R} × ${s2R} × ${s2R}.`,
+                            explanation: isEn ? `${frac(4, 3)} × ${frac(22, 7)} × ${s2R}³ = <strong>${s2Vol} cm³</strong>` : `${frac(4, 3)} × ${frac(22, 7)} × ${s2R}³ = <strong>${s2Vol} cm³</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 5.3 — Problem 03" : "5.3 අභ්‍යාසය — ගැටළුව 03",
+                            type: "num",
+                            text: isEn
+                                ? `3. Find the volume of a sphere of diameter ${s3D} cm.`
+                                : `3. විෂ්කම්භය ${s3D} cm වූ ගෝලයක පරිමාව සොයන්න.`,
+                            prefix: "", suffix: "cm³", correctValue: s3Vol,
+                            hint: isEn ? `💡 Hint: Radius r = ${s3D} ÷ 2 = ${s3R} cm. Use V = (4/3)πr³.` : `💡 ඉඟිය: අරය r = ${s3D} ÷ 2 = ${s3R} cm. පසුව V = (4/3)πr³ යොදන්න.`,
+                            explanation: isEn ? `r = ${s3R} cm ⇒ V = <strong>${s3Vol} cm³</strong>` : `r = ${s3R} cm ⇒ V = <strong>${s3Vol} cm³</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 5.3 — Problem 04" : "5.3 අභ්‍යාසය — ගැටළුව 04",
+                            type: "num",
+                            text: isEn
+                                ? "4. Find the volume of a solid hemisphere of radius 10.5 cm."
+                                : "4. අරය සෙන්ටිමීටර 10.5 ක් වූ ඝන අර්ධ ගෝලයක පරිමාව සොයන්න.",
+                            prefix: "", suffix: "cm³", correctValue: s4Vol,
+                            hint: isEn ? "💡 Hint: 10.5 = 21/2. Volume of hemisphere = (2/3) × (22/7) × (21/2) × (21/2) × (21/2)." : "💡 ඉඟිය: 10.5 = 21/2. අර්ධ ගෝලයේ පරිමාව = (2/3) × (22/7) × (21/2)³.",
+                            explanation: isEn ? `${frac(2, 3)} × ${frac(22, 7)} × ${frac(21, 2)}³ = <strong>2425.5 cm³</strong>` : `${frac(2, 3)} × ${frac(22, 7)} × ${frac(21, 2)}³ = <strong>2425.5 cm³</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 5.3 — Problem 05" : "5.3 අභ්‍යාසය — ගැටළුව 05",
+                            type: "num",
+                            text: isEn
+                                ? "5. The radius of a spherical planetoid is 2.1 km. Find its volume in km³."
+                                : "5. ගෝලාකාර ග්‍රහ වස්තුවක අරය 2.1 km නම්, ග්‍රහ වස්තුවේ පරිමාව සොයන්න.",
+                            prefix: "", suffix: "km³", correctValue: s5Vol,
+                            hint: isEn ? "💡 Hint: 2.1 = 21/10. V = (4/3) × (22/7) × 2.1 × 2.1 × 2.1." : "💡 ඉඟිය: 2.1 = 21/10. V = (4/3) × (22/7) × 2.1 × 2.1 × 2.1.",
+                            explanation: isEn ? `${frac(4, 3)} × ${frac(22, 7)} × 2.1³ = <strong>38.808 km³</strong>` : `${frac(4, 3)} × ${frac(22, 7)} × 2.1³ = <strong>38.808 km³</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 5.3 — Problem 06" : "5.3 අභ්‍යාසය — ගැටළුව 06",
+                            type: "num",
+                            text: isEn
+                                ? `6. The volume of a sphere is ${rs6.textEn} cm³. Calculate its radius.`
+                                : `6. ගෝලයක පරිමාව ${rs6.textSi} cm³ නම්, එහි අරය ගණනය කරන්න.`,
+                            prefix: "", suffix: "cm", correctValue: rs6.r,
+                            hint: isEn ? `💡 Hint: Set (4/3) × (22/7) × r³ = ${rs6.textEn} and solve for r³.` : `💡 ඉඟිය: ${frac(4, 3)} × ${frac(22, 7)} × r³ = ${rs6.textSi} ලෙස සකසා r³ සොයන්න.`,
+                            explanation: isEn ? `r³ = ${rs6.r * rs6.r * rs6.r} ⇒ r = <strong>${rs6.r} cm</strong>` : `r³ = ${rs6.r * rs6.r * rs6.r} ⇒ අරය = <strong>${rs6.r} cm</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 5.3 — Problem 07" : "5.3 අභ්‍යාසය — ගැටළුව 07",
+                            type: "num",
+                            text: isEn
+                                ? `7. ${mc7.count} metal spheres each of radius ${mc7.r} cm are melted and recast into a single solid sphere without wastage. Calculate the radius of the new sphere.`
+                                : `7. අරය ${mc7.r} cm වූ ලෝහ ගෝල ${mc7.count} ක් උණු කර, ලෝහ අපතේ නොයන ලෙස තනි ලෝහ ගෝලයක් සාදනු ලැබේ. එහි අරය ගණනය කරන්න.`,
+                            prefix: "", suffix: "cm", correctValue: mc7.bigR,
+                            hint: isEn ? `💡 Hint: (4/3)πR³ = ${mc7.count} × (4/3)π(${mc7.r}³) ⇒ R³ = ${mc7.count} × ${mc7.r}³.` : `💡 ඉඟිය: (4/3)πR³ = ${mc7.count} × (4/3)π(${mc7.r}³) ⇒ R³ = ${mc7.count} × ${mc7.r}³.`,
+                            explanation: isEn ? `R = ${mc7.factor} × ${mc7.r} = <strong>${mc7.bigR} cm</strong>` : `R = ${mc7.factor} × ${mc7.r} = <strong>${mc7.bigR} cm</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 5.3 — Problem 08" : "5.3 අභ්‍යාසය — ගැටළුව 08",
+                            type: "num",
+                            text: isEn
+                                ? `8. A solid metal hemisphere of radius ${hc8.bigR} cm is melted to make small solid spheres of radius ${hc8.smallR} cm each. How many small spheres can be made?`
+                                : `8. අරය ${hc8.bigR} cm වූ ඝන අර්ධ ගෝලාකාර ලෝහ කොටසක් උණු කර, අරය ${hc8.smallR} cm බැගින් වූ කුඩා ඝන ලෝහ ගෝල කීයක් සෑදිය හැකි ද?`,
+                            prefix: "", suffix: isEn ? "spheres" : "ගෝල", correctValue: hc8.count,
+                            hint: isEn ? `💡 Hint: Number of spheres = Volume of hemisphere ÷ Volume of one small sphere = [(2/3)π(${hc8.bigR}³)] ÷ [(4/3)π(${hc8.smallR}³)].` : `💡 ඉඟිය: ගෝල ගණන = අර්ධ ගෝලයේ පරිමාව ÷ කුඩා ගෝලයක පරිමාව = [(2/3)π(${hc8.bigR}³)] ÷ [(4/3)π(${hc8.smallR}³)].`,
+                            explanation: isEn ? `½ × (${hc8.bigR}/${hc8.smallR})³ = <strong>${hc8.count}</strong>` : `½ × (${hc8.bigR}/${hc8.smallR})³ = <strong>${hc8.count}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Concept Check — Problem 09" : "සංකල්ප පරීක්ෂාව — ගැටළුව 09",
+                            type: "num",
+                            text: isEn
+                                ? `9. The volume of a circumcylinder is ${cyl9Vol} cm³. Find the volume of the sphere that fits tightly inside it.`
+                                : `9. පරිසිලින්ඩරයක පරිමාව ${cyl9Vol} cm³ නම්, ඒ තුළට නිවැරදිව බහා ඇති ගෝලයේ පරිමාව සොයන්න.`,
+                            prefix: "", suffix: "cm³", correctValue: sph9Vol,
+                            hint: isEn ? `💡 Hint: Volume of sphere = (2/3) × ${cyl9Vol}.` : `💡 ඉඟිය: ගෝලයේ පරිමාව = ${frac(2, 3)} × ${cyl9Vol}.`,
+                            explanation: isEn ? `${frac(2, 3)} × ${cyl9Vol} = <strong>${sph9Vol} cm³</strong>` : `${frac(2, 3)} × ${cyl9Vol} = <strong>${sph9Vol} cm³</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 5.3 — Problem 10" : "5.3 අභ්‍යාසය — ගැටළුව 10",
+                            type: "num",
+                            text: isEn
+                                ? `10. Calculate the volume of a solid hemisphere of radius ${s10R} cm.`
+                                : `10. අරය ${s10R} cm වූ ඝන අර්ධ ගෝලයක පරිමාව ගණනය කරන්න.`,
+                            prefix: "", suffix: "cm³", correctValue: s10Vol,
+                            hint: isEn ? `💡 Hint: V = (2/3) × (22/7) × ${s10R}³.` : `💡 ඉඟිය: V = ${frac(2, 3)} × ${frac(22, 7)} × ${s10R}³.`,
+                            explanation: isEn ? `${frac(2, 3)} × ${frac(22, 7)} × ${s10R}³ = <strong>${s10Vol} cm³</strong>` : `${frac(2, 3)} × ${frac(22, 7)} × ${s10R}³ = <strong>${s10Vol} cm³</strong>`
+                        }
+                    ]
+                };
+            }
+
+            // -----------------------------------------------------------------
+            // මට්ටම 04: මිශ්‍ර අභ්‍යාසය හා සා/පෙළ විභාග මට්ටමේ ගැටළු (ගැටළු 10)
+            // -----------------------------------------------------------------
+            // Q1: මිශ්‍ර අභ්‍යාසය 1 (12 × 12 × 22 ලෝහ කුට්ටිය උණු කර අරය 3 cm ගෝල සෑදීම -> 28)
+            // (12 * 12 * 22) / ((4/3) * (22/7) * 3 * 3 * 3) = 3168 / (792/7) = 28
+            const mix1Len = pick([22, 44]);
+            const mix1Count = (12 * 12 * mix1Len) / (792 / 7);
+
+            // Q2: මිශ්‍ර අභ්‍යාසය 2 (අරය r වූ ගෝලයක් උණු කර එම අරයෙන්ම කේතුවක් සෑදීම -> h = 4r)
+            const mix2R = pick([3.5, 7, 10.5, 14]);
+            const mix2H = 4 * mix2R;
+
+            // Q3: මිශ්‍ර අභ්‍යාසය 3 - කේන්ද්‍රික ඛණ්ඩයෙන් කේතුව සෑදීම (කෝණය 144° -> පතුලේ අරය = (2/5)r)
+            // 144/360 = 2/5 -> base radius = 0.4 * r
+
+            // Q4: සා/පෙළ ගැටළුව - සිලින්ඩරයක් + කේතුවක් සංයුක්ත ඝන වස්තුව (විෂ්කම්භය 14 cm -> r = 7 cm)
+            const compCylH = pick([10, 15, 20]), compConeH = pick([6, 9, 12]);
+            const compVol4 = ((22 / 7) * 49 * compCylH) + ((1 / 3) * (22 / 7) * 49 * compConeH);
+
+            // Q5: සා/පෙළ ගැටළුව - ඝනකාභයක් + සමචතුරස්‍රාකාර පිරමීඩයක් (පැත්ත 6 cm)
+            const compCubH = pick([8, 10, 12]), compPyrH = pick([5, 10, 15]);
+            const compVol5 = (36 * compCubH) + ((1 / 3) * 36 * compPyrH);
+
+            // Q6: සා/පෙළ ගැටළුව - අර්ධ ගෝලයක් + කේතුවක් (අරය 7 cm, කේතුවේ උස h)
+            const compCone6H = pick([10, 13, 16]);
+            const compVol6 = (154 * (14 + compCone6H)) / 3;
+
+            // Q7: සා/පෙළ ගැටළුව - සිලින්ඩරයක ඇති ජලයට ගෝලයක් ගිල්වූ විට ජල මට්ටම ඉහළ යන උස
+            // Cyl R = 7, Sphere r = 3.5 (7/2) -> pi * 7^2 * dh = (4/3) * pi * (7/2)^3 -> dh = (4/3)*(7/8) = 7/6?
+            // Better integer: Cyl R = 14, Sphere r = 7 -> pi * 14^2 * dh = (4/3) * pi * 7^3 -> 196 * dh = (4/3)*343 -> dh = 7/3?
+            // Better exact integer: Cyl R = 7, Sphere r = 7 -> pi * 49 * dh = (4/3) * pi * 343 -> dh = 28/3?
+            // Exact integer: Sphere r = 6, Cyl R = 12 -> pi * 144 * dh = (4/3) * pi * 216 -> 144 * dh = 288 -> dh = 2 cm!
+            const riseCases = [
+                { sphR: 6, cylR: 12, dh: 2 },
+                { sphR: 9, cylR: 18, dh: 3 },
+                { sphR: 6, cylR: 6, dh: 8 }
+            ];
+            const rc7 = pick(riseCases);
+
+            // Q8: සා/පෙළ ගැටළුව - ඝන ලෝහ ගෝලයක් උණු කර කේතුවක් සෑදීම (පරිමා සමාන කිරීම - වෙනස් අරයන්)
+            // (4/3)pi * 6^3 = (1/3)pi * 12^2 * h -> 4 * 216 = 144 * h -> h = 6 cm
+            const castCases = [
+                { sphR: 6, coneR: 12, coneH: 6 },
+                { sphR: 6, coneR: 6, coneH: 24 },
+                { sphR: 9, coneR: 9, coneH: 36 }
+            ];
+            const cc8 = pick(castCases);
+
+            // Q9: සා/පෙළ ගැටළුව - සිලින්ඩරාකාර කුට්ටියකින් විශාලතම කේතුව කපා ඉවත් කළ විට ඉතිරි කොටසේ පරිමාව
+            const remCylVol = pick([450, 600, 750, 900]);
+            const remLeftVol = (2 * remCylVol) / 3;
+
+            // Q10: පිරමීඩයක පැත්තක දිග දෙගුණ කර උස අඩකින් අඩු කළ විට පරිමාවට සිදුවන වෙනස
+            // V_new = (1/3)*(2a)^2*(h/2) = 2 * V_old
+
+            return {
+                title: isEn
+                    ? "📘 Level 04 (Miscellaneous & O/L Exam Problems): Combined Solids & Recasting (10 Problems)"
+                    : "📘 මට්ටම 04 (මිශ්‍ර අභ්‍යාසය & සා/පෙළ විභාග ගැටළු): සංයුක්ත ඝන වස්තු හා පරිමා සංරක්ෂණය (ගැටළු 10)",
+                overview: isEn
+                    ? "Solve O/L examination-style problems involving melting and recasting solids (conservation of volume), sectors folded into cones, water displacement, and composite solids (Take π = 22/7)."
+                    : "ඝන වස්තු උණු කර නැවත වාත්තු කිරීම (පරිමාව නියතව පැවතීම), කේන්ද්‍රික ඛණ්ඩයකින් කේතුවක් සෑදීම, ජල මට්ටම ඉහළ යාම සහ සංයුක්ත ඝන වස්තු ඇසුරෙන් සා/පෙළ විභාග මට්ටමේ ගැටළු විසඳන්න (π = 22/7 ලෙස ගන්න).",
+                questions: [
+                    {
+                        ex: isEn ? "Miscellaneous Ex — Problem 01" : "මිශ්‍ර අභ්‍යාසය — ගැටළුව 01",
+                        type: "num",
+                        text: isEn
+                            ? `1. A solid metal block of uniform square cross-section of side 12 cm and length ${mix1Len} cm is melted to make solid spheres of radius 3 cm. How many complete spheres can be made?`
+                            : `1. පැත්තක දිග 12 cm වූ ඒකාකාර සමචතුරස්‍රාකාර හරස්කඩක් සහිත, දිග ${mix1Len} cm වූ ඝන ලෝහ කුට්ටියක් උණු කර, අරය 3 cm වූ ඝන ගෝල සාදනු ලබයි නම්, සෑදිය හැකි මුළු ඝන ලෝහ ගෝල ගණන කීය ද?`,
+                        prefix: "", suffix: isEn ? "spheres" : "ගෝල", correctValue: mix1Count,
+                        hint: isEn ? `💡 Hint: Volume of block = 12 × 12 × ${mix1Len}. Volume of 1 sphere = (4/3) × (22/7) × 3³ = 792/7 cm³. Divide them!` : `💡 ඉඟිය: ලෝහ කුට්ටියේ පරිමාව = 12 × 12 × ${mix1Len}. එක් ගෝලයක පරිමාව = (4/3) × (22/7) × 3³ = 792/7 cm³. බෙදන්න!`,
+                        explanation: isEn ? `(12 × 12 × ${mix1Len}) ÷ (792/7) = <strong>${mix1Count}</strong>` : `(12 × 12 × ${mix1Len}) ÷ (${frac(792, 7)}) = <strong>${mix1Count}</strong>`
+                    },
+                    {
+                        ex: isEn ? "Miscellaneous Ex — Problem 02" : "මිශ්‍ර අභ්‍යාසය — ගැටළුව 02",
+                        type: "num",
+                        text: isEn
+                            ? `2. A solid metal sphere of radius ${mix2R} cm is melted and recast into a solid cone of the same base radius (${mix2R} cm) without wastage. Calculate the height of the cone.`
+                            : `2. අරය ${mix2R} cm වූ ඝන ලෝහ ගෝලයක් උණු කර, එයින් එම අරයෙන් ම (${mix2R} cm) යුත් ඝන කේතුවක් සාදන ලදි. ලෝහ අපතේ නොයන ලදැයි සලකා කේතුවේ උස ගණනය කරන්න.`,
+                            prefix: "", suffix: "cm", correctValue: mix2H,
+                        hint: isEn ? `💡 Hint: ⅓ πr²h = (4/3) πr³ ⇒ h = 4r = 4 × ${mix2R}.` : `💡 ඉඟිය: ⅓ πr²h = (4/3) πr³ ⇒ h = 4r = 4 × ${mix2R}.`,
+                        explanation: isEn ? `h = 4 × ${mix2R} = <strong>${mix2H} cm</strong>` : `h = 4 × ${mix2R} = <strong>${mix2H} cm</strong>`
+                    },
+                    {
+                        ex: isEn ? "Miscellaneous Ex — Problem 03" : "මිශ්‍ර අභ්‍යාසය — ගැටළුව 03",
+                        type: "mcq",
+                        text: isEn
+                            ? "3. A sector of radius 15 cm and angle 144° is folded to form a hollow cone of slant height 15 cm. What is the base radius of the cone formed?"
+                            : "3. අරය 15 cm හා කේන්ද්‍ර කෝණය 144° වූ කේන්ද්‍රික ඛණ්ඩයක ආකාරයේ ලෝහ තහඩුවක් නවා ඇල උස 15 cm වූ කේතුවක් සාදන ලදී. සෑදෙන කේතුවේ ආධාරකයේ අරය කොපමණ ද?",
+                        options: ["6 cm", "9 cm", "12 cm", "7.5 cm"],
+                        correctIdx: 0,
+                        hint: isEn ? "💡 Hint: Base circumference of cone = Arc length of sector ⇒ 2πR = (144/360) × 2π(15)." : "💡 ඉඟිය: කේතුවේ පතුලේ පරිධිය = කේන්ද්‍රික ඛණ්ඩයේ චාප දිග ⇒ 2πR = (144/360) × 2π(15).",
+                        explanation: isEn ? `R = (144/360) × 15 = (2/5) × 15 = <strong>6 cm</strong>` : `R = (${frac(144, 360)}) × 15 = (${frac(2, 5)}) × 15 = <strong>6 cm</strong>`
+                    },
+                    {
+                        ex: isEn ? "O/L Model — Problem 04" : "සා/පෙළ ආදර්ශ — ගැටළුව 04",
+                        type: "num",
+                        text: isEn
+                            ? `4. A composite solid consists of a cylinder of radius 7 cm and height ${compCylH} cm surmounted by a right cone of the same radius and height ${compConeH} cm. Find the total volume.`
+                            : `4. අරය 7 cm හා උස ${compCylH} cm වූ සිලින්ඩරයක් මත එම අරයම ඇති උස ${compConeH} cm වූ ඍජු කේතුවක් සවි කර සෑදූ සංයුක්ත ඝන වස්තුවේ මුළු පරිමාව සොයන්න.`,
+                        prefix: "", suffix: "cm³", correctValue: compVol4,
+                        hint: isEn ? `💡 Hint: Total V = πr²h₁ + ⅓πr²h₂ = (22/7)×49×${compCylH} + ⅓×(22/7)×49×${compConeH}.` : `💡 ඉඟිය: මුළු පරිමාව = πr²h₁ + ⅓πr²h₂ = (22/7)×49×${compCylH} + ⅓×(22/7)×49×${compConeH}.`,
+                        explanation: isEn ? `${154 * compCylH} + ${(154 * compConeH) / 3} = <strong>${compVol4} cm³</strong>` : `${154 * compCylH} + ${(154 * compConeH) / 3} = <strong>${compVol4} cm³</strong>`
+                    },
+                    {
+                        ex: isEn ? "O/L Model — Problem 05" : "සා/පෙළ ආදර්ශ — ගැටළුව 05",
+                        type: "num",
+                        text: isEn
+                            ? `5. A decorative pillar consists of a square-based cuboid of base side 6 cm and height ${compCubH} cm topped with a right pyramid of base side 6 cm and height ${compPyrH} cm. Find the total volume.`
+                            : `5. පැත්තක දිග 6 cm වූ සමචතුරස්‍රාකාර පතුලක් සහිත උස ${compCubH} cm වූ ඝනකාභයක් මත, එම පතුලට සමාන පතුලක් හා උස ${compPyrH} cm වූ ඍජු පිරමීඩයක් තබා සෑදූ වස්තුවේ මුළු පරිමාව සොයන්න.`,
+                        prefix: "", suffix: "cm³", correctValue: compVol5,
+                        hint: isEn ? `💡 Hint: V = (6 × 6 × ${compCubH}) + (⅓ × 6 × 6 × ${compPyrH}).` : `💡 ඉඟිය: මුළු පරිමාව = (6 × 6 × ${compCubH}) + (⅓ × 6 × 6 × ${compPyrH}).`,
+                        explanation: isEn ? `${36 * compCubH} + ${12 * compPyrH} = <strong>${compVol5} cm³</strong>` : `${36 * compCubH} + ${12 * compPyrH} = <strong>${compVol5} cm³</strong>`
+                    },
+                    {
+                        ex: isEn ? "O/L Model — Problem 06" : "සා/පෙළ ආදර්ශ — ගැටළුව 06",
+                        type: "num",
+                        text: isEn
+                            ? `6. A toy is in the form of a cone of radius 7 cm and height ${compCone6H} cm mounted on a solid hemisphere of the same radius (7 cm). Find the total volume of the toy.`
+                            : `6. අරය 7 cm වූ ඝන අර්ධ ගෝලයක් මත එම අරයම ඇති උස ${compCone6H} cm වූ කේතුවක් සවි කර සෑදූ සෙල්ලම් බඩුවක මුළු පරිමාව සොයන්න.`,
+                        prefix: "", suffix: "cm³", correctValue: compVol6,
+                        hint: isEn ? `💡 Hint: Hemisphere V = (2/3)×(22/7)×7³ = 2156/3; Cone V = (1/3)×(22/7)×7²×${compCone6H}. Add both!` : `💡 ඉඟිය: අර්ධ ගෝලයේ පරිමාව = (2/3)×(22/7)×7³; කේතුවේ පරිමාව = (1/3)×(22/7)×7²×${compCone6H}. දෙකම එකතු කරන්න!`,
+                        explanation: isEn ? `Total Volume = <strong>${compVol6} cm³</strong>` : `මුළු පරිමාව = <strong>${compVol6} cm³</strong>`
+                    },
+                    {
+                        ex: isEn ? "O/L Model — Problem 07" : "සා/පෙළ ආදර්ශ — ගැටළුව 07",
+                        type: "num",
+                        text: isEn
+                            ? `7. A solid sphere of radius ${rc7.sphR} cm is completely submerged in water inside a vertical cylinder of radius ${rc7.cylR} cm. By how many centimetres does the water level rise?`
+                            : `7. අරය ${rc7.cylR} cm වූ සිරස් සිලින්ඩරාකාර බඳුනක ඇති ජලය තුළ අරය ${rc7.sphR} cm වූ ඝන ගෝලයක් සම්පූර්ණයෙන් ගිල්වූ විට ජල මට්ටම ඉහළ යන උස සොයන්න.`,
+                        prefix: "", suffix: "cm", correctValue: rc7.dh,
+                        hint: isEn ? `💡 Hint: Volume of displaced water cylinder = Volume of sphere ⇒ π × ${rc7.cylR}² × h = (4/3) × π × ${rc7.sphR}³.` : `💡 ඉඟිය: ඉහළ ගිය ජල කඳේ පරිමාව = ගෝලයේ පරිමාව ⇒ π × ${rc7.cylR}² × h = (4/3) × π × ${rc7.sphR}³.`,
+                        explanation: isEn ? `h = [4 × ${rc7.sphR}³] ÷ [3 × ${rc7.cylR}²] = <strong>${rc7.dh} cm</strong>` : `h = [4 × ${rc7.sphR}³] ÷ [3 × ${rc7.cylR}²] = <strong>${rc7.dh} cm</strong>`
+                    },
+                    {
+                        ex: isEn ? "O/L Model — Problem 08" : "සා/පෙළ ආදර්ශ — ගැටළුව 08",
+                        type: "num",
+                        text: isEn
+                            ? `8. A solid metal sphere of radius ${cc8.sphR} cm is melted and recast into a solid cone of base radius ${cc8.coneR} cm. Calculate the height of the cone.`
+                            : `8. අරය ${cc8.sphR} cm වූ ඝන ලෝහ ගෝලයක් උණු කර, ආධාරකයේ අරය ${cc8.coneR} cm වූ ඝන කේතුවක් සාදන ලදී. කේතුවේ උස ගණනය කරන්න.`,
+                        prefix: "", suffix: "cm", correctValue: cc8.coneH,
+                        hint: isEn ? `💡 Hint: ⅓ π(${cc8.coneR}²)h = (4/3) π(${cc8.sphR}³) ⇒ ${cc8.coneR}² × h = 4 × ${cc8.sphR}³.` : `💡 ඉඟිය: ⅓ π(${cc8.coneR}²)h = (4/3) π(${cc8.sphR}³) ⇒ ${cc8.coneR}² × h = 4 × ${cc8.sphR}³.`,
+                        explanation: isEn ? `h = (4 × ${cc8.sphR}³) ÷ ${cc8.coneR}² = <strong>${cc8.coneH} cm</strong>` : `h = (4 × ${cc8.sphR}³) ÷ ${cc8.coneR}² = <strong>${cc8.coneH} cm</strong>`
+                    },
+                    {
+                        ex: isEn ? "O/L Model — Problem 09" : "සා/පෙළ ආදර්ශ — ගැටළුව 09",
+                        type: "num",
+                        text: isEn
+                            ? `9. From a solid wooden cylinder of volume ${remCylVol} cm³, the largest possible right cone of the same base and height is carved out and removed. What is the volume of the remaining wood?`
+                            : `9. පරිමාව ${remCylVol} cm³ වූ ඝන ලී සිලින්ඩරයකින්, එම පතුලට හා උසට සමාන විශාලතම ඍජු කේතුව කපා ඉවත් කළ විට ඉතිරි වන ලී කොටසේ පරිමාව කොපමණ ද?`,
+                        prefix: "", suffix: "cm³", correctValue: remLeftVol,
+                        hint: isEn ? `💡 Hint: Removed cone = ⅓ of cylinder, so remaining wood = ⅔ × ${remCylVol}.` : `💡 ඉඟිය: කපා ඉවත් කළ කේතුව සිලින්ඩරයෙන් ⅓ කි. එබැවින් ඉතිරි කොටස = ⅔ × ${remCylVol}.`,
+                        explanation: isEn ? `${frac(2, 3)} × ${remCylVol} = <strong>${remLeftVol} cm³</strong>` : `${frac(2, 3)} × ${remCylVol} = <strong>${remLeftVol} cm³</strong>`
+                    },
+                    {
+                        ex: isEn ? "O/L Concept — Problem 10" : "සා/පෙළ සංකල්ප — ගැටළුව 10",
+                        type: "mcq",
+                        text: isEn
+                            ? "10. If the base side length of a square-based right pyramid is doubled and its perpendicular height is halved, what happens to its volume?"
+                            : "10. සමචතුරස්‍රාකාර ඍජු පිරමීඩයක ආධාරකයේ පැත්තක දිග දෙගුණ කර, එහි ලම්බ උස හරි අඩකින් අඩු කළහොත් පිරමීඩයේ පරිමාවට කුමක් සිදුවේ ද?",
+                        options: isEn
+                            ? ["Doubles (becomes 2 times)", "Remains unchanged", "Quadruples (becomes 4 times)", "Halves (becomes ½)"]
+                            : ["දෙගුණ වේ (2 ගුණයක් වේ)", "නොවෙනස්ව පවතී", "හතර ගුණයක් වේ", "හරි අඩක් වේ"],
+                        correctIdx: 0,
+                        hint: isEn ? "💡 Hint: V_new = ⅓ (2a)² (h/2) = ⅓ (4a²)(h/2) = 2 × (⅓ a²h)." : "💡 ඉඟිය: නව පරිමාව = ⅓ (2a)² (h/2) = ⅓ (4a²)(h/2) = 2 × (⅓ a²h).",
+                        explanation: isEn ? "V_new = 2 V_old ⇒ <strong>Doubles (becomes 2 times)</strong>." : "නව පරිමාව = 2 × පැරණි පරිමාව ⇒ <strong>දෙගුණ වේ</strong>."
+                    }
+                ]
+            };
+        }
+
+        /* =====================================================================
+           පාලන ක්‍රියාවලිය (State, Timers & UI Rendering)
+           ===================================================================== */
+        const LEVEL_META = {
+            si: [
+                { num: "මට්ටම 01 • පුනරීක්ෂණ & 5.1", name: "ප්‍රිස්ම, සිලින්ඩර හා පිරමීඩ", desc: "පුනරීක්ෂණ අභ්‍යාසය හා 5.1 අභ්‍යාසය (ගැටළු 10)" },
+                { num: "මට්ටම 02 • 5.2 අභ්‍යාසය", name: "ඍජු වෘත්ත කේතුවක පරිමාව", desc: "අරය, විෂ්කම්භය, පරිධිය, ඇල උස හා පරිමාව (ගැටළු 10)" },
+                { num: "මට්ටම 03 • 5.3 අභ්‍යාසය", name: "ගෝලය හා අර්ධ ගෝලය", desc: "පරිසිලින්ඩරය, ගෝල හා අර්ධ ගෝල පරිමාව (ගැටළු 10)" },
+                { num: "මට්ටම 04 • මිශ්‍ර අභ්‍යාසය & O/L", name: "සංයුක්ත ඝන වස්තු & වාත්තු කිරීම", desc: "මිශ්‍ර අභ්‍යාසය සහ සා/පෙළ විභාග ගැටළු (ගැටළු 10)" }
+            ],
+            en: [
+                { num: "Level 01 • Revision & Ex 5.1", name: "Prisms, Cylinders & Pyramids", desc: "Revision exercise & Exercise 5.1 (10 Problems)" },
+                { num: "Level 02 • Exercise 5.2", name: "Volume of a Right Cone", desc: "Radius, diameter, circumference & slant height (10 Problems)" },
+                { num: "Level 03 • Exercise 5.3", name: "Spheres & Hemispheres", desc: "Circumcylinder, spheres & hemispheres (10 Problems)" },
+                { num: "Level 04 • Misc Ex & O/L Model", name: "Composite Solids & Recasting", desc: "Miscellaneous exercise & O/L exam problems (10 Problems)" }
+            ]
+        };
+
+        let currentLang = 'si', currentLevelIdx = 0, activeLevelData = null;
+        let qSeconds = [], qSolved = [], qSelectedMcq = [], activeQIndex = -1, timerRunning = false, masterTimer = null;
+
+        function buildLevelCards() {
+            const container = document.getElementById('levelCardsContainer');
+            const isEn = (currentLang === 'en');
+            const cards = LEVEL_META[currentLang];
+            container.innerHTML = cards.map((c, idx) => {
+                const earned = hasStar(idx);
+                const activeCls = (idx === currentLevelIdx) ? 'active' : '';
+                const starCls = earned ? 'completed-star' : '';
+                const enCls = isEn ? 'en-mode' : '';
+                const starBadge = earned
+                    ? `<span class="card-star-status">⭐ ${isEn ? 'Star Earned' : 'තරුව ලබාගෙන ඇත'}</span>`
+                    : `<span class="card-star-status pending">☆ ${isEn ? '1 Star' : 'තරුවක් සඳහා'}</span>`;
+                return `
+                    <div class="rb-prob-card ${enCls} ${activeCls} ${starCls}" onclick="selectLevel(${idx}, false)">
+                        <div>
+                            <div class="rb-pcard-top">
+                                <span class="rb-pcard-badge">${c.num}</span>
+                                ${starBadge}
+                            </div>
+                            <div class="rb-pcard-title">${c.name}</div>
+                            <div class="rb-pcard-sub">${c.desc}</div>
+                        </div>
+                        <div class="rb-pcard-btn">${isEn ? 'Select Level (10 Qs) →' : 'මට්ටම තෝරන්න (ගැටළු 10) →'}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function startSession() {
+            document.getElementById('l05StartGate').style.display = 'none';
+            document.getElementById('l05ActiveWorkspace').style.display = 'block';
+            timerRunning = true;
+            activeQIndex = 0;
+            startMasterTimer();
+            updateTimersUI();
+            const firstInp = document.getElementById('qInput-0');
+            if (firstInp) { setActiveQuestion(0); firstInp.focus(); }
+            else { setActiveQuestion(0); }
+        }
+
+        function startMasterTimer() {
+            if (masterTimer) return;
+            masterTimer = setInterval(() => {
+                if (timerRunning && activeQIndex !== -1 && !qSolved[activeQIndex]) {
+                    qSeconds[activeQIndex]++;
+                    updateTimersUI();
+                }
+            }, 1000);
+        }
+
+        function stopMasterTimer() {
+            timerRunning = false;
+            if (masterTimer) { clearInterval(masterTimer); masterTimer = null; }
+        }
+
+        function updateTimersUI() {
+            let total = 0;
+            for (let i = 0; i < qSeconds.length; i++) {
+                total += qSeconds[i];
+                const badge = document.getElementById(`qTimer-${i}`);
+                if (badge) {
+                    badge.textContent = '⏱️ ' + formatTime(qSeconds[i], currentLang);
+                    badge.classList.remove('running', 'done');
+                    if (qSolved[i]) badge.classList.add('done');
+                    else if (timerRunning && i === activeQIndex) badge.classList.add('running');
+                }
+            }
+            document.getElementById('totalTimeDisplay').textContent = formatTime(total, currentLang);
+        }
+
+        function setActiveQuestion(idx) {
+            if (qSolved[idx]) return;
+            activeQIndex = idx;
+            document.querySelectorAll('#questionsContainer .question-card').forEach((card, i) => {
+                card.classList.toggle('active-q', i === idx && !qSolved[i]);
+            });
+            updateTimersUI();
+        }
+
+        function selectMcqOption(qIdx, optIdx) {
+            if (qSolved[qIdx]) return;
+            document.getElementById('alertMsg').style.display = 'none';
+            setActiveQuestion(qIdx);
+            qSelectedMcq[qIdx] = optIdx;
+            document.querySelectorAll(`#mcqGroup-${qIdx} .mcq-opt-btn`).forEach((btn, idx) => {
+                btn.classList.remove('opt-wrong');
+                btn.classList.toggle('selected', idx === optIdx);
+            });
+        }
+
+        function onInputTyping(i) {
+            document.getElementById('alertMsg').style.display = 'none';
+            setActiveQuestion(i);
+            const inp = document.getElementById(`qInput-${i}`);
+            if (inp && inp.classList.contains('input-wrong')) inp.classList.remove('input-wrong');
+        }
+
+        function handleKey(e, i) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                for (let next = i + 1; next < activeLevelData.questions.length; next++) {
+                    if (!qSolved[next]) {
+                        const nxtEl = document.getElementById(`qInput-${next}`);
+                        if (nxtEl) nxtEl.focus();
+                        return;
+                    }
+                }
+                checkAnswers();
+            }
+        }
+
+        function parseShortAnswer(rawStr) {
+            if (!rawStr) return NaN;
+            let cleaned = rawStr.replace(/[\s,]/g, '').replace(/−/g, '-').trim().replace(/\.$/, '');
+            if (cleaned === '' || !/^-?\d+(\.\d+)?$/.test(cleaned)) return NaN;
+            return Number(cleaned);
+        }
+
+        function renderLevelUI(autoStart = false) {
+            stopMasterTimer();
+            const isEn = (currentLang === 'en');
+            const lvl = activeLevelData;
+            const totalQ = lvl.questions.length;
+
+            qSeconds = new Array(totalQ).fill(0);
+            qSolved = new Array(totalQ).fill(false);
+            qSelectedMcq = new Array(totalQ).fill(-1);
+            activeQIndex = -1;
+
+            document.getElementById('langBtnSi').classList.toggle('active', !isEn);
+            document.getElementById('langBtnEn').classList.toggle('active', isEn);
+            updateStarHeaderUI();
+            buildLevelCards();
+
+            document.getElementById('l05MainTitle').textContent = isEn
+                ? '🧊 Lesson 05: Volume of Solids (Revision, 5.1, 5.2, 5.3 & Misc Ex)'
+                : '🧊 05 පාඩම: ඝන වස්තුවල පරිමාව (පුනරීක්ෂණ, 5.1, 5.2, 5.3 & මිශ්‍ර අභ්‍යාස)';
+
+            const meta = LEVEL_META[currentLang][currentLevelIdx];
+            const alreadyEarned = hasStar(currentLevelIdx);
+            document.getElementById('l05GateTitle').textContent = isEn
+                ? `📘 ${meta.num}: ${meta.name} ${alreadyEarned ? '(⭐ Star Earned)' : ''}`
+                : `📘 ${meta.num}: ${meta.name} ${alreadyEarned ? '(⭐ තරුව ලබාගෙන ඇත)' : ''}`;
+            document.getElementById('l05GateDesc').innerHTML = isEn
+                ? 'Click <strong>"Start Answering (10 Problems)"</strong> below to reveal all 10 problems. Complete all 10 problems to earn a ⭐ Star for this level!'
+                : 'පහත <strong>"පිළිතුරු සැපයීම අරඹන්න (ගැටළු 10)"</strong> මත click කළ පසු ගැටළු 10 ප්‍රදර්ශනය වේ. ගැටළු 10ම නිවැරදිව විසඳා මෙම මට්ටමට අදාළ ⭐ තරුව දිනාගන්න!';
+            document.getElementById('l05BeginBtn').textContent = isEn
+                ? '▶️ Start Answering (10 Problems)'
+                : '▶️ පිළිතුරු සැපයීම අරඹන්න (ගැටළු 10)';
+
+            document.getElementById('l05StartGate').style.display = 'block';
+            document.getElementById('l05ActiveWorkspace').style.display = 'none';
+
+            document.getElementById('lblTotalTime').textContent = isEn ? '⏱️ Total Time:' : '⏱️ මුළු ගත වූ කාලය:';
+            document.getElementById('lblScore').textContent = isEn ? '🎯 Score:' : '🎯 ලකුණු:';
+            document.getElementById('liveScoreDisplay').textContent = `0 / ${totalQ}`;
+
+            document.getElementById('topRandomBtn').textContent = isEn ? '🎲 New Values' : '🎲 වෙනත් අගයන්';
+            document.getElementById('bottomRandomBtn').textContent = isEn ? '🎲 New Values' : '🎲 වෙනත් අගයන්';
+            document.getElementById('l05PracticeAgainBtn').textContent = isEn
+                ? '🎲 New Values (Practise Same Star Level)'
+                : '🎲 වෙනත් අගයන් (එම තරු මට්ටමේම පුහුණු වන්න)';
+
+            document.getElementById('levelTitle').innerHTML = lvl.title;
+            document.getElementById('levelOverview').innerHTML = lvl.overview;
+            document.getElementById('instructionNote').innerHTML = isEn
+                ? '✍️ Instructions: Timer is running! Answer all 10 problems below (Take π = 22/7) to earn your ⭐ Star for this level.'
+                : '✍️ උපදෙස්: ගැටළු දිස් වූ මොහොතේ සිට කාලය ගණනය වේ! ගැටළු 10ටම නිවැරදි පිළිතුරු ලබා දී (π = 22/7 ලෙස ගන්න) මෙම මට්ටමේ ⭐ තරුව දිනාගන්න.';
+
+            document.getElementById('scoreCard').classList.remove('show');
+            document.getElementById('alertMsg').style.display = 'none';
+
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.textContent = isEn ? '✅ Check All 10 Answers' : '✅ පිළිතුරු 10 පරීක්ෂා කරන්න';
+            submitBtn.className = 'act-btn btn-submit';
+            submitBtn.disabled = false;
+            submitBtn.style.opacity = '1';
+            submitBtn.style.cursor = 'pointer';
+            document.getElementById('resetBtn').textContent = isEn ? '🔄 Clear Answers' : '🔄 පිළිතුරු මකන්න';
+
+            document.getElementById('questionsContainer').innerHTML = lvl.questions.map((q, i) => {
+                let inputHtml = '';
+                if (q.type === 'mcq') {
+                    inputHtml = `<div class="mcq-options-grid" id="mcqGroup-${i}">
+                        ${q.options.map((opt, oIdx) => `<button type="button" class="mcq-opt-btn" id="opt-${i}-${oIdx}" onclick="selectMcqOption(${i}, ${oIdx})">${opt}</button>`).join('')}
+                    </div>`;
+                } else {
+                    inputHtml = `<div class="short-answer-group">
+                        ${q.prefix ? `<span class="currency-prefix">${q.prefix}</span>` : ''}
+                        <input type="text" class="short-answer-input" id="qInput-${i}" placeholder="${isEn ? 'Type answer' : 'පිළිතුර ටයිප් කරන්න'}" onfocus="setActiveQuestion(${i})" oninput="onInputTyping(${i})" onkeydown="handleKey(event, ${i})" autocomplete="off">
+                        ${q.suffix ? `<span class="unit-suffix">${q.suffix}</span>` : ''}
+                    </div>`;
+                }
+                return `
+                    <div class="question-card" id="qCard-${i}">
+                        <div class="q-header-row">
+                            <div style="flex:1;">
+                                <span class="q-exercise-badge">${q.ex}</span>
+                                <div class="question-text">${q.text}</div>
+                            </div>
+                            <div class="q-timer-badge" id="qTimer-${i}">⏱️ ${formatTime(0, currentLang)}</div>
+                        </div>
+                        ${inputHtml}
+                        <div class="explanation-box" id="exp-${i}"></div>
+                    </div>
+                `;
+            }).join('');
+
+            updateTimersUI();
+            if (autoStart) startSession();
+        }
+
+        function selectLevel(lvlIdx, autoStart = false) {
+            currentLevelIdx = lvlIdx;
+            activeLevelData = generateLevelData(currentLang, lvlIdx);
+            renderLevelUI(autoStart);
+        }
+
+        function switchMedium(lang) {
+            if (currentLang === lang) return;
+            currentLang = lang;
+            selectLevel(currentLevelIdx, false);
+        }
+
+        function randomizeCurrentLevel() {
+            activeLevelData = generateLevelData(currentLang, currentLevelIdx);
+            renderLevelUI(true);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function practiceSameLevelNewValues() {
+            randomizeCurrentLevel();
+        }
+
+        function goToNextLevel() {
+            const nextLvl = (currentLevelIdx + 1) % TOTAL_LEVELS;
+            selectLevel(nextLvl, false);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetCurrentAnswers() {
+            renderLevelUI(true);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function checkAnswers() {
+            const isEn = (currentLang === 'en');
+            const lvl = activeLevelData;
+            const totalQ = lvl.questions.length;
+
+            for (let i = 0; i < totalQ; i++) {
+                if (qSolved[i]) continue;
+                const q = lvl.questions[i];
+                if (q.type === 'mcq' && qSelectedMcq[i] === -1) {
+                    const alertBox = document.getElementById('alertMsg');
+                    alertBox.textContent = isEn
+                        ? `Please select an option for Problem (${i + 1}) before checking!`
+                        : `කරුණාකර පිළිතුරු පරීක්ෂා කිරීමට පෙර (${i + 1}) වන ගැටළුව සඳහා පිළිතුරක් තෝරන්න!`;
+                    alertBox.style.display = 'block';
+                    alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    return;
+                } else if (q.type !== 'mcq') {
+                    const inp = document.getElementById(`qInput-${i}`);
+                    if (inp.value.trim() === '') {
+                        const alertBox = document.getElementById('alertMsg');
+                        alertBox.textContent = isEn
+                            ? `Please enter your answer for Problem (${i + 1}) before checking!`
+                            : `කරුණාකර පිළිතුරු පරීක්ෂා කිරීමට පෙර (${i + 1}) වන ගැටළුව සඳහා පිළිතුර ඇතුළත් කරන්න!`;
+                        alertBox.style.display = 'block';
+                        alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        inp.focus();
+                        return;
+                    }
+                }
+            }
+
+            let score = 0, firstWrongIdx = -1;
+            lvl.questions.forEach((q, i) => {
+                const expBox = document.getElementById(`exp-${i}`);
+                const card = document.getElementById(`qCard-${i}`);
+                if (qSolved[i]) { score++; return; }
+
+                if (q.type === 'mcq') {
+                    const chosen = qSelectedMcq[i];
+                    const opts = document.querySelectorAll(`#mcqGroup-${i} .mcq-opt-btn`);
+                    if (chosen === q.correctIdx) {
+                        score++;
+                        qSolved[i] = true;
+                        card.classList.remove('active-q');
+                        opts.forEach((btn, idx) => {
+                            btn.disabled = true;
+                            btn.classList.remove('selected', 'opt-wrong');
+                            if (idx === q.correctIdx) btn.classList.add('opt-correct');
+                        });
+                        expBox.className = 'explanation-box show is-correct';
+                        expBox.innerHTML = `<div class="status-badge correct">${isEn ? '✔ Correct!' : '✔ නිවැරදියි!'} (${formatTime(qSeconds[i], currentLang)})</div><div>${q.explanation}</div>`;
+                    } else {
+                        if (firstWrongIdx === -1) firstWrongIdx = i;
+                        opts.forEach((btn, idx) => { if (idx === chosen) btn.classList.add('opt-wrong'); });
+                        expBox.className = 'explanation-box show is-hint';
+                        expBox.innerHTML = `<div class="status-badge wrong">${isEn ? '✘ Incorrect — Try another option!' : '✘ වැරදියි — පහත උපදෙස් අනුව නිවැරදි පිළිතුර තෝරන්න!'}</div><span class="hint-title">${q.hint}</span>`;
+                    }
+                } else {
+                    const inp = document.getElementById(`qInput-${i}`);
+                    const userVal = parseShortAnswer(inp.value);
+                    if (!isNaN(userVal) && Math.abs(userVal - q.correctValue) < 0.01) {
+                        score++;
+                        qSolved[i] = true;
+                        inp.disabled = true;
+                        inp.classList.remove('input-wrong');
+                        inp.classList.add('input-correct');
+                        card.classList.remove('active-q');
+                        expBox.className = 'explanation-box show is-correct';
+                        expBox.innerHTML = `<div class="status-badge correct">${isEn ? '✔ Correct!' : '✔ නිවැරදියි!'} (${formatTime(qSeconds[i], currentLang)})</div><div>${q.explanation}</div>`;
+                    } else {
+                        if (firstWrongIdx === -1) firstWrongIdx = i;
+                        inp.classList.remove('input-correct');
+                        inp.classList.add('input-wrong');
+                        expBox.className = 'explanation-box show is-hint';
+                        expBox.innerHTML = `<div class="status-badge wrong">${isEn ? '✘ Incorrect — Try correcting this step!' : '✘ වැරදියි — පහත උපදෙස් අනුව නිවැරදි කරන්න!'}</div><span class="hint-title">${q.hint}</span>`;
+                    }
+                }
+            });
+
+            document.getElementById('liveScoreDisplay').textContent = `${score} / ${totalQ}`;
+            const submitBtn = document.getElementById('submitBtn');
+            const scoreCard = document.getElementById('scoreCard');
+
+            if (score === totalQ) {
+                stopMasterTimer();
+                activeQIndex = -1;
+                updateTimersUI();
+
+                const isNewStar = awardStar(currentLevelIdx);
+                updateStarHeaderUI();
+                buildLevelCards();
+
+                const earnedStars = getStarCount();
+                const totalTimeStr = document.getElementById('totalTimeDisplay').textContent;
+                const rewardBadge = document.getElementById('l05RewardBadge');
+
+                if (isNewStar) {
+                    rewardBadge.textContent = isEn
+                        ? `🌟 New Star Earned! (${earnedStars} / ${TOTAL_LEVELS} Stars)`
+                        : `🌟 සුබ පැතුම්! ඔබට නව තරුවක් හිමි විය! (${earnedStars} / ${TOTAL_LEVELS} තරු)`;
+                } else {
+                    rewardBadge.textContent = isEn
+                        ? `⭐ Star Level Maintained! (${earnedStars} / ${TOTAL_LEVELS} Stars)`
+                        : `⭐ තරු මට්ටම තහවුරු කර ගන්නා ලදී! (${earnedStars} / ${TOTAL_LEVELS} තරු)`;
+                }
+
+                document.getElementById('scoreTitle').textContent = isEn
+                    ? '🎉 Congratulations! All 10 Problems Completed'
+                    : '🎉 විශිෂ්ටයි! ගැටළු 10ම සම්පූර්ණයි';
+                document.getElementById('scoreValue').textContent = `${score} / ${totalQ}`;
+                document.getElementById('scoreMessage').textContent = isEn
+                    ? `Total time taken: ${totalTimeStr}. Click "New Values" to practise this level again, or move to the next level!`
+                    : `මුළු ගත වූ කාලය: ${totalTimeStr}. මෙම තරු මට්ටමේම තවදුරටත් පුහුණු වීමට "වෙනත් අගයන්" තෝරන්න, නැතහොත් ඊළඟ මට්ටමට යන්න!`;
+
+                const nextBtn = document.getElementById('l05NextLevelBtn');
+                if (currentLevelIdx < TOTAL_LEVELS - 1) {
+                    nextBtn.textContent = isEn
+                        ? `➡️ Go to Level 0${currentLevelIdx + 2}`
+                        : `➡️ 0${currentLevelIdx + 2} වන මට්ටමට යන්න`;
+                } else {
+                    nextBtn.textContent = isEn
+                        ? '🔄 Restart from Level 01'
+                        : '🔄 01 වන මට්ටමේ සිට නැවත පුහුණු වන්න';
+                }
+
+                scoreCard.classList.add('show');
+                scoreCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                submitBtn.textContent = isEn ? '🏆 Completed!' : '🏆 සම්පූර්ණයි!';
+                submitBtn.className = 'act-btn btn-submit';
+                submitBtn.disabled = true;
+                submitBtn.style.opacity = '0.65';
+                submitBtn.style.cursor = 'not-allowed';
+            } else {
+                submitBtn.textContent = isEn ? '🔄 Re-check Corrected Answers' : '🔄 නිවැරදි කළ පිළිතුරු නැවත පරීක්ෂා කරන්න';
+                submitBtn.className = 'act-btn btn-recheck';
+                if (firstWrongIdx !== -1) {
+                    setActiveQuestion(firstWrongIdx);
+                    const w = document.getElementById(`qInput-${firstWrongIdx}`);
+                    if (w) { w.focus(); w.select(); }
+                }
+            }
+            updateTimersUI();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            selectLevel(0, false);
+        });
+    </script>
+</body>
+</html>

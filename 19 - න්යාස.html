@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>19 පාඩම: න්‍යාස - Interactive Quizzes | ගණිතගෙදර</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #7f1d1d;
+            --secondary: #991b1b;
+            --dark: #0f172a;
+            --accent: #f59e0b;
+            --light: #f8fafc;
+            --blue-primary: #1e3a8a;
+            --blue-light: #3b82f6;
+            --success-bg: #dcfce7;
+            --success-border: #16a34a;
+            --success-text: #15803d;
+            --error-bg: #fee2e2;
+            --error-border: #dc2626;
+            --error-text: #b91c1c;
+            --hint-bg: #fffbeb;
+            --hint-border: #f59e0b;
+            --hint-text: #92400e;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Noto Sans Sinhala', 'Inter', sans-serif; }
+        body { background: var(--light); color: #1e293b; line-height: 1.65; }
+
+        header { background: linear-gradient(135deg, var(--primary), var(--dark)); color: white; text-align: center; padding: 2.2rem 1rem; border-bottom: 4px solid var(--accent); }
+        header h1 { font-size: 1.75rem; font-weight: 800; }
+        header .sub-meta { color: #fcd34d; font-size: 0.98rem; font-weight: 700; margin-top: 0.35rem; }
+        .nav-links { margin-top: 1rem; display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap; }
+        .nav-links a, .nav-links button { background: transparent; color: #fcd34d; text-decoration: none; font-size: 0.9rem; font-weight: 600; border: 1px solid var(--accent); padding: 0.4rem 1rem; border-radius: 6px; transition: 0.2s; cursor: pointer; }
+        .nav-links a:hover, .nav-links button:hover { background: var(--accent); color: var(--dark); }
+
+        .global-star-banner {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(252, 211, 77, 0.5);
+            padding: 0.45rem 1.15rem;
+            border-radius: 999px;
+            margin-top: 0.85rem;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #fef3c7;
+        }
+        .global-star-count {
+            background: var(--accent);
+            color: var(--dark);
+            padding: 0.1rem 0.65rem;
+            border-radius: 999px;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+        }
+
+        .container { max-width: 960px; margin: 2rem auto; padding: 0 1.25rem; }
+        .rb-wrapper { background: white; border-radius: 14px; padding: 1.5rem; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06); border: 1px solid #e2e8f0; }
+        .rb-header-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 2px solid #e2e8f0; }
+        .rb-heading { font-size: 1.25rem; font-weight: 800; color: var(--primary); }
+
+        .star-level-bar {
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+            border: 1.5px solid #fcd34d;
+            border-radius: 12px;
+            padding: 0.75rem 1rem;
+            margin-bottom: 1.25rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .star-level-info {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            font-weight: 800;
+            color: #92400e;
+            font-size: 0.96rem;
+        }
+        .stars-visual {
+            font-size: 1.35rem;
+            letter-spacing: 3px;
+            display: inline-flex;
+            align-items: center;
+        }
+        .star-dim { opacity: 0.28; filter: grayscale(100%); }
+        .star-earned { opacity: 1; filter: drop-shadow(0 2px 4px rgba(245, 158, 11, 0.45)); animation: starPop 0.4s ease; }
+        @keyframes starPop {
+            0% { transform: scale(0.6); }
+            60% { transform: scale(1.25); }
+            100% { transform: scale(1); }
+        }
+        .star-level-sub {
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: #b45309;
+            background: #ffffff;
+            padding: 0.3rem 0.75rem;
+            border-radius: 8px;
+            border: 1px solid #fde68a;
+        }
+
+        .lang-switch { display: inline-flex; background: #f1f5f9; padding: 3px; border-radius: 8px; border: 1px solid #cbd5e1; }
+        .lang-btn { border: none; background: transparent; padding: 0.35rem 0.85rem; border-radius: 6px; font-size: 0.84rem; font-weight: 700; color: #475569; cursor: pointer; transition: 0.2s; }
+        .lang-btn.active { background: var(--dark); color: white; }
+
+        /* මට්ටම් 3 සඳහා Cards Grid */
+        .rb-prob-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+        }
+        .rb-prob-card {
+            background: #ffffff;
+            border: 2px solid #cbd5e1;
+            border-top: 5px solid var(--primary);
+            border-radius: 12px;
+            padding: 1.15rem 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+        }
+        .rb-prob-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary);
+            box-shadow: 0 8px 20px rgba(127, 29, 29, 0.12);
+        }
+        .rb-prob-card.active {
+            background: #fef2f2;
+            border-color: var(--primary);
+            box-shadow: 0 6px 18px rgba(127, 29, 29, 0.16);
+        }
+        .rb-prob-card.completed-star { border-top-color: #f59e0b; }
+        .rb-prob-card.en-mode { border-top-color: var(--blue-primary); }
+        .rb-prob-card.en-mode:hover, .rb-prob-card.en-mode.active {
+            border-color: var(--blue-primary);
+            background: #eff6ff;
+        }
+        .rb-pcard-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.4rem;
+            margin-bottom: 0.5rem;
+        }
+        .rb-pcard-badge {
+            display: inline-block;
+            background: #fee2e2;
+            color: var(--primary);
+            font-size: 0.78rem;
+            font-weight: 800;
+            padding: 0.2rem 0.65rem;
+            border-radius: 6px;
+            width: fit-content;
+        }
+        .rb-prob-card.en-mode .rb-pcard-badge {
+            background: #dbeafe;
+            color: var(--blue-primary);
+        }
+        .card-star-status {
+            font-size: 0.82rem;
+            font-weight: 800;
+            padding: 0.15rem 0.5rem;
+            border-radius: 6px;
+            background: #fef3c7;
+            color: #b45309;
+            border: 1px solid #fcd34d;
+        }
+        .card-star-status.pending {
+            background: #f1f5f9;
+            color: #64748b;
+            border-color: #cbd5e1;
+        }
+        .rb-pcard-title {
+            font-size: 1.02rem;
+            font-weight: 800;
+            color: var(--dark);
+            line-height: 1.4;
+            margin-bottom: 0.45rem;
+        }
+        .rb-pcard-sub {
+            font-size: 0.84rem;
+            color: #64748b;
+            margin-bottom: 0.85rem;
+        }
+        .rb-pcard-btn {
+            background: var(--primary);
+            color: #ffffff;
+            text-align: center;
+            padding: 0.48rem 0.8rem;
+            border-radius: 7px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+        .rb-prob-card.en-mode .rb-pcard-btn {
+            background: var(--blue-primary);
+        }
+
+        .start-gate-card {
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+            border: 2px dashed #d97706;
+            border-radius: 14px;
+            padding: 2.25rem 1.5rem;
+            text-align: center;
+            margin-top: 0.5rem;
+        }
+        .start-gate-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #92400e;
+            margin-bottom: 0.5rem;
+        }
+        .start-gate-desc {
+            font-size: 0.96rem;
+            color: #78350f;
+            max-width: 640px;
+            margin: 0 auto 1.35rem auto;
+            font-weight: 500;
+        }
+        .btn-begin-quiz {
+            background: linear-gradient(135deg, #059669, #047857);
+            color: #ffffff;
+            border: none;
+            padding: 0.85rem 1.85rem;
+            border-radius: 10px;
+            font-size: 1.05rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            box-shadow: 0 6px 18px rgba(5, 150, 105, 0.3);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .btn-begin-quiz:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(5, 150, 105, 0.4);
+        }
+
+        .status-bar { position: sticky; top: 10px; z-index: 50; background: #ffffff; border: 2px solid #cbd5e1; border-left: 5px solid var(--primary); border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1.25rem; box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; }
+        .status-left { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+        .status-right { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+        .status-pill { background: #f1f5f9; padding: 0.4rem 0.85rem; border-radius: 8px; font-size: 0.9rem; font-weight: 700; color: var(--dark); display: flex; align-items: center; gap: 6px; }
+        .status-val { font-family: 'Fredoka', sans-serif; font-size: 1.05rem; color: var(--primary); }
+
+        .btn-random-top { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #ffffff; border: none; padding: 0.45rem 0.95rem; border-radius: 8px; font-size: 0.85rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: 0.15s; }
+        .btn-random-top:hover { opacity: 0.92; }
+
+        .problem-card { background-color: #f8fafc; border-radius: 12px; padding: 1.25rem; margin-bottom: 1.25rem; border: 1px solid #e2e8f0; border-left: 6px solid var(--blue-primary); }
+        .problem-title { font-size: 1.08rem; font-weight: 800; color: var(--blue-primary); margin-bottom: 0.6rem; }
+        .problem-text { font-size: 1.02rem; color: var(--dark); font-weight: 500; background-color: #ffffff; padding: 1rem; border-radius: 8px; border: 1px solid #cbd5e1; }
+        .instruction-note { margin-top: 0.85rem; font-size: 0.9rem; color: #1e40af; background-color: #eff6ff; padding: 0.65rem 0.9rem; border-radius: 8px; border: 1px solid #bfdbfe; font-weight: 600; }
+
+        .fraction { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 3px; line-height: 1.1; font-size: 0.95em; font-weight: 700; }
+        .fraction .num { border-bottom: 1.5px solid currentColor; padding: 0 4px; }
+        .fraction .den { padding: 0 4px; }
+        .surd { display: inline-flex; align-items: center; font-weight: 700; }
+        .surd-bar { border-top: 1.5px solid currentColor; padding: 0 2px; margin-left: 1px; }
+        .dot-rec { position: relative; display: inline-block; }
+        .dot-rec::after { content: "•"; position: absolute; top: -0.62em; left: 50%; transform: translateX(-50%); font-size: 0.78em; }
+
+        .question-card { background-color: #ffffff; border-radius: 12px; padding: 1.15rem 1.25rem; margin-bottom: 0.95rem; border: 1px solid #cbd5e1; transition: all 0.2s ease; }
+        .question-card.active-q { border-color: var(--blue-light); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.14); }
+        .q-header-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0.6rem; margin-bottom: 0.85rem; }
+        .question-text { font-size: 1.02rem; font-weight: 700; color: var(--dark); flex: 1; line-height: 1.6; }
+        .q-exercise-badge { display: inline-block; background: #e0e7ff; color: #1e40af; font-size: 0.76rem; font-weight: 800; padding: 2px 8px; border-radius: 5px; margin-bottom: 4px; }
+
+        .q-timer-badge { background: #f8fafc; border: 1px solid #cbd5e1; padding: 3px 10px; border-radius: 20px; font-size: 0.82rem; font-weight: 700; color: #475569; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; }
+        .q-timer-badge.running { background: #eff6ff; border-color: #3b82f6; color: #1d4ed8; }
+        .q-timer-badge.done { background: #dcfce7; border-color: #16a34a; color: #15803d; }
+
+        .short-answer-group { display: flex; align-items: center; gap: 0.6rem; max-width: 380px; }
+        .currency-prefix, .unit-suffix { font-size: 1.02rem; font-weight: 700; color: var(--blue-primary); background-color: #eff6ff; padding: 0.55rem 0.95rem; border-radius: 8px; border: 2px solid #bfdbfe; white-space: nowrap; user-select: none; }
+        .short-answer-input { width: 100%; font-size: 1.05rem; font-weight: 600; padding: 0.55rem 0.9rem; border: 2px solid #94a3b8; border-radius: 8px; color: var(--dark); background-color: #f8fafc; transition: all 0.2s ease; outline: none; }
+        .short-answer-input:focus { background-color: #ffffff; border-color: var(--blue-light); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15); }
+        .short-answer-input.input-correct { border-color: var(--success-border) !important; background-color: var(--success-bg) !important; color: var(--success-text) !important; }
+        .short-answer-input.input-wrong { border-color: var(--error-border) !important; background-color: var(--error-bg) !important; color: var(--error-text) !important; }
+
+        .mcq-options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.55rem; margin-top: 0.4rem; }
+        .mcq-opt-btn { background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 8px; padding: 0.65rem 0.9rem; text-align: left; font-size: 0.96rem; font-weight: 600; color: var(--dark); cursor: pointer; transition: all 0.15s ease; }
+        .mcq-opt-btn:hover:not(:disabled) { border-color: var(--blue-light); background: #eff6ff; }
+        .mcq-opt-btn.selected { border-color: var(--blue-primary); background: #dbeafe; color: var(--blue-primary); font-weight: 700; }
+        .mcq-opt-btn.opt-correct { border-color: var(--success-border) !important; background: var(--success-bg) !important; color: var(--success-text) !important; font-weight: 800; }
+        .mcq-opt-btn.opt-wrong { border-color: var(--error-border) !important; background: var(--error-bg) !important; color: var(--error-text) !important; }
+
+        .explanation-box { display: none; margin-top: 0.85rem; padding: 0.85rem 1rem; border-radius: 8px; font-size: 0.94rem; animation: fadeIn 0.25s ease-in-out; }
+        .explanation-box.show { display: block; }
+        .explanation-box.is-correct { background-color: #f0fdf4; border-left: 5px solid var(--success-border); }
+        .explanation-box.is-hint { background-color: var(--hint-bg); border-left: 5px solid var(--hint-border); color: var(--hint-text); }
+
+        .status-badge { display: inline-block; font-weight: 800; margin-bottom: 4px; font-size: 0.96rem; }
+        .status-badge.correct { color: var(--success-text); }
+        .status-badge.wrong { color: var(--error-text); }
+        .hint-title { font-weight: 700; color: #b45309; display: block; }
+
+        .actions-bar { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-top: 1.5rem; }
+        .act-btn { font-size: 0.96rem; font-weight: 700; padding: 0.75rem 1.4rem; border: none; border-radius: 8px; cursor: pointer; transition: all 0.2s ease; color: #ffffff; }
+        .act-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+        .btn-submit { background-color: #16a34a; }
+        .btn-recheck { background-color: #d97706; }
+        .btn-random { background-color: #2563eb; }
+        .btn-reset { background-color: #475569; }
+        .btn-next-lvl { background: linear-gradient(135deg, #d97706, #b45309); box-shadow: 0 4px 12px rgba(217, 119, 6, 0.3); }
+
+        .score-card {
+            display: none;
+            background: linear-gradient(135deg, #fffbeb 0%, #f0fdf4 100%);
+            border: 2.5px solid #f59e0b;
+            border-radius: 14px;
+            padding: 1.5rem;
+            text-align: center;
+            margin-bottom: 1.25rem;
+            box-shadow: 0 8px 24px rgba(245, 158, 11, 0.18);
+        }
+        .score-card.show { display: block; animation: fadeIn 0.35s ease; }
+        .reward-star-badge {
+            display: inline-block;
+            background: #fef3c7;
+            border: 2px solid #f59e0b;
+            color: #b45309;
+            font-size: 1.12rem;
+            font-weight: 800;
+            padding: 0.45rem 1.2rem;
+            border-radius: 999px;
+            margin-bottom: 0.65rem;
+            animation: starPop 0.5s ease;
+        }
+        .score-title { font-size: 1.2rem; font-weight: 800; color: var(--success-text); margin-bottom: 4px; }
+        .score-value { font-size: 2rem; font-weight: 800; color: var(--blue-primary); margin-bottom: 6px; }
+        .score-message { font-size: 0.98rem; font-weight: 600; color: var(--dark); margin-bottom: 1rem; }
+        .score-next-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-top: 0.75rem;
+        }
+
+        .alert-msg { display: none; background-color: #fef3c7; color: #92400e; border: 1px solid #f59e0b; padding: 0.75rem 1rem; border-radius: 8px; text-align: center; font-weight: 600; margin-bottom: 1rem; font-size: 0.95rem; }
+
+        footer { background-color: var(--dark); color: #94a3b8; text-align: center; padding: 1.75rem 1rem; font-size: 0.9rem; margin-top: 2rem; }
+        footer strong { color: white; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 600px) {
+            .short-answer-group { max-width: 100%; }
+            .act-btn { width: 100%; }
+        }
+    
+        .mat-wrap { display: inline-flex; align-items: center; vertical-align: middle; margin: 2px 4px; border-left: 2px solid #1e293b; border-right: 2px solid #1e293b; border-radius: 6px; padding: 2px 7px; }
+        .mat-grid { display: grid; gap: 3px 10px; text-align: center; font-weight: 600; font-size: 0.95em; }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>📝 11 ශ්‍රේණිය - 19 පාඩම: න්‍යාස (Matrices)</h1>
+        <div class="sub-meta">සැකසුම - රොෂාන් මාරඹගේ | වල්ගම - ගණිතගෙදර</div>
+        <div class="global-star-banner" id="globalStarBanner">
+            <span>⭐ ඔබ උපයාගත් තරු (19 පාඩම):</span>
+            <span class="global-star-count" id="globalStarCount">0 / 3 ⭐</span>
+        </div>
+        <div class="nav-links">
+            <a href="quizzes.html">← ශ්‍රේණි ලැයිස්තුවට</a>
+            <a href="index.html">🏠 මුල් පිටුවට</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="rb-wrapper">
+            <div class="rb-header-bar">
+                <div class="rb-heading" id="l01MainTitle">🧮 19 පාඩම: න්‍යාස (අභ්‍යාස 19.1–19.4 & මිශ්‍ර)</div>
+                <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+                    <div class="lang-switch">
+                        <button type="button" class="lang-btn active" id="langBtnSi" onclick="switchMedium('si')">සිංහල</button>
+                        <button type="button" class="lang-btn" id="langBtnEn" onclick="switchMedium('en')">English</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- තරු මට්ටම ප්‍රදර්ශනය කරන තීරුව -->
+            <div class="star-level-bar">
+                <div class="star-level-info">
+                    <span id="l01StarLabel">⭐ න්‍යාස තරු මට්ටම:</span>
+                    <span class="stars-visual" id="l01StarsVisual"></span>
+                </div>
+                <div class="star-level-sub" id="l01StarSummary">උපයාගත් තරු: 0 / 3</div>
+            </div>
+
+            <!-- මට්ටම් 01 සිට 03 දක්වා වෙන වෙනම Cards (ගැටළු 10 බැගින්) -->
+            <div class="rb-prob-cards-grid" id="levelCardsContainer"></div>
+
+            <!-- පිළිතුරු සැපයීම අරඹන්නට පෙර ප්‍රදර්ශනය වන Start Gate කොටස -->
+            <div id="l01StartGate" class="start-gate-card">
+                <div class="start-gate-title" id="l01GateTitle">📘 මට්ටම 01 - පිළිතුරු සැපයීමට සූදානම් ද?</div>
+                <div class="start-gate-desc" id="l01GateDesc">
+                    පහත <strong>"පිළිතුරු සැපයීම අරඹන්න"</strong> බොත්තම මත click කළ සැණින් ගැටළු 10 ප්‍රදර්ශනය වන අතර එම මොහොතේ සිට ම ඔබට ගත වන කාලය ගණනය වීම ආරම්භ වේ.
+                </div>
+                <button type="button" class="btn-begin-quiz" id="l01BeginBtn" onclick="startSession()">
+                    ▶️ පිළිතුරු සැපයීම අරඹන්න (ගැටළු 10)
+                </button>
+            </div>
+
+            <!-- "පිළිතුරු සැපයීම අරඹන්න" click කළ පසු දිස්වන සක්‍රීය ප්‍රශ්න කොටස -->
+            <div id="l01ActiveWorkspace" style="display:none;">
+                <div class="status-bar">
+                    <div class="status-left">
+                        <div class="status-pill">
+                            <span id="lblTotalTime">⏱️ මුළු ගත වූ කාලය:</span>
+                            <span class="status-val" id="totalTimeDisplay">00 මි. 00 තත්.</span>
+                        </div>
+                        <div class="status-pill" style="background:#fef2f2; border:1px solid #fecaca;">
+                            <span id="lblScore">🎯 ලකුණු:</span>
+                            <span class="status-val" id="liveScoreDisplay">0 / 10</span>
+                        </div>
+                    </div>
+                    <div class="status-right">
+                        <button type="button" class="btn-random-top" id="topRandomBtn" onclick="randomizeCurrentLevel()">🎲 වෙනත් අගයන්</button>
+                    </div>
+                </div>
+
+                <section class="problem-card">
+                    <div class="problem-title" id="levelTitle"></div>
+                    <div class="problem-text" id="levelOverview"></div>
+                    <div class="instruction-note" id="instructionNote"></div>
+                </section>
+
+                <div id="scoreCard" class="score-card">
+                    <div class="reward-star-badge" id="l01RewardBadge">⭐ තරුවක් හිමි විය!</div>
+                    <div class="score-title" id="scoreTitle"></div>
+                    <div id="scoreValue" class="score-value"></div>
+                    <div id="scoreMessage" class="score-message"></div>
+                    <div class="score-next-actions">
+                        <button type="button" class="act-btn btn-random" id="l01PracticeAgainBtn" onclick="practiceSameLevelNewValues()">🎲 වෙනත් අගයන් (එම තරු මට්ටමේම පුහුණු වන්න)</button>
+                        <button type="button" class="act-btn btn-next-lvl" id="l01NextLevelBtn" onclick="goToNextLevel()">➡️ ඊළඟ මට්ටමට යන්න</button>
+                    </div>
+                </div>
+
+                <div id="alertMsg" class="alert-msg"></div>
+
+                <form id="quizForm" onsubmit="return false;">
+                    <div id="questionsContainer"></div>
+
+                    <div class="actions-bar">
+                        <button type="button" class="act-btn btn-submit" id="submitBtn" onclick="checkAnswers()"></button>
+                        <button type="button" class="act-btn btn-random" id="bottomRandomBtn" onclick="randomizeCurrentLevel()"></button>
+                        <button type="button" class="act-btn btn-reset" id="resetBtn" onclick="resetCurrentAnswers()"></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 <strong>වල්ගම - ගණිතගෙදර</strong> | සැකසුම: <strong>රොෂාන් මාරඹගේ</strong>. සියලුම හිමිකම් ඇවිරිණි.</p>
+    </footer>
+
+    <script>
+        /* =====================================================================
+           තරු ප්‍රගතිය සුරැකීම (Star Storage - Lesson 01: Real Numbers)
+           ===================================================================== */
+        const STAR_STORAGE_KEY = 'ganithagedara_g11_l19_stars_v1';
+
+        function loadStars() {
+            try {
+                const raw = localStorage.getItem(STAR_STORAGE_KEY);
+                return raw ? JSON.parse(raw) : {};
+            } catch (e) { return {}; }
+        }
+
+        function saveStars(data) {
+            try { localStorage.setItem(STAR_STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
+            updateStarHeaderUI();
+        }
+
+        function hasStar(lvlIdx) {
+            const d = loadStars();
+            return !!d[lvlIdx];
+        }
+
+        function awardStar(lvlIdx) {
+            const d = loadStars();
+            const isNew = !d[lvlIdx];
+            d[lvlIdx] = true;
+            saveStars(d);
+            return isNew;
+        }
+
+        function getStarCount() {
+            const d = loadStars();
+            let c = 0;
+            for (let i = 0; i < 3; i++) if (d[i]) c++;
+            return c;
+        }
+
+        function renderStarsHtml(earned, total) {
+            let html = '';
+            for (let i = 0; i < total; i++) {
+                html += i < earned ? `<span class="star-earned">⭐</span>` : `<span class="star-dim">⭐</span>`;
+            }
+            return html;
+        }
+
+        function updateStarHeaderUI() {
+            const count = getStarCount();
+            const isEn = (currentLang === 'en');
+            document.getElementById('globalStarBanner').innerHTML = isEn
+                ? `<span>⭐ Stars Earned (Lesson 19):</span> <span class="global-star-count">${count} / 3 ⭐</span>`
+                : `<span>⭐ ඔබ උපයාගත් තරු (19 පාඩම):</span> <span class="global-star-count">${count} / 3 ⭐</span>`;
+            document.getElementById('l01StarLabel').textContent = isEn
+                ? '⭐ Matrices Star Level:'
+                : '⭐ න්‍යාස තරු මට්ටම:';
+            document.getElementById('l01StarsVisual').innerHTML = renderStarsHtml(count, 3);
+            document.getElementById('l01StarSummary').textContent = isEn
+                ? `Stars Earned: ${count} / 3`
+                : `උපයාගත් තරු: ${count} / 3`;
+        }
+
+        /* =====================================================================
+           සහයක ශ්‍රිත (Helper Functions)
+           ===================================================================== */
+        function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+        function shuffle(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+        function padZero(n) { return n < 10 ? '0' + n : '' + n; }
+        function formatTime(sec, lang) {
+            const m = Math.floor(sec / 60), s = sec % 60;
+            return lang === 'en' ? `${padZero(m)}m ${padZero(s)}s` : `${padZero(m)} මි. ${padZero(s)} තත්.`;
+        }
+        function frac(n, d) {
+            return `<span class="fraction"><span class="num">${n}</span><span class="den">${d}</span></span>`;
+        }
+        function surd(x) {
+            return `<span class="surd">√<span class="surd-bar">${x}</span></span>`;
+        }
+
+        /* =====================================================================
+           මට්ටම් 3 සඳහා ගැටළු 10 බැගින් උත්පාදනය කිරීම (10 Questions per Level)
+           ===================================================================== */
+
+        function mat(rows) {
+            const cols = rows[0].length;
+            const cells = rows.flat().map(v => `<span>${v}</span>`).join('');
+            return `<span class="mat-wrap"><span class="mat-grid" style="grid-template-columns:repeat(${cols}, auto);">${cells}</span></span>`;
+        }
+
+
+        function generateLevelData(lang, lvlIdx) {
+
+            const isEn = (lang === 'en');
+            if (lvlIdx === 0) {
+                const a1 = pick([2, 3, 4]), b1 = pick([5, 6]);
+
+                return {
+                    title: isEn
+                        ? "📘 Level 01 (Ex 19.1 & 19.2): Order, Types & Add/Subtract (10 Problems)"
+                        : "📘 මට්ටම 01 (19.1 & 19.2 අභ්‍යාස): න්‍යාස ගණය, වර්ග හා එකතු/අඩු කිරීම (ගැටළු 10)",
+                    overview: isEn
+                        ? "Identify matrix order (rows × columns), special matrix types (unit, symmetric, row, column), and add/subtract matrices."
+                        : "න්‍යාසයක ගණය (පේළි × තීර), විශේෂ න්‍යාස වර්ග සහ න්‍යාස එකතු කිරීම/අඩු කිරීම පුහුණු වන්න.",
+                    questions: [
+                        {
+                            ex: isEn ? "Exercise 19.1 — Problem 01" : "19.1 අභ්‍යාසය — ගැටළුව 01",
+                            type: "mcq",
+                            text: isEn
+                                ? `1. What is the order of the matrix ${mat([[1, 2, 3], [4, 5, 6]])}?`
+                                : `1. ${mat([[1, 2, 3], [4, 5, 6]])} න්‍යාසයේ ගණය කුමක්ද?`,
+                            options: ["2 × 3", "3 × 2", "6 × 1", "2 × 2"],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: Order = (number of rows) × (number of columns).` : `💡 ඉඟිය: ගණය = පේළි ගණන × තීර ගණන.`,
+                            explanation: isEn ? `2 rows and 3 columns ⇒ <strong>2 × 3</strong>.` : `පේළි 2 හා තීර 3 ⇒ <strong>2 × 3</strong>.`
+                        },
+                        {
+                            ex: isEn ? "Exercise 19.1 — Problem 02" : "19.1 අභ්‍යාසය — ගැටළුව 02",
+                            type: "mcq",
+                            text: isEn
+                                ? `2. Which of the following is the 2 × 2 identity (unit) matrix?`
+                                : `2. පහත ඒවායින් 2 × 2 ඒකක න්‍යාසය (Identity matrix) කුමක්ද?`,
+                            options: [
+                                mat([[1, 0], [0, 1]]),
+                                mat([[0, 1], [1, 0]]),
+                                mat([[1, 1], [1, 1]]),
+                                mat([[1, 0], [1, 0]])
+                            ],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: Main diagonal has 1s and all other entries are 0.` : `💡 ඉඟිය: ප්‍රධාන විකර්ණයේ 1 ද අනෙක් ස්ථානවල 0 ද පවතී.`,
+                            explanation: isEn ? `<strong>${mat([[1, 0], [0, 1]])}</strong>.` : `<strong>${mat([[1, 0], [0, 1]])}</strong>.`
+                        },
+                        {
+                            ex: isEn ? "Exercise 19.1 — Problem 03" : "19.1 අභ්‍යාසය — ගැටළුව 03",
+                            type: "num",
+                            text: isEn
+                                ? `3. If ${mat([[2, 'x'], [5, 7]])} is a symmetric matrix, find x.`
+                                : `3. ${mat([[2, 'x'], [5, 7]])} යනු සමමිතික න්‍යාසයක් නම් x හි අගය සොයන්න.`,
+                            prefix: "x =", suffix: "", correctValue: 5,
+                            hint: isEn ? `💡 Hint: In a symmetric matrix, a₁₂ = a₂₁.` : `💡 ඉඟිය: සමමිතික න්‍යාසයක a₁₂ = a₂₁ වේ.`,
+                            explanation: isEn ? `<strong>x = 5</strong>.` : `<strong>x = 5</strong>.`
+                        },
+                        {
+                            ex: isEn ? "Exercise 19.2 — Problem 04" : "19.2 අභ්‍යාසය — ගැටළුව 04",
+                            type: "mcq",
+                            text: isEn
+                                ? `4. Find: ${mat([[a1, 1], [3, b1]])} + ${mat([[2, 4], [1, 2]])}`
+                                : `4. එකතු කරන්න: ${mat([[a1, 1], [3, b1]])} + ${mat([[2, 4], [1, 2]])}`,
+                            options: [
+                                mat([[a1 + 2, 5], [4, b1 + 2]]),
+                                mat([[a1 + 2, 4], [5, b1 + 2]]),
+                                mat([[a1 + 1, 5], [4, b1 + 4]]),
+                                mat([[a1 * 2, 4], [3, b1 * 2]])
+                            ],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: Add corresponding entries.` : `💡 ඉඟිය: අනුරූප අවයව එකතු කරන්න.`,
+                            explanation: isEn ? `<strong>${mat([[a1 + 2, 5], [4, b1 + 2]])}</strong>.` : `<strong>${mat([[a1 + 2, 5], [4, b1 + 2]])}</strong>.`
+                        },
+                        {
+                            ex: isEn ? "Exercise 19.2 — Problem 05" : "19.2 අභ්‍යාසය — ගැටළුව 05",
+                            type: "mcq",
+                            text: isEn
+                                ? `5. Find: ${mat([[7, 2], [5, 9]])} − ${mat([[3, 5], [1, 4]])}`
+                                : `5. අඩු කරන්න: ${mat([[7, 2], [5, 9]])} − ${mat([[3, 5], [1, 4]])}`,
+                            options: [
+                                mat([[4, -3], [4, 5]]),
+                                mat([[4, 3], [4, 5]]),
+                                mat([[10, 7], [6, 13]]),
+                                mat([[4, -3], [6, 5]])
+                            ],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: 2 − 5 = −3.` : `💡 ඉඟිය: 2 − 5 = −3.`,
+                            explanation: isEn ? `<strong>${mat([[4, -3], [4, 5]])}</strong>.` : `<strong>${mat([[4, -3], [4, 5]])}</strong>.`
+                        },
+                        {
+                            ex: isEn ? "Exercise 19.2 — Problem 06" : "19.2 අභ්‍යාසය — ගැටළුව 06",
+                            type: "num",
+                            text: isEn
+                                ? `6. If ${mat([[3, 'x'], [1, 4]])} + ${mat([[2, 1], [3, 2]])} = ${mat([[5, 7], [4, 6]])}, find x.`
+                                : `6. ${mat([[3, 'x'], [1, 4]])} + ${mat([[2, 1], [3, 2]])} = ${mat([[5, 7], [4, 6]])} නම් x සොයන්න.`,
+                            prefix: "x =", suffix: "", correctValue: 6,
+                            hint: isEn ? `💡 Hint: x + 1 = 7.` : `💡 ඉඟිය: x + 1 = 7.`,
+                            explanation: isEn ? `<strong>x = 6</strong>.` : `<strong>x = 6</strong>.`
+                        },
+                        {
+                            ex: isEn ? "Exercise 19.1 — Problem 07" : "19.1 අභ්‍යාසය — ගැටළුව 07",
+                            type: "mcq",
+                            text: isEn
+                                ? `7. What type of matrix is ${mat([[4], [7], [9]])}?`
+                                : `7. ${mat([[4], [7], [9]])} යනු කුමන වර්ගයේ න්‍යාසයක්ද?`,
+                            options: [
+                                isEn ? "Column matrix (3 × 1)" : "තීර න්‍යාසයක් (3 × 1)",
+                                isEn ? "Row matrix (1 × 3)" : "පේළි න්‍යාසයක් (1 × 3)",
+                                isEn ? "Square matrix" : "සමචතුරස්‍ර න්‍යාසයක්",
+                                isEn ? "Unit matrix" : "ඒකක න්‍යාසයක්"
+                            ],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: It has only 1 column.` : `💡 ඉඟිය: එහි ඇත්තේ එක් තීරයක් පමණි.`,
+                            explanation: isEn ? `<strong>Column matrix (3 × 1)</strong>.` : `<strong>තීර න්‍යාසයක් (3 × 1)</strong>.`
+                        },
+                        {
+                            ex: isEn ? "Exercise 19.2 — Problem 08" : "19.2 අභ්‍යාසය — ගැටළුව 08",
+                            type: "mcq",
+                            text: isEn
+                                ? `8. When can two matrices A and B be added together?`
+                                : `8. A හා B න්‍යාස දෙකක් එකතු කළ හැක්කේ කුමන අවස්ථාවේදීද?`,
+                            options: [
+                                isEn ? "When they have the same order" : "ඒවායේ ගණයන් සමාන වූ විට",
+                                isEn ? "Only when both are square" : "දෙකම සමචතුරස්‍ර නම් පමණි",
+                                isEn ? "Always" : "සැමවිටම",
+                                isEn ? "When columns of A = rows of B" : "A හි තීර = B හි පේළි විට"
+                            ],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: Corresponding entries must match 1-to-1.` : `💡 ඉඟිය: අනුරූප අවයව ගැලපිය යුතුය.`,
+                            explanation: isEn ? `Only when they have the <strong>same order</strong>.` : `<strong>ඒවායේ ගණයන් සමාන වූ විට</strong>.`
+                        },
+                        {
+                            ex: isEn ? "Exercise 19.2 — Problem 09" : "19.2 අභ්‍යාසය — ගැටළුව 09",
+                            type: "num",
+                            text: isEn
+                                ? `9. Find the sum of all entries in the 2 × 2 identity matrix.`
+                                : `9. 2 × 2 ඒකක න්‍යාසයේ සියලුම අවයවවල එකතුව කීයද?`,
+                            prefix: "", suffix: "", correctValue: 2,
+                            hint: isEn ? `💡 Hint: 1 + 0 + 0 + 1.` : `💡 ඉඟිය: 1 + 0 + 0 + 1.`,
+                            explanation: isEn ? `<strong>2</strong>.` : `<strong>2</strong>.`
+                        },
+                        {
+                            ex: isEn ? "Exercise 19.1 — Problem 10" : "19.1 අභ්‍යාසය — ගැටළුව 10",
+                            type: "num",
+                            text: isEn
+                                ? `10. How many elements does a 3 × 4 matrix have?`
+                                : `10. 3 × 4 ගණය ඇති න්‍යාසයක අවයව ගණන කීයද?`,
+                            prefix: "", suffix: "", correctValue: 12,
+                            hint: isEn ? `💡 Hint: 3 × 4.` : `💡 ඉඟිය: 3 × 4.`,
+                            explanation: isEn ? `<strong>12</strong>.` : `<strong>12</strong>.`
+                        }
+                    ]
+                };
+            } else if (lvlIdx === 1) {
+                return {
+                    title: isEn
+                        ? "📘 Level 02 (Ex 19.3 & 19.4): Scalar & Matrix Multiplication (10 Problems)"
+                        : "📘 මට්ටම 02 (19.3 & 19.4 අභ්‍යාස): අදිශ ගුණිතය හා න්‍යාස ගුණ කිරීම (ගැටළු 10)",
+                    overview: isEn
+                        ? "Multiply matrices by scalars, check multiplication compatibility (m × n by n × p → m × p), and compute matrix products."
+                        : "න්‍යාසයක් අදිශයකින් ගුණ කිරීම, න්‍යාස ගුණ කිරීමේ යෝග්‍යතාව සහ න්‍යාස ගුණිත සෙවීම පුහුණු වන්න.",
+                    questions: [
+                        {
+                            ex: isEn ? "Exercise 19.3 — Problem 01" : "19.3 අභ්‍යාසය — ගැටළුව 01",
+                            type: "mcq",
+                            text: isEn
+                                ? `1. Find: 3 ${mat([[2, -1], [4, 0]])}`
+                                : `1. සුළු කරන්න: 3 ${mat([[2, -1], [4, 0]])}`,
+                            options: [
+                                mat([[6, -3], [12, 0]]),
+                                mat([[6, -1], [4, 0]]),
+                                mat([[5, 2], [7, 3]]),
+                                mat([[6, 3], [12, 3]])
+                            ],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: Multiply every entry by 3.` : `💡 ඉඟිය: සෑම අවයවයක්ම 3 න් ගුණ කරන්න.`,
+                            explanation: isEn ? `<strong>${mat([[6, -3], [12, 0]])}</strong>.` : `<strong>${mat([[6, -3], [12, 0]])}</strong>.`
+                        },
+                        {
+                            ex: isEn ? "Exercise 19.4 — Problem 02" : "19.4 අභ්‍යාසය — ගැටළුව 02",
+                            type: "mcq",
+                            text: isEn
+                                ? `2. Matrix A is 2 × 3 and matrix B is 3 × 4. What is the order of the product AB?`
+                                : `2. A යනු 2 × 3 න්‍යාසයක් ද B යනු 3 × 4 න්‍යාසයක් ද නම් AB ගුණිතයේ ගණය කුමක්ද?`,
+                            options: ["2 × 4", "3 × 3", "4 × 2", "Cannot be multiplied"],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: (2 × 3)(3 × 4) → outer dimensions 2 × 4.` : `💡 ඉඟිය: (2 × 3)(3 × 4) → 2 × 4.`,
+                            explanation: isEn ? `<strong>2 × 4</strong>.` : `<strong>2 × 4</strong>.`
+                        },
+                        {
+                            ex: isEn ? "Exercise 19.4 — Problem 03" : "19.4 අභ්‍යාසය — ගැටළුව 03",
+                            type: "num",
+                            text: isEn
+                                ? `3. Compute the single entry of ${mat([[2, 3]])} ${mat([[4], [5]])}.`
+                                : `3. ${mat([[2, 3]])} ${mat([[4], [5]])} ගුණිතයේ අගය සොයන්න.`,
+                            prefix: "", suffix: "", correctValue: 23,
+                            hint: isEn ? `💡 Hint: (2 × 4) + (3 × 5).` : `💡 ඉඟිය: (2 × 4) + (3 × 5).`,
+                            explanation: isEn ? `8 + 15 = <strong>23</strong>.` : `8 + 15 = <strong>23</strong>.`
+                        },
+                        {
+                            ex: isEn ? "Exercise 19.4 — Problem 04" : "19.4 අභ්‍යාසය — ගැටළුව 04",
+                            type: "mcq",
+                            text: isEn
+                                ? `4. Multiply: ${mat([[1, 2], [3, 4]])} ${mat([[2, 0], [1, 3]])}`
+                                : `4. ගුණ කරන්න: ${mat([[1, 2], [3, 4]])} ${mat([[2, 0], [1, 3]])}`,
+                            options: [
+                                mat([[4, 6], [10, 12]]),
+                                mat([[2, 0], [3, 12]]),
+                                mat([[4, 3], [10, 6]]),
+                                mat([[3, 6], [7, 12]])
+                            ],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: Row 1 × Col 1 = 1(2)+2(1) = 4; Row 1 × Col 2 = 1(0)+2(3) = 6.` : `💡 ඉඟිය: පේළිය × තීරය අනුව ගුණ කර එකතු කරන්න.`,
+                            explanation: isEn ? `<strong>${mat([[4, 6], [10, 12]])}</strong>.` : `<strong>${mat([[4, 6], [10, 12]])}</strong>.`
+                        },
+                        {
+                            ex: isEn ? "Exercise 19.4 — Problem 05" : "19.4 අභ්‍යාසය — ගැටළුව 05",
+                            type: "mcq",
+                            text: isEn
+                                ? `5. If A is 2 × 2 and I is the 2 × 2 identity matrix, what is AI?`
+                                : `5. A යනු 2 × 2 න්‍යාසයක් හා I යනු 2 × 2 ඒකක න්‍යාසය නම් AI කුමක්ද?`,
+                            options: ["A", "I", "2A", "O (zero matrix)"],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: The identity matrix acts like the number 1 in multiplication.` : `💡 ඉඟිය: ඒකක න්‍යාසයෙන් ගුණ කළ විට එම න්‍යාසයම ලැබේ.`,
+                            explanation: isEn ? `AI = IA = <strong>A</strong>.` : `<strong>A</strong>.`
+                        },
+                        {
+                            ex: isEn ? "Exercise 19.4 — Problem 06" : "19.4 අභ්‍යාසය — ගැටළුව 06",
+                            type: "mcq",
+                            text: isEn
+                                ? `6. Is matrix multiplication generally commutative (is AB always equal to BA)?`
+                                : `6. න්‍යාස ගුණ කිරීම සාමාන්‍යයෙන් න්‍යාදේශ (AB = BA) වේද?`,
+                            options: [
+                                isEn ? "No, AB ≠ BA in general" : "නැත, සාමාන්‍යයෙන් AB ≠ BA වේ",
+                                isEn ? "Yes, always AB = BA" : "ඔව්, සැමවිටම AB = BA",
+                                isEn ? "Only for 2 × 2 matrices" : "2 × 2 සඳහා පමණි",
+                                isEn ? "Only for row matrices" : "පේළි න්‍යාස සඳහා පමණි"
+                            ],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: Order of multiplication matters in matrices.` : `💡 ඉඟිය: න්‍යාස ගුණ කිරීමේදී පිළිවෙළ වැදගත් වේ.`,
+                            explanation: isEn ? `Matrix multiplication is <strong>not commutative</strong> in general.` : `න්‍යාස ගුණ කිරීම සාමාන්‍යයෙන් <strong>න්‍යාදේශ නොවේ</strong>.`
+                        },
+                        {
+                            ex: isEn ? "Exercise 19.3 — Problem 07" : "19.3 අභ්‍යාසය — ගැටළුව 07",
+                            type: "num",
+                            text: isEn
+                                ? `7. If A = ${mat([[2, 1], [0, 3]])} and B = ${mat([[1, 2], [4, 1]])}, find the top-left entry of 2A + B.`
+                                : `7. A = ${mat([[2, 1], [0, 3]])} හා B = ${mat([[1, 2], [4, 1]])} නම් 2A + B හි ඉහළ-වම් (1,1) අවයවය සොයන්න.`,
+                            prefix: "", suffix: "", correctValue: 5,
+                            hint: isEn ? `💡 Hint: 2(2) + 1.` : `💡 ඉඟිය: 2(2) + 1.`,
+                            explanation: isEn ? `4 + 1 = <strong>5</strong>.` : `<strong>5</strong>.`
+                        },
+                        {
+                            ex: isEn ? "Exercise 19.4 — Problem 08" : "19.4 අභ්‍යාසය — ගැටළුව 08",
+                            type: "num",
+                            text: isEn
+                                ? `8. If ${mat([[2, 'x']])} ${mat([[3], [4]])} = ${mat([[18]])}, find x.`
+                                : `8. ${mat([[2, 'x']])} ${mat([[3], [4]])} = ${mat([[18]])} නම් x සොයන්න.`,
+                            prefix: "x =", suffix: "", correctValue: 3,
+                            hint: isEn ? `💡 Hint: 2(3) + 4x = 18.` : `💡 ඉඟිය: 6 + 4x = 18.`,
+                            explanation: isEn ? `4x = 12 ⇒ <strong>x = 3</strong>.` : `<strong>x = 3</strong>.`
+                        },
+                        {
+                            ex: isEn ? "Exercise 19.4 — Problem 09" : "19.4 අභ්‍යාසය — ගැටළුව 09",
+                            type: "mcq",
+                            text: isEn
+                                ? `9. Which product is NOT defined if P is 2 × 3 and Q is 2 × 3?`
+                                : `9. P යනු 2 × 3 හා Q යනු 2 × 3 නම් පහත කුමන ක්‍රියාව සිදු කළ නොහැකිද?`,
+                            options: ["P × Q", "P + Q", "P − Q", "2P + 3Q"],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: For P × Q, columns of P (3) must equal rows of Q (2).` : `💡 ඉඟිය: P × Q සඳහා P හි තීර (3) = Q හි පේළි (2) විය යුතුය.`,
+                            explanation: isEn ? `<strong>P × Q</strong> is not defined because 3 ≠ 2.` : `<strong>P × Q</strong> අර්ථ නොදැක්වේ.`
+                        },
+                        {
+                            ex: isEn ? "Exercise 19.4 — Problem 10" : "19.4 අභ්‍යාසය — ගැටළුව 10",
+                            type: "num",
+                            text: isEn
+                                ? `10. If A = ${mat([[1, 2], [0, 1]])}, find the top-right entry of A².`
+                                : `10. A = ${mat([[1, 2], [0, 1]])} නම් A² හි ඉහළ-දකුණු (1,2) අවයවය සොයන්න.`,
+                            prefix: "", suffix: "", correctValue: 4,
+                            hint: isEn ? `💡 Hint: Row 1 × Col 2 = 1(2) + 2(1).` : `💡 ඉඟිය: 1(2) + 2(1).`,
+                            explanation: isEn ? `2 + 2 = <strong>4</strong>.` : `<strong>4</strong>.`
+                        }
+                    ]
+                };
+            } else {
+                return {
+                    title: isEn
+                        ? "📘 Level 03 (Mixed Exercises): O/L Matrix Equation Problems (10 Problems)"
+                        : "📘 මට්ටම 03 (මිශ්‍ර අභ්‍යාස): සා/පෙළ න්‍යාස සමීකරණ ගැටළු (ගැටළු 10)",
+                    overview: isEn
+                        ? "Solve O/L Part I and Part II matrix equations for unknown entries and apply matrices to real-world shop/inventory tables."
+                        : "නොදන්නා x, y අගයන් සෙවීමේ න්‍යාස සමීකරණ හා ප්‍රායෝගික වගු ආශ්‍රිත සා/පෙළ න්‍යාස ගැටළු විසඳන්න.",
+                    questions: [
+                        {
+                            ex: isEn ? "Mixed — O/L Problem 01" : "මිශ්‍ර — සා/පෙළ ගැටළුව 01",
+                            type: "num",
+                            text: isEn
+                                ? `1. If ${mat([[2, 1], [3, -1]])} ${mat([['x'], ['y']])} = ${mat([[5], [5]])}, find x.`
+                                : `1. ${mat([[2, 1], [3, -1]])} ${mat([['x'], ['y']])} = ${mat([[5], [5]])} නම් x හි අගය සොයන්න.`,
+                            prefix: "x =", suffix: "", correctValue: 2,
+                            hint: isEn ? `💡 Hint: 2x + y = 5 and 3x − y = 5. Add both!` : `💡 ඉඟිය: 2x + y = 5 හා 3x − y = 5 එකතු කරන්න!`,
+                            explanation: isEn ? `5x = 10 ⇒ <strong>x = 2</strong>.` : `<strong>x = 2</strong>.`
+                        },
+                        {
+                            ex: isEn ? "Mixed — O/L Problem 02" : "මිශ්‍ර — සා/පෙළ ගැටළුව 02",
+                            type: "num",
+                            text: isEn
+                                ? `2. From Problem 1 (2x + y = 5, x = 2), find y.`
+                                : `2. 1 වන ගැටළුවේ y හි අගය සොයන්න.`,
+                            prefix: "y =", suffix: "", correctValue: 1,
+                            hint: isEn ? `💡 Hint: 2(2) + y = 5.` : `💡 ඉඟිය: 4 + y = 5.`,
+                            explanation: isEn ? `<strong>y = 1</strong>.` : `<strong>y = 1</strong>.`
+                        },
+                        {
+                            ex: isEn ? "Mixed — O/L Problem 03" : "මිශ්‍ර — සා/පෙළ ගැටළුව 03",
+                            type: "num",
+                            text: isEn
+                                ? `3. If ${mat([[3, 2], [1, 4]])} − 2X = ${mat([[1, 0], [3, 2]])}, find the top-left entry of X.`
+                                : `3. ${mat([[3, 2], [1, 4]])} − 2X = ${mat([[1, 0], [3, 2]])} නම් X න්‍යාසයේ (1,1) අවයවය සොයන්න.`,
+                            prefix: "", suffix: "", correctValue: 1,
+                            hint: isEn ? `💡 Hint: 2X = A − B, so (1,1) of 2X is 3 − 1 = 2.` : `💡 ඉඟිය: 2X හි (1,1) අවයවය = 3 − 1 = 2.`,
+                            explanation: isEn ? `2 ÷ 2 = <strong>1</strong>.` : `<strong>1</strong>.`
+                        },
+                        {
+                            ex: isEn ? "Mixed — O/L Problem 04" : "මිශ්‍ර — සා/පෙළ ගැටළුව 04",
+                            type: "num",
+                            text: isEn
+                                ? `4. A shop sells pens (Rs. 20) and books (Rs. 50). Using ${mat([[10, 4], [6, 8]])} ${mat([[20], [50]])}, find the total bill for the 1st customer.`
+                                : `4. පෑන් (රු. 20) හා පොත් (රු. 50) මිලදී ගැනීම ${mat([[10, 4], [6, 8]])} ${mat([[20], [50]])} මගින් දැක්වේ. පළමු පාරිභෝගිකයාගේ මුළු බිල කීයද?`,
+                            prefix: isEn ? "Rs." : "රු.", suffix: "", correctValue: 400,
+                            hint: isEn ? `💡 Hint: 10(20) + 4(50).` : `💡 ඉඟිය: 10(20) + 4(50).`,
+                            explanation: isEn ? `200 + 200 = <strong>Rs. 400</strong>.` : `<strong>රු. 400</strong>.`
+                        },
+                        {
+                            ex: isEn ? "Mixed — O/L Problem 05" : "මිශ්‍ර — සා/පෙළ ගැටළුව 05",
+                            type: "num",
+                            text: isEn
+                                ? `5. If ${mat([['x', 2], [3, 1]])} ${mat([[4], ['y']])} = ${mat([[14], [15]])}, find x.`
+                                : `5. ${mat([['x', 2], [3, 1]])} ${mat([[4], ['y']])} = ${mat([[14], [15]])} නම් x සොයන්න.`,
+                            prefix: "x =", suffix: "", correctValue: 2,
+                            hint: isEn ? `💡 Hint: Row 2 gives 3(4) + y = 15 ⇒ y = 3. Then 4x + 2(3) = 14.` : `💡 ඉඟිය: 2 වන පේළියෙන් y = 3 ලැබේ. පසුව 4x + 6 = 14 විසඳන්න.`,
+                            explanation: isEn ? `4x = 8 ⇒ <strong>x = 2</strong>.` : `<strong>x = 2</strong>.`
+                        },
+                        {
+                            ex: isEn ? "Mixed — O/L Problem 06" : "මිශ්‍ර — සා/පෙළ ගැටළුව 06",
+                            type: "num",
+                            text: isEn
+                                ? `6. Given A = ${mat([[2, 3], [1, 4]])} and I = ${mat([[1, 0], [0, 1]])}, find the bottom-right entry of A − 2I.`
+                                : `6. A = ${mat([[2, 3], [1, 4]])} හා I = ${mat([[1, 0], [0, 1]])} නම් A − 2I හි පහළ-දකුණු (2,2) අවයවය සොයන්න.`,
+                            prefix: "", suffix: "", correctValue: 2,
+                            hint: isEn ? `💡 Hint: 4 − 2(1).` : `💡 ඉඟිය: 4 − 2(1).`,
+                            explanation: isEn ? `<strong>2</strong>.` : `<strong>2</strong>.`
+                        },
+                        {
+                            ex: isEn ? "Mixed — O/L Problem 07" : "මිශ්‍ර — සා/පෙළ ගැටළුව 07",
+                            type: "num",
+                            text: isEn
+                                ? `7. If A = ${mat([[1, 2]])} and B = ${mat([[3, 4]])}, how many total elements does the product Aᵀ × B have?`
+                                : `7. A = ${mat([[1, 2]])} හා B = ${mat([[3, 4]])} නම්, (2 × 1) න්‍යාසයක් හා (1 × 2) න්‍යාසයක් ගුණ කළ විට ලැබෙන න්‍යාසයේ මුළු අවයව ගණන කීයද?`,
+                            prefix: "", suffix: "", correctValue: 4,
+                            hint: isEn ? `💡 Hint: (2 × 1)(1 × 2) gives a 2 × 2 matrix.` : `💡 ඉඟිය: (2 × 1)(1 × 2) = 2 × 2 න්‍යාසයකි.`,
+                            explanation: isEn ? `2 × 2 has <strong>4</strong> entries.` : `<strong>4</strong>.`
+                        },
+                        {
+                            ex: isEn ? "Mixed — O/L Problem 08" : "මිශ්‍ර — සා/පෙළ ගැටළුව 08",
+                            type: "num",
+                            text: isEn
+                                ? `8. If ${mat([[1, 2], [0, 3]])} ${mat([[2, 'a'], [1, 4]])} = ${mat([[4, 10], [3, 12]])}, find a.`
+                                : `8. ${mat([[1, 2], [0, 3]])} ${mat([[2, 'a'], [1, 4]])} = ${mat([[4, 10], [3, 12]])} නම් a සොයන්න.`,
+                            prefix: "a =", suffix: "", correctValue: 2,
+                            hint: isEn ? `💡 Hint: Row 1 × Col 2: 1(a) + 2(4) = 10.` : `💡 ඉඟිය: 1(a) + 2(4) = 10.`,
+                            explanation: isEn ? `a + 8 = 10 ⇒ <strong>a = 2</strong>.` : `<strong>a = 2</strong>.`
+                        },
+                        {
+                            ex: isEn ? "Mixed — O/L Problem 09" : "මිශ්‍ර — සා/පෙළ ගැටළුව 09",
+                            type: "num",
+                            text: isEn
+                                ? `9. If A = ${mat([[3, -2], [1, 5]])} and A + B = O (zero matrix), find the (1,2) entry of B.`
+                                : `9. A = ${mat([[3, -2], [1, 5]])} හා A + B = O (ශුන්‍ය න්‍යාසය) නම් B හි (1,2) අවයවය සොයන්න.`,
+                            prefix: "", suffix: "", correctValue: 2,
+                            hint: isEn ? `💡 Hint: −2 + b₁₂ = 0.` : `💡 ඉඟිය: −2 + b₁₂ = 0.`,
+                            explanation: isEn ? `<strong>2</strong>.` : `<strong>2</strong>.`
+                        },
+                        {
+                            ex: isEn ? "Mixed — O/L Problem 10" : "මිශ්‍ර — සා/පෙළ ගැටළුව 10",
+                            type: "num",
+                            text: isEn
+                                ? `10. Solve for k: ${mat([['k', 1]])} ${mat([['k'], [2]])} = ${mat([[11]])} (k > 0).`
+                                : `10. ${mat([['k', 1]])} ${mat([['k'], [2]])} = ${mat([[11]])} (k > 0) නම් k සොයන්න.`,
+                            prefix: "k =", suffix: "", correctValue: 3,
+                            hint: isEn ? `💡 Hint: k² + 2 = 11 ⇒ k² = 9.` : `💡 ඉඟිය: k² + 2 = 11.`,
+                            explanation: isEn ? `<strong>k = 3</strong>.` : `<strong>k = 3</strong>.`
+                        }
+                    ]
+                };
+            }
+
+        }
+
+        /* =====================================================================
+           පාලන ක්‍රියාවලිය (State, Timers & UI Rendering)
+           ===================================================================== */
+        const LEVEL_META = {
+            si: [
+                { num: "මට්ටම 01 • 19.1 & 19.2 අභ්‍යාස", name: "න්‍යාස ගණය, වර්ග හා එකතු/අඩු කිරීම", desc: "m×n ගණය, ඒකක/සමමිතික න්‍යාස හා න්‍යාස එකතු/අඩු කිරීම (ගැටළු 10)" },
+                { num: "මට්ටම 02 • 19.3 & 19.4 අභ්‍යාස", name: "අදිශ ගුණිතය හා න්‍යාස ගුණ කිරීම", desc: "kA ගුණිතය, ගුණ කිරීමේ යෝග්‍යතාව හා 2×2 ගුණිතය (ගැටළු 10)" },
+                { num: "මට්ටම 03 • මිශ්‍ර අභ්‍යාස", name: "සා/පෙළ න්‍යාස සමීකරණ ගැටළු", desc: "නොදන්නා x, y සෙවීම හා ප්‍රායෝගික න්‍යාස ගැටළු (ගැටළු 10)" }
+            ],
+            en: [
+                { num: "Level 01 • Ex 19.1 & 19.2", name: "Order, Types & Add/Subtract", desc: "Order m×n, unit/symmetric matrices & addition/subtraction (10 Problems)" },
+                { num: "Level 02 • Ex 19.3 & 19.4", name: "Scalar & Matrix Multiplication", desc: "kA, multiplication compatibility & 2×2 products (10 Problems)" },
+                { num: "Level 03 • Mixed Exercises", name: "O/L Matrix Equation Problems", desc: "Solving for unknowns x, y & practical matrix applications (10 Problems)" }
+            ]
+        };
+
+        let currentLang = 'si', currentLevelIdx = 0, activeLevelData = null;
+        let qSeconds = [], qSolved = [], qSelectedMcq = [], activeQIndex = -1, timerRunning = false, masterTimer = null;
+
+        function buildLevelCards() {
+            const container = document.getElementById('levelCardsContainer');
+            const isEn = (currentLang === 'en');
+            const cards = LEVEL_META[currentLang];
+            container.innerHTML = cards.map((c, idx) => {
+                const earned = hasStar(idx);
+                const activeCls = (idx === currentLevelIdx) ? 'active' : '';
+                const starCls = earned ? 'completed-star' : '';
+                const enCls = isEn ? 'en-mode' : '';
+                const starBadge = earned
+                    ? `<span class="card-star-status">⭐ ${isEn ? 'Star Earned' : 'තරුව ලබාගෙන ඇත'}</span>`
+                    : `<span class="card-star-status pending">☆ ${isEn ? '1 Star' : 'තරුවක් සඳහා'}</span>`;
+                return `
+                    <div class="rb-prob-card ${enCls} ${activeCls} ${starCls}" onclick="selectLevel(${idx}, false)">
+                        <div>
+                            <div class="rb-pcard-top">
+                                <span class="rb-pcard-badge">${c.num}</span>
+                                ${starBadge}
+                            </div>
+                            <div class="rb-pcard-title">${c.name}</div>
+                            <div class="rb-pcard-sub">${c.desc}</div>
+                        </div>
+                        <div class="rb-pcard-btn">${isEn ? 'Select Level (10 Qs) →' : 'මට්ටම තෝරන්න (ගැටළු 10) →'}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function startSession() {
+            document.getElementById('l01StartGate').style.display = 'none';
+            document.getElementById('l01ActiveWorkspace').style.display = 'block';
+            timerRunning = true;
+            activeQIndex = 0;
+            startMasterTimer();
+            updateTimersUI();
+            const firstInp = document.getElementById('qInput-0');
+            if (firstInp) { setActiveQuestion(0); firstInp.focus(); }
+            else { setActiveQuestion(0); }
+        }
+
+        function startMasterTimer() {
+            if (masterTimer) return;
+            masterTimer = setInterval(() => {
+                if (timerRunning && activeQIndex !== -1 && !qSolved[activeQIndex]) {
+                    qSeconds[activeQIndex]++;
+                    updateTimersUI();
+                }
+            }, 1000);
+        }
+
+        function stopMasterTimer() {
+            timerRunning = false;
+            if (masterTimer) { clearInterval(masterTimer); masterTimer = null; }
+        }
+
+        function updateTimersUI() {
+            let total = 0;
+            for (let i = 0; i < qSeconds.length; i++) {
+                total += qSeconds[i];
+                const badge = document.getElementById(`qTimer-${i}`);
+                if (badge) {
+                    badge.textContent = '⏱️ ' + formatTime(qSeconds[i], currentLang);
+                    badge.classList.remove('running', 'done');
+                    if (qSolved[i]) badge.classList.add('done');
+                    else if (timerRunning && i === activeQIndex) badge.classList.add('running');
+                }
+            }
+            document.getElementById('totalTimeDisplay').textContent = formatTime(total, currentLang);
+        }
+
+        function setActiveQuestion(idx) {
+            if (qSolved[idx]) return;
+            activeQIndex = idx;
+            document.querySelectorAll('#questionsContainer .question-card').forEach((card, i) => {
+                card.classList.toggle('active-q', i === idx && !qSolved[i]);
+            });
+            updateTimersUI();
+        }
+
+        function selectMcqOption(qIdx, optIdx) {
+            if (qSolved[qIdx]) return;
+            document.getElementById('alertMsg').style.display = 'none';
+            setActiveQuestion(qIdx);
+            qSelectedMcq[qIdx] = optIdx;
+            document.querySelectorAll(`#mcqGroup-${qIdx} .mcq-opt-btn`).forEach((btn, idx) => {
+                btn.classList.remove('opt-wrong');
+                btn.classList.toggle('selected', idx === optIdx);
+            });
+        }
+
+        function onInputTyping(i) {
+            document.getElementById('alertMsg').style.display = 'none';
+            setActiveQuestion(i);
+            const inp = document.getElementById(`qInput-${i}`);
+            if (inp && inp.classList.contains('input-wrong')) inp.classList.remove('input-wrong');
+        }
+
+        function handleKey(e, i) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                for (let next = i + 1; next < activeLevelData.questions.length; next++) {
+                    if (!qSolved[next]) {
+                        const nxtEl = document.getElementById(`qInput-${next}`);
+                        if (nxtEl) nxtEl.focus();
+                        return;
+                    }
+                }
+                checkAnswers();
+            }
+        }
+
+        function parseShortAnswer(rawStr) {
+            if (!rawStr) return NaN;
+            let cleaned = rawStr.replace(/[\s,]/g, '').replace(/−/g, '-').trim().replace(/\.$/, '');
+            if (cleaned === '' || !/^-?\d+(\.\d+)?$/.test(cleaned)) return NaN;
+            return Number(cleaned);
+        }
+
+        function renderLevelUI(autoStart = false) {
+            stopMasterTimer();
+            const isEn = (currentLang === 'en');
+            const lvl = activeLevelData;
+            const totalQ = lvl.questions.length;
+
+            qSeconds = new Array(totalQ).fill(0);
+            qSolved = new Array(totalQ).fill(false);
+            qSelectedMcq = new Array(totalQ).fill(-1);
+            activeQIndex = -1;
+
+            document.getElementById('langBtnSi').classList.toggle('active', !isEn);
+            document.getElementById('langBtnEn').classList.toggle('active', isEn);
+            updateStarHeaderUI();
+            buildLevelCards();
+
+            document.getElementById('l01MainTitle').textContent = isEn
+                ? '🧮 Lesson 19: Matrices (Exercises 19.1–19.4 & Mixed)'
+                : '🧮 19 පාඩම: න්‍යාස (අභ්‍යාස 19.1–19.4 & මිශ්‍ර)';
+
+            const meta = LEVEL_META[currentLang][currentLevelIdx];
+            const alreadyEarned = hasStar(currentLevelIdx);
+            document.getElementById('l01GateTitle').textContent = isEn
+                ? `📘 ${meta.num}: ${meta.name} ${alreadyEarned ? '(⭐ Star Earned)' : ''}`
+                : `📘 ${meta.num}: ${meta.name} ${alreadyEarned ? '(⭐ තරුව ලබාගෙන ඇත)' : ''}`;
+            document.getElementById('l01GateDesc').innerHTML = isEn
+                ? 'Click <strong>"Start Answering (10 Problems)"</strong> below to reveal all 10 problems. Complete all 10 problems to earn a ⭐ Star for this level!'
+                : 'පහත <strong>"පිළිතුරු සැපයීම අරඹන්න (ගැටළු 10)"</strong> මත click කළ පසු ගැටළු 10 ප්‍රදර්ශනය වේ. ගැටළු 10ම නිවැරදිව විසඳා මෙම මට්ටමට අදාළ ⭐ තරුව දිනාගන්න!';
+            document.getElementById('l01BeginBtn').textContent = isEn
+                ? '▶️ Start Answering (10 Problems)'
+                : '▶️ පිළිතුරු සැපයීම අරඹන්න (ගැටළු 10)';
+
+            document.getElementById('l01StartGate').style.display = 'block';
+            document.getElementById('l01ActiveWorkspace').style.display = 'none';
+
+            document.getElementById('lblTotalTime').textContent = isEn ? '⏱️ Total Time:' : '⏱️ මුළු ගත වූ කාලය:';
+            document.getElementById('lblScore').textContent = isEn ? '🎯 Score:' : '🎯 ලකුණු:';
+            document.getElementById('liveScoreDisplay').textContent = `0 / ${totalQ}`;
+
+            document.getElementById('topRandomBtn').textContent = isEn ? '🎲 New Values' : '🎲 වෙනත් අගයන්';
+            document.getElementById('bottomRandomBtn').textContent = isEn ? '🎲 New Values' : '🎲 වෙනත් අගයන්';
+            document.getElementById('l01PracticeAgainBtn').textContent = isEn
+                ? '🎲 New Values (Practise Same Star Level)'
+                : '🎲 වෙනත් අගයන් (එම තරු මට්ටමේම පුහුණු වන්න)';
+
+            document.getElementById('levelTitle').innerHTML = lvl.title;
+            document.getElementById('levelOverview').innerHTML = lvl.overview;
+            document.getElementById('instructionNote').innerHTML = isEn
+                ? '✍️ Instructions: Timer is running! Answer all 10 problems below to earn your ⭐ Star for this level.'
+                : '✍️ උපදෙස්: ගැටළු දිස් වූ මොහොතේ සිට කාලය ගණනය වේ! ගැටළු 10ටම නිවැරදි පිළිතුරු ලබා දී මෙම මට්ටමේ ⭐ තරුව දිනාගන්න.';
+
+            document.getElementById('scoreCard').classList.remove('show');
+            document.getElementById('alertMsg').style.display = 'none';
+
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.textContent = isEn ? '✅ Check All 10 Answers' : '✅ පිළිතුරු 10 පරීක්ෂා කරන්න';
+            submitBtn.className = 'act-btn btn-submit';
+            submitBtn.disabled = false;
+            submitBtn.style.opacity = '1';
+            submitBtn.style.cursor = 'pointer';
+            document.getElementById('resetBtn').textContent = isEn ? '🔄 Clear Answers' : '🔄 පිළිතුරු මකන්න';
+
+            document.getElementById('questionsContainer').innerHTML = lvl.questions.map((q, i) => {
+                let inputHtml = '';
+                if (q.type === 'mcq') {
+                    inputHtml = `<div class="mcq-options-grid" id="mcqGroup-${i}">
+                        ${q.options.map((opt, oIdx) => `<button type="button" class="mcq-opt-btn" id="opt-${i}-${oIdx}" onclick="selectMcqOption(${i}, ${oIdx})">${opt}</button>`).join('')}
+                    </div>`;
+                } else {
+                    inputHtml = `<div class="short-answer-group">
+                        ${q.prefix ? `<span class="currency-prefix">${q.prefix}</span>` : ''}
+                        <input type="text" class="short-answer-input" id="qInput-${i}" placeholder="${isEn ? 'Type your answer' : 'පිළිතුර ටයිප් කරන්න'}" onfocus="setActiveQuestion(${i})" oninput="onInputTyping(${i})" onkeydown="handleKey(event, ${i})" autocomplete="off">
+                        ${q.suffix ? `<span class="unit-suffix">${q.suffix}</span>` : ''}
+                    </div>`;
+                }
+                return `
+                    <div class="question-card" id="qCard-${i}">
+                        <div class="q-header-row">
+                            <div style="flex:1;">
+                                <span class="q-exercise-badge">${q.ex}</span>
+                                <div class="question-text">${q.text}</div>
+                            </div>
+                            <div class="q-timer-badge" id="qTimer-${i}">⏱️ ${formatTime(0, currentLang)}</div>
+                        </div>
+                        ${inputHtml}
+                        <div class="explanation-box" id="exp-${i}"></div>
+                    </div>
+                `;
+            }).join('');
+
+            updateTimersUI();
+            if (autoStart) startSession();
+        }
+
+
+        function randomizeMcqOptions(lvlData) {
+            lvlData.questions.forEach(q => {
+                if (q.type === 'mcq' && Array.isArray(q.options)) {
+                    const correctOpt = q.options[q.correctIdx];
+                    q.options = shuffle(q.options);
+                    q.correctIdx = q.options.indexOf(correctOpt);
+                }
+            });
+            return lvlData;
+        }
+
+        function selectLevel(lvlIdx, autoStart = false) {
+            currentLevelIdx = lvlIdx;
+            activeLevelData = randomizeMcqOptions(generateLevelData(currentLang, lvlIdx));
+            renderLevelUI(autoStart);
+        }
+
+        function switchMedium(lang) {
+            if (currentLang === lang) return;
+            currentLang = lang;
+            selectLevel(currentLevelIdx, false);
+        }
+
+        function randomizeCurrentLevel() {
+            activeLevelData = randomizeMcqOptions(generateLevelData(currentLang, currentLevelIdx));
+            renderLevelUI(true);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function practiceSameLevelNewValues() {
+            randomizeCurrentLevel();
+        }
+
+        function goToNextLevel() {
+            const nextLvl = (currentLevelIdx + 1) % 3;
+            selectLevel(nextLvl, false);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetCurrentAnswers() {
+            renderLevelUI(true);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function checkAnswers() {
+            const isEn = (currentLang === 'en');
+            const lvl = activeLevelData;
+            const totalQ = lvl.questions.length;
+
+            for (let i = 0; i < totalQ; i++) {
+                if (qSolved[i]) continue;
+                const q = lvl.questions[i];
+                if (q.type === 'mcq' && qSelectedMcq[i] === -1) {
+                    const alertBox = document.getElementById('alertMsg');
+                    alertBox.textContent = isEn
+                        ? `Please select an option for Problem (${i + 1}) before checking!`
+                        : `කරුණාකර පිළිතුරු පරීක්ෂා කිරීමට පෙර (${i + 1}) වන ගැටළුව සඳහා පිළිතුරක් තෝරන්න!`;
+                    alertBox.style.display = 'block';
+                    alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    return;
+                } else if (q.type !== 'mcq') {
+                    const inp = document.getElementById(`qInput-${i}`);
+                    if (inp.value.trim() === '') {
+                        const alertBox = document.getElementById('alertMsg');
+                        alertBox.textContent = isEn
+                            ? `Please enter your answer for Problem (${i + 1}) before checking!`
+                            : `කරුණාකර පිළිතුරු පරීක්ෂා කිරීමට පෙර (${i + 1}) වන ගැටළුව සඳහා පිළිතුර ඇතුළත් කරන්න!`;
+                        alertBox.style.display = 'block';
+                        alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        inp.focus();
+                        return;
+                    }
+                }
+            }
+
+            let score = 0, firstWrongIdx = -1;
+            lvl.questions.forEach((q, i) => {
+                const expBox = document.getElementById(`exp-${i}`);
+                const card = document.getElementById(`qCard-${i}`);
+                if (qSolved[i]) { score++; return; }
+
+                if (q.type === 'mcq') {
+                    const chosen = qSelectedMcq[i];
+                    const opts = document.querySelectorAll(`#mcqGroup-${i} .mcq-opt-btn`);
+                    if (chosen === q.correctIdx) {
+                        score++;
+                        qSolved[i] = true;
+                        card.classList.remove('active-q');
+                        opts.forEach((btn, idx) => {
+                            btn.disabled = true;
+                            btn.classList.remove('selected', 'opt-wrong');
+                            if (idx === q.correctIdx) btn.classList.add('opt-correct');
+                        });
+                        expBox.className = 'explanation-box show is-correct';
+                        expBox.innerHTML = `<div class="status-badge correct">${isEn ? '✔ Correct!' : '✔ නිවැරදියි!'} (${formatTime(qSeconds[i], currentLang)})</div><div>${q.explanation}</div>`;
+                    } else {
+                        if (firstWrongIdx === -1) firstWrongIdx = i;
+                        opts.forEach((btn, idx) => { if (idx === chosen) btn.classList.add('opt-wrong'); });
+                        expBox.className = 'explanation-box show is-hint';
+                        expBox.innerHTML = `<div class="status-badge wrong">${isEn ? '✘ Incorrect — Try another option!' : '✘ වැරදියි — පහත උපදෙස් අනුව නිවැරදි පිළිතුර තෝරන්න!'}</div><span class="hint-title">${q.hint}</span>`;
+                    }
+                } else {
+                    const inp = document.getElementById(`qInput-${i}`);
+                    const userVal = parseShortAnswer(inp.value);
+                    if (!isNaN(userVal) && Math.abs(userVal - q.correctValue) < 0.001) {
+                        score++;
+                        qSolved[i] = true;
+                        inp.disabled = true;
+                        inp.classList.remove('input-wrong');
+                        inp.classList.add('input-correct');
+                        card.classList.remove('active-q');
+                        expBox.className = 'explanation-box show is-correct';
+                        expBox.innerHTML = `<div class="status-badge correct">${isEn ? '✔ Correct!' : '✔ නිවැරදියි!'} (${formatTime(qSeconds[i], currentLang)})</div><div>${q.explanation}</div>`;
+                    } else {
+                        if (firstWrongIdx === -1) firstWrongIdx = i;
+                        inp.classList.remove('input-correct');
+                        inp.classList.add('input-wrong');
+                        expBox.className = 'explanation-box show is-hint';
+                        expBox.innerHTML = `<div class="status-badge wrong">${isEn ? '✘ Incorrect — Try correcting this step!' : '✘ වැරදියි — පහත උපදෙස් අනුව නිවැරදි කරන්න!'}</div><span class="hint-title">${q.hint}</span>`;
+                    }
+                }
+            });
+
+            document.getElementById('liveScoreDisplay').textContent = `${score} / ${totalQ}`;
+            const submitBtn = document.getElementById('submitBtn');
+            const scoreCard = document.getElementById('scoreCard');
+
+            if (score === totalQ) {
+                stopMasterTimer();
+                activeQIndex = -1;
+                updateTimersUI();
+
+                const isNewStar = awardStar(currentLevelIdx);
+                updateStarHeaderUI();
+                buildLevelCards();
+
+                const earnedStars = getStarCount();
+                const totalTimeStr = document.getElementById('totalTimeDisplay').textContent;
+                const rewardBadge = document.getElementById('l01RewardBadge');
+
+                if (isNewStar) {
+                    rewardBadge.textContent = isEn
+                        ? `🌟 New Star Earned! (${earnedStars} / 3 Stars)`
+                        : `🌟 සුබ පැතුම්! ඔබට නව තරුවක් හිමි විය! (${earnedStars} / 3 තරු)`;
+                } else {
+                    rewardBadge.textContent = isEn
+                        ? `⭐ Star Level Maintained! (${earnedStars} / 3 Stars)`
+                        : `⭐ තරු මට්ටම තහවුරු කර ගන්නා ලදී! (${earnedStars} / 3 තරු)`;
+                }
+
+                document.getElementById('scoreTitle').textContent = isEn
+                    ? '🎉 Congratulations! All 10 Problems Completed'
+                    : '🎉 විශිෂ්ටයි! ගැටළු 10ම සම්පූර්ණයි';
+                document.getElementById('scoreValue').textContent = `${score} / ${totalQ}`;
+                document.getElementById('scoreMessage').textContent = isEn
+                    ? `Total time taken: ${totalTimeStr}. Click "New Values" to practise this level again, or move to the next level!`
+                    : `මුළු ගත වූ කාලය: ${totalTimeStr}. මෙම තරු මට්ටමේම තවදුරටත් පුහුණු වීමට "වෙනත් අගයන්" තෝරන්න, නැතහොත් ඊළඟ මට්ටමට යන්න!`;
+
+                const nextBtn = document.getElementById('l01NextLevelBtn');
+                if (currentLevelIdx < 2) {
+                    nextBtn.textContent = isEn
+                        ? `➡️ Go to Level 0${currentLevelIdx + 2}`
+                        : `➡️ 0${currentLevelIdx + 2} වන මට්ටමට යන්න`;
+                } else {
+                    nextBtn.textContent = isEn
+                        ? '🔄 Restart from Level 01'
+                        : '🔄 01 වන මට්ටමේ සිට නැවත පුහුණු වන්න';
+                }
+
+                scoreCard.classList.add('show');
+                scoreCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                submitBtn.textContent = isEn ? '🏆 Completed!' : '🏆 සම්පූර්ණයි!';
+                submitBtn.className = 'act-btn btn-submit';
+                submitBtn.disabled = true;
+                submitBtn.style.opacity = '0.65';
+                submitBtn.style.cursor = 'not-allowed';
+            } else {
+                submitBtn.textContent = isEn ? '🔄 Re-check Corrected Answers' : '🔄 නිවැරදි කළ පිළිතුරු නැවත පරීක්ෂා කරන්න';
+                submitBtn.className = 'act-btn btn-recheck';
+                if (firstWrongIdx !== -1) {
+                    setActiveQuestion(firstWrongIdx);
+                    const w = document.getElementById(`qInput-${firstWrongIdx}`);
+                    if (w) { w.focus(); w.select(); }
+                }
+            }
+            updateTimersUI();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            selectLevel(0, false);
+        });
+    </script>
+</body>
+</html>

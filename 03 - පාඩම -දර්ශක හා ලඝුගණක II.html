@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>03 පාඩම: දර්ශක හා ලඝුගණක II - Interactive Quizzes | ගණිතගෙදර</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #7f1d1d;
+            --secondary: #991b1b;
+            --dark: #0f172a;
+            --accent: #f59e0b;
+            --light: #f8fafc;
+            --blue-primary: #1e3a8a;
+            --blue-light: #3b82f6;
+            --success-bg: #dcfce7;
+            --success-border: #16a34a;
+            --success-text: #15803d;
+            --error-bg: #fee2e2;
+            --error-border: #dc2626;
+            --error-text: #b91c1c;
+            --hint-bg: #fffbeb;
+            --hint-border: #f59e0b;
+            --hint-text: #92400e;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Noto Sans Sinhala', 'Inter', sans-serif; }
+        body { background: var(--light); color: #1e293b; line-height: 1.65; }
+
+        header { background: linear-gradient(135deg, var(--primary), var(--dark)); color: white; text-align: center; padding: 2.2rem 1rem; border-bottom: 4px solid var(--accent); }
+        header h1 { font-size: 1.75rem; font-weight: 800; }
+        header .sub-meta { color: #fcd34d; font-size: 0.98rem; font-weight: 700; margin-top: 0.35rem; }
+        .nav-links { margin-top: 1rem; display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap; }
+        .nav-links a, .nav-links button { background: transparent; color: #fcd34d; text-decoration: none; font-size: 0.9rem; font-weight: 600; border: 1px solid var(--accent); padding: 0.4rem 1rem; border-radius: 6px; transition: 0.2s; cursor: pointer; }
+        .nav-links a:hover, .nav-links button:hover { background: var(--accent); color: var(--dark); }
+
+        .global-star-banner {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(252, 211, 77, 0.5);
+            padding: 0.45rem 1.15rem;
+            border-radius: 999px;
+            margin-top: 0.85rem;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #fef3c7;
+        }
+        .global-star-count {
+            background: var(--accent);
+            color: var(--dark);
+            padding: 0.1rem 0.65rem;
+            border-radius: 999px;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+        }
+
+        .container { max-width: 960px; margin: 2rem auto; padding: 0 1.25rem; }
+        .rb-wrapper { background: white; border-radius: 14px; padding: 1.5rem; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06); border: 1px solid #e2e8f0; }
+        .rb-header-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 2px solid #e2e8f0; }
+        .rb-heading { font-size: 1.25rem; font-weight: 800; color: var(--primary); }
+
+        .star-level-bar {
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+            border: 1.5px solid #fcd34d;
+            border-radius: 12px;
+            padding: 0.75rem 1rem;
+            margin-bottom: 1.25rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .star-level-info {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            font-weight: 800;
+            color: #92400e;
+            font-size: 0.96rem;
+        }
+        .stars-visual {
+            font-size: 1.35rem;
+            letter-spacing: 3px;
+            display: inline-flex;
+            align-items: center;
+        }
+        .star-dim { opacity: 0.28; filter: grayscale(100%); }
+        .star-earned { opacity: 1; filter: drop-shadow(0 2px 4px rgba(245, 158, 11, 0.45)); animation: starPop 0.4s ease; }
+        @keyframes starPop {
+            0% { transform: scale(0.6); }
+            60% { transform: scale(1.25); }
+            100% { transform: scale(1); }
+        }
+        .star-level-sub {
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: #b45309;
+            background: #ffffff;
+            padding: 0.3rem 0.75rem;
+            border-radius: 8px;
+            border: 1px solid #fde68a;
+        }
+
+        .lang-switch { display: inline-flex; background: #f1f5f9; padding: 3px; border-radius: 8px; border: 1px solid #cbd5e1; }
+        .lang-btn { border: none; background: transparent; padding: 0.35rem 0.85rem; border-radius: 6px; font-size: 0.84rem; font-weight: 700; color: #475569; cursor: pointer; transition: 0.2s; }
+        .lang-btn.active { background: var(--dark); color: white; }
+
+        /* මට්ටම් 4 සඳහා Cards Grid */
+        .rb-prob-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+        }
+        .rb-prob-card {
+            background: #ffffff;
+            border: 2px solid #cbd5e1;
+            border-top: 5px solid var(--primary);
+            border-radius: 12px;
+            padding: 1.15rem 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+        }
+        .rb-prob-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary);
+            box-shadow: 0 8px 20px rgba(127, 29, 29, 0.12);
+        }
+        .rb-prob-card.active {
+            background: #fef2f2;
+            border-color: var(--primary);
+            box-shadow: 0 6px 18px rgba(127, 29, 29, 0.16);
+        }
+        .rb-prob-card.completed-star { border-top-color: #f59e0b; }
+        .rb-prob-card.en-mode { border-top-color: var(--blue-primary); }
+        .rb-prob-card.en-mode:hover, .rb-prob-card.en-mode.active {
+            border-color: var(--blue-primary);
+            background: #eff6ff;
+        }
+        .rb-pcard-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.4rem;
+            margin-bottom: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .rb-pcard-badge {
+            display: inline-block;
+            background: #fee2e2;
+            color: var(--primary);
+            font-size: 0.76rem;
+            font-weight: 800;
+            padding: 0.2rem 0.6rem;
+            border-radius: 6px;
+            width: fit-content;
+        }
+        .rb-prob-card.en-mode .rb-pcard-badge {
+            background: #dbeafe;
+            color: var(--blue-primary);
+        }
+        .card-star-status {
+            font-size: 0.78rem;
+            font-weight: 800;
+            padding: 0.15rem 0.5rem;
+            border-radius: 6px;
+            background: #fef3c7;
+            color: #b45309;
+            border: 1px solid #fcd34d;
+        }
+        .card-star-status.pending {
+            background: #f1f5f9;
+            color: #64748b;
+            border-color: #cbd5e1;
+        }
+        .rb-pcard-title {
+            font-size: 0.98rem;
+            font-weight: 800;
+            color: var(--dark);
+            line-height: 1.4;
+            margin-bottom: 0.45rem;
+        }
+        .rb-pcard-sub {
+            font-size: 0.82rem;
+            color: #64748b;
+            margin-bottom: 0.85rem;
+        }
+        .rb-pcard-btn {
+            background: var(--primary);
+            color: #ffffff;
+            text-align: center;
+            padding: 0.48rem 0.8rem;
+            border-radius: 7px;
+            font-size: 0.84rem;
+            font-weight: 700;
+        }
+        .rb-prob-card.en-mode .rb-pcard-btn {
+            background: var(--blue-primary);
+        }
+
+        .start-gate-card {
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+            border: 2px dashed #d97706;
+            border-radius: 14px;
+            padding: 2.25rem 1.5rem;
+            text-align: center;
+            margin-top: 0.5rem;
+        }
+        .start-gate-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #92400e;
+            margin-bottom: 0.5rem;
+        }
+        .start-gate-desc {
+            font-size: 0.96rem;
+            color: #78350f;
+            max-width: 640px;
+            margin: 0 auto 1.35rem auto;
+            font-weight: 500;
+        }
+        .btn-begin-quiz {
+            background: linear-gradient(135deg, #059669, #047857);
+            color: #ffffff;
+            border: none;
+            padding: 0.85rem 1.85rem;
+            border-radius: 10px;
+            font-size: 1.05rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            box-shadow: 0 6px 18px rgba(5, 150, 105, 0.3);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .btn-begin-quiz:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(5, 150, 105, 0.4);
+        }
+
+        .status-bar { position: sticky; top: 10px; z-index: 50; background: #ffffff; border: 2px solid #cbd5e1; border-left: 5px solid var(--primary); border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1.25rem; box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; }
+        .status-left { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+        .status-right { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+        .status-pill { background: #f1f5f9; padding: 0.4rem 0.85rem; border-radius: 8px; font-size: 0.9rem; font-weight: 700; color: var(--dark); display: flex; align-items: center; gap: 6px; }
+        .status-val { font-family: 'Fredoka', sans-serif; font-size: 1.05rem; color: var(--primary); }
+
+        .btn-random-top { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #ffffff; border: none; padding: 0.45rem 0.95rem; border-radius: 8px; font-size: 0.85rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: 0.15s; }
+        .btn-random-top:hover { opacity: 0.92; }
+
+        .problem-card { background-color: #f8fafc; border-radius: 12px; padding: 1.25rem; margin-bottom: 1.25rem; border: 1px solid #e2e8f0; border-left: 6px solid var(--blue-primary); }
+        .problem-title { font-size: 1.08rem; font-weight: 800; color: var(--blue-primary); margin-bottom: 0.6rem; }
+        .problem-text { font-size: 1.02rem; color: var(--dark); font-weight: 500; background-color: #ffffff; padding: 1rem; border-radius: 8px; border: 1px solid #cbd5e1; }
+        .instruction-note { margin-top: 0.85rem; font-size: 0.9rem; color: #1e40af; background-color: #eff6ff; padding: 0.65rem 0.9rem; border-radius: 8px; border: 1px solid #bfdbfe; font-weight: 600; }
+
+        .fraction { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 3px; line-height: 1.1; font-size: 0.95em; font-weight: 700; }
+        .fraction .num { border-bottom: 1.5px solid currentColor; padding: 0 4px; }
+        .fraction .den { padding: 0 4px; }
+        .surd { display: inline-flex; align-items: center; font-weight: 700; }
+        .surd-bar { border-top: 1.5px solid currentColor; padding: 0 2px; margin-left: 1px; }
+        .bar-neg { display: inline-block; border-top: 2px solid currentColor; line-height: 1.05; padding: 0 1px; font-weight: 800; }
+        .calc-key { display: inline-block; background: #e2e8f0; border: 1px solid #64748b; border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; font-family: 'Inter', monospace; font-size: 0.86em; font-weight: 700; color: #0f172a; margin: 0 1px; }
+
+        .question-card { background-color: #ffffff; border-radius: 12px; padding: 1.15rem 1.25rem; margin-bottom: 0.95rem; border: 1px solid #cbd5e1; transition: all 0.2s ease; }
+        .question-card.active-q { border-color: var(--blue-light); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.14); }
+        .q-header-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0.6rem; margin-bottom: 0.85rem; }
+        .question-text { font-size: 1.02rem; font-weight: 700; color: var(--dark); flex: 1; line-height: 1.65; }
+        .q-exercise-badge { display: inline-block; background: #e0e7ff; color: #1e40af; font-size: 0.76rem; font-weight: 800; padding: 2px 8px; border-radius: 5px; margin-bottom: 4px; }
+
+        .q-timer-badge { background: #f8fafc; border: 1px solid #cbd5e1; padding: 3px 10px; border-radius: 20px; font-size: 0.82rem; font-weight: 700; color: #475569; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; }
+        .q-timer-badge.running { background: #eff6ff; border-color: #3b82f6; color: #1d4ed8; }
+        .q-timer-badge.done { background: #dcfce7; border-color: #16a34a; color: #15803d; }
+
+        .short-answer-group { display: flex; align-items: center; gap: 0.6rem; max-width: 380px; }
+        .currency-prefix, .unit-suffix { font-size: 1.02rem; font-weight: 700; color: var(--blue-primary); background-color: #eff6ff; padding: 0.55rem 0.95rem; border-radius: 8px; border: 2px solid #bfdbfe; white-space: nowrap; user-select: none; }
+        .short-answer-input { width: 100%; font-size: 1.05rem; font-weight: 600; padding: 0.55rem 0.9rem; border: 2px solid #94a3b8; border-radius: 8px; color: var(--dark); background-color: #f8fafc; transition: all 0.2s ease; outline: none; }
+        .short-answer-input:focus { background-color: #ffffff; border-color: var(--blue-light); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15); }
+        .short-answer-input.input-correct { border-color: var(--success-border) !important; background-color: var(--success-bg) !important; color: var(--success-text) !important; }
+        .short-answer-input.input-wrong { border-color: var(--error-border) !important; background-color: var(--error-bg) !important; color: var(--error-text) !important; }
+
+        .mcq-options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.55rem; margin-top: 0.4rem; }
+        .mcq-opt-btn { background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 8px; padding: 0.65rem 0.9rem; text-align: left; font-size: 0.96rem; font-weight: 600; color: var(--dark); cursor: pointer; transition: all 0.15s ease; }
+        .mcq-opt-btn:hover:not(:disabled) { border-color: var(--blue-light); background: #eff6ff; }
+        .mcq-opt-btn.selected { border-color: var(--blue-primary); background: #dbeafe; color: var(--blue-primary); font-weight: 700; }
+        .mcq-opt-btn.opt-correct { border-color: var(--success-border) !important; background: var(--success-bg) !important; color: var(--success-text) !important; font-weight: 800; }
+        .mcq-opt-btn.opt-wrong { border-color: var(--error-border) !important; background: var(--error-bg) !important; color: var(--error-text) !important; }
+
+        .explanation-box { display: none; margin-top: 0.85rem; padding: 0.85rem 1rem; border-radius: 8px; font-size: 0.94rem; animation: fadeIn 0.25s ease-in-out; }
+        .explanation-box.show { display: block; }
+        .explanation-box.is-correct { background-color: #f0fdf4; border-left: 5px solid var(--success-border); }
+        .explanation-box.is-hint { background-color: var(--hint-bg); border-left: 5px solid var(--hint-border); color: var(--hint-text); }
+
+        .status-badge { display: inline-block; font-weight: 800; margin-bottom: 4px; font-size: 0.96rem; }
+        .status-badge.correct { color: var(--success-text); }
+        .status-badge.wrong { color: var(--error-text); }
+        .hint-title { font-weight: 700; color: #b45309; display: block; }
+
+        .actions-bar { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-top: 1.5rem; }
+        .act-btn { font-size: 0.96rem; font-weight: 700; padding: 0.75rem 1.4rem; border: none; border-radius: 8px; cursor: pointer; transition: all 0.2s ease; color: #ffffff; }
+        .act-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+        .btn-submit { background-color: #16a34a; }
+        .btn-recheck { background-color: #d97706; }
+        .btn-random { background-color: #2563eb; }
+        .btn-reset { background-color: #475569; }
+        .btn-next-lvl { background: linear-gradient(135deg, #d97706, #b45309); box-shadow: 0 4px 12px rgba(217, 119, 6, 0.3); }
+
+        .score-card {
+            display: none;
+            background: linear-gradient(135deg, #fffbeb 0%, #f0fdf4 100%);
+            border: 2.5px solid #f59e0b;
+            border-radius: 14px;
+            padding: 1.5rem;
+            text-align: center;
+            margin-bottom: 1.25rem;
+            box-shadow: 0 8px 24px rgba(245, 158, 11, 0.18);
+        }
+        .score-card.show { display: block; animation: fadeIn 0.35s ease; }
+        .reward-star-badge {
+            display: inline-block;
+            background: #fef3c7;
+            border: 2px solid #f59e0b;
+            color: #b45309;
+            font-size: 1.12rem;
+            font-weight: 800;
+            padding: 0.45rem 1.2rem;
+            border-radius: 999px;
+            margin-bottom: 0.65rem;
+            animation: starPop 0.5s ease;
+        }
+        .score-title { font-size: 1.2rem; font-weight: 800; color: var(--success-text); margin-bottom: 4px; }
+        .score-value { font-size: 2rem; font-weight: 800; color: var(--blue-primary); margin-bottom: 6px; }
+        .score-message { font-size: 0.98rem; font-weight: 600; color: var(--dark); margin-bottom: 1rem; }
+        .score-next-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-top: 0.75rem;
+        }
+
+        .alert-msg { display: none; background-color: #fef3c7; color: #92400e; border: 1px solid #f59e0b; padding: 0.75rem 1rem; border-radius: 8px; text-align: center; font-weight: 600; margin-bottom: 1rem; font-size: 0.95rem; }
+
+        footer { background-color: var(--dark); color: #94a3b8; text-align: center; padding: 1.75rem 1rem; font-size: 0.9rem; margin-top: 2rem; }
+        footer strong { color: white; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 600px) {
+            .short-answer-group { max-width: 100%; }
+            .act-btn { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>📝 11 ශ්‍රේණිය - 03 පාඩම: දර්ශක හා ලඝුගණක II (Indices &amp; Logarithms II)</h1>
+        <div class="sub-meta">සැකසුම - රොෂාන් මාරඹගේ | වල්ගම - ගණිතගෙදර</div>
+        <div class="global-star-banner" id="globalStarBanner">
+            <span>⭐ ඔබ උපයාගත් තරු (03 පාඩම):</span>
+            <span class="global-star-count" id="globalStarCount">0 / 4 ⭐</span>
+        </div>
+        <div class="nav-links">
+            <a href="quizzes.html">← ශ්‍රේණි ලැයිස්තුවට</a>
+            <a href="index.html">🏠 මුල් පිටුවට</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="rb-wrapper">
+            <div class="rb-header-bar">
+                <div class="rb-heading" id="l03MainTitle">🔢 03 පාඩම: දර්ශක හා ලඝුගණක II (පුනරීක්ෂණ සිට මිශ්‍ර අභ්‍යාසය දක්වා)</div>
+                <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+                    <div class="lang-switch">
+                        <button type="button" class="lang-btn active" id="langBtnSi" onclick="switchMedium('si')">සිංහල</button>
+                        <button type="button" class="lang-btn" id="langBtnEn" onclick="switchMedium('en')">English</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- තරු මට්ටම ප්‍රදර්ශනය කරන තීරුව -->
+            <div class="star-level-bar">
+                <div class="star-level-info">
+                    <span id="l03StarLabel">⭐ දර්ශක හා ලඝුගණක තරු මට්ටම:</span>
+                    <span class="stars-visual" id="l03StarsVisual"></span>
+                </div>
+                <div class="star-level-sub" id="l03StarSummary">උපයාගත් තරු: 0 / 4</div>
+            </div>
+
+            <!-- මට්ටම් 01 සිට 04 දක්වා වෙන වෙනම Cards (ගැටළු 10 බැගින්) -->
+            <div class="rb-prob-cards-grid" id="levelCardsContainer"></div>
+
+            <!-- පිළිතුරු සැපයීම අරඹන්නට පෙර ප්‍රදර්ශනය වන Start Gate කොටස -->
+            <div id="l03StartGate" class="start-gate-card">
+                <div class="start-gate-title" id="l03GateTitle">📘 මට්ටම 01 - පිළිතුරු සැපයීමට සූදානම් ද?</div>
+                <div class="start-gate-desc" id="l03GateDesc">
+                    පහත <strong>"පිළිතුරු සැපයීම අරඹන්න"</strong> බොත්තම මත click කළ සැණින් ගැටළු 10 ප්‍රදර්ශනය වන අතර එම මොහොතේ සිට ම ඔබට ගත වන කාලය ගණනය වීම ආරම්භ වේ.
+                </div>
+                <button type="button" class="btn-begin-quiz" id="l03BeginBtn" onclick="startSession()">
+                    ▶️ පිළිතුරු සැපයීම අරඹන්න (ගැටළු 10)
+                </button>
+            </div>
+
+            <!-- "පිළිතුරු සැපයීම අරඹන්න" click කළ පසු දිස්වන සක්‍රීය ප්‍රශ්න කොටස -->
+            <div id="l03ActiveWorkspace" style="display:none;">
+                <div class="status-bar">
+                    <div class="status-left">
+                        <div class="status-pill">
+                            <span id="lblTotalTime">⏱️ මුළු ගත වූ කාලය:</span>
+                            <span class="status-val" id="totalTimeDisplay">00 මි. 00 තත්.</span>
+                        </div>
+                        <div class="status-pill" style="background:#fef2f2; border:1px solid #fecaca;">
+                            <span id="lblScore">🎯 ලකුණු:</span>
+                            <span class="status-val" id="liveScoreDisplay">0 / 10</span>
+                        </div>
+                    </div>
+                    <div class="status-right">
+                        <button type="button" class="btn-random-top" id="topRandomBtn" onclick="randomizeCurrentLevel()">🎲 වෙනත් අගයන්</button>
+                    </div>
+                </div>
+
+                <section class="problem-card">
+                    <div class="problem-title" id="levelTitle"></div>
+                    <div class="problem-text" id="levelOverview"></div>
+                    <div class="instruction-note" id="instructionNote"></div>
+                </section>
+
+                <div id="scoreCard" class="score-card">
+                    <div class="reward-star-badge" id="l03RewardBadge">⭐ තරුවක් හිමි විය!</div>
+                    <div class="score-title" id="scoreTitle"></div>
+                    <div id="scoreValue" class="score-value"></div>
+                    <div id="scoreMessage" class="score-message"></div>
+                    <div class="score-next-actions">
+                        <button type="button" class="act-btn btn-random" id="l03PracticeAgainBtn" onclick="practiceSameLevelNewValues()">🎲 වෙනත් අගයන් (එම තරු මට්ටමේම පුහුණු වන්න)</button>
+                        <button type="button" class="act-btn btn-next-lvl" id="l03NextLevelBtn" onclick="goToNextLevel()">➡️ ඊළඟ මට්ටමට යන්න</button>
+                    </div>
+                </div>
+
+                <div id="alertMsg" class="alert-msg"></div>
+
+                <form id="quizForm" onsubmit="return false;">
+                    <div id="questionsContainer"></div>
+
+                    <div class="actions-bar">
+                        <button type="button" class="act-btn btn-submit" id="submitBtn" onclick="checkAnswers()"></button>
+                        <button type="button" class="act-btn btn-random" id="bottomRandomBtn" onclick="randomizeCurrentLevel()"></button>
+                        <button type="button" class="act-btn btn-reset" id="resetBtn" onclick="resetCurrentAnswers()"></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 <strong>වල්ගම - ගණිතගෙදර</strong> | සැකසුම: <strong>රොෂාන් මාරඹගේ</strong>. සියලුම හිමිකම් ඇවිරිණි.</p>
+    </footer>
+
+    <script>
+        /* =====================================================================
+           තරු ප්‍රගතිය සුරැකීම (Star Storage - Lesson 03: Indices & Logarithms II)
+           ===================================================================== */
+        const STAR_STORAGE_KEY = 'ganithagedara_g11_l03_stars_v1';
+        const TOTAL_LEVELS = 4;
+
+        function loadStars() {
+            try {
+                const raw = localStorage.getItem(STAR_STORAGE_KEY);
+                return raw ? JSON.parse(raw) : {};
+            } catch (e) { return {}; }
+        }
+
+        function saveStars(data) {
+            try { localStorage.setItem(STAR_STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
+            updateStarHeaderUI();
+        }
+
+        function hasStar(lvlIdx) {
+            const d = loadStars();
+            return !!d[lvlIdx];
+        }
+
+        function awardStar(lvlIdx) {
+            const d = loadStars();
+            const isNew = !d[lvlIdx];
+            d[lvlIdx] = true;
+            saveStars(d);
+            return isNew;
+        }
+
+        function getStarCount() {
+            const d = loadStars();
+            let c = 0;
+            for (let i = 0; i < TOTAL_LEVELS; i++) if (d[i]) c++;
+            return c;
+        }
+
+        function renderStarsHtml(earned, total) {
+            let html = '';
+            for (let i = 0; i < total; i++) {
+                html += i < earned ? `<span class="star-earned">⭐</span>` : `<span class="star-dim">⭐</span>`;
+            }
+            return html;
+        }
+
+        function updateStarHeaderUI() {
+            const count = getStarCount();
+            const isEn = (currentLang === 'en');
+            document.getElementById('globalStarBanner').innerHTML = isEn
+                ? `<span>⭐ Stars Earned (Lesson 03):</span> <span class="global-star-count">${count} / ${TOTAL_LEVELS} ⭐</span>`
+                : `<span>⭐ ඔබ උපයාගත් තරු (03 පාඩම):</span> <span class="global-star-count">${count} / ${TOTAL_LEVELS} ⭐</span>`;
+            document.getElementById('l03StarLabel').textContent = isEn
+                ? '⭐ Indices & Logarithms Star Level:'
+                : '⭐ දර්ශක හා ලඝුගණක තරු මට්ටම:';
+            document.getElementById('l03StarsVisual').innerHTML = renderStarsHtml(count, TOTAL_LEVELS);
+            document.getElementById('l03StarSummary').textContent = isEn
+                ? `Stars Earned: ${count} / ${TOTAL_LEVELS}`
+                : `උපයාගත් තරු: ${count} / ${TOTAL_LEVELS}`;
+        }
+
+        /* =====================================================================
+           සහයක ශ්‍රිත (Helper Functions)
+           ===================================================================== */
+        function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+        function shuffle(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+        function shuffleMcq(correctOpt, wrongOpts) {
+            const items = [{ text: correctOpt, isCorrect: true }, ...wrongOpts.map(w => ({ text: w, isCorrect: false }))];
+            const mixed = shuffle(items);
+            return {
+                options: mixed.map(x => x.text),
+                correctIdx: mixed.findIndex(x => x.isCorrect)
+            };
+        }
+        function padZero(n) { return n < 10 ? '0' + n : '' + n; }
+        function formatTime(sec, lang) {
+            const m = Math.floor(sec / 60), s = sec % 60;
+            return lang === 'en' ? `${padZero(m)}m ${padZero(s)}s` : `${padZero(m)} මි. ${padZero(s)} තත්.`;
+        }
+        function frac(n, d) {
+            return `<span class="fraction"><span class="num">${n}</span><span class="den">${d}</span></span>`;
+        }
+        function surd(x) {
+            return `<span class="surd">√<span class="surd-bar">${x}</span></span>`;
+        }
+        function cubert(x) {
+            return `<span class="surd"><sup style="font-size:0.72em;margin-right:1px;">3</sup>√<span class="surd-bar">${x}</span></span>`;
+        }
+        function fourthrt(x) {
+            return `<span class="surd"><sup style="font-size:0.72em;margin-right:1px;">4</sup>√<span class="surd-bar">${x}</span></span>`;
+        }
+        function bar(n) {
+            return `<span class="bar-neg">${n}</span>`;
+        }
+        function key(k) {
+            return `<span class="calc-key">${k}</span>`;
+        }
+
+        /* =====================================================================
+           මට්ටම් 4 සඳහා ගැටළු 10 බැගින් උත්පාදනය කිරීම (10 Questions per Level)
+           ===================================================================== */
+        function generateLevelData(lang, lvlIdx) {
+            const isEn = (lang === 'en');
+
+            // -----------------------------------------------------------------
+            // මට්ටම 01: පුනරීක්ෂණ, 3.1 & 3.2 අභ්‍යාස (ගැටළු 10)
+            // -----------------------------------------------------------------
+            if (lvlIdx === 0) {
+                const revCharCase = pick([
+                    { num: "73.45", sci: "7.345 × 10¹", ch: 1 },
+                    { num: "8.7", sci: "8.7 × 10⁰", ch: 0 },
+                    { num: "725.3", sci: "7.253 × 10²", ch: 2 },
+                    { num: "5432", sci: "5.432 × 10³", ch: 3 },
+                    { num: "12.5", sci: "1.25 × 10¹", ch: 1 }
+                ]);
+
+                const logConvCase = pick([
+                    { idx: "5² = 25", ans: "log₅ 25 = 2", w: ["log₂ 25 = 5", "log₂₅ 5 = 2", "lg 25 = 2"] },
+                    { idx: "10³ = 1000", ans: "lg 1000 = 3", w: ["lg 3 = 1000", "log₃ 1000 = 10", "lg 100 = 3"] },
+                    { idx: "2⁴ = 16", ans: "log₂ 16 = 4", w: ["log₄ 16 = 2", "log₁₆ 2 = 4", "lg 16 = 4"] },
+                    { idx: "10⁰ = 1", ans: "lg 1 = 0", w: ["lg 0 = 1", "lg 10 = 0", "log₁ 10 = 0"] }
+                ]);
+                const q2m = shuffleMcq(logConvCase.ans, logConvCase.w);
+
+                const q3m = shuffleMcq(
+                    "lg 27.32 + lg 9.8 − lg 11.5",
+                    ["lg 27.32 × lg 9.8 ÷ lg 11.5", "lg 27.32 − lg 9.8 + lg 11.5", "lg (27.32 + 9.8 − 11.5)"]
+                );
+
+                const barCharCase = pick([
+                    { dec: "0.9843", zeros: 0, b: 1, w: [`${bar(0)}`, `${bar(2)}`, `${bar(3)}`] },
+                    { dec: "0.0725", zeros: 1, b: 2, w: [`${bar(1)}`, `${bar(3)}`, `${bar(4)}`] },
+                    { dec: "0.004302", zeros: 2, b: 3, w: [`${bar(2)}`, `${bar(1)}`, `${bar(4)}`] },
+                    { dec: "0.000783", zeros: 3, b: 4, w: [`${bar(3)}`, `${bar(2)}`, `${bar(5)}`] }
+                ]);
+                const q4m = shuffleMcq(`${bar(barCharCase.b)}`, barCharCase.w);
+
+                const barMeanCase = pick([
+                    { c: 2, m: "0.3725", ans: "−2 + 0.3725", w: ["−2 − 0.3725", "2 − 0.3725", "−0.3725 + 2"] },
+                    { c: 3, m: "0.6337", ans: "−3 + 0.6337", w: ["−3 − 0.6337", "3 − 0.6337", "−0.6337 + 3"] },
+                    { c: 1, m: "0.8451", ans: "−1 + 0.8451", w: ["−1 − 0.8451", "1 − 0.8451", "−0.8451 + 1"] }
+                ]);
+                const q5m = shuffleMcq(barMeanCase.ans, barMeanCase.w);
+
+                const smallLogCase = pick([
+                    { dec: "0.5432", b: 1, w: [`${bar(2)}.7350`, `${bar(3)}.7350`, `0.7350`] },
+                    { dec: "0.05432", b: 2, w: [`${bar(1)}.7350`, `${bar(3)}.7350`, `2.7350`] },
+                    { dec: "0.005432", b: 3, w: [`${bar(2)}.7350`, `${bar(4)}.7350`, `${bar(1)}.7350`] },
+                    { dec: "0.0005432", b: 4, w: [`${bar(3)}.7350`, `${bar(2)}.7350`, `4.7350`] }
+                ]);
+                const q6m = shuffleMcq(`${bar(smallLogCase.b)}.7350`, smallLogCase.w);
+
+                const pow10Case = pick([
+                    { num: "0.004302", lg: `${bar(3)}.6337`, ans: "10⁻³ × 10⁰·⁶³³⁷", w: ["10³ × 10⁰·⁶³³⁷", "10⁻³ × 10⁻⁰·⁶³³⁷", "10⁻² × 10⁰·⁶³³⁷"] },
+                    { num: "0.04302", lg: `${bar(2)}.6337`, ans: "10⁻² × 10⁰·⁶³³⁷", w: ["10² × 10⁰·⁶³³⁷", "10⁻² × 10⁻⁰·⁶³³⁷", "10⁻¹ × 10⁰·⁶³³⁷"] },
+                    { num: "0.4302", lg: `${bar(1)}.6337`, ans: "10⁻¹ × 10⁰·⁶³³⁷", w: ["10¹ × 10⁰·⁶³³⁷", "10⁻¹ × 10⁻⁰·⁶³³⁷", "10⁰ × 10⁰·⁶³³⁷"] }
+                ]);
+                const q7m = shuffleMcq(pow10Case.ans, pow10Case.w);
+
+                const sciToDecCase = pick([
+                    { sci: "3.37 × 10⁻¹", ans: "0.337", w: ["0.0337", "3.37", "0.00337"] },
+                    { sci: "5.99 × 10⁻³", ans: "0.00599", w: ["0.0599", "0.000599", "0.599"] },
+                    { sci: "6.0 × 10⁻²", ans: "0.06", w: ["0.006", "0.6", "0.0006"] },
+                    { sci: "9.993 × 10⁻⁴", ans: "0.0009993", w: ["0.009993", "0.09993", "0.00009993"] }
+                ]);
+                const q8m = shuffleMcq(sciToDecCase.ans, sciToDecCase.w);
+
+                const antilogCase = pick([
+                    { b: 1, ans: "0.5522", w: ["0.05522", "5.522", "0.005522"] },
+                    { b: 2, ans: "0.05522", w: ["0.5522", "0.005522", "55.22"] },
+                    { b: 3, ans: "0.005522", w: ["0.05522", "0.0005522", "0.5522"] },
+                    { b: 4, ans: "0.0005522", w: ["0.005522", "0.05522", "0.00005522"] }
+                ]);
+                const q9m = shuffleMcq(antilogCase.ans, antilogCase.w);
+
+                const revAntiCase = pick([
+                    { dec: "0.005522", b: 3, w: [`${bar(2)}.7421`, `${bar(4)}.7421`, `${bar(1)}.7421`] },
+                    { dec: "0.05522", b: 2, w: [`${bar(1)}.7421`, `${bar(3)}.7421`, `2.7421`] },
+                    { dec: "0.5522", b: 1, w: [`${bar(2)}.7421`, `0.7421`, `1.7421`] }
+                ]);
+                const q10m = shuffleMcq(`${bar(revAntiCase.b)}.7421`, revAntiCase.w);
+
+                return {
+                    title: isEn
+                        ? "📘 Level 01 (Revision, Ex 3.1 & 3.2): Logs of Numbers < 1 & Antilogs (10 Problems)"
+                        : "📘 මට්ටම 01 (පුනරීක්ෂණ, 3.1 & 3.2 අභ්‍යාස): 0 හා 1 අතර සංඛ්‍යාවල ලඝුගණක සහ ප්‍රතිලඝුගණක (ගැටළු 10)",
+                    overview: isEn
+                        ? "For any number between 0 and 1, the characteristic is negative (written with a bar above, e.g. 2̄), while the mantissa from the log table is ALWAYS positive: 2̄.3725 = −2 + 0.3725."
+                        : "0ත් 1ත් අතර සංඛ්‍යාවක ලඝුගණකයේ පූර්ණාංශය සෘණ අගයක් ගන්නා අතර (වියුති ලෙස උඩින් ඉරක් යොදා දැක්වේ), වගුවෙන් ගන්නා දශමාංශය සැමවිටම ධන වේ. උදා: 2̄.3725 = −2 + 0.3725.",
+                    questions: [
+                        {
+                            ex: isEn ? "Revision Exercise — Problem 01" : "පුනරීක්ෂණ අභ්‍යාසය — ගැටළුව 01",
+                            type: "num",
+                            text: isEn ? `1. What is the characteristic (integer part) of lg ${revCharCase.num}?` : `1. lg ${revCharCase.num} හි පූර්ණාංශය කීය ද?`,
+                            prefix: isEn ? "Char =" : "පූර්ණාංශය =", suffix: "", correctValue: revCharCase.ch,
+                            hint: isEn ? `💡 Hint: Write ${revCharCase.num} in scientific notation (${revCharCase.sci}). The power of 10 is the characteristic.` : `💡 ඉඟිය: ${revCharCase.num} විද්‍යාත්මක අංකනයෙන් (${revCharCase.sci}) ලියූ විට 10 හි දර්ශකය පූර්ණාංශය වේ.`,
+                            explanation: isEn ? `${revCharCase.num} = ${revCharCase.sci} ⇒ Characteristic = <strong>${revCharCase.ch}</strong>` : `${revCharCase.num} = ${revCharCase.sci} බැවින් පූර්ණාංශය = <strong>${revCharCase.ch}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Revision Exercise — Problem 02" : "පුනරීක්ෂණ අභ්‍යාසය — ගැටළුව 02",
+                            type: "mcq",
+                            text: isEn ? `2. Express <strong>${logConvCase.idx}</strong> in logarithmic form.` : `2. <strong>${logConvCase.idx}</strong> යන්න ලඝුගණක ආකාරයෙන් දක්වන්න.`,
+                            options: q2m.options, correctIdx: q2m.correctIdx,
+                            hint: isEn ? `💡 Hint: If aᵇ = c, then logₐ c = b. When base is 10, we write lg.` : `💡 ඉඟිය: aᵇ = c නම් logₐ c = b වේ. පාදය 10 විට lg යොදයි.`,
+                            explanation: isEn ? `${logConvCase.idx} ⇒ <strong>${logConvCase.ans}</strong>` : `${logConvCase.idx} බැවින් <strong>${logConvCase.ans}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Revision Exercise — Problem 03" : "පුනරීක්ෂණ අභ්‍යාසය — ගැටළුව 03",
+                            type: "mcq",
+                            text: isEn ? `3. If P = ${frac("27.32 × 9.8", "11.5")}, which expression equals lg P?` : `3. P = ${frac("27.32 × 9.8", "11.5")} නම්, lg P සඳහා නිවැරදි ප්‍රකාශනය කුමක් ද?`,
+                            options: q3m.options, correctIdx: q3m.correctIdx,
+                            hint: isEn ? `💡 Hint: lg(A × B / C) = lg A + lg B − lg C.` : `💡 ඉඟිය: ගුණ කිරීම එකතු කිරීමටත්, බෙදීම අඩු කිරීමටත් හැරේ: lg(A×B/C) = lg A + lg B − lg C.`,
+                            explanation: isEn ? `<strong>lg 27.32 + lg 9.8 − lg 11.5</strong>` : `<strong>lg 27.32 + lg 9.8 − lg 11.5</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 3.1 — Problem 04" : "3.1 අභ්‍යාසය — ගැටළුව 04",
+                            type: "mcq",
+                            text: isEn ? `4. Find the characteristic of lg <strong>${barCharCase.dec}</strong>.` : `4. <strong>${barCharCase.dec}</strong> යන සංඛ්‍යාවේ ලඝුගණකයේ පූර්ණාංශය කුමක් ද?`,
+                            options: q4m.options, correctIdx: q4m.correctIdx,
+                            hint: isEn ? `💡 Hint: Count the zeros immediately after the decimal point (${barCharCase.zeros}), add 1, and make it negative.` : `💡 ඉඟිය: දශම තිතට පසුව පළමු නිශ්ශූන්‍ය ඉලක්කමට පෙර ඇති බිංදු ගණනට (${barCharCase.zeros}) 1ක් එකතු කර සෘණ (වියුති) අගය ගන්න.`,
+                            explanation: isEn ? `${barCharCase.zeros} zeros + 1 = ${barCharCase.b} ⇒ <strong>${bar(barCharCase.b)}</strong>` : `බිංදු ${barCharCase.zeros} + 1 = ${barCharCase.b} ⇒ <strong>${bar(barCharCase.b)}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 3.1 — Problem 05" : "3.1 අභ්‍යාසය — ගැටළුව 05",
+                            type: "mcq",
+                            text: isEn ? `5. What is the exact mathematical value represented by <strong>${bar(barMeanCase.c)}.${barMeanCase.m.slice(2)}</strong>?` : `5. <strong>${bar(barMeanCase.c)}.${barMeanCase.m.slice(2)}</strong> මගින් දැක්වෙන නිවැරදි අගය කුමක් ද?`,
+                            options: q5m.options, correctIdx: q5m.correctIdx,
+                            hint: isEn ? `💡 Hint: Only the characteristic has the bar (negative); the mantissa from the log table is ALWAYS positive!` : `💡 ඉඟිය: සෘණ (වියුති) වන්නේ පූර්ණාංශය පමණි! දශමාංශය සැමවිටම ධන අගයකි.`,
+                            explanation: isEn ? `${bar(barMeanCase.c)}.${barMeanCase.m.slice(2)} = <strong>${barMeanCase.ans}</strong>` : `${bar(barMeanCase.c)}.${barMeanCase.m.slice(2)} = <strong>${barMeanCase.ans}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 3.1 — Problem 06" : "3.1 අභ්‍යාසය — ගැටළුව 06",
+                            type: "mcq",
+                            text: isEn ? `6. Given that lg 5.432 = 0.7350, find the value of <strong>lg ${smallLogCase.dec}</strong>.` : `6. lg 5.432 = 0.7350 බව දී ඇති විට, <strong>lg ${smallLogCase.dec}</strong> හි අගය සොයන්න.`,
+                            options: q6m.options, correctIdx: q6m.correctIdx,
+                            hint: isEn ? `💡 Hint: The mantissa stays 0.7350! Only find the negative characteristic of ${smallLogCase.dec}.` : `💡 ඉඟිය: දශමාංශය 0.7350 ලෙසම පවතී! ${smallLogCase.dec} සඳහා වියුති පූර්ණාංශය පමණක් සොයන්න.`,
+                            explanation: isEn ? `${smallLogCase.dec} = 5.432 × 10⁻${smallLogCase.b} ⇒ <strong>${bar(smallLogCase.b)}.7350</strong>` : `${smallLogCase.dec} = 5.432 × 10⁻${smallLogCase.b} බැවින් <strong>${bar(smallLogCase.b)}.7350</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 3.1 — Problem 07" : "3.1 අභ්‍යාසය — ගැටළුව 07",
+                            type: "mcq",
+                            text: isEn ? `7. Since lg ${pow10Case.num} = ${pow10Case.lg}, how can <strong>${pow10Case.num}</strong> be written as powers of 10?` : `7. lg ${pow10Case.num} = ${pow10Case.lg} බැවින්, <strong>${pow10Case.num}</strong> දහයේ බල ඇසුරෙන් ලියන්න.`,
+                            options: q7m.options, correctIdx: q7m.correctIdx,
+                            hint: isEn ? `💡 Hint: Split the bar logarithm into (−characteristic) + (+mantissa) in the exponent of 10.` : `💡 ඉඟිය: ${pow10Case.lg} යන්න සෘණ පූර්ණාංශය + ධන දශමාංශය ලෙස වෙන් කර 10 හි බල ගුණිතයක් ලෙස ලියන්න.`,
+                            explanation: isEn ? `${pow10Case.num} = <strong>${pow10Case.ans}</strong>` : `${pow10Case.num} = <strong>${pow10Case.ans}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 3.2 — Problem 08" : "3.2 අභ්‍යාසය — ගැටළුව 08",
+                            type: "mcq",
+                            text: isEn ? `8. Write <strong>${sciToDecCase.sci}</strong> as an ordinary decimal number.` : `8. <strong>${sciToDecCase.sci}</strong> යන විද්‍යාත්මක අංකනය දශම සංඛ්‍යාවක් ලෙස ලියන්න.`,
+                            options: q8m.options, correctIdx: q8m.correctIdx,
+                            hint: isEn ? `💡 Hint: A negative power of 10 moves the decimal point to the LEFT.` : `💡 ඉඟිය: 10 හි සෘණ බලයක් ඇති විට දශම තිත වමත් පසට ගමන් කරයි.`,
+                            explanation: isEn ? `${sciToDecCase.sci} = <strong>${sciToDecCase.ans}</strong>` : `${sciToDecCase.sci} = <strong>${sciToDecCase.ans}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 3.2 — Problem 09" : "3.2 අභ්‍යාසය — ගැටළුව 09",
+                            type: "mcq",
+                            text: isEn ? `9. Given antilog 0.7421 = 5.522, find <strong>antilog ${bar(antilogCase.b)}.7421</strong>.` : `9. antilog 0.7421 = 5.522 නම්, <strong>antilog ${bar(antilogCase.b)}.7421</strong> හි අගය සොයන්න.`,
+                            options: q9m.options, correctIdx: q9m.correctIdx,
+                            hint: isEn ? `💡 Hint: Characteristic ${bar(antilogCase.b)} means multiply 5.522 by 10⁻${antilogCase.b} (move decimal point ${antilogCase.b} places left).` : `💡 ඉඟිය: වියුති ${antilogCase.b} නිසා 5.522 හි දශම තිත වමට ස්ථාන ${antilogCase.b}ක් ගෙන යන්න (දශම තිතට පසු බිංදු ${antilogCase.b - 1}ක්).`,
+                            explanation: isEn ? `5.522 × 10⁻${antilogCase.b} = <strong>${antilogCase.ans}</strong>` : `5.522 × 10⁻${antilogCase.b} = <strong>${antilogCase.ans}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 3.2 — Problem 10" : "3.2 අභ්‍යාසය — ගැටළුව 10",
+                            type: "mcq",
+                            text: isEn ? `10. If antilog x = <strong>${revAntiCase.dec}</strong> (given lg 5.522 = 0.7421), what is x?` : `10. lg 5.522 = 0.7421 නම්, antilog x = <strong>${revAntiCase.dec}</strong> වන විට x හි අගය කුමක් ද?`,
+                            options: q10m.options, correctIdx: q10m.correctIdx,
+                            hint: isEn ? `💡 Hint: x = lg(${revAntiCase.dec}). Find the negative characteristic and keep mantissa 0.7421.` : `💡 ඉඟිය: x = lg(${revAntiCase.dec}) වේ. වියුති පූර්ණාංශය සොයා දශමාංශය 0.7421 තබන්න.`,
+                            explanation: isEn ? `x = lg(${revAntiCase.dec}) = <strong>${bar(revAntiCase.b)}.7421</strong>` : `x = lg(${revAntiCase.dec}) = <strong>${bar(revAntiCase.b)}.7421</strong>`
+                        }
+                    ]
+                };
+            }
+
+            // -----------------------------------------------------------------
+            // මට්ටම 02: 3.3 & 3.5 අභ්‍යාස — වියුති ලඝුගණක ගණිත කර්ම (ගැටළු 10)
+            // -----------------------------------------------------------------
+            if (lvlIdx === 1) {
+                const add1 = pick([
+                    { a: `${bar(2)}.5143`, b: `${bar(1)}.2375`, ans: `${bar(3)}.7518`, w: [`${bar(1)}.7518`, `${bar(3)}.2768`, `3.7518`] },
+                    { a: `${bar(1)}.3072`, b: `${bar(2)}.2111`, ans: `${bar(3)}.5183`, w: [`${bar(2)}.5183`, `${bar(1)}.5183`, `3.5183`] },
+                    { a: `0.7512`, b: `${bar(1)}.3142`, ans: `0.0654`, w: [`${bar(1)}.0654`, `1.0654`, `${bar(2)}.0654`] }
+                ]);
+                const q1m = shuffleMcq(add1.ans, add1.w);
+
+                const add2 = pick([
+                    { a: `${bar(3)}.9211`, b: `2.3142`, ans: `0.2353`, w: [`${bar(1)}.2353`, `${bar(2)}.2353`, `1.2353`], step: "(−3 + 2) + (0.9211 + 0.3142) = −1 + 1.2353 = 0.2353" },
+                    { a: `${bar(3)}.8753`, b: `1.3475`, ans: `${bar(1)}.2228`, w: [`${bar(2)}.2228`, `${bar(3)}.2228`, `0.2228`], step: "(−3 + 1) + (0.8753 + 0.3475) = −2 + 1.2228 = −1 + 0.2228" },
+                    { a: `${bar(2)}.5432`, b: `${bar(1)}.9513`, ans: `${bar(2)}.4945`, w: [`${bar(3)}.4945`, `${bar(4)}.4945`, `${bar(1)}.4945`], step: "(−2 − 1) + (0.5432 + 0.9513) = −3 + 1.4945 = −2 + 0.4945" }
+                ]);
+                const q2m = shuffleMcq(add2.ans, add2.w);
+
+                const sub1 = pick([
+                    { a: `${bar(2)}.5143`, b: `1.3143`, ans: `${bar(3)}.2000`, w: [`${bar(1)}.2000`, `1.2000`, `${bar(2)}.2000`] },
+                    { a: `${bar(3)}.5114`, b: `${bar(2)}.4312`, ans: `${bar(1)}.0802`, w: [`${bar(5)}.0802`, `1.0802`, `${bar(2)}.0802`] }
+                ]);
+                const q3m = shuffleMcq(sub1.ans, sub1.w);
+
+                const sub2 = pick([
+                    { a: `2.5143`, b: `${bar(1)}.9143`, ans: `2.6000`, w: [`3.6000`, `1.6000`, `${bar(1)}.6000`], step: "2 + 0.5143 − (−1 + 0.9143) = 3 − 0.4000 = 2.6000" },
+                    { a: `3.8760`, b: `${bar(2)}.5431`, ans: `5.3329`, w: [`1.3329`, `5.4329`, `${bar(5)}.3329`], step: "3 + 0.8760 − (−2 + 0.5431) = 5 + 0.3329 = 5.3329" }
+                ]);
+                const q4m = shuffleMcq(sub2.ans, sub2.w);
+
+                const sub3 = pick([
+                    { a: `${bar(2)}.5143`, b: `${bar(1)}.9143`, ans: `${bar(2)}.6000`, w: [`${bar(1)}.6000`, `${bar(3)}.6000`, `${bar(1)}.4000`], step: "−2 + 0.5143 + 1 − 0.9143 = −1 − 0.4000 = −2 + 0.6000" },
+                    { a: `${bar(2)}.5132`, b: `${bar(1)}.9332`, ans: `${bar(2)}.5800`, w: [`${bar(1)}.5800`, `${bar(3)}.5800`, `${bar(1)}.4200`], step: "−2 + 0.5132 + 1 − 0.9332 = −1 − 0.4200 = −2 + 0.5800" }
+                ]);
+                const q5m = shuffleMcq(sub3.ans, sub3.w);
+
+                const mulCase = pick([
+                    { a: `${bar(2)}.7512`, k: 3, ans: `${bar(4)}.2536`, w: [`${bar(6)}.2536`, `${bar(8)}.2536`, `${bar(2)}.2536`], step: "3(−2 + 0.7512) = −6 + 2.2536 = −4 + 0.2536" },
+                    { a: `${bar(1)}.9217`, k: 3, ans: `${bar(1)}.7651`, w: [`${bar(3)}.7651`, `${bar(5)}.7651`, `1.7651`], step: "3(−1 + 0.9217) = −3 + 2.7651 = −1 + 0.7651" },
+                    { a: `${bar(1)}.5413`, k: 2, ans: `${bar(1)}.0826`, w: [`${bar(2)}.0826`, `${bar(3)}.0826`, `1.0826`], step: "2(−1 + 0.5413) = −2 + 1.0826 = −1 + 0.0826" }
+                ]);
+                const q6m = shuffleMcq(mulCase.ans, mulCase.w);
+
+                const divExact = pick([
+                    { a: `${bar(3)}.5001`, k: 3, ans: `${bar(1)}.1667`, w: [`${bar(3)}.1667`, `${bar(2)}.1667`, `1.1667`] },
+                    { a: `${bar(4)}.8322`, k: 2, ans: `${bar(2)}.4161`, w: [`${bar(4)}.4161`, `${bar(1)}.4161`, `2.4161`] },
+                    { a: `${bar(2)}.4312`, k: 2, ans: `${bar(1)}.2156`, w: [`${bar(2)}.2156`, `${bar(1)}.7156`, `1.2156`] }
+                ]);
+                const q7m = shuffleMcq(divExact.ans, divExact.w);
+
+                const divAdj1 = pick([
+                    { a: `${bar(1)}.5412`, k: 2, ans: `${bar(1)}.7706`, w: [`${bar(1)}.2706`, `${bar(2)}.7706`, `0.7706`], step: "(−2 + 1.5412) ÷ 2 = −1 + 0.7706" },
+                    { a: `${bar(1)}.5432`, k: 2, ans: `${bar(1)}.7716`, w: [`${bar(1)}.2716`, `${bar(2)}.7716`, `0.7716`], step: "(−2 + 1.5432) ÷ 2 = −1 + 0.7716" }
+                ]);
+                const q8m = shuffleMcq(divAdj1.ans, divAdj1.w);
+
+                const divAdj2 = pick([
+                    { a: `${bar(2)}.3713`, k: 3, ans: `${bar(1)}.4571`, w: [`${bar(1)}.1238`, `${bar(2)}.4571`, `${bar(3)}.4571`], step: "(−3 + 1.3713) ÷ 3 = −1 + 0.4571" },
+                    { a: `${bar(3)}.5112`, k: 2, ans: `${bar(2)}.7556`, w: [`${bar(1)}.2556`, `${bar(2)}.2556`, `${bar(3)}.7556`], step: "(−4 + 1.5112) ÷ 2 = −2 + 0.7556" }
+                ]);
+                const q9m = shuffleMcq(divAdj2.ans, divAdj2.w);
+
+                const q10m = shuffleMcq(
+                    "(−3 + 1.3713) ÷ 3",
+                    ["(−2 + 0.3713) ÷ 3", "(−3 + 0.3713) ÷ 3", "(−1 + 1.3713) ÷ 3"]
+                );
+
+                return {
+                    title: isEn
+                        ? "📘 Level 02 (Ex 3.3 & 3.5): Operations with Bar Logarithms (10 Problems)"
+                        : "📘 මට්ටම 02 (3.3 & 3.5 අභ්‍යාස): වියුති ඇතුළත් ලඝුගණක එකතු කිරීම, අඩු කිරීම, ගුණ කිරීම හා බෙදීම (ගැටළු 10)",
+                    overview: isEn
+                        ? "Always keep the mantissa POSITIVE! When adding/subtracting or multiplying/dividing, handle the characteristic (integer part) and mantissa (decimal part) carefully so the mantissa never becomes negative."
+                        : "ලඝුගණක සුළු කිරීමේදී දශමාංශය සැමවිටම ධනව තබාගත යුතුය! අඩු කිරීමේදී සෘණ දශමාංශයක් ආවොත් පූර්ණාංශයට −1 ක් සහ දශමාංශයට +1 ක් එක් කරන්න. බෙදීමේදී පූර්ණාංශය නිශ්ශේෂව නොබෙදේ නම්, බෙදෙන සෘණ සංඛ්‍යාවක් ලැබෙන සේ +1, +2 ආදිය දශමාංශයට ගෙන සකසන්න.",
+                    questions: [
+                        {
+                            ex: isEn ? "Exercise 3.3 — Problem 01" : "3.3 අභ්‍යාසය — ගැටළුව 01",
+                            type: "mcq",
+                            text: isEn ? `1. Simplify: <strong>${add1.a} + ${add1.b}</strong>` : `1. සුළු කරන්න: <strong>${add1.a} + ${add1.b}</strong>`,
+                            options: q1m.options, correctIdx: q1m.correctIdx,
+                            hint: isEn ? `💡 Hint: Add the mantissas first, then add the characteristics.` : `💡 ඉඟිය: පළමුව දශමාංශ එකතු කර, ඉන්පසු පූර්ණාංශ එකතු කරන්න.`,
+                            explanation: isEn ? `${add1.a} + ${add1.b} = <strong>${add1.ans}</strong>` : `${add1.a} + ${add1.b} = <strong>${add1.ans}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 3.3 — Problem 02" : "3.3 අභ්‍යාසය — ගැටළුව 02",
+                            type: "mcq",
+                            text: isEn ? `2. Simplify: <strong>${add2.a} + ${add2.b}</strong>` : `2. සුළු කරන්න: <strong>${add2.a} + ${add2.b}</strong>`,
+                            options: q2m.options, correctIdx: q2m.correctIdx,
+                            hint: isEn ? `💡 Hint: When the mantissas add up to 1 or more, carry +1 to the characteristic!` : `💡 ඉඟිය: දශමාංශ එකතුව 1ට වඩා වැඩි වූ විට ලැබෙන +1 පූර්ණාංශයට එකතු කරන්න!`,
+                            explanation: isEn ? `${add2.step} = <strong>${add2.ans}</strong>` : `${add2.step} = <strong>${add2.ans}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 3.3 — Problem 03" : "3.3 අභ්‍යාසය — ගැටළුව 03",
+                            type: "mcq",
+                            text: isEn ? `3. Simplify: <strong>${sub1.a} − ${sub1.b}</strong>` : `3. සුළු කරන්න: <strong>${sub1.a} − ${sub1.b}</strong>`,
+                            options: q3m.options, correctIdx: q3m.correctIdx,
+                            hint: isEn ? `💡 Hint: Subtract mantissas first, then subtract characteristics carefully with signs.` : `💡 ඉඟිය: දකුණේ සිට වමට දශමාංශ අඩු කර, පූර්ණාංශ ලකුණු සමඟ අඩු කරන්න.`,
+                            explanation: isEn ? `${sub1.a} − ${sub1.b} = <strong>${sub1.ans}</strong>` : `${sub1.a} − ${sub1.b} = <strong>${sub1.ans}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 3.3 — Problem 04" : "3.3 අභ්‍යාසය — ගැටළුව 04",
+                            type: "mcq",
+                            text: isEn ? `4. Simplify: <strong>${sub2.a} − ${sub2.b}</strong>` : `4. සුළු කරන්න: <strong>${sub2.a} − ${sub2.b}</strong>`,
+                            options: q4m.options, correctIdx: q4m.correctIdx,
+                            hint: isEn ? `💡 Hint: Remember that −(${bar(1)}) = +1! Rewrite both in (−c + m) form.` : `💡 ඉඟිය: −(${bar(1)}) = +1 වන බව මතක තබාගෙන (−c + m) ආකාරයෙන් ලියා සුළු කරන්න.`,
+                            explanation: isEn ? `${sub2.step}` : `${sub2.step}`
+                        },
+                        {
+                            ex: isEn ? "Exercise 3.3 — Problem 05" : "3.3 අභ්‍යාසය — ගැටළුව 05",
+                            type: "mcq",
+                            text: isEn ? `5. Simplify: <strong>${sub3.a} − ${sub3.b}</strong>` : `5. සුළු කරන්න: <strong>${sub3.a} − ${sub3.b}</strong>`,
+                            options: q5m.options, correctIdx: q5m.correctIdx,
+                            hint: isEn ? `💡 Hint: If the decimal part becomes negative (e.g. −1 − 0.4), add −1 to characteristic and +1 to mantissa (−2 + 0.6).` : `💡 ඉඟිය: දශමාංශ කොටස සෘණ වුවහොත් පූර්ණාංශයට −1 ක් හා දශමාංශයට +1 ක් එකතු කර ධන දශමාංශයක් ලබා ගන්න.`,
+                            explanation: isEn ? `${sub3.step} = <strong>${sub3.ans}</strong>` : `${sub3.step} = <strong>${sub3.ans}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 3.5 — Problem 06" : "3.5 අභ්‍යාසය — ගැටළුව 06",
+                            type: "mcq",
+                            text: isEn ? `6. Simplify: <strong>${mulCase.a} × ${mulCase.k}</strong>` : `6. සුළු කරන්න: <strong>${mulCase.a} × ${mulCase.k}</strong>`,
+                            options: q6m.options, correctIdx: q6m.correctIdx,
+                            hint: isEn ? `💡 Hint: Expand as ${mulCase.k}(−c + m), multiply both parts, and combine the integer carry!` : `💡 ඉඟිය: ${mulCase.k}(−පූර්ණාංශය + දශමාංශය) ලෙස වෙන් වෙන්ව ගුණ කර ලැබෙන ධන පූර්ණාංශය එකතු කරන්න.`,
+                            explanation: isEn ? `${mulCase.step} = <strong>${mulCase.ans}</strong>` : `${mulCase.step} = <strong>${mulCase.ans}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 3.5 — Problem 07" : "3.5 අභ්‍යාසය — ගැටළුව 07",
+                            type: "mcq",
+                            text: isEn ? `7. Simplify: <strong>${divExact.a} ÷ ${divExact.k}</strong>` : `7. සුළු කරන්න: <strong>${divExact.a} ÷ ${divExact.k}</strong>`,
+                            options: q7m.options, correctIdx: q7m.correctIdx,
+                            hint: isEn ? `💡 Hint: The characteristic divides evenly by ${divExact.k}. Divide characteristic and mantissa separately.` : `💡 ඉඟිය: පූර්ණාංශය ${divExact.k}න් ඉතිරි නැතිව බෙදේ. පූර්ණාංශය හා දශමාංශය වෙන වෙනම බෙදන්න.`,
+                            explanation: isEn ? `${divExact.a} ÷ ${divExact.k} = <strong>${divExact.ans}</strong>` : `${divExact.a} ÷ ${divExact.k} = <strong>${divExact.ans}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 3.5 — Problem 08" : "3.5 අභ්‍යාසය — ගැටළුව 08",
+                            type: "mcq",
+                            text: isEn ? `8. Simplify: <strong>${divAdj1.a} ÷ ${divAdj1.k}</strong>` : `8. සුළු කරන්න: <strong>${divAdj1.a} ÷ ${divAdj1.k}</strong>`,
+                            options: q8m.options, correctIdx: q8m.correctIdx,
+                            hint: isEn ? `💡 Hint: −1 is not divisible by 2, so rewrite −1 as −2 + 1 before dividing!` : `💡 ඉඟිය: ${bar(1)} යන්න 2න් හරියටම නොබෙදෙන නිසා −1 = −2 + 1 ලෙස සකස් කර බෙදන්න!`,
+                            explanation: isEn ? `${divAdj1.step} = <strong>${divAdj1.ans}</strong>` : `${divAdj1.step} = <strong>${divAdj1.ans}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 3.5 — Problem 09" : "3.5 අභ්‍යාසය — ගැටළුව 09",
+                            type: "mcq",
+                            text: isEn ? `9. Simplify: <strong>${divAdj2.a} ÷ ${divAdj2.k}</strong>` : `9. සුළු කරන්න: <strong>${divAdj2.a} ÷ ${divAdj2.k}</strong>`,
+                            options: q9m.options, correctIdx: q9m.correctIdx,
+                            hint: isEn ? `💡 Hint: Adjust the negative characteristic to the next multiple of ${divAdj2.k} by adding −1 to characteristic and +1 to mantissa.` : `💡 ඉඟිය: පූර්ණාංශය ${divAdj2.k}න් බෙදෙන ආසන්නතම සෘණ සංඛ්‍යාවට සකසා දශමාංශයට +1ක් එක් කර බෙදන්න.`,
+                            explanation: isEn ? `${divAdj2.step} = <strong>${divAdj2.ans}</strong>` : `${divAdj2.step} = <strong>${divAdj2.ans}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 3.5 — Problem 10" : "3.5 අභ්‍යාසය — ගැටළුව 10",
+                            type: "mcq",
+                            text: isEn ? `10. Why and how do we rewrite <strong>${bar(2)}.3713 ÷ 3</strong> before dividing?` : `10. <strong>${bar(2)}.3713 ÷ 3</strong> බෙදීමේදී පූර්ණාංශය ඉතිරි නැතිව බෙදීම සඳහා එය සකස් කරන නිවැරදි ආකාරය කුමක් ද?`,
+                            options: q10m.options, correctIdx: q10m.correctIdx,
+                            hint: isEn ? `💡 Hint: Since −2 is not divisible by 3, write −2 = −3 + 1 so −3 divides cleanly by 3.` : `💡 ඉඟිය: −2 යන්න 3න් නොබෙදෙන බැවින්, −2 = −3 + 1 ලෙස ගෙන 1 දශමාංශයට එකතු කරයි.`,
+                            explanation: isEn ? `<strong>(−3 + 1.3713) ÷ 3</strong> = ${bar(1)}.4571` : `<strong>(−3 + 1.3713) ÷ 3</strong> = ${bar(1)}.4571`
+                        }
+                    ]
+                };
+            }
+
+            // -----------------------------------------------------------------
+            // මට්ටම 03: 3.4, 3.6 & 3.7 අභ්‍යාස — බල, මූල හා සංයුක්ත ප්‍රකාශන (ගැටළු 10)
+            // -----------------------------------------------------------------
+            if (lvlIdx === 2) {
+                const q1Case = pick([
+                    { expr: "43.85 × 0.7532", lga: "1.6420", lgb: `${bar(1)}.8769`, ans: "1.5189", w: [`0.5189`, `${bar(1)}.5189`, `2.5189`] },
+                    { expr: "0.0034 × 0.8752", lga: `${bar(3)}.5315`, lgb: `${bar(1)}.9421`, ans: `${bar(3)}.4736`, w: [`${bar(4)}.4736`, `${bar(2)}.4736`, `${bar(3)}.5736`] }
+                ]);
+                const q1m = shuffleMcq(q1Case.ans, q1Case.w);
+
+                const q2Case = pick([
+                    { a: "0.3752", b: "0.9321", lga: `${bar(1)}.5742`, lgb: `${bar(1)}.9694`, ans: `${bar(1)}.6048`, w: [`0.6048`, `${bar(2)}.6048`, `${bar(1)}.3952`] },
+                    { a: "0.0875", b: "18.75", lga: `${bar(2)}.9420`, lgb: `1.2730`, ans: `${bar(3)}.6690`, w: [`${bar(1)}.6690`, `${bar(2)}.6690`, `${bar(3)}.3310`] }
+                ]);
+                const q2m = shuffleMcq(q2Case.ans, q2Case.w);
+
+                const q3m = shuffleMcq(
+                    `${bar(1)}.3157`,
+                    [`${bar(2)}.3157`, `0.3157`, `${bar(1)}.6843`]
+                );
+
+                const q4m = shuffleMcq(
+                    `${bar(5)}.3179`,
+                    [`${bar(6)}.3179`, `${bar(4)}.3179`, `${bar(6)}.8179`]
+                );
+
+                const powNumCase = pick([
+                    { base: "354", p: 2, lgBase: "2.5490", lgPow: "5.0980", ans: 125300 },
+                    { base: "27.85", p: 3, lgBase: "1.4448", lgPow: "4.3344", ans: 21600 },
+                    { base: "5.97", p: 2, lgBase: "0.7760", lgPow: "1.5520", ans: 35.65 }
+                ]);
+
+                const rootLawCase = pick([
+                    { sym: `${cubert("x")}`, ans: `${frac(1, 3)} lg x`, w: [`3 lg x`, `${frac(1, 2)} lg x`, `(lg x)³`] },
+                    { sym: `${surd("x")}`, ans: `${frac(1, 2)} lg x`, w: [`2 lg x`, `${frac(1, 3)} lg x`, `(lg x)²`] }
+                ]);
+                const q6m = shuffleMcq(rootLawCase.ans, rootLawCase.w);
+
+                const q7m = shuffleMcq(
+                    `${bar(1)}.9906`,
+                    [`${bar(1)}.3239`, `${bar(3)}.9906`, `0.9906`]
+                );
+
+                const q8m = shuffleMcq(
+                    `${bar(1)}.5799`,
+                    [`${bar(2)}.2465`, `${bar(1)}.2465`, `${bar(3)}.5799`]
+                );
+
+                const q9m = shuffleMcq(
+                    `lg 7.543 + 2 lg 0.987 − ${frac(1, 2)} lg 0.875`,
+                    [`lg 7.543 + 2 lg 0.987 + ${frac(1, 2)} lg 0.875`, `lg 7.543 + lg 0.987² − 2 lg 0.875`, `lg 7.543 × 2 lg 0.987 ÷ ${frac(1, 2)} lg 0.875`]
+                );
+
+                const q10m = shuffleMcq(
+                    "52.2",
+                    ["5.2", "521.5", "0.5"]
+                );
+
+                return {
+                    title: isEn
+                        ? "📘 Level 03 (Ex 3.4, 3.6 & 3.7): Powers, Roots & Combined Expressions (10 Problems)"
+                        : "📘 මට්ටම 03 (3.4, 3.6 & 3.7 අභ්‍යාස): ලඝුගණක මගින් බල, මූල හා සංයුක්ත ප්‍රකාශන සුළු කිරීම (ගැටළු 10)",
+                    overview: isEn
+                        ? "Use the logarithm laws: lg(P×Q) = lg P + lg Q, lg(P/Q) = lg P − lg Q, lg(mʳ) = r lg m, lg(√m) = ½ lg m, and lg(∛m) = ⅓ lg m."
+                        : "ලඝුගණක නීති: lg(P×Q) = lg P + lg Q, lg(P/Q) = lg P − lg Q, lg(mʳ) = r lg m, lg(√m) = ½ lg m, සහ lg(∛m) = ⅓ lg m නිවැරදිව භාවිත කර ගැටළු විසඳන්න.",
+                    questions: [
+                        {
+                            ex: isEn ? "Exercise 3.4 — Problem 01" : "3.4 අභ්‍යාසය — ගැටළුව 01",
+                            type: "mcq",
+                            text: isEn ? `1. Let P = ${q1Case.expr}. Given lg ${q1Case.expr.split(' × ')[0]} = ${q1Case.lga} and lg ${q1Case.expr.split(' × ')[1]} = ${q1Case.lgb}, find <strong>lg P</strong>.` : `1. P = ${q1Case.expr} යැයි ගනිමු. lg ${q1Case.expr.split(' × ')[0]} = ${q1Case.lga} සහ lg ${q1Case.expr.split(' × ')[1]} = ${q1Case.lgb} නම්, <strong>lg P</strong> සොයන්න.`,
+                            options: q1m.options, correctIdx: q1m.correctIdx,
+                            hint: isEn ? `💡 Hint: lg P = ${q1Case.lga} + ${q1Case.lgb}. Add characteristics and mantissas carefully.` : `💡 ඉඟිය: lg P = ${q1Case.lga} + ${q1Case.lgb} ලෙස එකතු කරන්න.`,
+                            explanation: isEn ? `lg P = <strong>${q1Case.ans}</strong>` : `lg P = <strong>${q1Case.ans}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 3.4 — Problem 02" : "3.4 අභ්‍යාසය — ගැටළුව 02",
+                            type: "mcq",
+                            text: isEn ? `2. Let P = ${q2Case.a} ÷ ${q2Case.b}. Given lg ${q2Case.a} = ${q2Case.lga} and lg ${q2Case.b} = ${q2Case.lgb}, find <strong>lg P</strong>.` : `2. P = ${q2Case.a} ÷ ${q2Case.b} නම්, lg ${q2Case.a} = ${q2Case.lga} සහ lg ${q2Case.b} = ${q2Case.lgb} ඇසුරෙන් <strong>lg P</strong> සොයන්න.`,
+                            options: q2m.options, correctIdx: q2m.correctIdx,
+                            hint: isEn ? `💡 Hint: lg P = ${q2Case.lga} − ${q2Case.lgb}. Keep the mantissa positive!` : `💡 ඉඟිය: lg P = ${q2Case.lga} − ${q2Case.lgb} ලෙස අඩු කරන්න. දශමාංශය ධන විය යුතුය!`,
+                            explanation: isEn ? `lg P = <strong>${q2Case.ans}</strong>` : `lg P = <strong>${q2Case.ans}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 3.4 — Problem 03" : "3.4 අභ්‍යාසය — ගැටළුව 03",
+                            type: "mcq",
+                            text: isEn ? `3. For P = ${frac("8.753 × 0.02203", "0.9321")}, given lg 8.753 = 0.9421, lg 0.02203 = ${bar(2)}.3430 and lg 0.9321 = ${bar(1)}.9694, find <strong>lg P</strong>.` : `3. P = ${frac("8.753 × 0.02203", "0.9321")} සඳහා lg 8.753 = 0.9421, lg 0.02203 = ${bar(2)}.3430 සහ lg 0.9321 = ${bar(1)}.9694 නම්, <strong>lg P</strong> සොයන්න.`,
+                            options: q3m.options, correctIdx: q3m.correctIdx,
+                            hint: isEn ? `💡 Hint: First add 0.9421 + ${bar(2)}.3430 = ${bar(1)}.2851, then subtract ${bar(1)}.9694.` : `💡 ඉඟිය: පළමුව 0.9421 + ${bar(2)}.3430 = ${bar(1)}.2851 සොයා, එයින් ${bar(1)}.9694 අඩු කරන්න.`,
+                            explanation: isEn ? `${bar(1)}.2851 − ${bar(1)}.9694 = <strong>${bar(1)}.3157</strong>` : `${bar(1)}.2851 − ${bar(1)}.9694 = <strong>${bar(1)}.3157</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 3.6 — Problem 04" : "3.6 අභ්‍යාසය — ගැටළුව 04",
+                            type: "mcq",
+                            text: isEn ? `4. Given lg 0.0275 = ${bar(2)}.4393, find the value of <strong>lg(0.0275³)</strong>.` : `4. lg 0.0275 = ${bar(2)}.4393 නම්, <strong>lg(0.0275³)</strong> හි අගය සොයන්න.`,
+                            options: q4m.options, correctIdx: q4m.correctIdx,
+                            hint: isEn ? `💡 Hint: 3 × (${bar(2)}.4393) = 3(−2 + 0.4393) = −6 + 1.3179.` : `💡 ඉඟිය: 3 × (${bar(2)}.4393) = 3(−2 + 0.4393) = −6 + 1.3179 ලෙස සුළු කරන්න.`,
+                            explanation: isEn ? `−6 + 1 + 0.3179 = <strong>${bar(5)}.3179</strong>` : `−6 + 1 + 0.3179 = <strong>${bar(5)}.3179</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 3.6 — Problem 05" : "3.6 අභ්‍යාසය — ගැටළුව 05",
+                            type: "num",
+                            text: isEn ? `5. Given lg ${powNumCase.base} = ${powNumCase.lgBase} and antilog ${powNumCase.lgPow} = ${powNumCase.ans}, find the value of <strong>${powNumCase.base}<sup>${powNumCase.p}</sup></strong>.` : `5. lg ${powNumCase.base} = ${powNumCase.lgBase} සහ antilog ${powNumCase.lgPow} = ${powNumCase.ans} නම්, <strong>${powNumCase.base}<sup>${powNumCase.p}</sup></strong> හි අගය ලියන්න.`,
+                            prefix: isEn ? "Value =" : "අගය =", suffix: "", correctValue: powNumCase.ans,
+                            hint: isEn ? `💡 Hint: lg(${powNumCase.base}<sup>${powNumCase.p}</sup>) = ${powNumCase.p} × ${powNumCase.lgBase} = ${powNumCase.lgPow}. Take antilog!` : `💡 ඉඟිය: lg(${powNumCase.base}<sup>${powNumCase.p}</sup>) = ${powNumCase.p} × ${powNumCase.lgBase} = ${powNumCase.lgPow} වේ. එහි antilog අගය ගන්න!`,
+                            explanation: isEn ? `antilog ${powNumCase.lgPow} = <strong>${powNumCase.ans}</strong>` : `antilog ${powNumCase.lgPow} = <strong>${powNumCase.ans}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 3.6 — Problem 06" : "3.6 අභ්‍යාසය — ගැටළුව 06",
+                            type: "mcq",
+                            text: isEn ? `6. Using logarithm laws, how is <strong>lg(${rootLawCase.sym})</strong> written?` : `6. ලඝුගණක නීති අනුව <strong>lg(${rootLawCase.sym})</strong> ලියන නිවැරදි ආකාරය කුමක් ද?`,
+                            options: q6m.options, correctIdx: q6m.correctIdx,
+                            hint: isEn ? `💡 Hint: Write the root as a fractional power first, then apply lg(mʳ) = r lg m.` : `💡 ඉඟිය: පළමුව මූලය භාගික දර්ශකයක් ලෙස ලියා, lg(mʳ) = r lg m නීතිය යොදන්න.`,
+                            explanation: isEn ? `lg(${rootLawCase.sym}) = <strong>${rootLawCase.ans}</strong>` : `lg(${rootLawCase.sym}) = <strong>${rootLawCase.ans}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 3.6 — Problem 07" : "3.6 අභ්‍යාසය — ගැටළුව 07",
+                            type: "mcq",
+                            text: isEn ? `7. Given lg 0.9371 = ${bar(1)}.9717, find <strong>lg(${cubert("0.9371")})</strong>.` : `7. lg 0.9371 = ${bar(1)}.9717 නම්, <strong>lg(${cubert("0.9371")})</strong> හි අගය සොයන්න.`,
+                            options: q7m.options, correctIdx: q7m.correctIdx,
+                            hint: isEn ? `💡 Hint: (${bar(1)}.9717) ÷ 3 = (−3 + 2.9717) ÷ 3.` : `💡 ඉඟිය: (${bar(1)}.9717) ÷ 3 = (−3 + 2.9717) ÷ 3 ලෙස සකස් කර බෙදන්න.`,
+                            explanation: isEn ? `(−3 + 2.9717) ÷ 3 = <strong>${bar(1)}.9906</strong>` : `(−3 + 2.9717) ÷ 3 = <strong>${bar(1)}.9906</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 3.6 — Problem 08" : "3.6 අභ්‍යාසය — ගැටළුව 08",
+                            type: "mcq",
+                            text: isEn ? `8. Given lg 0.0549 = ${bar(2)}.7396, find <strong>lg(${cubert("0.0549")})</strong>.` : `8. lg 0.0549 = ${bar(2)}.7396 නම්, <strong>lg(${cubert("0.0549")})</strong> හි අගය සොයන්න.`,
+                            options: q8m.options, correctIdx: q8m.correctIdx,
+                            hint: isEn ? `💡 Hint: (${bar(2)}.7396) ÷ 3 = (−3 + 1.7396) ÷ 3.` : `💡 ඉඟිය: (${bar(2)}.7396) ÷ 3 = (−3 + 1.7396) ÷ 3 ලෙස සකස් කර බෙදන්න.`,
+                            explanation: isEn ? `(−3 + 1.7396) ÷ 3 = <strong>${bar(1)}.5799</strong>` : `(−3 + 1.7396) ÷ 3 = <strong>${bar(1)}.5799</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 3.7 — Problem 09" : "3.7 අභ්‍යාසය — ගැටළුව 09",
+                            type: "mcq",
+                            text: isEn ? `9. If P = ${frac("7.543 × 0.987²", surd("0.875"))}, which expression gives <strong>lg P</strong>?` : `9. P = ${frac("7.543 × 0.987²", surd("0.875"))} නම්, <strong>lg P</strong> සඳහා නිවැරදි ප්‍රකාශනය තෝරන්න.`,
+                            options: q9m.options, correctIdx: q9m.correctIdx,
+                            hint: isEn ? `💡 Hint: Numerator powers multiply by +coefficient; denominator √0.875 subtracts ½ lg 0.875.` : `💡 ඉඟිය: ලවයේ 0.987² සඳහා +2 lg 0.987 ද, හරයේ ${surd("0.875")} සඳහා −½ lg 0.875 ද යෙදේ.`,
+                            explanation: isEn ? `<strong>lg 7.543 + 2 lg 0.987 − ½ lg 0.875</strong>` : `<strong>lg 7.543 + 2 lg 0.987 − ½ lg 0.875</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 3.7 — Problem 10" : "3.7 අභ්‍යාසය — ගැටළුව 10",
+                            type: "mcq",
+                            text: isEn ? `10. While simplifying P = ${frac(`${surd("0.4537")} × 75.4`, "0.987²")}, you obtain lg P = 1.7172. Given antilog 0.7172 = 5.215, find <strong>P</strong> to 1 decimal place.` : `10. P = ${frac(`${surd("0.4537")} × 75.4`, "0.987²")} සුළු කිරීමේදී lg P = 1.7172 ලැබේ. antilog 0.7172 = 5.215 නම්, <strong>P</strong> හි අගය ආසන්න පළමු දශමස්ථානයට සොයන්න.`,
+                            options: q10m.options, correctIdx: q10m.correctIdx,
+                            hint: isEn ? `💡 Hint: antilog 1.7172 = 5.215 × 10¹ = 52.15. Now round to 1 decimal place!` : `💡 ඉඟිය: antilog 1.7172 = 5.215 × 10¹ = 52.15 වේ. එය පළමු දශමස්ථානයට වටයන්න!`,
+                            explanation: isEn ? `52.15 ≈ <strong>52.2</strong>` : `52.15 ≈ <strong>52.2</strong>`
+                        }
+                    ]
+                };
+            }
+
+            // -----------------------------------------------------------------
+            // මට්ටම 04: 3.8, 3.9 & මිශ්‍ර අභ්‍යාසය — භාවිත, ගණක යන්ත්‍රය හා සා/පෙළ ගැටළු (ගැටළු 10)
+            // -----------------------------------------------------------------
+            const q1m = shuffleMcq(
+                `lg 4 + lg π + 3 lg r − lg 3`,
+                [`lg 4 + lg π + lg r³ + lg 3`, `4 lg 3 + lg π + 3 lg r`, `3 lg r + lg 4 − lg π − lg 3`]
+            );
+
+            const q2m = shuffleMcq(
+                `lg 4 + 2 lg π + lg l − 2 lg T`,
+                [`lg 4 + lg π + lg l − lg T`, `lg 4 + 2 lg π + lg l + 2 lg T`, `2 lg 4 + 2 lg π + lg l − 2 lg T`]
+            );
+
+            const q3m = shuffleMcq(
+                isEn ? "Because lg(R² − r²) ≠ lg R² − lg r²; logs work directly on products" : "lg(R² − r²) ≠ lg R² − lg r² බැවින් ගුණිතයක් ලෙස සකස් කිරීමට",
+                isEn
+                    ? ["Because π cannot be used with subtraction", "Because R and r must be added in scientific notation", "Because log tables only work for numbers > 1"]
+                    : ["π සමඟ අඩු කිරීම කළ නොහැකි බැවින්", "R සහ r විද්‍යාත්මක අංකනයෙන් එකතු කිරීමට", "ලඝුගණක වගුව 1ට වැඩි සංඛ්‍යා සඳහා පමණක් වලංගු බැවින්"]
+            );
+
+            const triCase = pick([
+                { pq: "3.75", qr: "0.94", sum: "4.69", diff: "2.81" },
+                { pq: "5.42", qr: "1.28", sum: "6.70", diff: "4.14" }
+            ]);
+            const q4m = shuffleMcq(
+                `${surd(`${triCase.sum} × ${triCase.diff}`)}`,
+                [`${surd(`${triCase.sum} − ${triCase.diff}`)}`, `${triCase.sum} × ${triCase.diff}`, `${surd(`${triCase.pq} × ${triCase.qr}`)}`]
+            );
+
+            const calcPowCase = pick([
+                { b: "275", p: "3", ans: `${key("2")}${key("7")}${key("5")}${key("xⁿ")}${key("3")}${key("=")}`, w: [`${key("2")}${key("7")}${key("5")}${key("×")}${key("3")}${key("=")}`, `${key("3")}${key("xⁿ")}${key("2")}${key("7")}${key("5")}${key("=")}`, `${key("2")}${key("7")}${key("5")}${key("shift")}${key("xⁿ")}${key("3")}${key("=")}`] },
+                { b: "5.85", p: "3", ans: `${key("5")}${key(".")}${key("8")}${key("5")}${key("xⁿ")}${key("3")}${key("=")}`, w: [`${key("5")}${key(".")}${key("8")}${key("5")}${key("×")}${key("3")}${key("=")}`, `${key("5")}${key(".")}${key("8")}${key("5")}${key("shift")}${key("xⁿ")}${key("3")}${key("=")}`, `${key("3")}${key("xⁿ")}${key("5")}${key(".")}${key("8")}${key("5")}${key("=")}`] }
+            ]);
+            const q5m = shuffleMcq(calcPowCase.ans, calcPowCase.w);
+
+            const q6m = shuffleMcq(
+                `${key("2")}${key("3")}${key("1")}${key("3")}${key("4")}${key("4")}${key("1")}${key("shift")}${key("xⁿ")}${key("4")}${key("=")}`,
+                [
+                    `${key("2")}${key("3")}${key("1")}${key("3")}${key("4")}${key("4")}${key("1")}${key("xⁿ")}${key("4")}${key("=")}`,
+                    `${key("4")}${key("shift")}${key("xⁿ")}${key("2")}${key("3")}${key("1")}${key("3")}${key("4")}${key("4")}${key("1")}${key("=")}`,
+                    `${key("2")}${key("3")}${key("1")}${key("3")}${key("4")}${key("4")}${key("1")}${key("÷")}${key("4")}${key("=")}`
+                ]
+            );
+
+            const q7m = shuffleMcq(
+                `${key("5")}${key(".")}${key("2")}${key("1")}${key("xⁿ")}${key("3")}${key("×")}${key("4")}${key(".")}${key("3")}${key("shift")}${key("xⁿ")}${key("3")}${key("÷")}${key("3")}${key("2")}${key("7")}${key("5")}${key("=")}`,
+                [
+                    `${key("5")}${key(".")}${key("2")}${key("1")}${key("×")}${key("3")}${key("×")}${key("4")}${key(".")}${key("3")}${key("xⁿ")}${key("3")}${key("÷")}${key("3")}${key("2")}${key("7")}${key("5")}${key("=")}`,
+                    `${key("5")}${key(".")}${key("2")}${key("1")}${key("xⁿ")}${key("3")}${key("÷")}${key("4")}${key(".")}${key("3")}${key("shift")}${key("xⁿ")}${key("3")}${key("×")}${key("3")}${key("2")}${key("7")}${key("5")}${key("=")}`,
+                    `${key("5")}${key(".")}${key("2")}${key("1")}${key("shift")}${key("xⁿ")}${key("3")}${key("×")}${key("4")}${key(".")}${key("3")}${key("xⁿ")}${key("3")}${key("÷")}${key("3")}${key("2")}${key("7")}${key("5")}${key("=")}`
+                ]
+            );
+
+            const q8m = shuffleMcq(
+                `0 − ${frac(1, 2)} lg 0.954`,
+                [`1 − ${frac(1, 2)} lg 0.954`, `${frac(1, 2)} lg 0.954 − 1`, `0 + ${frac(1, 2)} lg 0.954`]
+            );
+
+            const ciCase = pick([
+                { P: 675, r: 3.5, n: 3, rateDec: "1.035" },
+                { P: 850, r: 4.5, n: 5, rateDec: "1.045" }
+            ]);
+            const q9m = shuffleMcq(
+                `lg ${ciCase.P} + ${ciCase.n} lg ${ciCase.rateDec}`,
+                [`lg ${ciCase.P} + ${ciCase.n} lg ${ciCase.r}`, `${ciCase.n}(lg ${ciCase.P} + lg ${ciCase.rateDec})`, `lg ${ciCase.P} × ${ciCase.n} lg ${ciCase.rateDec}`]
+            );
+
+            const secAngle = pick([73, 45, 60, 120]);
+            const q10m = shuffleMcq(
+                `${frac(secAngle, 360)}`,
+                [`${frac(secAngle, 180)}`, `${frac(360, secAngle)}`, `${frac(secAngle, 100)}`]
+            );
+
+            return {
+                title: isEn
+                    ? "📘 Level 04 (Ex 3.8, 3.9 & Miscellaneous): Applications, Calculator & O/L Problems (10 Problems)"
+                    : "📘 මට්ටම 04 (3.8, 3.9 & මිශ්‍ර අභ්‍යාසය): ලඝුගණක භාවිත, ගණක යන්ත්‍රය හා සා/පෙළ ගැටළු (ගැටළු 10)",
+                overview: isEn
+                    ? "Apply logarithms to real-world formulas (volumes, areas, Pythagoras with a²−b² = (a+b)(a−b), compound interest), master scientific calculator key sequences, and solve O/L mixed problems."
+                    : "පරිමාව, වර්ගඵලය, පයිතගරස් ප්‍රමේයය (වර්ග දෙකක අන්තරය a²−b² = (a+b)(a−b) යොදා සාධක වෙන් කිරීම), වැල් පොලී සූත්‍ර සහ විද්‍යාත්මක ගණක යන්ත්‍රයේ යතුරු අනුපිළිවෙළ ආශ්‍රිත සා/පෙළ මට්ටමේ ගැටළු විසඳන්න.",
+                questions: [
+                    {
+                        ex: isEn ? "Exercise 3.8 — Problem 01" : "3.8 අභ්‍යාසය — ගැටළුව 01",
+                        type: "mcq",
+                        text: isEn ? `1. Volume of a sphere is V = ${frac(4, 3)}πr³. Which logarithmic equation is correct for lg V?` : `1. ගෝලයක පරිමාව V = ${frac(4, 3)}πr³ වේ. <strong>lg V</strong> සඳහා නිවැරදි ප්‍රකාශනය කුමක් ද?`,
+                        options: q1m.options, correctIdx: q1m.correctIdx,
+                        hint: isEn ? `💡 Hint: 4, π and r³ are multiplied (add their logs), while 3 is in the denominator (subtract lg 3).` : `💡 ඉඟිය: 4, π, r³ ගුණ වී ඇති අතර 3 න් බෙදී ඇත. r³ හි ලඝුගණකය 3 lg r වේ.`,
+                        explanation: isEn ? `lg V = <strong>lg 4 + lg π + 3 lg r − lg 3</strong>` : `lg V = <strong>lg 4 + lg π + 3 lg r − lg 3</strong>`
+                    },
+                    {
+                        ex: isEn ? "Exercise 3.8 — Problem 02" : "3.8 අභ්‍යාසය — ගැටළුව 02",
+                        type: "mcq",
+                        text: isEn ? `2. Given the formula g = ${frac("4π²l", "T²")}, express <strong>lg g</strong> in terms of logarithms.` : `2. g = ${frac("4π²l", "T²")} සූත්‍රය සඳහා <strong>lg g</strong> ලඝුගණක ඇසුරෙන් දක්වන්න.`,
+                        options: q2m.options, correctIdx: q2m.correctIdx,
+                        hint: isEn ? `💡 Hint: Notice that π² gives 2 lg π, and T² in the denominator gives −2 lg T.` : `💡 ඉඟිය: ලවයේ π² නිසා +2 lg π ද, හරයේ T² නිසා −2 lg T ද ලැබේ.`,
+                        explanation: isEn ? `lg g = <strong>lg 4 + 2 lg π + lg l − 2 lg T</strong>` : `lg g = <strong>lg 4 + 2 lg π + lg l − 2 lg T</strong>`
+                    },
+                    {
+                        ex: isEn ? "Exercise 3.8 — Problem 03" : "3.8 අභ්‍යාසය — ගැටළුව 03",
+                        type: "mcq",
+                        text: isEn ? `3. When finding the remaining area A = π(R² − r²) using logarithms, why do we factorize it as π(R + r)(R − r) first?` : `3. වෘත්තාකාර තහඩුවකින් කොටසක් කපා ඉවත් කළ විට ඉතිරි වර්ගඵලය A = π(R² − r²) ලැබේ. ලඝුගණක යෙදීමට පෙර එය π(R + r)(R − r) ලෙස සාධක වෙන් කරන්නේ ඇයි?`,
+                        options: q3m.options, correctIdx: q3m.correctIdx,
+                        hint: isEn ? `💡 Hint: Can you distribute lg over subtraction like lg(a − b)? No!` : `💡 ඉඟිය: අඩු කිරීමක් මත ලඝුගණක බෙදා හැරිය නොහැක! ලඝුගණක නීති අදාළ වන්නේ ගුණ කිරීම් හා බෙදීම් සඳහා පමණි.`,
+                        explanation: isEn ? `<strong>${isEn ? "Because lg(R² − r²) ≠ lg R² − lg r²" : "lg(R² − r²) ≠ lg R² − lg r² බැවින්"}</strong>` : `<strong>lg(R² − r²) ≠ lg R² − lg r² බැවින් ගුණිතයක් ලෙස සකස් කිරීමට</strong>`
+                    },
+                    {
+                        ex: isEn ? "Exercise 3.8 — Problem 04" : "3.8 අභ්‍යාසය — ගැටළුව 04",
+                        type: "mcq",
+                        text: isEn ? `4. In right-angled ΔPQR (∠R = 90°), hypotenuse PQ = ${triCase.pq} m and QR = ${triCase.qr} m. Express PR = ${surd(`${triCase.pq}² − ${triCase.qr}²`)} in a form ready for logarithms.` : `4. සෘජුකෝණී ΔPQR හි කර්ණය PQ = ${triCase.pq} m හා QR = ${triCase.qr} m නම්, PR = ${surd(`${triCase.pq}² − ${triCase.qr}²`)} ලඝුගණක වගුවට සුදුසු ආකාරයෙන් ලියන්න.`,
+                        options: q4m.options, correctIdx: q4m.correctIdx,
+                        hint: isEn ? `💡 Hint: Use a² − b² = (a + b)(a − b) with a = ${triCase.pq} and b = ${triCase.qr}.` : `💡 ඉඟිය: a² − b² = (a + b)(a − b) යොදා (${triCase.pq} + ${triCase.qr})(${triCase.pq} − ${triCase.qr}) ගණනය කරන්න.`,
+                        explanation: isEn ? `(${triCase.pq} + ${triCase.qr}) = ${triCase.sum}, (${triCase.pq} − ${triCase.qr}) = ${triCase.diff} ⇒ <strong>${surd(`${triCase.sum} × ${triCase.diff}`)}</strong>` : `(${triCase.pq} + ${triCase.qr}) = ${triCase.sum}, (${triCase.pq} − ${triCase.qr}) = ${triCase.diff} ⇒ <strong>${surd(`${triCase.sum} × ${triCase.diff}`)}</strong>`
+                    },
+                    {
+                        ex: isEn ? "Exercise 3.9 — Problem 05" : "3.9 අභ්‍යාසය — ගැටළුව 05",
+                        type: "mcq",
+                        text: isEn ? `5. Which scientific calculator key sequence computes <strong>${calcPowCase.b}<sup>${calcPowCase.p}</sup></strong>?` : `5. විද්‍යාත්මක ගණක යන්ත්‍රයකින් <strong>${calcPowCase.b}<sup>${calcPowCase.p}</sup></strong> ගණනය කිරීමට ක්‍රියාත්මක කළ යුතු යතුරු අනුපිළිවෙළ කුමක් ද?`,
+                        options: q5m.options, correctIdx: q5m.correctIdx,
+                        hint: isEn ? `💡 Hint: Enter base, press the power key [xⁿ], enter exponent ${calcPowCase.p}, then [=].` : `💡 ඉඟිය: පාදය ඇතුළත් කර බල යතුර [${key("xⁿ")}] ඔබා දර්ශකය ${calcPowCase.p} සහ [${key("=")}] ඔබන්න.`,
+                        explanation: isEn ? `<strong>${calcPowCase.ans}</strong>` : `<strong>${calcPowCase.ans}</strong>`
+                    },
+                    {
+                        ex: isEn ? "Exercise 3.9 — Problem 06" : "3.9 අභ්‍යාසය — ගැටළුව 06",
+                        type: "mcq",
+                        text: isEn ? `6. Which key sequence finds the 4th root <strong>${fourthrt("2313441")}</strong> on a scientific calculator?` : `6. විද්‍යාත්මක ගණක යන්ත්‍රයකින් <strong>${fourthrt("2313441")}</strong> සෙවීමට ක්‍රියාත්මක කළ යුතු යතුරු අනුපිළිවෙළ කුමක් ද?`,
+                        options: q6m.options, correctIdx: q6m.correctIdx,
+                        hint: isEn ? `💡 Hint: To get a root (ⁿ√x), you must press [shift] before [xⁿ].` : `💡 ඉඟිය: මූලයක් ලබා ගැනීමේදී ${key("xⁿ")} යතුරට පෙර ${key("shift")} යතුර භාවිත කළ යුතුය.`,
+                        explanation: isEn ? `<strong>${key("2")}${key("3")}${key("1")}${key("3")}${key("4")}${key("4")}${key("1")}${key("shift")}${key("xⁿ")}${key("4")}${key("=")}</strong> (= 39)` : `<strong>${key("2")}${key("3")}${key("1")}${key("3")}${key("4")}${key("4")}${key("1")}${key("shift")}${key("xⁿ")}${key("4")}${key("=")}</strong> (= 39)`
+                    },
+                    {
+                        ex: isEn ? "Exercise 3.9 — Problem 07" : "3.9 අභ්‍යාසය — ගැටළුව 07",
+                        type: "mcq",
+                        text: isEn ? `7. Which key sequence correctly computes <strong>${frac(`5.21³ × ${cubert("4.3")}`, "3275")}</strong>?` : `7. <strong>${frac(`5.21³ × ${cubert("4.3")}`, "3275")}</strong> ගණනය කිරීමට නිවැරදි යතුරු අනුපිළිවෙළ තෝරන්න.`,
+                        options: q7m.options, correctIdx: q7m.correctIdx,
+                        hint: isEn ? `💡 Hint: Use [xⁿ] for 5.21³, then × 4.3, then [shift] [xⁿ] 3 for cube root, then ÷ 3275 =.` : `💡 ඉඟිය: 5.21³ සඳහා ${key("xⁿ")} 3 ද, ${cubert("4.3")} සඳහා ${key("shift")}${key("xⁿ")} 3 ද, අවසානයේ ÷ 3275 = ද යොදන්න.`,
+                        explanation: isEn ? `Correct sequence uses [xⁿ] for power and [shift][xⁿ] for cube root.` : `බලයට ${key("xⁿ")} සහ ඝනමූලයට ${key("shift")}${key("xⁿ")} යෙදූ අනුපිළිවෙළ නිවැරදි වේ.`
+                    },
+                    {
+                        ex: isEn ? "Miscellaneous Exercise — Problem 08" : "මිශ්‍ර අභ්‍යාසය — ගැටළුව 08",
+                        type: "mcq",
+                        text: isEn ? `8. Let P = ${frac("1", surd("0.954"))}. What is the correct expression for <strong>lg P</strong>?` : `8. P = ${frac("1", surd("0.954"))} නම්, <strong>lg P</strong> සඳහා නිවැරදි ප්‍රකාශනය කුමක් ද?`,
+                        options: q8m.options, correctIdx: q8m.correctIdx,
+                        hint: isEn ? `💡 Hint: lg P = lg 1 − ½ lg 0.954. What is the value of lg 1?` : `💡 ඉඟිය: lg P = lg 1 − ½ lg 0.954 වේ. lg 1 හි අගය කීය ද?`,
+                        explanation: isEn ? `Since lg 1 = 0, lg P = <strong>0 − ½ lg 0.954</strong>` : `lg 1 = 0 බැවින් lg P = <strong>0 − ½ lg 0.954</strong>`
+                    },
+                    {
+                        ex: isEn ? "Miscellaneous Exercise — Problem 09" : "මිශ්‍ර අභ්‍යාසය — ගැටළුව 09",
+                        type: "mcq",
+                        text: isEn ? `9. In A = P(1 + ${frac("r", "100")})<sup>n</sup>, if P = ${ciCase.P}, r = ${ciCase.r} and n = ${ciCase.n}, express <strong>lg A</strong>.` : `9. A = P(1 + ${frac("r", "100")})<sup>n</sup> සූත්‍රයේ P = ${ciCase.P}, r = ${ciCase.r} හා n = ${ciCase.n} විට <strong>lg A</strong> ලියන්න.`,
+                        options: q9m.options, correctIdx: q9m.correctIdx,
+                        hint: isEn ? `💡 Hint: First simplify (1 + ${ciCase.r}/100) = ${ciCase.rateDec}, then apply lg(P × xⁿ) = lg P + n lg x.` : `💡 ඉඟිය: පළමුව (1 + ${ciCase.r}/100) = ${ciCase.rateDec} ලෙස සුළු කර lg(P × xⁿ) = lg P + n lg x යොදන්න.`,
+                        explanation: isEn ? `lg A = <strong>lg ${ciCase.P} + ${ciCase.n} lg ${ciCase.rateDec}</strong>` : `lg A = <strong>lg ${ciCase.P} + ${ciCase.n} lg ${ciCase.rateDec}</strong>`
+                    },
+                    {
+                        ex: isEn ? "Miscellaneous Exercise — Problem 10" : "මිශ්‍ර අභ්‍යාසය — ගැටළුව 10",
+                        type: "mcq",
+                        text: isEn ? `10. A sector of angle ${secAngle}° is cut from a circular metal plate. What fraction of the full circle's area is this sector?` : `10. වෘත්තාකාර ලෝහ තහඩුවකින් කේන්ද්‍රයේ කෝණය ${secAngle}° ක් වූ කේන්ද්‍රික ඛණ්ඩයක් කපා ගන්නා ලදී. කේන්ද්‍රික ඛණ්ඩයේ වර්ගඵලය වෘත්තයේ වර්ගඵලයෙන් කවර භාගයක් ද?`,
+                        options: q10m.options, correctIdx: q10m.correctIdx,
+                        hint: isEn ? `💡 Hint: A full circle has 360° around the center.` : `💡 ඉඟිය: සම්පූර්ණ වෘත්තයක කේන්ද්‍රය වටා කෝණය 360° කි.`,
+                        explanation: isEn ? `Fraction of circle = <strong>${frac(secAngle, 360)}</strong>` : `වෘත්තයෙන් භාගය = <strong>${frac(secAngle, 360)}</strong>`
+                    }
+                ]
+            };
+        }
+
+        /* =====================================================================
+           පාලන ක්‍රියාවලිය (State, Timers & UI Rendering)
+           ===================================================================== */
+        const LEVEL_META = {
+            si: [
+                { num: "මට්ටම 01 • පුනරීක්ෂණ, 3.1 & 3.2", name: "වියුති ලඝුගණක හා ප්‍රතිලඝුගණක", desc: "0 හා 1 අතර සංඛ්‍යා, පූර්ණාංශය හා antilog (ගැටළු 10)" },
+                { num: "මට්ටම 02 • 3.3 & 3.5 අභ්‍යාස", name: "වියුති ලඝුගණක ගණිත කර්ම", desc: "එකතු, අඩු, ගුණ කිරීම හා බෙදීම (ගැටළු 10)" },
+                { num: "මට්ටම 03 • 3.4, 3.6 & 3.7 අභ්‍යාස", name: "බල, මූල හා සංයුක්ත ප්‍රකාශන", desc: "ලඝුගණක නීති, බල, මූල හා සුළු කිරීම (ගැටළු 10)" },
+                { num: "මට්ටම 04 • 3.8, 3.9 & මිශ්‍ර", name: "භාවිත, ගණක යන්ත්‍රය හා සා/පෙළ", desc: "සූත්‍ර, ගණක යන්ත්‍ර යතුරු හා මිශ්‍ර ගැටළු (ගැටළු 10)" }
+            ],
+            en: [
+                { num: "Level 01 • Rev, Ex 3.1 & 3.2", name: "Logs of Numbers < 1 & Antilogs", desc: "Bar characteristics & antilogarithms (10 Problems)" },
+                { num: "Level 02 • Ex 3.3 & 3.5", name: "Operations with Bar Logs", desc: "Add, subtract, multiply & divide bar logs (10 Problems)" },
+                { num: "Level 03 • Ex 3.4, 3.6 & 3.7", name: "Powers, Roots & Expressions", desc: "Log laws, powers, roots & combined expressions (10 Problems)" },
+                { num: "Level 04 • Ex 3.8, 3.9 & Misc", name: "Applications & Calculator", desc: "Formulas, calculator keys & O/L mixed problems (10 Problems)" }
+            ]
+        };
+
+        let currentLang = 'si', currentLevelIdx = 0, activeLevelData = null;
+        let qSeconds = [], qSolved = [], qSelectedMcq = [], activeQIndex = -1, timerRunning = false, masterTimer = null;
+
+        function buildLevelCards() {
+            const container = document.getElementById('levelCardsContainer');
+            const isEn = (currentLang === 'en');
+            const cards = LEVEL_META[currentLang];
+            container.innerHTML = cards.map((c, idx) => {
+                const earned = hasStar(idx);
+                const activeCls = (idx === currentLevelIdx) ? 'active' : '';
+                const starCls = earned ? 'completed-star' : '';
+                const enCls = isEn ? 'en-mode' : '';
+                const starBadge = earned
+                    ? `<span class="card-star-status">⭐ ${isEn ? 'Star Earned' : 'තරුව ලබාගෙන ඇත'}</span>`
+                    : `<span class="card-star-status pending">☆ ${isEn ? '1 Star' : 'තරුවක් සඳහා'}</span>`;
+                return `
+                    <div class="rb-prob-card ${enCls} ${activeCls} ${starCls}" onclick="selectLevel(${idx}, false)">
+                        <div>
+                            <div class="rb-pcard-top">
+                                <span class="rb-pcard-badge">${c.num}</span>
+                                ${starBadge}
+                            </div>
+                            <div class="rb-pcard-title">${c.name}</div>
+                            <div class="rb-pcard-sub">${c.desc}</div>
+                        </div>
+                        <div class="rb-pcard-btn">${isEn ? 'Select Level (10 Qs) →' : 'මට්ටම තෝරන්න (ගැටළු 10) →'}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function startSession() {
+            document.getElementById('l03StartGate').style.display = 'none';
+            document.getElementById('l03ActiveWorkspace').style.display = 'block';
+            timerRunning = true;
+            activeQIndex = 0;
+            startMasterTimer();
+            updateTimersUI();
+            const firstInp = document.getElementById('qInput-0');
+            if (firstInp) { setActiveQuestion(0); firstInp.focus(); }
+            else { setActiveQuestion(0); }
+        }
+
+        function startMasterTimer() {
+            if (masterTimer) return;
+            masterTimer = setInterval(() => {
+                if (timerRunning && activeQIndex !== -1 && !qSolved[activeQIndex]) {
+                    qSeconds[activeQIndex]++;
+                    updateTimersUI();
+                }
+            }, 1000);
+        }
+
+        function stopMasterTimer() {
+            timerRunning = false;
+            if (masterTimer) { clearInterval(masterTimer); masterTimer = null; }
+        }
+
+        function updateTimersUI() {
+            let total = 0;
+            for (let i = 0; i < qSeconds.length; i++) {
+                total += qSeconds[i];
+                const badge = document.getElementById(`qTimer-${i}`);
+                if (badge) {
+                    badge.textContent = '⏱️ ' + formatTime(qSeconds[i], currentLang);
+                    badge.classList.remove('running', 'done');
+                    if (qSolved[i]) badge.classList.add('done');
+                    else if (timerRunning && i === activeQIndex) badge.classList.add('running');
+                }
+            }
+            document.getElementById('totalTimeDisplay').textContent = formatTime(total, currentLang);
+        }
+
+        function setActiveQuestion(idx) {
+            if (qSolved[idx]) return;
+            activeQIndex = idx;
+            document.querySelectorAll('#questionsContainer .question-card').forEach((card, i) => {
+                card.classList.toggle('active-q', i === idx && !qSolved[i]);
+            });
+            updateTimersUI();
+        }
+
+        function selectMcqOption(qIdx, optIdx) {
+            if (qSolved[qIdx]) return;
+            document.getElementById('alertMsg').style.display = 'none';
+            setActiveQuestion(qIdx);
+            qSelectedMcq[qIdx] = optIdx;
+            document.querySelectorAll(`#mcqGroup-${qIdx} .mcq-opt-btn`).forEach((btn, idx) => {
+                btn.classList.remove('opt-wrong');
+                btn.classList.toggle('selected', idx === optIdx);
+            });
+        }
+
+        function onInputTyping(i) {
+            document.getElementById('alertMsg').style.display = 'none';
+            setActiveQuestion(i);
+            const inp = document.getElementById(`qInput-${i}`);
+            if (inp && inp.classList.contains('input-wrong')) inp.classList.remove('input-wrong');
+        }
+
+        function handleKey(e, i) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                for (let next = i + 1; next < activeLevelData.questions.length; next++) {
+                    if (!qSolved[next]) {
+                        const nxtEl = document.getElementById(`qInput-${next}`);
+                        if (nxtEl) nxtEl.focus();
+                        return;
+                    }
+                }
+                checkAnswers();
+            }
+        }
+
+        function parseShortAnswer(rawStr) {
+            if (!rawStr) return NaN;
+            let cleaned = rawStr.replace(/[\s,]/g, '').replace(/−/g, '-').trim().replace(/\.$/, '');
+            if (cleaned === '' || !/^-?\d+(\.\d+)?$/.test(cleaned)) return NaN;
+            return Number(cleaned);
+        }
+
+        function renderLevelUI(autoStart = false) {
+            stopMasterTimer();
+            const isEn = (currentLang === 'en');
+            const lvl = activeLevelData;
+            const totalQ = lvl.questions.length;
+
+            qSeconds = new Array(totalQ).fill(0);
+            qSolved = new Array(totalQ).fill(false);
+            qSelectedMcq = new Array(totalQ).fill(-1);
+            activeQIndex = -1;
+
+            document.getElementById('langBtnSi').classList.toggle('active', !isEn);
+            document.getElementById('langBtnEn').classList.toggle('active', isEn);
+            updateStarHeaderUI();
+            buildLevelCards();
+
+            document.getElementById('l03MainTitle').textContent = isEn
+                ? '🔢 Lesson 03: Indices & Logarithms II (Revision to Miscellaneous Exercise)'
+                : '🔢 03 පාඩම: දර්ශක හා ලඝුගණක II (පුනරීක්ෂණ සිට මිශ්‍ර අභ්‍යාසය දක්වා)';
+
+            const meta = LEVEL_META[currentLang][currentLevelIdx];
+            const alreadyEarned = hasStar(currentLevelIdx);
+            document.getElementById('l03GateTitle').textContent = isEn
+                ? `📘 ${meta.num}: ${meta.name} ${alreadyEarned ? '(⭐ Star Earned)' : ''}`
+                : `📘 ${meta.num}: ${meta.name} ${alreadyEarned ? '(⭐ තරුව ලබාගෙන ඇත)' : ''}`;
+            document.getElementById('l03GateDesc').innerHTML = isEn
+                ? 'Click <strong>"Start Answering (10 Problems)"</strong> below to reveal all 10 problems. Complete all 10 problems to earn a ⭐ Star for this level!'
+                : 'පහත <strong>"පිළිතුරු සැපයීම අරඹන්න (ගැටළු 10)"</strong> මත click කළ පසු ගැටළු 10 ප්‍රදර්ශනය වේ. ගැටළු 10ම නිවැරදිව විසඳා මෙම මට්ටමට අදාළ ⭐ තරුව දිනාගන්න!';
+            document.getElementById('l03BeginBtn').textContent = isEn
+                ? '▶️ Start Answering (10 Problems)'
+                : '▶️ පිළිතුරු සැපයීම අරඹන්න (ගැටළු 10)';
+
+            document.getElementById('l03StartGate').style.display = 'block';
+            document.getElementById('l03ActiveWorkspace').style.display = 'none';
+
+            document.getElementById('lblTotalTime').textContent = isEn ? '⏱️ Total Time:' : '⏱️ මුළු ගත වූ කාලය:';
+            document.getElementById('lblScore').textContent = isEn ? '🎯 Score:' : '🎯 ලකුණු:';
+            document.getElementById('liveScoreDisplay').textContent = `0 / ${totalQ}`;
+
+            document.getElementById('topRandomBtn').textContent = isEn ? '🎲 New Values' : '🎲 වෙනත් අගයන්';
+            document.getElementById('bottomRandomBtn').textContent = isEn ? '🎲 New Values' : '🎲 වෙනත් අගයන්';
+            document.getElementById('l03PracticeAgainBtn').textContent = isEn
+                ? '🎲 New Values (Practise Same Star Level)'
+                : '🎲 වෙනත් අගයන් (එම තරු මට්ටමේම පුහුණු වන්න)';
+
+            document.getElementById('levelTitle').innerHTML = lvl.title;
+            document.getElementById('levelOverview').innerHTML = lvl.overview;
+            document.getElementById('instructionNote').innerHTML = isEn
+                ? '✍️ Instructions: Timer is running! Answer all 10 problems below to earn your ⭐ Star for this level.'
+                : '✍️ උපදෙස්: ගැටළු දිස් වූ මොහොතේ සිට කාලය ගණනය වේ! ගැටළු 10ටම නිවැරදි පිළිතුරු ලබා දී මෙම මට්ටමේ ⭐ තරුව දිනාගන්න.';
+
+            document.getElementById('scoreCard').classList.remove('show');
+            document.getElementById('alertMsg').style.display = 'none';
+
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.textContent = isEn ? '✅ Check All 10 Answers' : '✅ පිළිතුරු 10 පරීක්ෂා කරන්න';
+            submitBtn.className = 'act-btn btn-submit';
+            submitBtn.disabled = false;
+            submitBtn.style.opacity = '1';
+            submitBtn.style.cursor = 'pointer';
+            document.getElementById('resetBtn').textContent = isEn ? '🔄 Clear Answers' : '🔄 පිළිතුරු මකන්න';
+
+            document.getElementById('questionsContainer').innerHTML = lvl.questions.map((q, i) => {
+                let inputHtml = '';
+                if (q.type === 'mcq') {
+                    inputHtml = `<div class="mcq-options-grid" id="mcqGroup-${i}">
+                        ${q.options.map((opt, oIdx) => `<button type="button" class="mcq-opt-btn" id="opt-${i}-${oIdx}" onclick="selectMcqOption(${i}, ${oIdx})">${opt}</button>`).join('')}
+                    </div>`;
+                } else {
+                    inputHtml = `<div class="short-answer-group">
+                        ${q.prefix ? `<span class="currency-prefix">${q.prefix}</span>` : ''}
+                        <input type="text" class="short-answer-input" id="qInput-${i}" placeholder="${isEn ? 'Type number' : 'සංඛ්‍යාව ටයිප් කරන්න'}" onfocus="setActiveQuestion(${i})" oninput="onInputTyping(${i})" onkeydown="handleKey(event, ${i})" autocomplete="off">
+                        ${q.suffix ? `<span class="unit-suffix">${q.suffix}</span>` : ''}
+                    </div>`;
+                }
+                return `
+                    <div class="question-card" id="qCard-${i}">
+                        <div class="q-header-row">
+                            <div style="flex:1;">
+                                <span class="q-exercise-badge">${q.ex}</span>
+                                <div class="question-text">${q.text}</div>
+                            </div>
+                            <div class="q-timer-badge" id="qTimer-${i}">⏱️ ${formatTime(0, currentLang)}</div>
+                        </div>
+                        ${inputHtml}
+                        <div class="explanation-box" id="exp-${i}"></div>
+                    </div>
+                `;
+            }).join('');
+
+            updateTimersUI();
+            if (autoStart) startSession();
+        }
+
+        function selectLevel(lvlIdx, autoStart = false) {
+            currentLevelIdx = lvlIdx;
+            activeLevelData = generateLevelData(currentLang, lvlIdx);
+            renderLevelUI(autoStart);
+        }
+
+        function switchMedium(lang) {
+            if (currentLang === lang) return;
+            currentLang = lang;
+            selectLevel(currentLevelIdx, false);
+        }
+
+        function randomizeCurrentLevel() {
+            activeLevelData = generateLevelData(currentLang, currentLevelIdx);
+            renderLevelUI(true);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function practiceSameLevelNewValues() {
+            randomizeCurrentLevel();
+        }
+
+        function goToNextLevel() {
+            const nextLvl = (currentLevelIdx + 1) % TOTAL_LEVELS;
+            selectLevel(nextLvl, false);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetCurrentAnswers() {
+            renderLevelUI(true);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function checkAnswers() {
+            const isEn = (currentLang === 'en');
+            const lvl = activeLevelData;
+            const totalQ = lvl.questions.length;
+
+            for (let i = 0; i < totalQ; i++) {
+                if (qSolved[i]) continue;
+                const q = lvl.questions[i];
+                if (q.type === 'mcq' && qSelectedMcq[i] === -1) {
+                    const alertBox = document.getElementById('alertMsg');
+                    alertBox.textContent = isEn
+                        ? `Please select an option for Problem (${i + 1}) before checking!`
+                        : `කරුණාකර පිළිතුරු පරීක්ෂා කිරීමට පෙර (${i + 1}) වන ගැටළුව සඳහා පිළිතුරක් තෝරන්න!`;
+                    alertBox.style.display = 'block';
+                    alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    return;
+                } else if (q.type !== 'mcq') {
+                    const inp = document.getElementById(`qInput-${i}`);
+                    if (inp.value.trim() === '') {
+                        const alertBox = document.getElementById('alertMsg');
+                        alertBox.textContent = isEn
+                            ? `Please enter your answer for Problem (${i + 1}) before checking!`
+                            : `කරුණාකර පිළිතුරු පරීක්ෂා කිරීමට පෙර (${i + 1}) වන ගැටළුව සඳහා පිළිතුර ඇතුළත් කරන්න!`;
+                        alertBox.style.display = 'block';
+                        alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        inp.focus();
+                        return;
+                    }
+                }
+            }
+
+            let score = 0, firstWrongIdx = -1;
+            lvl.questions.forEach((q, i) => {
+                const expBox = document.getElementById(`exp-${i}`);
+                const card = document.getElementById(`qCard-${i}`);
+                if (qSolved[i]) { score++; return; }
+
+                if (q.type === 'mcq') {
+                    const chosen = qSelectedMcq[i];
+                    const opts = document.querySelectorAll(`#mcqGroup-${i} .mcq-opt-btn`);
+                    if (chosen === q.correctIdx) {
+                        score++;
+                        qSolved[i] = true;
+                        card.classList.remove('active-q');
+                        opts.forEach((btn, idx) => {
+                            btn.disabled = true;
+                            btn.classList.remove('selected', 'opt-wrong');
+                            if (idx === q.correctIdx) btn.classList.add('opt-correct');
+                        });
+                        expBox.className = 'explanation-box show is-correct';
+                        expBox.innerHTML = `<div class="status-badge correct">${isEn ? '✔ Correct!' : '✔ නිවැරදියි!'} (${formatTime(qSeconds[i], currentLang)})</div><div>${q.explanation}</div>`;
+                    } else {
+                        if (firstWrongIdx === -1) firstWrongIdx = i;
+                        opts.forEach((btn, idx) => { if (idx === chosen) btn.classList.add('opt-wrong'); });
+                        expBox.className = 'explanation-box show is-hint';
+                        expBox.innerHTML = `<div class="status-badge wrong">${isEn ? '✘ Incorrect — Try another option!' : '✘ වැරදියි — පහත උපදෙස් අනුව නිවැරදි පිළිතුර තෝරන්න!'}</div><span class="hint-title">${q.hint}</span>`;
+                    }
+                } else {
+                    const inp = document.getElementById(`qInput-${i}`);
+                    const userVal = parseShortAnswer(inp.value);
+                    if (!isNaN(userVal) && Math.abs(userVal - q.correctValue) < 0.001) {
+                        score++;
+                        qSolved[i] = true;
+                        inp.disabled = true;
+                        inp.classList.remove('input-wrong');
+                        inp.classList.add('input-correct');
+                        card.classList.remove('active-q');
+                        expBox.className = 'explanation-box show is-correct';
+                        expBox.innerHTML = `<div class="status-badge correct">${isEn ? '✔ Correct!' : '✔ නිවැරදියි!'} (${formatTime(qSeconds[i], currentLang)})</div><div>${q.explanation}</div>`;
+                    } else {
+                        if (firstWrongIdx === -1) firstWrongIdx = i;
+                        inp.classList.remove('input-correct');
+                        inp.classList.add('input-wrong');
+                        expBox.className = 'explanation-box show is-hint';
+                        expBox.innerHTML = `<div class="status-badge wrong">${isEn ? '✘ Incorrect — Try correcting this step!' : '✘ වැරදියි — පහත උපදෙස් අනුව නිවැරදි කරන්න!'}</div><span class="hint-title">${q.hint}</span>`;
+                    }
+                }
+            });
+
+            document.getElementById('liveScoreDisplay').textContent = `${score} / ${totalQ}`;
+            const submitBtn = document.getElementById('submitBtn');
+            const scoreCard = document.getElementById('scoreCard');
+
+            if (score === totalQ) {
+                stopMasterTimer();
+                activeQIndex = -1;
+                updateTimersUI();
+
+                const isNewStar = awardStar(currentLevelIdx);
+                updateStarHeaderUI();
+                buildLevelCards();
+
+                const earnedStars = getStarCount();
+                const totalTimeStr = document.getElementById('totalTimeDisplay').textContent;
+                const rewardBadge = document.getElementById('l03RewardBadge');
+
+                if (isNewStar) {
+                    rewardBadge.textContent = isEn
+                        ? `🌟 New Star Earned! (${earnedStars} / ${TOTAL_LEVELS} Stars)`
+                        : `🌟 සුබ පැතුම්! ඔබට නව තරුවක් හිමි විය! (${earnedStars} / ${TOTAL_LEVELS} තරු)`;
+                } else {
+                    rewardBadge.textContent = isEn
+                        ? `⭐ Star Level Maintained! (${earnedStars} / ${TOTAL_LEVELS} Stars)`
+                        : `⭐ තරු මට්ටම තහවුරු කර ගන්නා ලදී! (${earnedStars} / ${TOTAL_LEVELS} තරු)`;
+                }
+
+                document.getElementById('scoreTitle').textContent = isEn
+                    ? '🎉 Congratulations! All 10 Problems Completed'
+                    : '🎉 විශිෂ්ටයි! ගැටළු 10ම සම්පූර්ණයි';
+                document.getElementById('scoreValue').textContent = `${score} / ${totalQ}`;
+                document.getElementById('scoreMessage').textContent = isEn
+                    ? `Total time taken: ${totalTimeStr}. Click "New Values" to practise this level again, or move to the next level!`
+                    : `මුළු ගත වූ කාලය: ${totalTimeStr}. මෙම තරු මට්ටමේම තවදුරටත් පුහුණු වීමට "වෙනත් අගයන්" තෝරන්න, නැතහොත් ඊළඟ මට්ටමට යන්න!`;
+
+                const nextBtn = document.getElementById('l03NextLevelBtn');
+                if (currentLevelIdx < TOTAL_LEVELS - 1) {
+                    nextBtn.textContent = isEn
+                        ? `➡️ Go to Level 0${currentLevelIdx + 2}`
+                        : `➡️ 0${currentLevelIdx + 2} වන මට්ටමට යන්න`;
+                } else {
+                    nextBtn.textContent = isEn
+                        ? '🔄 Restart from Level 01'
+                        : '🔄 01 වන මට්ටමේ සිට නැවත පුහුණු වන්න';
+                }
+
+                scoreCard.classList.add('show');
+                scoreCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                submitBtn.textContent = isEn ? '🏆 Completed!' : '🏆 සම්පූර්ණයි!';
+                submitBtn.className = 'act-btn btn-submit';
+                submitBtn.disabled = true;
+                submitBtn.style.opacity = '0.65';
+                submitBtn.style.cursor = 'not-allowed';
+            } else {
+                submitBtn.textContent = isEn ? '🔄 Re-check Corrected Answers' : '🔄 නිවැරදි කළ පිළිතුරු නැවත පරීක්ෂා කරන්න';
+                submitBtn.className = 'act-btn btn-recheck';
+                if (firstWrongIdx !== -1) {
+                    setActiveQuestion(firstWrongIdx);
+                    const w = document.getElementById(`qInput-${firstWrongIdx}`);
+                    if (w) { w.focus(); w.select(); }
+                }
+            }
+            updateTimersUI();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            selectLevel(0, false);
+        });
+    </script>
+</body>
+</html>
