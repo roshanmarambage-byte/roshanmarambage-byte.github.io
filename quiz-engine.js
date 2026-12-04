@@ -198,8 +198,9 @@ function shuffleMcqOptions(options, correctIdx) {
 
 function padZero(n) { return n < 10 ? '0' + n : '' + n; }
 function formatTime(sec, lang) {
-    const m = Math.floor(sec / 60);
-    const s = sec % 60;
+    const safeSec = Number.isFinite(Number(sec)) ? Math.max(0, Math.floor(Number(sec))) : 0;
+    const m = Math.floor(safeSec / 60);
+    const s = safeSec % 60;
     if (lang === 'en') return `${padZero(m)}m ${padZero(s)}s`;
     return `${padZero(m)} මි. ${padZero(s)} තත්.`;
 }
@@ -891,8 +892,8 @@ function renderGeneralQuizUI(autoStart = false) {
     if (totalQ === 0) {
         document.getElementById('gqQuestionsContainer').innerHTML = `
             <div class="problem-card" style="text-align:center; border-left-color:#d97706;">
-                <div class="problem-title">${isEn ? '⏳ Coming Soon!' : '⏳ ඉදිරියේදී එක් කෙරේ!'}</div>
-                <div class="problem-text">${isEn ? 'Questions for this exercise level will be added soon.' : 'මෙම අභ්‍යාස මට්ටම සඳහා ප්‍රශ්න ඉදිරියේදී ඇතුළත් කෙරේ.'}</div>
+                <div class="problem-title">${isEn ? '📝 Ready to Add Assignments' : '📝 අලුත් පැවරුම් එක් කිරීමට සූදානම්'}</div>
+                <div class="problem-text">${isEn ? 'No questions added to this slot yet. You can add questions in g11-lessons-data.js or link a new assignment file.' : 'මෙම ස්ථානයට තවමත් ප්‍රශ්න ඇතුළත් කර නැත. g11-lessons-data.js හරහා හෝ අලුත් පැවරුම් ගොනුවක් සම්බන්ධ කර මෙහි ගැටළු පහසුවෙන් එක් කළ හැක.'}</div>
             </div>
         `;
         submitBtn.style.display = 'none';
