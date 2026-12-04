@@ -114,10 +114,16 @@ const GRADE_11_LESSONS = [
     title: "ප්‍රතිශත (Percentages)",
     quizzes: [
       {
-        title: "09 පාඩම: ප්‍රතිශත - Interactive Quiz",
-        info: "පාඩම් 09 ක්‍රියාකාරකම | සිංහල & English මාධ්‍ය | ගණිතගෙදර",
+        title: "09 පාඩම: හීන වන ශේෂය - Interactive Quizzes",
+        info: "හීන වන ශේෂ ක්‍රමය | තරු 4ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර",
         externalUrl: "g11-l09-reducing-balance.html",
-        maxStars: 3
+        maxStars: 4
+      },
+      {
+        title: "09 පාඩම: වැල් පොලිය - Interactive Quizzes",
+        info: "වැල් පොලී ක්‍රමය | තරු 4ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර",
+        externalUrl: "g11-l09-compound-interest.html",
+        maxStars: 4
       }
     ],
     forms: []
