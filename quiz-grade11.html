@@ -503,3 +503,1485 @@
         .comments-header {
             display: flex;
             flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid #f1f5f9;
+        }
+        .comments-title {
+            font-size: 1.18rem;
+            font-weight: 800;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .comments-count-badge {
+            background: #fef3c7;
+            color: #b45309;
+            border: 1px solid #fcd34d;
+            font-size: 0.8rem;
+            font-weight: 800;
+            padding: 0.2rem 0.65rem;
+            border-radius: 999px;
+        }
+        .comment-form {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 1.25rem;
+        }
+        .comment-form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+        }
+        @media (max-width: 640px) {
+            .comment-form-row { grid-template-columns: 1fr; }
+        }
+        .comment-input, .comment-select, .comment-textarea {
+            width: 100%;
+            padding: 0.6rem 0.85rem;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.92rem;
+            font-family: inherit;
+            background: #ffffff;
+            color: var(--dark);
+        }
+        .comment-input:focus, .comment-select:focus, .comment-textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15);
+        }
+        .comment-textarea {
+            min-height: 82px;
+            resize: vertical;
+        }
+        .comment-form-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .comment-hint-note {
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+        .btn-post-comment {
+            background: var(--primary);
+            color: #ffffff;
+            border: none;
+            padding: 0.6rem 1.25rem;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        .btn-post-comment:hover:not(:disabled) { opacity: 0.9; }
+        .btn-post-comment:disabled { opacity: 0.6; cursor: not-allowed; }
+        .comments-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        .comment-item {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid var(--accent);
+            border-radius: 8px;
+            padding: 0.85rem 1rem;
+        }
+        .comment-item-top {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.35rem;
+        }
+        .comment-author {
+            font-weight: 800;
+            font-size: 0.9rem;
+            color: var(--dark);
+        }
+        .comment-lesson-tag {
+            background: #eff6ff;
+            color: #1d4ed8;
+            border: 1px solid #bfdbfe;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.12rem 0.5rem;
+            border-radius: 6px;
+        }
+        .comment-date {
+            font-size: 0.76rem;
+            color: #64748b;
+        }
+        .comment-body {
+            font-size: 0.92rem;
+            color: #334155;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+        .comments-status-msg {
+            font-size: 0.85rem;
+            color: #64748b;
+            text-align: center;
+            padding: 1rem 0.5rem;
+        }
+        .comments-setup-banner {
+            background: #fffbeb;
+            border: 1px dashed #f59e0b;
+            color: #92400e;
+            font-size: 0.82rem;
+            padding: 0.65rem 0.9rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        /* සා/පෙළ වර්ගීකරණය කළ ගැටළු - ප්‍රශ්න වර්ග ලැයිස්තුව */
+        .ol-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.85rem;
+            background: #fffbeb;
+            border: 1px solid #fcd34d;
+            border-radius: 12px;
+            padding: 0.9rem 1.15rem;
+            margin-bottom: 1.25rem;
+        }
+        .ol-progress-info {
+            font-weight: 700;
+            color: #78350f;
+            font-size: 0.95rem;
+        }
+        .ol-lang-switch {
+            display: inline-flex;
+            background: #f1f5f9;
+            padding: 3px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+        }
+        .ol-lang-btn {
+            border: none;
+            background: transparent;
+            padding: 0.35rem 0.85rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #64748b;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .ol-lang-btn.active {
+            background: var(--dark);
+            color: white;
+        }
+        .ol-topics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.15rem;
+        }
+        @media (max-width: 860px) {
+            .ol-topics-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 560px) {
+            .ol-topics-grid { grid-template-columns: 1fr; }
+        }
+        .ol-topic-card {
+            background: linear-gradient(180deg, #ffffff 0%, #fffaf9 100%);
+            border: 1px solid #e2e8f0;
+            border-top: 4px solid #991b1b;
+            border-radius: 14px;
+            padding: 1.25rem 1.15rem;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 0.85rem;
+            box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        .ol-topic-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(127, 29, 29, 0.13);
+            border-color: #fca5a5;
+        }
+        .ol-card-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.5rem; }
+        .ol-topic-icon {
+            width: 48px; height: 48px; border-radius: 12px;
+            background: #fef2f2; border: 1px solid #fecaca;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; flex-shrink: 0;
+            box-shadow: 0 2px 6px rgba(153, 27, 27, 0.08);
+        }
+        .ol-topic-num {
+            display: inline-block;
+            font-size: 0.72rem; font-weight: 800; color: #991b1b;
+            background: #fee2e2; padding: 0.15rem 0.6rem; border-radius: 999px;
+            letter-spacing: 0.2px;
+        }
+        .ol-topic-name { font-size: 1.03rem; font-weight: 800; color: var(--dark); line-height: 1.38; margin-top: 4px; text-align: center; }
+        .ol-topic-meta {
+            display: flex; justify-content: space-between; align-items: center; gap: 0.4rem;
+            font-size: 0.79rem; color: #475569; font-weight: 600;
+            padding-top: 0.65rem; border-top: 1px dashed #e2e8f0;
+        }
+        .ol-star-pill {
+            background: #fffbeb; color: #92400e; border: 1px solid #fde68a;
+            padding: 0.15rem 0.55rem; border-radius: 999px; font-weight: 700; font-size: 0.78rem;
+            white-space: nowrap; flex-shrink: 0;
+        }
+        .ol-start-link {
+            display: block; text-align: center; background: #1e3a8a; color: white;
+            font-weight: 700; font-size: 0.86rem; padding: 0.55rem 0.85rem; border-radius: 8px;
+        }
+        .ol-topic-card:hover .ol-start-link { background: #991b1b; }
+
+        /* O/L Classified Quiz Engine Styles */
+        #olQuizView .rb-wrapper { background: white; border-radius: 14px; padding: 1.5rem; box-shadow: 0 4px 20px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; }
+        #olQuizView .rb-header-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 2px solid #e2e8f0; }
+        #olQuizView .rb-heading { font-size: 1.22rem; font-weight: 800; color: var(--primary); }
+        .year-pill { background: #dbeafe; color: var(--blue-primary); font-size: 0.82rem; font-weight: 800; padding: 0.2rem 0.7rem; border-radius: 999px; }
+        .venn-diagram-box, .diagram-box { margin: 1rem auto; padding: 0.85rem; background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 10px; text-align: center; max-width: 520px; }
+        .venn-caption, .diagram-caption { font-size: 0.82rem; font-weight: 700; color: #64748b; margin-bottom: 0.4rem; }
+        .venn-diagram-box svg, .diagram-box svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+        .problem-bullets { margin: 0.65rem 0 0.25rem 1.4rem; }
+        .problem-bullets li { margin-bottom: 0.35rem; }
+        .sub-prob-block { border-bottom: 2px dashed #cbd5e1; padding-bottom: 1rem; margin-bottom: 1rem; }
+        .sub-prob-block:last-child { border-bottom: none; padding-bottom: 0; margin-bottom: 0; }
+        .notice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.85rem; margin: 0.85rem 0; }
+        .notice-box { border: 2px solid #0f172a; border-radius: 8px; padding: 0.85rem 1rem; background: #f8fafc; font-size: 0.96rem; text-align: center; }
+        .notice-box h4 { font-size: 1rem; font-weight: 800; color: var(--primary); margin-bottom: 0.35rem; border-bottom: 1.5px solid #cbd5e1; padding-bottom: 0.25rem; }
+        .freq-table, .val-table { width: 100%; border-collapse: collapse; margin: 0.85rem auto; font-size: 0.92rem; text-align: center; }
+        .freq-table th, .freq-table td, .val-table th, .val-table td { border: 1.5px solid #0f172a; padding: 0.42rem 0.55rem; font-weight: 600; }
+        .freq-table th, .val-table th { background: #f1f5f9; font-weight: 800; }
+        .mid-context-note { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid var(--accent); border-radius: 8px; padding: 0.75rem 1rem; margin-bottom: 0.85rem; font-size: 0.97rem; font-weight: 600; color: var(--dark); }
+        .mcq-opt-btn svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+        @media (max-width: 600px) { .rb-prob-cards-grid { grid-template-columns: repeat(2, 1fr); } }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>📝 11 ශ්‍රේණිය - Interactive Quizzes & Google Forms</h1>
+        <div class="sub-meta">සැකසුම - රොෂාන් මාරඹගේ | වල්ගම - ගණිතගෙදර</div>
+        <div class="global-star-banner" id="globalStarBanner">
+            <span>⭐ ඔබ උපයාගත් මුළු තරු:</span>
+            <span class="global-star-count" id="globalStarCount">0 ⭐</span>
+        </div>
+        <div class="nav-links">
+            <a href="quizzes.html">← ශ්‍රේණි ලැයිස්තුවට</a>
+            <a href="index.html">🏠 මුල් පිටුවට</a>
+            <button type="button" id="headerBackToHubBtn" onclick="openMainHubView()" style="display:none;">🔙 ප්‍රධාන අංශ වෙත</button>
+            <button type="button" id="headerBackToLessonsBtn" onclick="closeQuizView()" style="display:none;">📋 පාඩම් ලැයිස්තුවට</button>
+            <button type="button" id="headerBackToOlListBtn" onclick="openCategoryLessons('ol_classified')" style="display:none;">🎯 ප්‍රශ්න වර්ග ලැයිස්තුවට</button>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- 1. ප්‍රධාන කාඩ්පත් -->
+        <div id="mainHubView">
+            <div class="main-cards-grid">
+                <div class="hub-card hub-gold" onclick="openCategoryLessons('interactive')">
+                    <div>
+                        <div class="hub-top-row">
+                            <span class="hub-icon">🎮</span>
+                            <span class="hub-tag">ස්වයං-පුහුණුවීම් • Self-Practice</span>
+                        </div>
+                        <div class="hub-title">Interactive HTML Quizzes (අන්තර්ක්‍රියාකාරී ප්‍රශ්නාවලි)</div>
+                        <div class="hub-desc">11 ශ්‍රේණිය පාඩම් 25 හි එක් එක් අභ්‍යාසය වෙන වෙනම තෝරාගෙන, තරු (⭐) උපයමින් සිංහල සහ English මාධ්‍යයෙන් සසම්භාවී සංඛ්‍යා සමඟ පුහුණු වන්න.</div>
+                    </div>
+                    <div class="hub-action">🚀 පාඩම් ලැයිස්තුවට පිවිසෙන්න →</div>
+                </div>
+
+                <div class="hub-card hub-red" onclick="openCategoryLessons('ol_classified')">
+                    <div>
+                        <div class="hub-top-row">
+                            <span class="hub-icon">📚</span>
+                            <span class="hub-tag">සා/පෙළ පසුගිය විභාග ගැටළු ස්වයං පුනරීක්ෂණය • 2016–2025</span>
+                        </div>
+                        <div class="hub-title">2016 - 2025 පසුගිය සා/පෙළ ගණිතය වර්ගීකරණය කරන ලද ගැටළු</div>
+                        <div class="hub-desc">පසුගිය සා/පෙළ (II වන පත්‍රය) විභාග ගැටළු ප්‍රශ්න වර්ග 12 ක් යටතේ වර්ෂය අනුව තෝරාගෙන සිංහල සහ English මාධ්‍ය දෙකෙන්ම අන්තර්ක්‍රියාකාරීව පිළිතුරු සපයන්න.</div>
+                    </div>
+                    <div class="hub-action">🎯 ප්‍රශ්න වර්ග ලැයිස්තුවට පිවිසෙන්න →</div>
+                </div>
+
+                <div class="hub-card hub-purple" onclick="openCategoryLessons('forms')">
+                    <div>
+                        <div class="hub-top-row">
+                            <span class="hub-icon">📋</span>
+                            <span class="hub-tag">විභාග • Exams</span>
+                        </div>
+                        <div class="hub-title">Google Forms (මාර්ගගත ඇගයීම්)</div>
+                        <div class="hub-desc">11 ශ්‍රේණිය පාඩම් 25 සඳහා සැකසූ Google Forms මාර්ගගත ඇගයීම් වෙත පිවිස එසැණින් ලකුණු ලබා ගන්න.</div>
+                    </div>
+                    <div class="hub-action">✍️ පාඩම් ලැයිස්තුවට පිවිසෙන්න →</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. පාඩම් 25 ලැයිස්තුව -->
+        <div id="lessonsListView">
+            <div class="cat-box">
+                <div class="cat-header-bar">
+                    <div class="cat-title" id="selectedCategoryTitle"></div>
+                    <button type="button" class="btn-back-top" onclick="openMainHubView()">🔙 ප්‍රධාන අංශ වෙත</button>
+                </div>
+                <div id="lessonsContainer"></div>
+            </div>
+        </div>
+
+        <!-- 3A. 09 පාඩම: හීන වන ශේෂය Interactive Quiz පිටුව -->
+        <div id="reducingBalanceView">
+            <div class="rb-wrapper">
+                <div class="rb-header-bar">
+                    <div class="rb-heading" id="rbMainTitle">🔢 09 පාඩම: හීන වන ශේෂය (Reducing Balance Method)</div>
+                    <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+                        <div class="lang-switch">
+                            <button type="button" class="lang-btn active" id="langBtnSi" onclick="switchMedium('si')">සිංහල</button>
+                            <button type="button" class="lang-btn" id="langBtnEn" onclick="switchMedium('en')">English</button>
+                        </div>
+                        <button type="button" class="btn-back-top" id="backBtnTop" onclick="closeQuizView()">🔙 පාඩම් ලැයිස්තුවට</button>
+                    </div>
+                </div>
+
+                <!-- තරු මට්ටම ප්‍රදර්ශනය කරන තීරුව -->
+                <div class="star-level-bar" id="rbStarLevelBar">
+                    <div class="star-level-info">
+                        <span id="rbStarLabel">⭐ හීන වන ශේෂය තරු මට්ටම:</span>
+                        <span class="stars-visual" id="rbStarsVisual"></span>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
+                        <div class="star-level-sub" id="rbStarSummary">උපයාගත් තරු: 0 / 4</div>
+                        <button type="button" class="btn-reset-stars" id="rbResetStarsBtn" onclick="resetRbStars()">🔄 තරු Reset</button>
+                    </div>
+                </div>
+
+                <!-- ගැටළු 01 සිට 04 දක්වා වෙන වෙනම Cards -->
+                <div class="rb-prob-cards-grid" id="probTabsContainer"></div>
+
+                <!-- පිළිතුරු සැපයීම අරඹන්නට පෙර පෙන්වන Ready Screen Card -->
+                <div id="rbStartGate" class="start-gate-card">
+                    <div class="start-gate-title" id="rbGateTitle">📘 ගැටළුව 01 - පිළිතුරු සැපයීමට සූදානම් ද?</div>
+                    <div class="start-gate-desc" id="rbGateDesc">
+                        පහත <strong>"පිළිතුරු සැපයීම අරඹන්න"</strong> බොත්තම මත click කළ සැණින් ගැටළුව ප්‍රදර්ශනය වන අතර එම මොහොතේ සිට ම ඔබට ගත වන කාලය ගණනය වීම ආරම්භ වේ.
+                    </div>
+                    <button type="button" class="btn-begin-quiz" id="rbBeginBtn" onclick="startRbProblemSession()">
+                        ▶️ පිළිතුරු සැපයීම අරඹන්න
+                    </button>
+                </div>
+
+                <!-- "පිළිතුරු සැපයීම අරඹන්න" click කළ පසු දිස්වන සක්‍රීය ප්‍රශ්න කොටස -->
+                <div id="rbActiveWorkspace" style="display:none;">
+                    <div class="status-bar">
+                        <div class="status-left">
+                            <div class="status-pill">
+                                <span id="lblTotalTime">⏱️ මුළු ගත වූ කාලය:</span>
+                                <span class="status-val" id="totalTimeDisplay">00 මි. 00 තත්.</span>
+                            </div>
+                            <div class="status-pill" style="background:#fef2f2; border:1px solid #fecaca;">
+                                <span id="lblScore">🎯 ලකුණු:</span>
+                                <span class="status-val" id="liveScoreDisplay">0 / 5</span>
+                            </div>
+                        </div>
+                        <div class="status-right">
+                            <button type="button" class="btn-random-top" id="topRandomBtn" onclick="randomizeCurrentProblem()">🎲 වෙනත් අගයන්</button>
+                        </div>
+                    </div>
+
+                    <section class="problem-card">
+                        <div class="problem-title" id="problemTitle"></div>
+                        <div class="problem-text" id="problemText"></div>
+                        <div class="instruction-note" id="instructionNote"></div>
+                    </section>
+
+                    <div id="scoreCard" class="score-card">
+                        <div class="reward-star-badge" id="rbRewardBadge">⭐ තරුවක් හිමි විය!</div>
+                        <div class="score-title" id="scoreTitle"></div>
+                        <div id="scoreValue" class="score-value"></div>
+                        <div id="scoreMessage" class="score-message"></div>
+                        <div class="score-next-actions" id="rbScoreNextActions">
+                            <button type="button" class="act-btn btn-random" id="rbPracticeAgainBtn" onclick="practiceSameLevelNewValues()">🎲 වෙනත් අගයන් (එම තරු මට්ටමේම පුහුණු වන්න)</button>
+                            <button type="button" class="act-btn btn-next-lvl" id="rbNextLevelBtn" onclick="goToNextRbLevel()">➡️ ඊළඟ මට්ටමට යන්න</button>
+                        </div>
+                    </div>
+
+                    <div id="alertMsg" class="alert-msg"></div>
+
+                    <form id="quizForm" onsubmit="return false;">
+                        <div id="questionsContainer"></div>
+
+                        <div class="actions-bar">
+                            <button type="button" class="act-btn btn-submit" id="submitBtn" onclick="checkAnswers()"></button>
+                            <button type="button" class="act-btn btn-random" id="bottomRandomBtn" onclick="randomizeCurrentProblem()"></button>
+                            <button type="button" class="act-btn btn-reset" id="resetBtn" onclick="resetCurrentAnswers()"></button>
+                            <button type="button" class="act-btn btn-reset" id="backBtnBottom" onclick="closeQuizView()"></button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3B. අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැකි පාඩම් 25 Quiz පිටුව (Start Gate සහිතව) -->
+        <div id="generalQuizView">
+            <div class="rb-wrapper">
+                <div class="rb-header-bar">
+                    <div class="rb-heading" id="gqMainTitle"></div>
+                    <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+                        <div class="lang-switch">
+                            <button type="button" class="lang-btn active" id="gqLangBtnSi" onclick="switchGeneralMedium('si')">සිංහල</button>
+                            <button type="button" class="lang-btn" id="gqLangBtnEn" onclick="switchGeneralMedium('en')">English</button>
+                        </div>
+                        <button type="button" class="btn-back-top" id="gqBackBtnTop" onclick="closeQuizView()">🔙 පාඩම් ලැයිස්තුවට</button>
+                    </div>
+                </div>
+
+                <!-- තරු මට්ටම ප්‍රදර්ශනය කරන තීරුව -->
+                <div class="star-level-bar" id="gqStarLevelBar">
+                    <div class="star-level-info">
+                        <span id="gqStarLabel">⭐ මෙම පාඩමේ තරු මට්ටම:</span>
+                        <span class="stars-visual" id="gqStarsVisual"></span>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
+                        <div class="star-level-sub" id="gqStarSummary">උපයාගත් තරු: 0 / 2</div>
+                        <button type="button" class="btn-reset-stars" id="gqResetStarsBtn" onclick="resetCurrentLessonStars()">🔄 තරු Reset</button>
+                    </div>
+                </div>
+
+                <div class="prob-tabs-grid" id="gqExerciseTabsContainer"></div>
+
+                <!-- පිළිතුරු සැපයීම අරඹන්නට පෙර ප්‍රදර්ශනය වන Start Gate කොටස -->
+                <div id="gqStartGate" class="start-gate-card">
+                    <div class="start-gate-title" id="gqGateTitle">📘 මට්ටම 01 - පිළිතුරු සැපයීමට සූදානම් ද?</div>
+                    <div class="start-gate-desc" id="gqGateDesc">
+                        පහත <strong>"පිළිතුරු සැපයීම අරඹන්න"</strong> බොත්තම මත click කළ සැණින් ගැටළු ප්‍රදර්ශනය වන අතර එම මොහොතේ සිට ම ඔබට ගත වන කාලය ගණනය වීම ආරම්භ වේ.
+                    </div>
+                    <button type="button" class="btn-begin-quiz" id="gqBeginBtn" onclick="startGqProblemSession()">
+                        ▶️ පිළිතුරු සැපයීම අරඹන්න
+                    </button>
+                </div>
+
+                <!-- "පිළිතුරු සැපයීම අරඹන්න" click කළ පසු දිස්වන සක්‍රීය ප්‍රශ්න කොටස -->
+                <div id="gqActiveWorkspace" style="display:none;">
+                    <div class="status-bar">
+                        <div class="status-left">
+                            <div class="status-pill">
+                                <span id="gqLblTotalTime">⏱️ මුළු ගත වූ කාලය:</span>
+                                <span class="status-val" id="gqTotalTimeDisplay">00 මි. 00 තත්.</span>
+                            </div>
+                            <div class="status-pill" style="background:#fef2f2; border:1px solid #fecaca;">
+                                <span id="gqLblScore">🎯 ලකුණු:</span>
+                                <span class="status-val" id="gqLiveScoreDisplay">0 / 0</span>
+                            </div>
+                        </div>
+                        <div class="status-right">
+                            <button type="button" class="btn-random-top" id="gqTopRandomBtn" onclick="randomizeGeneralQuiz()">🎲 වෙනත් අගයන්</button>
+                        </div>
+                    </div>
+
+                    <section class="problem-card">
+                        <div class="problem-title" id="gqOverviewTitle"></div>
+                        <div class="problem-text" id="gqOverviewText"></div>
+                        <div class="instruction-note" id="gqInstructionNote"></div>
+                    </section>
+
+                    <div id="gqScoreCard" class="score-card">
+                        <div class="reward-star-badge" id="gqRewardBadge">⭐ තරුවක් හිමි විය!</div>
+                        <div class="score-title" id="gqScoreTitle"></div>
+                        <div id="gqScoreValue" class="score-value"></div>
+                        <div id="gqScoreMessage" class="score-message"></div>
+                        <div class="score-next-actions" id="gqScoreNextActions">
+                            <button type="button" class="act-btn btn-random" id="gqPracticeAgainBtn" onclick="practiceSameGqLevelNewValues()">🎲 වෙනත් අගයන් (එම තරු මට්ටමේම පුහුණු වන්න)</button>
+                            <button type="button" class="act-btn btn-next-lvl" id="gqNextLevelBtn" onclick="goToNextGqLevel()">➡️ ඊළඟ මට්ටමට යන්න</button>
+                        </div>
+                    </div>
+
+                    <div id="gqAlertMsg" class="alert-msg"></div>
+
+                    <form id="gqQuizForm" onsubmit="return false;">
+                        <div id="gqQuestionsContainer"></div>
+
+                        <div class="actions-bar">
+                            <button type="button" class="act-btn btn-submit" id="gqSubmitBtn" onclick="checkGeneralAnswers()"></button>
+                            <button type="button" class="act-btn btn-random" id="gqBottomRandomBtn" onclick="randomizeGeneralQuiz()"></button>
+                            <button type="button" class="act-btn btn-reset" id="gqResetBtn" onclick="resetGeneralAnswers()"></button>
+                            <button type="button" class="act-btn btn-reset" id="gqBackBtnBottom" onclick="closeQuizView()"></button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4B. සා/පෙළ වර්ගීකරණය කළ ගැටළු Quiz View -->
+        <div id="olQuizView" style="display:none;">
+            <div class="rb-wrapper">
+                <div class="rb-header-bar">
+                    <div class="rb-heading" id="olTopicHeading">📚 සා/පෙළ පසුගිය විභාග ගැටළු</div>
+                    <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+                        <div class="lang-switch">
+                            <button type="button" class="lang-btn active" id="olLangBtnSi" onclick="switchOlTopicMedium('si')">සිංහල</button>
+                            <button type="button" class="lang-btn" id="olLangBtnEn" onclick="switchOlTopicMedium('en')">English</button>
+                        </div>
+                        <button type="button" class="btn-back-top" id="olBackBtnTop" onclick="openCategoryLessons('ol_classified')">🎯 ප්‍රශ්න වර්ග ලැයිස්තුවට</button>
+                    </div>
+                </div>
+
+                <div class="star-level-bar">
+                    <div class="star-level-info">
+                        <span id="olStarBarLabel">⭐ විභාග ගැටළු තරු මට්ටම:</span>
+                        <span class="stars-visual" id="olStarsVisual"></span>
+                    </div>
+                    <div class="star-level-sub" id="olStarSummary">උපයාගත් තරු: 0 / 10</div>
+                </div>
+
+                <div class="rb-prob-cards-grid" id="olYearCardsContainer"></div>
+
+                <div id="olStartGate" class="start-gate-card">
+                    <div class="start-gate-title" id="olGateTitle">📘 විභාග ගැටළුව - පිළිතුරු සැපයීමට සූදානම් ද?</div>
+                    <div class="start-gate-desc" id="olGateDesc"></div>
+                    <button type="button" class="btn-begin-quiz" id="olBeginBtn" onclick="startOlSession()">▶️ පිළිතුරු සැපයීම අරඹන්න</button>
+                </div>
+
+                <div id="olActiveWorkspace" style="display:none;">
+                    <div class="status-bar">
+                        <div class="status-left">
+                            <div class="status-pill">
+                                <span id="olLblTotalTime">⏱️ මුළු ගත වූ කාලය:</span>
+                                <span class="status-val" id="olTotalTimeDisplay">00 මි. 00 තත්.</span>
+                            </div>
+                            <div class="status-pill" style="background:#fef2f2; border:1px solid #fecaca;">
+                                <span id="olLblScore">🎯 ලකුණු:</span>
+                                <span class="status-val" id="olLiveScoreDisplay">0 / 4</span>
+                            </div>
+                        </div>
+                        <div class="status-right">
+                            <span class="year-pill" id="olActiveYearPill">වර්ෂය 2016</span>
+                        </div>
+                    </div>
+
+                    <section class="problem-card">
+                        <div class="problem-title" id="olProblemTitle"></div>
+                        <div class="problem-text" id="olProblemBody"></div>
+                        <div class="instruction-note" id="olInstructionNote"></div>
+                    </section>
+
+                    <div id="olScoreCard" class="score-card">
+                        <div class="reward-star-badge" id="olRewardBadge">⭐ තරුවක් හිමි විය!</div>
+                        <div class="score-title" id="olScoreTitle"></div>
+                        <div id="olScoreValue" class="score-value"></div>
+                        <div id="olScoreMessage" class="score-message"></div>
+                        <div class="score-next-actions">
+                            <button type="button" class="act-btn btn-reset" id="olPracticeAgainBtn" onclick="resetOlCurrentAnswers()">🔄 නැවත පුහුණු වන්න</button>
+                            <button type="button" class="act-btn btn-next-lvl" id="olNextYearBtn" onclick="goToNextOlYear()">➡️ ඊළඟ වර්ෂයට යන්න</button>
+                            <button type="button" class="act-btn btn-reset" id="olScoreBackBtn" onclick="openCategoryLessons('ol_classified')">🎯 ප්‍රශ්න වර්ග ලැයිස්තුවට</button>
+                        </div>
+                    </div>
+
+                    <div id="olAlertMsg" class="alert-msg"></div>
+
+                    <form id="olQuizForm" onsubmit="return false;">
+                        <div id="olQuestionsContainer"></div>
+                        <div class="actions-bar">
+                            <button type="button" class="act-btn btn-submit" id="olSubmitBtn" onclick="checkOlAnswers()">✅ පිළිතුරු පරීක්ෂා කරන්න</button>
+                            <button type="button" class="act-btn btn-reset" id="olResetBtn" onclick="resetOlCurrentAnswers()">🔄 පිළිතුරු මකන්න</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- සිසුන්ගේ පොදු අදහස් සහ ප්‍රශ්න (Public Comments Section) -->
+        <section class="comments-section" id="commentsSection">
+            <div class="comments-header">
+                <div class="comments-title">💬 සිසුන්ගේ අදහස් සහ ප්‍රශ්න (Comments)</div>
+                <span class="comments-count-badge" id="commentsCountBadge">0 Comments</span>
+            </div>
+
+            <div class="comments-setup-banner" id="commentsSetupBanner" style="display:none;">
+                ⚙️ <strong>පරිපාලක සටහන:</strong> සියලුම සිසුන්ට පෙනෙන ලෙස Google Sheet එකේ Comments Save වීමට, කේතයේ <code>COMMENTS_API_URL</code> ස්ථානයට ඔබේ Google Apps Script Web App URL එක ඇතුළත් කරන්න. (දැනට Demo මාදිලියෙන් මෙම උපාංගයේ පමණක් Save වේ.)
+            </div>
+
+            <form class="comment-form" onsubmit="submitPublicComment(event)">
+                <div class="comment-form-row">
+                    <input type="text" id="commentIdentityInput" class="comment-input"
+                        placeholder="Email හෝ නම (අත්‍යවශ්‍ය නොවේ — හිස්ව තැබිය හැක)">
+                    <select id="commentLessonSelect" class="comment-select">
+                        <option value="පොදු අදහසක් (General)">📚 පොදු අදහසක් (General)</option>
+                        <option value="2016 - 2025 පසුගිය සා/පෙළ වර්ගීකරණය කළ ගැටළු">🎯 2016 - 2025 පසුගිය සා/පෙළ වර්ගීකරණය කළ ගැටළු</option>
+                        <option value="01 පාඩම: තාත්වික සංඛ්‍යා">01 පාඩම: තාත්වික සංඛ්‍යා</option>
+                        <option value="02 පාඩම: දර්ශක හා ලඝුගණක I">02 පාඩම: දර්ශක හා ලඝුගණක I</option>
+                        <option value="03 පාඩම: දර්ශක හා ලඝුගණක II">03 පාඩම: දර්ශක හා ලඝුගණක II</option>
+                        <option value="04 පාඩම: ඝන වස්තුවල පෘෂ්ඨ වර්ගඵලය">04 පාඩම: ඝන වස්තුවල පෘෂ්ඨ වර්ගඵලය</option>
+                        <option value="05 පාඩම: ඝන වස්තුවල පරිමාව">05 පාඩම: ඝන වස්තුවල පරිමාව</option>
+                        <option value="06 පාඩම: ද්විපද ප්‍රකාශන">06 පාඩම: ද්විපද ප්‍රකාශන</option>
+                        <option value="07 පාඩම: වීජීය භාග">07 පාඩම: වීජීය භාග</option>
+                        <option value="08 පාඩම: සමාන්තර රේඛා අතර තල රූපවල වර්ගඵලය">08 පාඩම: සමාන්තර රේඛා අතර තල රූපවල වර්ගඵලය</option>
+                        <option value="09 පාඩම: ප්‍රතිශත">09 පාඩම: ප්‍රතිශත</option>
+                        <option value="10 පාඩම: කොටස් වෙළෙඳපොළ">10 පාඩම: කොටස් වෙළෙඳපොළ</option>
+                        <option value="11 පාඩම: මධ්‍ය ලක්ෂ්‍ය ප්‍රමේයය">11 පාඩම: මධ්‍ය ලක්ෂ්‍ය ප්‍රමේයය</option>
+                        <option value="12 පාඩම: ප්‍රස්තාර">12 පාඩම: ප්‍රස්තාර</option>
+                        <option value="13 පාඩම: සමීකරණ">13 පාඩම: සමීකරණ</option>
+                        <option value="14 පාඩම: සමකෝණික ත්‍රිකෝණ">14 පාඩම: සමකෝණික ත්‍රිකෝණ</option>
+                        <option value="15 පාඩම: දත්ත නිරූපණය හා අර්ථකථනය">15 පාඩම: දත්ත නිරූපණය හා අර්ථකථනය</option>
+                        <option value="16 පාඩම: ගුණෝත්තර ශ්‍රේඪි">16 පාඩම: ගුණෝත්තර ශ්‍රේඪි</option>
+                        <option value="17 පාඩම: පයිතගරස් ප්‍රමේයය">17 පාඩම: පයිතගරස් ප්‍රමේයය</option>
+                        <option value="18 පාඩම: ත්‍රිකෝණමිතිය">18 පාඩම: ත්‍රිකෝණමිතිය</option>
+                        <option value="19 පාඩම: න්‍යාස">19 පාඩම: න්‍යාස</option>
+                        <option value="20 පාඩම: අසමානතා">20 පාඩම: අසමානතා</option>
+                        <option value="21 පාඩම: වෘත්ත චතුරස්‍ර">21 පාඩම: වෘත්ත චතුරස්‍ර</option>
+                        <option value="22 පාඩම: ස්පර්ශක">22 පාඩම: ස්පර්ශක</option>
+                        <option value="23 පාඩම: නිර්මාණ">23 පාඩම: නිර්මාණ</option>
+                        <option value="24 පාඩම: කුලක">24 පාඩම: කුලක</option>
+                        <option value="25 පාඩම: සම්භාවිතාව">25 පාඩම: සම්භාවිතාව</option>
+                    </select>
+                </div>
+                <textarea id="commentTextInput" class="comment-textarea" required
+                    placeholder="පාඩම පිළිබඳ ඔබේ අදහස, ප්‍රශ්නය හෝ යෝජනාව මෙහි ලියන්න..."></textarea>
+                <div class="comment-form-actions">
+                    <span class="comment-hint-note">🔒 Email ඇතුළත් කළහොත් පෞද්ගලිකත්වය සඳහා කෙටි නමක් ලෙස පමණක් පෙන්වයි.</span>
+                    <button type="submit" class="btn-post-comment" id="postCommentBtn">💬 Comment එක පළ කරන්න</button>
+                </div>
+            </form>
+
+            <div class="comments-list" id="commentsList">
+                <div class="comments-status-msg">අදහස් පූරණය වෙමින් පවතී...</div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 <strong>වල්ගම - ගණිතගෙදර</strong> | සැකසුම: <strong>රොෂාන් මාරඹගේ</strong>. සියලුම හිමිකම් ඇවිරිණි.</p>
+    </footer>
+
+    <script>
+        /* =====================================================================
+           තරු ප්‍රදානය කිරීම සහ ප්‍රගතිය සුරැකීම (Star Progression & Storage)
+           ===================================================================== */
+        const STAR_STORAGE_KEY = 'ganithagedara_g11_stars_v1';
+        const OL_CLASSIFIED_STORAGE_KEYS = [
+          "ganithagedara_ol_kulaka_2016_2025_stars_v1",
+          "ganithagedara_ol_minithaya_2016_2025_stars_v1",
+          "ganithagedara_ol_jyamithiya_2016_2025_stars_v1",
+          "ganithagedara_ol_trikonamithiya_2016_2025_stars_v1",
+          "ganithagedara_ol_nirmana_2016_2025_stars_v1",
+          "ganithagedara_ol_prathishatha_2016_2025_stars_v1",
+          "ganithagedara_ol_prasthara_2016_2025_stars_v1",
+          "ganithagedara_ol_sankhyatha_2016_2025_stars_v1",
+          "ganithagedara_ol_samagami_2016_2025_stars_v1",
+          "ganithagedara_ol_sulukirim_2017_2023_stars_v1",
+          "ganithagedara_ol_wargaja_2016_2025_stars_v1",
+          "ganithagedara_ol_shredi_2016_2025_stars_v1"
+        ];
+
+        function loadStarData() {
+            try {
+                const raw = localStorage.getItem(STAR_STORAGE_KEY);
+                return raw ? JSON.parse(raw) : { rb: {}, lessons: {} };
+            } catch (e) {
+                return { rb: {}, lessons: {} };
+            }
+        }
+
+        function saveStarData(data) {
+            try {
+                localStorage.setItem(STAR_STORAGE_KEY, JSON.stringify(data));
+            } catch (e) {}
+            updateGlobalStarHeader();
+        }
+
+        function hasRbStar(slotIdx) {
+            const data = loadStarData();
+            return !!(data.rb && data.rb[slotIdx]);
+        }
+
+        function awardRbStar(slotIdx) {
+            const data = loadStarData();
+            if (!data.rb) data.rb = {};
+            const isNew = !data.rb[slotIdx];
+            data.rb[slotIdx] = true;
+            saveStarData(data);
+            return isNew;
+        }
+
+        function getRbStarCount() {
+            const data = loadStarData();
+            let count = 0;
+            for (let i = 0; i < 4; i++) {
+                if (data.rb && data.rb[i]) count++;
+            }
+            return count;
+        }
+
+        function getNextUnfinishedRbSlot() {
+            for (let i = 0; i < 4; i++) {
+                if (!hasRbStar(i)) return i;
+            }
+            return 0;
+        }
+
+        function hasLessonExStar(lessonKey, exIdx) {
+            const data = loadStarData();
+            return !!(data.lessons && data.lessons[lessonKey] && data.lessons[lessonKey][exIdx]);
+        }
+
+        function awardLessonExStar(lessonKey, exIdx) {
+            const data = loadStarData();
+            if (!data.lessons) data.lessons = {};
+            if (!data.lessons[lessonKey]) data.lessons[lessonKey] = {};
+            const isNew = !data.lessons[lessonKey][exIdx];
+            data.lessons[lessonKey][exIdx] = true;
+            saveStarData(data);
+            return isNew;
+        }
+
+        function getLessonStarCount(lessonKey, totalEx) {
+            const data = loadStarData();
+            let count = 0;
+            if (lessonKey === 'L09_RB') return getRbStarCount();
+            for (let i = 0; i < totalEx; i++) {
+                if (data.lessons && data.lessons[lessonKey] && data.lessons[lessonKey][i]) count++;
+            }
+            return count;
+        }
+
+        function getNextUnfinishedLessonEx(lessonKey, totalEx) {
+            for (let i = 0; i < totalEx; i++) {
+                if (!hasLessonExStar(lessonKey, i)) return i;
+            }
+            return 0;
+        }
+
+        function updateGlobalStarHeader() {
+            const data = loadStarData();
+            let total = 0;
+            if (data.rb) {
+                Object.values(data.rb).forEach(v => { if (v) total++; });
+            }
+            if (data.lessons) {
+                Object.values(data.lessons).forEach(lObj => {
+                    Object.values(lObj).forEach(v => { if (v) total++; });
+                });
+            }
+            OL_CLASSIFIED_STORAGE_KEYS.forEach(k => {
+                try {
+                    const raw = localStorage.getItem(k);
+                    if (!raw) return;
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) total += parsed.filter(Boolean).length;
+                    else if (parsed && typeof parsed === 'object') total += Object.values(parsed).filter(Boolean).length;
+                } catch (e) {}
+            });
+            const el = document.getElementById('globalStarCount');
+            if (el) el.textContent = `${total} ⭐`;
+        }
+
+        function renderStarsHtml(earnedCount, totalCount) {
+            let html = '';
+            for (let i = 0; i < totalCount; i++) {
+                if (i < earnedCount) {
+                    html += `<span class="star-earned">⭐</span>`;
+                } else {
+                    html += `<span class="star-dim">⭐</span>`;
+                }
+            }
+            return html;
+        }
+
+        /* =====================================================================
+           11 ශ්‍රේණිය පාඩම් 25 ලැයිස්තුව (GRADE 11 LESSONS LIST)
+           ===================================================================== */
+        const GRADE_11_LESSONS = [
+            {
+                num: "01",
+                title: "තාත්වික සංඛ්‍යා (Real Numbers)",
+                quizzes: [{ title: "තාත්වික සංඛ්‍යා සහ කරණි (අභ්‍යාස 1.1, 1.2 & 1.3) - Self-Practice Quiz", info: "මට්ටම් 3 (ගැටළු 30) | අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 3ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "L01", maxStars: 3 }],
+                forms: []
+            },
+            {
+                num: "02",
+                title: "දර්ශක හා ලඝුගණක I (Indices and Logarithms I)",
+                quizzes: [{ title: "දර්ශක හා ලඝුගණක I (අභ්‍යාස 2.1, 2.2, 2.3 & මිශ්‍ර) - Self-Practice Quiz", info: "මට්ටම් 5 (ගැටළු 50) | අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 5ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "L02", maxStars: 5 }],
+                forms: []
+            },
+            {
+                num: "03",
+                title: "දර්ශක හා ලඝුගණක II (Indices and Logarithms II)",
+                quizzes: [{ title: "දර්ශක හා ලඝුගණක II (අභ්‍යාස 3.1 – 3.9 & මිශ්‍ර) - Self-Practice Quiz", info: "මට්ටම් 4 (ගැටළු 40) | අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 4ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "L03", maxStars: 4 }],
+                forms: []
+            },
+            {
+                num: "04",
+                title: "ඝන වස්තුවල පෘෂ්ඨ වර්ගඵලය (Surface Area of Solids)",
+                quizzes: [{ title: "ඝන වස්තුවල පෘෂ්ඨ වර්ගඵලය (අභ්‍යාස 4.1, 4.2, 4.3 & මිශ්‍ර) - Self-Practice Quiz", info: "මට්ටම් 4 (ගැටළු 40) | අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 4ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "L04", maxStars: 4 }],
+                forms: []
+            },
+            {
+                num: "05",
+                title: "ඝන වස්තුවල පරිමාව (Volume of Solids)",
+                quizzes: [{ title: "ඝන වස්තුවල පරිමාව (පුනරීක්ෂණ, 5.1, 5.2, 5.3 & මිශ්‍ර) - Self-Practice Quiz", info: "මට්ටම් 4 (ගැටළු 40) | අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 4ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "L05", maxStars: 4 }],
+                forms: []
+            },
+            {
+                num: "06",
+                title: "ද්විපද ප්‍රකාශන (Binomial Expressions)",
+                quizzes: [{ title: "ද්විපද ප්‍රකාශන (පුනරීක්ෂණ හා 6.1 අභ්‍යාසය) - Self-Practice Quiz", info: "මට්ටම් 3 (ගැටළු 30) | අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 3ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "L06", maxStars: 3 }],
+                forms: []
+            },
+            {
+                num: "07",
+                title: "වීජීය භාග (Algebraic Fractions)",
+                quizzes: [{ title: "වීජීය භාග (අභ්‍යාස 7.1, 7.2 & පුනරීක්ෂණ) - Self-Practice Quiz", info: "මට්ටම් 3 (ගැටළු 30) | අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 3ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "L07", maxStars: 3 }],
+                forms: []
+            },
+            {
+                num: "08",
+                title: "සමාන්තර රේඛා අතර තල රූපවල වර්ගඵලය (Areas between Parallel Lines)",
+                quizzes: [{ title: "සමාන්තර රේඛා අතර තල රූපවල වර්ගඵලය (අභ්‍යාස 8.1–8.4 & මිශ්‍ර) - Self-Practice Quiz", info: "මට්ටම් 3 (ගැටළු 30) | අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 3ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "L08", maxStars: 3 }],
+                forms: []
+            },
+            {
+                num: "09",
+                title: "ප්‍රතිශත (Percentages)",
+                quizzes: [
+                    { title: "හීන වන ශේෂය (Reducing Balance Method - අභ්‍යාස 9.1) - Interactive Quizzes", info: "ගැටළු 4 (මට්ටම් 4 • තරු 4ක් දිනාගන්න) | සිංහල & English මාධ්‍ය | ගැටළුව ඇස ගැටෙන මොහොතේ සිට කාලය මැනීම, Hints සහ සසම්භාවී පූර්ණ සංඛ්‍යා සමඟ | ගණිතගෙදර", type: "reducingBalance", lessonKey: "L09_RB", maxStars: 4 },
+                    { title: "ප්‍රතිශත (අභ්‍යාස 9.1, 9.2 & මිශ්‍ර) - Self-Practice Quiz", info: "මට්ටම් 3 (ගැටළු 30) | අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 3ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "L09", maxStars: 3 }
+                ],
+                forms: []
+            },
+            {
+                num: "10",
+                title: "කොටස් වෙළෙඳපොළ (Stock Market)",
+                quizzes: [{ title: "කොටස් වෙළෙඳපොළ (අභ්‍යාස 10.1, 10.2 & මිශ්‍ර) - Self-Practice Quiz", info: "මට්ටම් 3 (ගැටළු 30) | අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 3ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "L10", maxStars: 3 }],
+                forms: []
+            },
+            {
+                num: "11",
+                title: "මධ්‍ය ලක්ෂ්‍ය ප්‍රමේයය (Midpoint Theorem)",
+                quizzes: [{ title: "මධ්‍ය ලක්ෂ්‍ය ප්‍රමේයය (අභ්‍යාස 11.1–11.3 & මිශ්‍ර) - Self-Practice Quiz", info: "මට්ටම් 3 (ගැටළු 30) | අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 3ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "L11", maxStars: 3 }],
+                forms: []
+            },
+            {
+                num: "12",
+                title: "ප්‍රස්තාර (Graphs)",
+                quizzes: [{ title: "ප්‍රස්තාර (අභ්‍යාස 12.1–12.4 & මිශ්‍ර) - Self-Practice Quiz", info: "මට්ටම් 3 (ගැටළු 30) | අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 3ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "L12", maxStars: 3 }],
+                forms: []
+            },
+            {
+                num: "13",
+                title: "සමීකරණ (Equations)",
+                quizzes: [{ title: "සමීකරණ (අභ්‍යාස 13.1–13.4 & මිශ්‍ර) - Self-Practice Quiz", info: "මට්ටම් 3 (ගැටළු 30) | අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 3ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "L13", maxStars: 3 }],
+                forms: []
+            },
+            {
+                num: "14",
+                title: "සමකෝණික ත්‍රිකෝණ (Equiangular Triangles)",
+                quizzes: [{ title: "සමකෝණික ත්‍රිකෝණ (අභ්‍යාස 14.1–14.6 & මිශ්‍ර) - Self-Practice Quiz", info: "මට්ටම් 3 (ගැටළු 30) | අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 3ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "L14", maxStars: 3 }],
+                forms: []
+            },
+            {
+                num: "15",
+                title: "දත්ත නිරූපණය හා අර්ථකථනය (Data Representation & Interpretation)",
+                quizzes: [{ title: "දත්ත නිරූපණය හා අර්ථකථනය (අභ්‍යාස 15.1–15.4 & මිශ්‍ර) - Self-Practice Quiz", info: "මට්ටම් 3 (ගැටළු 30) | අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 3ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "L15", maxStars: 3 }],
+                forms: []
+            },
+            {
+                num: "16",
+                title: "ගුණෝත්තර ශ්‍රේඪි (Geometric Progressions)",
+                quizzes: [{ title: "ගුණෝත්තර ශ්‍රේඪි (අභ්‍යාස 16.1–16.5 & මිශ්‍ර) - Self-Practice Quiz", info: "මට්ටම් 3 (ගැටළු 30) | අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 3ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "L16", maxStars: 3 }],
+                forms: []
+            },
+            {
+                num: "17",
+                title: "පයිතගරස් ප්‍රමේයය (Pythagoras' Theorem)",
+                quizzes: [{ title: "පයිතගරස් ප්‍රමේයය (අභ්‍යාස 17.1, 17.2 & 17.3) - Self-Practice Quiz", info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 2ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "L17", maxStars: 2 }],
+                forms: []
+            },
+            {
+                num: "18",
+                title: "ත්‍රිකෝණමිතිය (Trigonometry)",
+                quizzes: [{ title: "ත්‍රිකෝණමිතිය (අභ්‍යාස 18.1 – 18.8) - Self-Practice Quiz", info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 2ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "L18", maxStars: 2 }],
+                forms: []
+            },
+            {
+                num: "19",
+                title: "න්‍යාස (Matrices)",
+                quizzes: [{ title: "න්‍යාස (අභ්‍යාස 19.1 – 19.4) - Self-Practice Quiz", info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 2ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "L19", maxStars: 2 }],
+                forms: []
+            },
+            {
+                num: "20",
+                title: "අසමානතා (Inequalities)",
+                quizzes: [{ title: "අසමානතා (අභ්‍යාස 20.1 & 20.2) - Self-Practice Quiz", info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 2ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "L20", maxStars: 2 }],
+                forms: []
+            },
+            {
+                num: "21",
+                title: "වෘත්ත චතුරස්‍ර (Cyclic Quadrilaterals)",
+                quizzes: [{ title: "වෘත්ත චතුරස්‍ර (අභ්‍යාස 21.1, 21.2 & 21.3) - Self-Practice Quiz", info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 2ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "L21", maxStars: 2 }],
+                forms: []
+            },
+            {
+                num: "22",
+                title: "ස්පර්ශක (Tangents)",
+                quizzes: [{ title: "ස්පර්ශක (අභ්‍යාස 22.1, 22.2 & 22.3) - Self-Practice Quiz", info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 2ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "L22", maxStars: 2 }],
+                forms: []
+            },
+            {
+                num: "23",
+                title: "නිර්මාණ (Constructions)",
+                quizzes: [{ title: "නිර්මාණ (අභ්‍යාස 23.1, 23.2 & 23.3) - Self-Practice Quiz", info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 2ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "L23", maxStars: 2 }],
+                forms: []
+            },
+            {
+                num: "24",
+                title: "කුලක (Sets)",
+                quizzes: [{ title: "කුලක (අභ්‍යාස 24.1 & 24.2) - Self-Practice Quiz", info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 2ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "L24", maxStars: 2 }],
+                forms: []
+            },
+            {
+                num: "25",
+                title: "සම්භාවිතාව (Probability)",
+                quizzes: [{ title: "සම්භාවිතාව (අභ්‍යාස 25.1 & 25.2) - Self-Practice Quiz", info: "අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 2ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර", type: "lessonQuiz", lessonKey: "L25", maxStars: 2 }],
+                forms: []
+            }
+        ];
+
+        let activeCategory = 'interactive';
+        function fmtNum(n) {
+            const parts = n.toString().split('.');
+            parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+            return parts.join('.');
+        }
+        function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+        function shuffle(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+        function frac(n, d) {
+            return `<span class="fraction"><span class="num">${n}</span><span class="den">${d}</span></span>`;
+        }
+        const lastPickIndex = {};
+        function pickNew(key, arr) {
+            if (arr.length <= 1) return arr[0];
+            const prev = lastPickIndex[key];
+            const candidates = [];
+            for (let i = 0; i < arr.length; i++) {
+                if (i !== prev) candidates.push(i);
+            }
+            const chosenIdx = candidates[Math.floor(Math.random() * candidates.length)];
+            lastPickIndex[key] = chosenIdx;
+            return arr[chosenIdx];
+        }
+        function surd(x, idx = '') {
+            const idxHtml = idx ? `<span class="root-idx">${idx}</span>` : '';
+            return `<span class="surd">${idxHtml}√<span class="surd-bar">${x}</span></span>`;
+        }
+        function cubert(x) {
+            return `<span class="surd"><sup style="font-size:0.72em;margin-right:1px;">3</sup>√<span class="surd-bar">${x}</span></span>`;
+        }
+        function fourthrt(x) {
+            return `<span class="surd"><sup style="font-size:0.72em;margin-right:1px;">4</sup>√<span class="surd-bar">${x}</span></span>`;
+        }
+        function bar(n) {
+            return `<span class="bar-neg">${n}</span>`;
+        }
+        function key(k) {
+            return `<span class="calc-key">${k}</span>`;
+        }
+        function blank(label = '?') {
+            return `<span class="blank-box">${label}</span>`;
+        }
+        function makeMcq(correctOpt, wrongOpts) {
+            const items = shuffle([
+                { text: correctOpt, ok: true },
+                ...wrongOpts.map(w => ({ text: w, ok: false }))
+            ]);
+            return {
+                options: items.map(it => it.text),
+                correctIdx: items.findIndex(it => it.ok)
+            };
+        }
+        function shuffleMcq(correctOpt, wrongOpts) {
+            return makeMcq(correctOpt, wrongOpts);
+        }
+        function shuffleMcqOptions(options, correctIdx) {
+            const tagged = options.map((opt, idx) => ({ opt, isCorrect: idx === correctIdx }));
+            const shuffled = shuffle(tagged);
+            return {
+                options: shuffled.map(x => x.opt),
+                correctIdx: shuffled.findIndex(x => x.isCorrect)
+            };
+        }
+        function padZero(n) { return n < 10 ? '0' + n : '' + n; }
+
+        function formatTime(sec, lang) {
+            const m = Math.floor(sec / 60);
+            const s = sec % 60;
+            if (lang === 'en') return `${padZero(m)}m ${padZero(s)}s`;
+            return `${padZero(m)} මි. ${padZero(s)} තත්.`;
+        }
+
+        function openMainHubView() {
+            if (typeof stopOlMasterTimer === 'function') stopOlMasterTimer();
+            const olView = document.getElementById('olQuizView'); if (olView) olView.style.display = 'none';
+            const olBackBtn = document.getElementById('headerBackToOlListBtn'); if (olBackBtn) olBackBtn.style.display = 'none';
+            stopMasterTimer();
+            stopGqMasterTimer();
+            updateGlobalStarHeader();
+            document.getElementById('reducingBalanceView').style.display = 'none';
+            document.getElementById('generalQuizView').style.display = 'none';
+            document.getElementById('lessonsListView').style.display = 'none';
+            document.getElementById('mainHubView').style.display = 'block';
+            document.getElementById('headerBackToHubBtn').style.display = 'none';
+            document.getElementById('headerBackToLessonsBtn').style.display = 'none';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* =====================================================================
+           සා/පෙළ වර්ගීකරණය කළ ගැටළු දත්ත (OL_CLASSIFIED_TOPICS & OL_QUIZ_BANKS)
+           (ඔබේ පෙර ගොනුවේ ඇති OL_CLASSIFIED_TOPICS සහ OL_QUIZ_BANKS කොටස එලෙසම තබා ගන්න)
+           ===================================================================== */
+        const OL_CLASSIFIED_TOPICS = [{"id":"sets","num":1,"icon":"⭕","si":"කුලක","en":"Sets","yearsSi":"2016 - 2025 (ගැටළු 10)","yearsEn":"2016 - 2025 (10 Problems)","storageKey":"ganithagedara_ol_kulaka_2016_2025_stars_v1","total":10,"tol":0.001},{"id":"mensuration","num":2,"icon":"📐","si":"මිණිතය","en":"Mensuration","yearsSi":"2016 - 2025 (ගැටළු 10)","yearsEn":"2016 - 2025 (10 Problems)","storageKey":"ganithagedara_ol_minithaya_2016_2025_stars_v1","total":10,"tol":0.05},{"id":"geometry","num":3,"icon":"📏","si":"ජ්‍යාමිතිය","en":"Geometry","yearsSi":"2016 - 2025 (වර්ෂ 10 / ගැටළු 20)","yearsEn":"2016 - 2025 (10 Years / 20 Problems)","storageKey":"ganithagedara_ol_jyamithiya_2016_2025_stars_v1","total":10,"tol":0.05},{"id":"trigonometry","num":4,"icon":"📐","si":"ත්‍රිකෝණමිතිය","en":"Trigonometry","yearsSi":"2016 - 2025 (ගැටළු 10)","yearsEn":"2016 - 2025 (10 Problems)","storageKey":"ganithagedara_ol_trikonamithiya_2016_2025_stars_v1","total":10,"tol":0.3},{"id":"constructions","num":5,"icon":"🧭","si":"නිර්මාණ","en":"Geometric Constructions","yearsSi":"2016 - 2025 (ගැටළු 10)","yearsEn":"2016 - 2025 (10 Problems)","storageKey":"ganithagedara_ol_nirmana_2016_2025_stars_v1","total":10,"tol":0.05},{"id":"percentages","num":6,"icon":"💹","si":"ප්‍රතිශත","en":"Percentages","yearsSi":"2016 - 2025 (ගැටළු 10)","yearsEn":"2016 - 2025 (10 Problems)","storageKey":"ganithagedara_ol_prathishatha_2016_2025_stars_v1","total":10,"tol":0.05},{"id":"graphs","num":7,"icon":"📈","si":"ප්‍රස්තාර","en":"Graphs","yearsSi":"2016 - 2025 (ගැටළු 10)","yearsEn":"2016 - 2025 (10 Problems)","storageKey":"ganithagedara_ol_prasthara_2016_2025_stars_v1","total":10,"tol":0.15},{"id":"frequency_distributions","num":8,"icon":"📊","si":"සංඛ්‍යාත ව්‍යාප්ති","en":"Frequency Distributions","yearsSi":"2016 - 2025 (ගැටළු 10)","yearsEn":"2016 - 2025 (10 Problems)","storageKey":"ganithagedara_ol_sankhyatha_2016_2025_stars_v1","total":10,"tol":0.05},{"id":"simultaneous_equations","num":9,"icon":"⚖️","si":"සමගාමී සමීකරණ","en":"Simultaneous Equations","yearsSi":"2016 - 2025 (ගැටළු 10)","yearsEn":"2016 - 2025 (10 Problems)","storageKey":"ganithagedara_ol_samagami_2016_2025_stars_v1","total":10,"tol":0.05},{"id":"simplifications_logs_matrices","num":10,"icon":"🧮","si":"සුළු කිරීම්, ලඝුගණක හා න්‍යාස","en":"Simplifications, Logarithms & Matrices","yearsSi":"2017 - 2023 (වර්ෂ 5 / ගැටළු 6)","yearsEn":"2017 - 2023 (5 Years / 6 Problems)","storageKey":"ganithagedara_ol_sulukirim_2017_2023_stars_v1","total":5,"tol":0.05},{"id":"quadratic_equations","num":11,"icon":"✖️","si":"වර්ගජ සමීකරණ","en":"Quadratic Equations","yearsSi":"2016 - 2025 (ගැටළු 10)","yearsEn":"2016 - 2025 (10 Problems)","storageKey":"ganithagedara_ol_wargaja_2016_2025_stars_v1","total":10,"tol":0.3},{"id":"progressions","num":12,"icon":"🔢","si":"ශ්‍රේඪි (සමාන්තර හා ගුණෝත්තර)","en":"Progressions (AP & GP)","yearsSi":"2016 - 2025 (ගැටළු 10)","yearsEn":"2016 - 2025 (10 Problems)","storageKey":"ganithagedara_ol_shredi_2016_2025_stars_v1","total":10,"tol":0.05}];
+
+        /* =====================================================================
+           01 පාඩම: තාත්වික සංඛ්‍යා (Real Numbers) - අභ්‍යාස 1.1, 1.2 & 1.3 (ගැටළු 30)
+           ===================================================================== */
+        function buildL01Exercises(lang) {
+            const isEn = (lang === 'en');
+
+            function generateL01Level(lvlIdx) {
+                // මට්ටම 01: අභ්‍යාසය 1.1 - අන්ත දශම හා සමාවර්ත දශම (ගැටළු 10)
+                if (lvlIdx === 0) {
+                    const termPool = [
+                        { n: 3, d: 4, factors: "2 × 2", dec: "0.75" },
+                        { n: 7, d: 8, factors: "2 × 2 × 2", dec: "0.875" },
+                        { n: 13, d: 20, factors: "2 × 2 × 5", dec: "0.65" },
+                        { n: 9, d: 25, factors: "5 × 5", dec: "0.36" },
+                        { n: 11, d: 40, factors: "2 × 2 × 2 × 5", dec: "0.275" },
+                        { n: 17, d: 50, factors: "2 × 5 × 5", dec: "0.34" },
+                        { n: 7, d: 32, factors: "2⁵", dec: "0.21875" },
+                        { n: 15, d: 128, factors: "2⁷", dec: "0.1171875" }
+                    ];
+                    const recPool = [
+                        { n: 5, d: 9, factors: "3 × 3", dec: "0.555...", compact: `0.<span class="dot-rec">5</span>` },
+                        { n: 5, d: 18, factors: "2 × 3 × 3", dec: "0.2777...", compact: `0.2<span class="dot-rec">7</span>` },
+                        { n: 19, d: 33, factors: "3 × 11", dec: "0.575757...", compact: `0.<span class="dot-rec">5</span><span class="dot-rec">7</span>` },
+                        { n: 5, d: 21, factors: "3 × 7", dec: "0.238095238095...", compact: `0.<span class="dot-rec">2</span>3809<span class="dot-rec">5</span>` },
+                        { n: 7, d: 12, factors: "2 × 2 × 3", dec: "0.58333...", compact: `0.58<span class="dot-rec">3</span>` },
+                        { n: 41, d: 360, factors: "2³ × 3² × 5", dec: "0.113888...", compact: `0.113<span class="dot-rec">8</span>` },
+                        { n: 4, d: 15, factors: "3 × 5", dec: "0.2666...", compact: `0.2<span class="dot-rec">6</span>` },
+                        { n: 13, d: 24, factors: "2³ × 3", dec: "0.541666...", compact: `0.541<span class="dot-rec">6</span>` }
+                    ];
+
+                    const tItems = shuffle(termPool);
+                    const rItems = shuffle(recPool);
+
+                    const termOpt = isEn ? "Terminating decimal" : "අන්ත දශමයකි";
+                    const recOpt = isEn ? "Recurring decimal" : "සමාවර්ත දශමයකි";
+                    const irrOpt = isEn ? "Irrational number" : "අපරිමේය සංඛ්‍යාවකි";
+                    const intOpt = isEn ? "Whole number" : "පූර්ණ සංඛ්‍යාවකි";
+
+                    const q1 = tItems[0], q2 = rItems[0], q3 = tItems[1], q4 = rItems[1], q5 = tItems[2], q6 = rItems[2];
+
+                    const compactCases = shuffle([
+                        { d: "0.4444...", c: `0.<span class="dot-rec">4</span>`, w: [`0.4<span class="dot-rec">4</span>`, `0.<span class="dot-rec">4</span>0`, `4.<span class="dot-rec">4</span>`] },
+                        { d: "2.131313...", c: `2.<span class="dot-rec">1</span><span class="dot-rec">3</span>`, w: [`2.1<span class="dot-rec">3</span>`, `2.<span class="dot-rec">1</span>3`, `21.<span class="dot-rec">3</span>`] },
+                        { d: "5.11333...", c: `5.11<span class="dot-rec">3</span>`, w: [`5.<span class="dot-rec">1</span>1<span class="dot-rec">3</span>`, `5.1<span class="dot-rec">1</span><span class="dot-rec">3</span>`, `5.113<span class="dot-rec">3</span>`] },
+                        { d: "3.285714285714...", c: `3.<span class="dot-rec">2</span>8571<span class="dot-rec">4</span>`, w: [`3.28571<span class="dot-rec">4</span>`, `3.<span class="dot-rec">2</span><span class="dot-rec">8</span>5714`, `3.28<span class="dot-rec">5</span>71<span class="dot-rec">4</span>`] }
+                    ]);
+
+                    const expandCases = shuffle([
+                        { c: `1.<span class="dot-rec">7</span>`, d: "1.7777...", w: ["1.7070...", "1.7700", "0.1717..."] },
+                        { c: `0.<span class="dot-rec">2</span><span class="dot-rec">5</span>`, d: "0.252525...", w: ["0.2555...", "0.2255...", "0.2500"] },
+                        { c: `4.3<span class="dot-rec">6</span>`, d: "4.36666...", w: ["4.363636...", "4.3366...", "4.3600"] },
+                        { c: `0.<span class="dot-rec">1</span>0<span class="dot-rec">8</span>`, d: "0.108108108...", w: ["0.10888...", "0.1008008...", "0.181818..."] }
+                    ]);
+
+                    const q8c = compactCases[0];
+                    const q9c = expandCases[0];
+                    const q10Item = rItems[3];
+
+                    const m1 = shuffleMcqOptions([termOpt, recOpt, irrOpt, intOpt], 0);
+                    const m2 = shuffleMcqOptions([termOpt, recOpt, irrOpt, intOpt], 1);
+                    const m3 = shuffleMcqOptions([termOpt, recOpt, irrOpt, intOpt], 0);
+                    const m4 = shuffleMcqOptions([termOpt, recOpt, irrOpt, intOpt], 1);
+                    const m5 = shuffleMcqOptions([termOpt, recOpt, irrOpt, intOpt], 0);
+                    const m6 = shuffleMcqOptions([termOpt, recOpt, irrOpt, intOpt], 1);
+                    const m7 = shuffleMcqOptions([termOpt, recOpt, irrOpt, intOpt], 0);
+                    const m8 = shuffleMcqOptions([q8c.c, q8c.w[0], q8c.w[1], q8c.w[2]], 0);
+                    const m9 = shuffleMcqOptions([q9c.d, q9c.w[0], q9c.w[1], q9c.w[2]], 0);
+                    const m10 = shuffleMcqOptions([q10Item.compact, q10Item.dec, "0.25", "1.25"], 0);
+
+                    return {
+                        tabNum: isEn ? "Level 01 • Exercise 1.1" : "මට්ටම 01 • 1.1 අභ්‍යාසය",
+                        tabName: isEn ? "Terminating & Recurring Decimals" : "අන්ත හා සමාවර්ත දශම",
+                        overview: isEn
+                            ? "By inspecting the prime factors of the denominator of a simplified fraction a/b (b ≠ 0): if the prime factors are ONLY 2 and/or 5, it is a terminating decimal. Otherwise, it is a recurring decimal."
+                            : "සරලම ආකාරයෙන් ඇති a/b (b ≠ 0) පරිමේය සංඛ්‍යාවක හරයේ (b හි) ප්‍රථමක සාධක ලෙස ඇත්තේ 2 හෝ 5 (හෝ 2 හා 5 යන දෙකම) පමණක් නම් එය අන්ත දශමයකි. වෙනත් ප්‍රථමක සාධකයක් ඇත්නම් එය සමාවර්ත දශමයකි.",
+                        questions: [
+                            {
+                                ex: isEn ? "Exercise 1.1 — Problem 01" : "1.1 අභ්‍යාසය — ගැටළුව 01",
+                                type: "mcq",
+                                text: isEn ? `1. By inspecting the denominator, determine the decimal type of ${frac(q1.n, q1.d)}.` : `1. හරය පරීක්ෂා කිරීමෙන් ${frac(q1.n, q1.d)} යන පරිමේය සංඛ්‍යාව කුමන දශමයක් වේ දැයි තෝරන්න.`,
+                                options: m1.options, correctIdx: m1.correctIdx,
+                                hint: isEn ? `💡 Hint: Prime factors of ${q1.d} = ${q1.factors}. Only 2 and/or 5!` : `💡 ඉඟිය: හරය වන ${q1.d} = ${q1.factors}. ඇත්තේ 2 සහ/හෝ 5 පමණි.`,
+                                explanation: isEn ? `${q1.d} = ${q1.factors} ⇒ <strong>${termOpt}</strong> (${q1.dec})` : `${q1.d} = ${q1.factors} බැවින් <strong>${termOpt}</strong> (${q1.dec})`
+                            },
+                            {
+                                ex: isEn ? "Exercise 1.1 — Problem 02" : "1.1 අභ්‍යාසය — ගැටළුව 02",
+                                type: "mcq",
+                                text: isEn ? `2. By inspecting the denominator, determine the decimal type of ${frac(q2.n, q2.d)}.` : `2. හරය පරීක්ෂා කිරීමෙන් ${frac(q2.n, q2.d)} යන පරිමේය සංඛ්‍යාව කුමන දශමයක් වේ දැයි තෝරන්න.`,
+                                options: m2.options, correctIdx: m2.correctIdx,
+                                hint: isEn ? `💡 Hint: Prime factors of ${q2.d} = ${q2.factors} (contains prime factors other than 2 and 5).` : `💡 ඉඟිය: හරය වන ${q2.d} = ${q2.factors} (2 හා 5 හැර වෙනත් ප්‍රථමක සාධක ඇත).`,
+                                explanation: isEn ? `${q2.d} = ${q2.factors} ⇒ <strong>${recOpt}</strong> (${q2.dec})` : `${q2.d} = ${q2.factors} බැවින් <strong>${recOpt}</strong> (${q2.dec})`
+                            },
+                            {
+                                ex: isEn ? "Exercise 1.1 — Problem 03" : "1.1 අභ්‍යාසය — ගැටළුව 03",
+                                type: "mcq",
+                                text: isEn ? `3. Identify the decimal representation of ${frac(q3.n, q3.d)}.` : `3. ${frac(q3.n, q3.d)} හි දශම නිරූපණය කුමන වර්ගයට අයත් ද?`,
+                                options: m3.options, correctIdx: m3.correctIdx,
+                                hint: isEn ? `💡 Hint: ${q3.d} = ${q3.factors}.` : `💡 ඉඟිය: හරය ${q3.d} = ${q3.factors}.`,
+                                explanation: isEn ? `<strong>${termOpt}</strong> (${q3.dec})` : `<strong>${termOpt}</strong> (${q3.dec})`
+                            },
+                            {
+                                ex: isEn ? "Exercise 1.1 — Problem 04" : "1.1 අභ්‍යාසය — ගැටළුව 04",
+                                type: "mcq",
+                                text: isEn ? `4. Identify the decimal representation of ${frac(q4.n, q4.d)}.` : `4. ${frac(q4.n, q4.d)} හි දශම නිරූපණය කුමන වර්ගයට අයත් ද?`,
+                                options: m4.options, correctIdx: m4.correctIdx,
+                                hint: isEn ? `💡 Hint: ${q4.d} = ${q4.factors}.` : `💡 ඉඟිය: හරය ${q4.d} = ${q4.factors}.`,
+                                explanation: isEn ? `<strong>${recOpt}</strong> (${q4.dec})` : `<strong>${recOpt}</strong> (${q4.dec})`
+                            },
+                            {
+                                ex: isEn ? "Exercise 1.1 — Problem 05" : "1.1 අභ්‍යාසය — ගැටළුව 05",
+                                type: "mcq",
+                                text: isEn ? `5. Determine whether ${frac(q5.n, q5.d)} is a terminating or recurring decimal.` : `5. ${frac(q5.n, q5.d)} යනු අන්ත දශමයක් ද සමාවර්ත දශමයක් ද?`,
+                                options: m5.options, correctIdx: m5.correctIdx,
+                                hint: isEn ? `💡 Hint: ${q5.d} = ${q5.factors}.` : `💡 ඉඟිය: ${q5.d} = ${q5.factors}.`,
+                                explanation: isEn ? `<strong>${termOpt}</strong> (${q5.dec})` : `<strong>${termOpt}</strong> (${q5.dec})`
+                            },
+                            {
+                                ex: isEn ? "Exercise 1.1 — Problem 06" : "1.1 අභ්‍යාසය — ගැටළුව 06",
+                                type: "mcq",
+                                text: isEn ? `6. Determine whether ${frac(q6.n, q6.d)} is a terminating or recurring decimal.` : `6. ${frac(q6.n, q6.d)} යනු අන්ත දශමයක් ද සමාවර්ත දශමයක් ද?`,
+                                options: m6.options, correctIdx: m6.correctIdx,
+                                hint: isEn ? `💡 Hint: ${q6.d} = ${q6.factors}.` : `💡 ඉඟිය: ${q6.d} = ${q6.factors}.`,
+                                explanation: isEn ? `<strong>${recOpt}</strong> (${q6.dec})` : `<strong>${recOpt}</strong> (${q6.dec})`
+                            },
+                            {
+                                ex: isEn ? "Exercise 1.1 — Problem 07" : "1.1 අභ්‍යාසය — ගැටළුව 07",
+                                type: "mcq",
+                                text: isEn ? `7. Simplify first and inspect: What type of decimal is ${frac(9, 15)}?` : `7. පළමුව සරලම ආකාරයට පත් කර හරය පරීක්ෂා කරන්න: ${frac(9, 15)} යනු කවර දශමයක් ද?`,
+                                options: m7.options, correctIdx: m7.correctIdx,
+                                hint: isEn ? `💡 Hint: 9/15 simplifies to 3/5! The denominator is 5.` : `💡 ඉඟිය: 9/15 සරල කළ විට 3/5 ලැබේ! හරයේ ඇත්තේ 5 පමණි.`,
+                                explanation: isEn ? `9/15 = 3/5 = 0.6 ⇒ <strong>${termOpt}</strong>` : `9/15 = 3/5 = 0.6 බැවින් <strong>${termOpt}</strong>`
+                            },
+                            {
+                                ex: isEn ? "Exercise 1.1 — Problem 08" : "1.1 අභ්‍යාසය — ගැටළුව 08",
+                                type: "mcq",
+                                text: isEn ? `8. Express the recurring decimal <strong>${q8c.d}</strong> in compact (dot) notation.` : `8. <strong>${q8c.d}</strong> යන සමාවර්ත දශමය කැටි කළ ආකාරයෙන් (තිත් අංකනයෙන්) දක්වන්න.`,
+                                options: m8.options, correctIdx: m8.correctIdx,
+                                hint: isEn ? `💡 Hint: Place dots above the first and last digits of the repeating block.` : `💡 ඉඟිය: සමාවර්තනය වන සංඛ්‍යාංක ඛණ්ඩයේ පළමු සහ අවසන් සංඛ්‍යාංකයට ඉහළින් තිත් තබන්න.`,
+                                explanation: isEn ? `Compact form: <strong>${q8c.c}</strong>` : `කැටි කළ ආකාරය: <strong>${q8c.c}</strong>`
+                            },
+                            {
+                                ex: isEn ? "Exercise 1.1 — Problem 09" : "1.1 අභ්‍යාසය — ගැටළුව 09",
+                                type: "mcq",
+                                text: isEn ? `9. Write <strong>${q9c.c}</strong> in expanded recurring decimal form.` : `9. <strong>${q9c.c}</strong> යන කැටි කළ දශමය, සාමාන්‍ය සමාවර්ත දශම ආකාරයෙන් ලියන්න.`,
+                                options: m9.options, correctIdx: m9.correctIdx,
+                                hint: isEn ? `💡 Hint: Repeat the digits marked with dots infinitely.` : `💡 ඉඟිය: තිත් තබා ඇති සංඛ්‍යාංක ඛණ්ඩය අඛණ්ඩව නැවත නැවත ලියන්න.`,
+                                explanation: isEn ? `Expanded form: <strong>${q9c.d}</strong>` : `සමාවර්ත දශමය: <strong>${q9c.d}</strong>`
+                            },
+                            {
+                                ex: isEn ? "Exercise 1.1 — Problem 10" : "1.1 අභ්‍යාසය — ගැටළුව 10",
+                                type: "mcq",
+                                text: isEn ? `10. Express ${frac(q10Item.n, q10Item.d)} in compact recurring decimal form.` : `10. ${frac(q10Item.n, q10Item.d)} යන භාගය කැටි කළ සමාවර්ත දශම ආකාරයෙන් දක්වන්න.`,
+                                options: m10.options, correctIdx: m10.correctIdx,
+                                hint: isEn ? `💡 Hint: ${q10Item.n} ÷ ${q10Item.d} = ${q10Item.dec}. Write it with dots.` : `💡 ඉඟිය: ${q10Item.n} ÷ ${q10Item.d} = ${q10Item.dec} වේ. එය තිත් අංකනයෙන් ලියන්න.`,
+                                explanation: isEn ? `${frac(q10Item.n, q10Item.d)} = ${q10Item.dec} = <strong>${q10Item.compact}</strong>` : `${frac(q10Item.n, q10Item.d)} = ${q10Item.dec} = <strong>${q10Item.compact}</strong>`
+                            }
+                        ]
+                    };
+                }
+
+                // මට්ටම 02: අභ්‍යාසය 1.2 - පරිමේය හා අපරිමේය සංඛ්‍යා (ගැටළු 10)
+                if (lvlIdx === 1) {
+                    const nonSq1 = pick([2, 3, 5, 6, 7, 8, 10]);
+                    const sq1 = pick([4, 9, 16, 25, 36, 49, 64, 81]);
+                    const nonSq2 = pick([11, 12, 13, 14, 15, 17, 19]);
+                    const dec1 = (pick([2, 3, 4, 6, 7]) + 0.52).toFixed(2);
+                    const fracN = pick([3, 5, 7, 11]), fracD = pick([4, 8, 9, 13]);
+
+                    const ratOpt = isEn ? "Rational number (Q)" : "පරිමේය සංඛ්‍යාවකි (Q)";
+                    const irrOpt = isEn ? "Irrational number (Q')" : "අපරිමේය සංඛ්‍යාවකි (Q')";
+                    const trueOpt = isEn ? "True" : "සත්‍ය වේ";
+                    const falseOpt = isEn ? "False" : "අසත්‍ය වේ";
+
+                    const q5Mcq = shuffleMcqOptions(
+                        isEn
+                            ? ["Rational, Irrational", "Irrational, Rational", "Both Rational", "Both Irrational"]
+                            : ["පරිමේය, අපරිමේය", "අපරිමේය, පරිමේය", "දෙකම පරිමේය", "දෙකම අපරිමේය"],
+                        0
+                    );
+                    const q10Mcq = shuffleMcqOptions(["ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ", "ℝ ⊂ ℚ ⊂ ℤ ⊂ ℕ", "ℚ ⊂ ℤ ⊂ ℕ ⊂ ℝ", "ℚ' ⊂ ℚ ⊂ ℝ"], 0);
+
+                    return {
+                        tabNum: isEn ? "Level 02 • Exercise 1.2" : "මට්ටම 02 • 1.2 අභ්‍යාසය",
+                        tabName: isEn ? "Rational & Irrational Numbers" : "පරිමේය හා අපරිමේය සංඛ්‍යා",
+                        overview: isEn
+                            ? "A rational number (Q) can be written as a/b (a, b ∈ Z, b ≠ 0) and has a terminating or recurring decimal form. An irrational number (Q') has a non-terminating, non-recurring decimal form (such as π and square roots of non-square positive integers)."
+                            : "පරිමේය සංඛ්‍යාවක් (Q) a/b (a, b ∈ Z, b ≠ 0) ආකාරයෙන් ලිවිය හැකි අතර අන්ත හෝ සමාවර්ත දශමයකි. පරිපූර්ණ වර්ගයක් නොවන ධන නිඛිලයක වර්ගමූලය, π වැනි සමාවර්ත නොවන අනන්ත දශම අපරිමේය සංඛ්‍යා (Q') වේ.",
+                        questions: [
+                            {
+                                ex: isEn ? "Exercise 1.2 — Problem 01" : "1.2 අභ්‍යාසය — ගැටළුව 01",
+                                type: "mcq",
+                                text: isEn ? `1. Determine whether ${surd(nonSq1)} is a rational or irrational number.` : `1. ${surd(nonSq1)} යනු පරිමේය සංඛ්‍යාවක් ද අපරිමේය සංඛ්‍යාවක් ද යන්න නිර්ණය කරන්න.`,
+                                options: [ratOpt, irrOpt], correctIdx: 1,
+                                hint: isEn ? `💡 Hint: ${nonSq1} is not a perfect square, so its square root is irrational.` : `💡 ඉඟිය: ${nonSq1} යනු පරිපූර්ණ වර්ගයක් නොවන බැවින් එහි වර්ගමූලය අපරිමේය වේ.`,
+                                explanation: isEn ? `${surd(nonSq1)} is an <strong>${irrOpt}</strong>` : `${surd(nonSq1)} යනු <strong>${irrOpt}</strong>`
+                            },
+                            {
+                                ex: isEn ? "Exercise 1.2 — Problem 02" : "1.2 අභ්‍යාසය — ගැටළුව 02",
+                                type: "mcq",
+                                text: isEn ? `2. Determine whether ${surd(sq1)} is a rational or irrational number.` : `2. ${surd(sq1)} යනු පරිමේය සංඛ්‍යාවක් ද අපරිමේය සංඛ්‍යාවක් ද යන්න නිර්ණය කරන්න.`,
+                                options: [ratOpt, irrOpt], correctIdx: 0,
+                                hint: isEn ? `💡 Hint: ${sq1} is a perfect square (${Math.sqrt(sq1)}² = ${sq1}).` : `💡 ඉඟිය: ${sq1} පරිපූර්ණ වර්ගයක් බැවින් ${surd(sq1)} = ${Math.sqrt(sq1)} (නිඛිලයකි).`,
+                                explanation: isEn ? `${surd(sq1)} = ${Math.sqrt(sq1)} ⇒ <strong>${ratOpt}</strong>` : `${surd(sq1)} = ${Math.sqrt(sq1)} බැවින් <strong>${ratOpt}</strong>`
+                            },
+                            {
+                                ex: isEn ? "Exercise 1.2 — Problem 03" : "1.2 අභ්‍යාසය — ගැටළුව 03",
+                                type: "mcq",
+                                text: isEn ? `3. Determine whether ${surd(nonSq2)} is a rational or irrational number.` : `3. ${surd(nonSq2)} යනු පරිමේය සංඛ්‍යාවක් ද අපරිමේය සංඛ්‍යාවක් ද යන්න නිර්ණය කරන්න.`,
+                                options: [ratOpt, irrOpt], correctIdx: 1,
+                                hint: isEn ? `💡 Hint: ${nonSq2} is not a perfect square.` : `💡 ඉඟිය: ${nonSq2} පරිපූර්ණ වර්ගයක් නොවේ.`,
+                                explanation: isEn ? `<strong>${irrOpt}</strong>` : `<strong>${irrOpt}</strong>`
+                            },
+                            {
+                                ex: isEn ? "Exercise 1.2 — Problem 04" : "1.2 අභ්‍යාසය — ගැටළුව 04",
+                                type: "mcq",
+                                text: isEn ? `4. Determine whether the terminating decimal ${dec1} is rational or irrational.` : `4. ${dec1} යනු පරිමේය සංඛ්‍යාවක් ද අපරිමේය සංඛ්‍යාවක් ද යන්න නිර්ණය කරන්න.`,
+                                options: [ratOpt, irrOpt], correctIdx: 0,
+                                hint: isEn ? `💡 Hint: Every terminating decimal can be written as a fraction a/b.` : `💡 ඉඟිය: ඕනෑම අන්ත දශමයක් a/b භාගයක් ලෙස ලිවිය හැකි බැවින් පරිමේය වේ.`,
+                                explanation: isEn ? `${dec1} is a terminating decimal ⇒ <strong>${ratOpt}</strong>` : `${dec1} අන්ත දශමයක් බැවින් <strong>${ratOpt}</strong>`
+                            },
+                            {
+                                ex: isEn ? "Exercise 1.2 — Problem 05" : "1.2 අභ්‍යාසය — ගැටළුව 05",
+                                type: "mcq",
+                                text: isEn ? `5. Classify ${frac(fracN, fracD)} and π respectively:` : `5. ${frac(fracN, fracD)} සහ π යන සංඛ්‍යා දෙක පිළිවෙළින්:`,
+                                options: q5Mcq.options, correctIdx: q5Mcq.correctIdx,
+                                hint: isEn ? `💡 Hint: ${fracN}/${fracD} is a ratio of integers (Q), while π is non-recurring infinite (Q').` : `💡 ඉඟිය: ${fracN}/${fracD} නිඛිල දෙකක අනුපාතයකි (Q); π අපරිමේය සංඛ්‍යාවකි (Q').`,
+                                explanation: isEn ? `${fracN}/${fracD} ∈ Q, π ∈ Q' ⇒ <strong>Rational, Irrational</strong>` : `${fracN}/${fracD} ∈ Q සහ π ∈ Q' බැවින් <strong>පරිමේය, අපරිමේය</strong>`
+                            },
+                            {
+                                ex: isEn ? "Exercise 1.2 — Problem 06" : "1.2 අභ්‍යාසය — ගැටළුව 06",
+                                type: "mcq",
+                                text: isEn ? `6. Determine whether 0.010110111011110... is rational or irrational.` : `6. 0.010110111011110... යනු පරිමේය සංඛ්‍යාවක් ද අපරිමේය සංඛ්‍යාවක් ද?`,
+                                options: [ratOpt, irrOpt], correctIdx: 1,
+                                hint: isEn ? `💡 Hint: Even though there is a pattern, no fixed block of digits repeats periodically.` : `💡 ඉඟිය: රටාවක් පැවතියද, එකම සංඛ්‍යාංක ඛණ්ඩයක් සමාවර්තනය නොවන බැවින් අපරිමේය වේ.`,
+                                explanation: isEn ? `Non-recurring infinite decimal ⇒ <strong>${irrOpt}</strong>` : `සමාවර්ත නොවන අනන්ත දශමයක් බැවින් <strong>${irrOpt}</strong>`
+                            },
+                            {
+                                ex: isEn ? "Exercise 1.2 — Problem 07" : "1.2 අභ්‍යාසය — ගැටළුව 07",
+                                type: "mcq",
+                                text: isEn ? `7. Statement: "Every real number is either a terminating decimal or an infinite decimal."` : `7. ප්‍රකාශය: "ඕනෑම තාත්වික සංඛ්‍යාවක් අන්ත දශමයක් හෝ අනන්ත දශමයක් වේ."`,
+                                options: [trueOpt, falseOpt], correctIdx: 0,
+                                hint: isEn ? `💡 Hint: Real numbers are either terminating decimals or non-terminating (infinite) decimals.` : `💡 ඉඟිය: තාත්වික සංඛ්‍යාවක දශම නිරූපණය අන්ත දශමයක් හෝ අනන්ත දශමයක් විය යුතුමය.`,
+                                explanation: isEn ? `<strong>${trueOpt}</strong>` : `<strong>${trueOpt}</strong>`
+                            },
+                            {
+                                ex: isEn ? "Exercise 1.2 — Problem 08" : "1.2 අභ්‍යාසය — ගැටළුව 08",
+                                type: "mcq",
+                                text: isEn ? `8. Statement: "Rational numbers with infinite decimal representations can exist."` : `8. ප්‍රකාශය: "අනන්ත දශම නිරූපණ සහිත පරිමේය සංඛ්‍යා පැවතිය හැකි ය."`,
+                                options: [trueOpt, falseOpt], correctIdx: 0,
+                                hint: isEn ? `💡 Hint: Think about 1/3 = 0.333... (rational and infinite!).` : `💡 ඉඟිය: 1/3 = 0.333... යනු පරිමේය සංඛ්‍යාවක් වන අතර එය අනන්ත සමාවර්ත දශමයකි.`,
+                                explanation: isEn ? `<strong>${trueOpt}</strong> (e.g., 1/3 = 0.333...)` : `<strong>${trueOpt}</strong> (උදා: 1/3 = 0.333...)`
+                            },
+                            {
+                                ex: isEn ? "Exercise 1.2 — Problem 09" : "1.2 අභ්‍යාසය — ගැටළුව 09",
+                                type: "mcq",
+                                text: isEn ? `9. Statement: "Every real number is either a recurring decimal or a terminating decimal."` : `9. ප්‍රකාශය: "ඕනෑම තාත්වික සංඛ්‍යාවක් සමාවර්ත දශමයක් හෝ අන්ත දශමයක් වේ."`,
+                                options: [trueOpt, falseOpt], correctIdx: 1,
+                                hint: isEn ? `💡 Hint: What about irrational numbers like √2? They are neither terminating nor recurring!` : `💡 ඉඟිය: √2 වැනි අපරිමේය සංඛ්‍යා අන්ත දශම හෝ සමාවර්ත දශම නොවේ!`,
+                                explanation: isEn ? `<strong>${falseOpt}</strong> (Irrational numbers are neither)` : `<strong>${falseOpt}</strong> (අපරිමේය සංඛ්‍යා අන්ත හෝ සමාවර්ත නොවේ)`
+                            },
+                            {
+                                ex: isEn ? "Exercise 1.2 — Problem 10" : "1.2 අභ්‍යාසය — ගැටළුව 10",
+                                type: "mcq",
+                                text: isEn ? `10. Which number set relationship is CORRECT?` : `10. පහත සංඛ්‍යා කුලක අතර නිවැරදි සම්බන්ධතාව කුමක් ද?`,
+                                options: q10Mcq.options, correctIdx: q10Mcq.correctIdx,
+                                hint: isEn ? `💡 Hint: Natural numbers ⊂ Integers ⊂ Rational numbers ⊂ Real numbers.` : `💡 ඉඟිය: ප්‍රකෘති සංඛ්‍යා (ℕ) ⊂ නිඛිල (ℤ) ⊂ පරිමේය සංඛ්‍යා (ℚ) ⊂ තාත්වික සංඛ්‍යා (ℝ).`,
+                                explanation: isEn ? `<strong>ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ</strong>` : `<strong>ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ</strong>`
+                            }
+                        ]
+                    };
+                }
+
+                // මට්ටම 03: අභ්‍යාසය 1.3 - කරණි සුළු කිරීම (ගැටළු 10 - සියල්ල පූර්ණ සංඛ්‍යා)
+                const k1 = pick([2, 3, 4, 5, 6, 7]), p1 = pick([2, 3, 5, 7]), rad1 = k1 * k1 * p1;
+                const k2 = pick([2, 3, 4, 5, 6]), p2 = pick([2, 3, 5, 7, 11]), rad2 = k2 * k2 * p2;
+
+                const c3a = pick([2, 3, 4]), c3b = pick([5, 6, 7, 8]), c3c = pick([1, 2, 3]);
+                const p3 = pick([2, 3, 5, 7]);
+
+                const c4a = pick([3, 4, 5]), c4b = pick([6, 7, 8]), c4c = pick([2, 3, 4]), c4d = pick([1, 2, 3]);
+                const p4 = pick([2, 3]), q4 = pick([5, 7]);
+
+                const m5a = pick([2, 3, 4, 5]), m5b = pick([2, 3, 4]), p5a = pick([2, 3]), p5b = pick([5, 7]);
+
+                const divK = pick([2, 3, 4]), divBase = pick([2, 3, 5]), divC1 = pick([4, 6, 8]), divC2 = 2;
+                const ans6 = (divC1 * divK) / divC2;
+
+                const ratM = pick([2, 3, 4, 5, 6]), ratP = pick([2, 3, 5, 7]);
+                const ratNum8 = pick([3, 5, 7]), ratDen8 = pick([2, 3, 5]);
+
+                const s9a = pick([2, 3, 4]), s9b = pick([2, 3]), s9p = pick([2, 3, 5]);
+                const ans9 = (2 * s9a) + (3 * s9b);
+
+                const s10a = pick([3, 4, 5]), s10b = pick([2, 3]), s10c = pick([2, 4]), s10p = pick([2, 3]);
+                const ans10 = (3 * s10a) - (2 * s10b) + s10c;
+
+                return {
+                    tabNum: isEn ? "Level 03 • Exercise 1.3" : "මට්ටම 03 • 1.3 අභ්‍යාසය",
+                    tabName: isEn ? "Simplifying Surds" : "කරණි සුළු කිරීම",
+                    overview: isEn
+                        ? "Simplify entire surds into a√b form, convert into entire surds, add/subtract like surds, multiply/divide surds, and rationalize denominators. Enter exact whole numbers."
+                        : "අඛිල කරණි සරලම ආකාරයෙන් a√b ලෙස ලිවීම, සජාතීය කරණි එකතු කිරීම/අඩු කිරීම, ගුණ කිරීම/බෙදීම සහ හරය පරිමේය කිරීම ඇසුරෙන් නිවැරදි පූර්ණ සංඛ්‍යාත්මක පිළිතුරු ඇතුළත් කරන්න.",
+                    questions: [
+                        {
+                            ex: isEn ? "Exercise 1.3 — Problem 01" : "1.3 අභ්‍යාසය — ගැටළුව 01",
+                            type: "num",
+                            text: isEn ? `1. Express ${surd(rad1)} in simplest surd form a${surd(p1)}. Find the value of <strong>a</strong>.` : `1. ${surd(rad1)} අඛිල කරණිය සරලම ආකාරයෙන් a${surd(p1)} ලෙස ලියූ විට <strong>a</strong> හි අගය සොයන්න.`,
+                            prefix: "a =", suffix: "", correctValue: k1,
+                            hint: isEn ? `💡 Hint: ${rad1} = ${k1 * k1} × ${p1}, and √${k1 * k1} = ${k1}.` : `💡 ඉඟිය: ${rad1} = ${k1 * k1} × ${p1} ලෙස සාධක වෙන් කර √${k1 * k1} සොයන්න.`,
+                            explanation: isEn ? `${surd(rad1)} = ${surd(k1 * k1)} × ${surd(p1)} = <strong>${k1}${surd(p1)}</strong> ⇒ a = <strong>${k1}</strong>` : `${surd(rad1)} = ${surd(k1 * k1)} × ${surd(p1)} = <strong>${k1}${surd(p1)}</strong> ⇒ a = <strong>${k1}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 1.3 — Problem 02" : "1.3 අභ්‍යාසය — ගැටළුව 02",
+                            type: "num",
+                            text: isEn ? `2. Express ${k2}${surd(p2)} as an entire surd ${surd("n")}. Find the value of <strong>n</strong>.` : `2. ${k2}${surd(p2)} කරණිය ${surd("n")} ලෙස අඛිල කරණියක් බවට පත් කළ විට <strong>n</strong> හි අගය සොයන්න.`,
+                            prefix: "n =", suffix: "", correctValue: rad2,
+                            hint: isEn ? `💡 Hint: ${k2} = √${k2 * k2}. Multiply ${k2 * k2} × ${p2}.` : `💡 ඉඟිය: ${k2} = √${k2 * k2} බැවින් ${k2 * k2} × ${p2} ගණනය කරන්න.`,
+                            explanation: isEn ? `${k2}${surd(p2)} = ${surd(k2 * k2 * p2)} = <strong>${surd(rad2)}</strong> ⇒ n = <strong>${rad2}</strong>` : `${k2}${surd(p2)} = ${surd(k2 * k2 * p2)} = <strong>${surd(rad2)}</strong> ⇒ n = <strong>${rad2}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 1.3 — Problem 03" : "1.3 අභ්‍යාසය — ගැටළුව 03",
+                            type: "num",
+                            text: isEn ? `3. Simplify: ${c3a}${surd(p3)} + ${c3b}${surd(p3)} − ${c3c}${surd(p3)} = m${surd(p3)}. Find <strong>m</strong>.` : `3. සුළු කරන්න: ${c3a}${surd(p3)} + ${c3b}${surd(p3)} − ${c3c}${surd(p3)} = m${surd(p3)} නම් <strong>m</strong> සොයන්න.`,
+                            prefix: "m =", suffix: "", correctValue: c3a + c3b - c3c,
+                            hint: isEn ? `💡 Hint: Combine coefficients: (${c3a} + ${c3b} − ${c3c}).` : `💡 ඉඟිය: සංගුණක සුළු කරන්න: (${c3a} + ${c3b} − ${c3c}).`,
+                            explanation: isEn ? `(${c3a} + ${c3b} − ${c3c})${surd(p3)} = <strong>${c3a + c3b - c3c}${surd(p3)}</strong> ⇒ m = <strong>${c3a + c3b - c3c}</strong>` : `(${c3a} + ${c3b} − ${c3c})${surd(p3)} = <strong>${c3a + c3b - c3c}${surd(p3)}</strong> ⇒ m = <strong>${c3a + c3b - c3c}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 1.3 — Problem 04" : "1.3 අභ්‍යාසය — ගැටළුව 04",
+                            type: "num",
+                            text: isEn ? `4. Simplify: ${c4a}${surd(p4)} + ${c4b}${surd(q4)} − ${c4c}${surd(p4)} − ${c4d}${surd(q4)} = x${surd(p4)} + y${surd(q4)}. Find <strong>x + y</strong>.` : `4. සුළු කරන්න: ${c4a}${surd(p4)} + ${c4b}${surd(q4)} − ${c4c}${surd(p4)} − ${c4d}${surd(q4)} = x${surd(p4)} + y${surd(q4)} නම් <strong>x + y</strong> හි අගය සොයන්න.`,
+                            prefix: "x + y =", suffix: "", correctValue: (c4a - c4c) + (c4b - c4d),
+                            hint: isEn ? `💡 Hint: x = (${c4a} − ${c4c}) and y = (${c4b} − ${c4d}). Add x + y.` : `💡 ඉඟිය: x = (${c4a} − ${c4c}) සහ y = (${c4b} − ${c4d}) සොයා x + y එකතු කරන්න.`,
+                            explanation: isEn ? `x = ${c4a - c4c}, y = ${c4b - c4d} ⇒ x + y = <strong>${(c4a - c4c) + (c4b - c4d)}</strong>` : `x = ${c4a - c4c}, y = ${c4b - c4d} ⇒ x + y = <strong>${(c4a - c4c) + (c4b - c4d)}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 1.3 — Problem 05" : "1.3 අභ්‍යාසය — ගැටළුව 05",
+                            type: "num",
+                            text: isEn ? `5. Simplify: ${m5a}${surd(p5a)} × ${m5b}${surd(p5b)} = k${surd(p5a * p5b)}. Find <strong>k</strong>.` : `5. සුළු කරන්න: ${m5a}${surd(p5a)} × ${m5b}${surd(p5b)} = k${surd(p5a * p5b)} නම් <strong>k</strong> සොයන්න.`,
+                            prefix: "k =", suffix: "", correctValue: m5a * m5b,
+                            hint: isEn ? `💡 Hint: Multiply rational parts (${m5a} × ${m5b}) and surd parts (${surd(p5a)} × ${surd(p5b)}).` : `💡 ඉඟිය: පරිමේය කොටස් (${m5a} × ${m5b}) සහ කරණි කොටස් වෙන වෙනම ගුණ කරන්න.`,
+                            explanation: isEn ? `(${m5a} × ${m5b})${surd(p5a * p5b)} = <strong>${m5a * m5b}${surd(p5a * p5b)}</strong> ⇒ k = <strong>${m5a * m5b}</strong>` : `(${m5a} × ${m5b})${surd(p5a * p5b)} = <strong>${m5a * m5b}${surd(p5a * p5b)}</strong> ⇒ k = <strong>${m5a * m5b}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 1.3 — Problem 06" : "1.3 අභ්‍යාසය — ගැටළුව 06",
+                            type: "num",
+                            text: isEn ? `6. Simplify: ${divC1}${surd(divK * divK * divBase)} ÷ ${divC2}${surd(divBase)}` : `6. සුළු කරන්න: ${divC1}${surd(divK * divK * divBase)} ÷ ${divC2}${surd(divBase)}`,
+                            prefix: "", suffix: "", correctValue: ans6,
+                            hint: isEn ? `💡 Hint: ${surd(divK * divK * divBase)} = ${divK}${surd(divBase)}. Divide (${divC1} × ${divK}) by ${divC2}.` : `💡 ඉඟිය: ${surd(divK * divK * divBase)} = ${divK}${surd(divBase)} ලෙස ලියා බෙදන්න.`,
+                            explanation: isEn ? `(${divC1} × ${divK}${surd(divBase)}) ÷ (${divC2}${surd(divBase)}) = <strong>${ans6}</strong>` : `(${divC1} × ${divK}${surd(divBase)}) ÷ (${divC2}${surd(divBase)}) = <strong>${ans6}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 1.3 — Problem 07" : "1.3 අභ්‍යාසය — ගැටළුව 07",
+                            type: "num",
+                            text: isEn ? `7. Rationalize the denominator of ${frac(ratM * ratP, surd(ratP))} to get a${surd(ratP)}. Find <strong>a</strong>.` : `7. ${frac(ratM * ratP, surd(ratP))} හි හරය පරිමේය කර a${surd(ratP)} ලෙස ලියූ විට <strong>a</strong> හි අගය සොයන්න.`,
+                            prefix: "a =", suffix: "", correctValue: ratM,
+                            hint: isEn ? `💡 Hint: Multiply numerator and denominator by ${surd(ratP)}: (${ratM * ratP}${surd(ratP)}) ÷ ${ratP}.` : `💡 ඉඟිය: ලවය හා හරය ${surd(ratP)} න් ගුණ කරන්න: (${ratM * ratP}${surd(ratP)}) ÷ ${ratP}.`,
+                            explanation: isEn ? `(${ratM * ratP}${surd(ratP)}) ÷ ${ratP} = <strong>${ratM}${surd(ratP)}</strong> ⇒ a = <strong>${ratM}</strong>` : `(${ratM * ratP}${surd(ratP)}) ÷ ${ratP} = <strong>${ratM}${surd(ratP)}</strong> ⇒ a = <strong>${ratM}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 1.3 — Problem 08" : "1.3 අභ්‍යාසය — ගැටළුව 08",
+                            type: "num",
+                            text: isEn ? `8. When the denominator of ${frac(ratNum8, surd(ratDen8))} is rationalized in simplest form, what is the new integer denominator?` : `8. ${frac(ratNum8, surd(ratDen8))} හි හරය පරිමේය කර සරලම ආකාරයෙන් ලියූ විට හරයට ලැබෙන නිඛිලය කුමක් ද?`,
+                            prefix: "", suffix: "", correctValue: ratDen8,
+                            hint: isEn ? `💡 Hint: Multiply top and bottom by ${surd(ratDen8)}. Note that ${surd(ratDen8)} × ${surd(ratDen8)} = ${ratDen8}.` : `💡 ඉඟිය: ලවය හා හරය ${surd(ratDen8)} න් ගුණ කළ විට ${surd(ratDen8)} × ${surd(ratDen8)} = ${ratDen8} ලැබේ.`,
+                            explanation: isEn ? `${frac(ratNum8 + surd(ratDen8), ratDen8)} ⇒ Denominator = <strong>${ratDen8}</strong>` : `${frac(ratNum8 + surd(ratDen8), ratDen8)} ⇒ හරය = <strong>${ratDen8}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 1.3 — Problem 09" : "1.3 අභ්‍යාසය — ගැටළුව 09",
+                            type: "num",
+                            text: isEn ? `9. Simplify: ${s9a}${surd(4 * s9p)} + ${s9b}${surd(9 * s9p)} = k${surd(s9p)}. Find <strong>k</strong>.` : `9. සුළු කරන්න: ${s9a}${surd(4 * s9p)} + ${s9b}${surd(9 * s9p)} = k${surd(s9p)} නම් <strong>k</strong> සොයන්න.`,
+                            prefix: "k =", suffix: "", correctValue: ans9,
+                            hint: isEn ? `💡 Hint: ${surd(4 * s9p)} = 2${surd(s9p)} and ${surd(9 * s9p)} = 3${surd(s9p)}.` : `💡 ඉඟිය: ${surd(4 * s9p)} = 2${surd(s9p)} සහ ${surd(9 * s9p)} = 3${surd(s9p)} ලෙස සකසන්න.`,
+                            explanation: isEn ? `${2 * s9a}${surd(s9p)} + ${3 * s9b}${surd(s9p)} = <strong>${ans9}${surd(s9p)}</strong> ⇒ k = <strong>${ans9}</strong>` : `${2 * s9a}${surd(s9p)} + ${3 * s9b}${surd(s9p)} = <strong>${ans9}${surd(s9p)}</strong> ⇒ k = <strong>${ans9}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Exercise 1.3 — Problem 10" : "1.3 අභ්‍යාසය — ගැටළුව 10",
+                            type: "num",
+                            text: isEn ? `10. Simplify: ${s10a}${surd(9 * s10p)} − ${s10b}${surd(4 * s10p)} + ${frac(s10c * s10p, surd(s10p))} = n${surd(s10p)}. Find <strong>n</strong>.` : `10. සුළු කරන්න: ${s10a}${surd(9 * s10p)} − ${s10b}${surd(4 * s10p)} + ${frac(s10c * s10p, surd(s10p))} = n${surd(s10p)} නම් <strong>n</strong> සොයන්න.`,
+                            prefix: "n =", suffix: "", correctValue: ans10,
+                            hint: isEn ? `💡 Hint: Simplify each term to a multiple of ${surd(s10p)}: (${3 * s10a} − ${2 * s10b} + ${s10c}).` : `💡 ඉඟිය: එක් එක් පදය ${surd(s10p)} හි ගුණාකාරයක් ලෙස ලියන්න: (${3 * s10a} − ${2 * s10b} + ${s10c}).`,
+                            explanation: isEn ? `${3 * s10a}${surd(s10p)} − ${2 * s10b}${surd(s10p)} + ${s10c}${surd(s10p)} = <strong>${ans10}${surd(s10p)}</strong> ⇒ n = <strong>${ans10}</strong>` : `${3 * s10a}${surd(s10p)} − ${2 * s10b}${surd(s10p)} + ${s10c}${surd(s10p)} = <strong>${ans10}${surd(s10p)}</strong> ⇒ n = <strong>${ans10}</strong>`
+                        }
+                    ]
+                };
+            }
+
+            return {
+                headingSi: '🔢 01 පාඩම: තාත්වික සංඛ්‍යා (අභ්‍යාස 1.1, 1.2 & 1.3)',
+                headingEn: '🔢 Lesson 01: Real Numbers (Exercises 1.1, 1.2 & 1.3)',
+                exercises: [generateL01Level(0), generateL01Level(1), generateL01Level(2)]
+            };
+        }
+
+        function getLessonExercises(lessonKey, lang) {
+            const isEn = (lang === 'en');
+            if (lessonKey === 'L01') return buildL01Exercises(lang);
+            if (lessonKey === 'L02') return buildL02Exercises(lang);
+            if (lessonKey === 'L03') return buildL03Exercises(lang);
+            if (lessonKey === 'L04') return buildL04Exercises(lang);
+            if (lessonKey === 'L05') return buildL05Exercises(lang);
+            if (lessonKey === 'L06') return buildL06Exercises(lang);
+            if (lessonKey === 'L07') return buildL07Exercises(lang);
+            if (lessonKey === 'L08') return buildL08Exercises(lang);
+            if (lessonKey === 'L09') return buildL09Exercises(lang);
+            if (lessonKey === 'L10') return buildL10Exercises(lang);
+            if (lessonKey === 'L11') return buildL11Exercises(lang);
+            if (lessonKey === 'L12') return buildL12Exercises(lang);
+            if (lessonKey === 'L13') return buildL13Exercises(lang);
+            if (lessonKey === 'L14') return buildL14Exercises(lang);
+            if (lessonKey === 'L15') return buildL15Exercises(lang);
+            if (lessonKey === 'L16') return buildL16Exercises(lang);
+            const lessonObj = GRADE_11_LESSONS.find(l => l.quizzes && l.quizzes.some(q => q.lessonKey === lessonKey));
+            const titleText = lessonObj ? `${lessonObj.num} පාඩම: ${lessonObj.title}` : `Lesson ${lessonKey}`;
+            return {
+                headingSi: `📘 ${titleText}`,
+                headingEn: `📘 ${titleText}`,
+                exercises: [{ tabNum: isEn ? 'Level 01' : 'මට්ටම 01', tabName: isEn ? 'Practice Set' : 'පුහුණු අභ්‍යාසය', overview: '', questions: [] }]
+            };
+        }
+    </script>
+</body>
+</html>
