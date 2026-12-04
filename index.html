@@ -19,7 +19,7 @@
         * { margin:0; padding:0; box-sizing:border-box; font-family:'Noto Sans Sinhala','Poppins',sans-serif; }
         body { background-color:var(--light); color:var(--text-dark); line-height:1.6; }
         
-        /* නව නිල් පැහැති Animated Cover Wrapper */
+        /* නව නිල් පැහැති Cover Wrapper */
         .cover-wrapper { 
             width:100%; 
             background: linear-gradient(180deg, #0284c7 0%, #0369a1 100%); 
@@ -28,7 +28,7 @@
             border-bottom:4px solid var(--accent); 
             overflow:hidden;
         }
-        .cover-video { 
+        .cover-image { 
             width:100%; 
             max-width:1600px; 
             height:auto; 
@@ -79,13 +79,9 @@
     </style>
 </head>
 <body>
-    <!-- Animated Video Cover Section -->
+    <!-- Cover Image Section -->
     <div class="cover-wrapper">
-        <video class="cover-video" autoplay loop muted playsinline preload="metadata" poster="cover-blue.jpg">
-            <source src="cover-video.mp4" type="video/mp4">
-            <!-- බ්‍රව්සරය වීඩියෝවට සහය නොදක්වන්නේ නම් පින්තූරය පෙන්වයි -->
-            <img src="cover-blue.jpg" alt="ගණිත ගෙදර - රොෂාන් මාරඹගේ" class="cover-video">
-        </video>
+        <img src="cover-blue.jpg" alt="ගණිත ගෙදර - රොෂාන් මාරඹගේ" class="cover-image">
     </div>
 
     <div class="sub-header">
