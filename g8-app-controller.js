@@ -1,30 +1,30 @@
 /* =====================================================================
-   8 ශ්‍රේණිය — පිටු පාලනය, තරු ප්‍රගතිය සහ අදහස් පද්ධතිය
+   8 ශ්‍රේණිය — පිටු පාලනය, තරු ප්‍රගතිය සහ අදහස් පද්ධතිය (9 ශ්‍රේණියට සමාන මුහුණත)
    ගොනු නාමය: g8-app-controller.js
    සැකසුම: රොෂාන් මාරඹගේ | වල්ගම - ගණිතගෙදර
    ===================================================================== */
 
-// ================= APPLICATION STATE & ENGINE (GRADE 8) =================
 const STARS_STORAGE_KEY = 'ganithagedara_g8_stars_v1';
-const COMMENTS_STORAGE_KEY = 'ganithagedara_g8_comments_demo_v1';
+const COMMENTS_DEMO_KEY = 'ganithagedara_g8_comments_demo_v1';
 const COMMENT_IDENTITY_KEY = 'ganithagedara_g8_comment_identity_v1';
 
 let globalMedium = 'si';
-let currentCategory = 'interactive';
-let currentTermFilter = 'all';
+let activeCategory = 'interactive';
+let activeTermFilter = 'all';
 let starProgress = {};
 
 let gqLesson = null;
+let gqLevels = [];
 let gqActiveIdx = 0;
 let gqLang = 'si';
 let gqQuestions = [];
+let gqStarted = false;
 let gqAnsweredCount = 0;
 let gqCorrectCount = 0;
 let gqTotalSeconds = 0;
 let gqActiveQSeconds = 0;
-let gqTimerId = null;
-let gqStarted = false;
-let gqSelectedMcq = {};
+let gqTimerInterval = null;
+const selectedMcqMap = {};
 
 function safeGetStorage(key, fallback) {
     try {
@@ -103,10 +103,12 @@ function setGlobalMedium(med) {
     const si = globalMedium === 'si';
 
     safeSetStorage('ganithagedara_g8_medium_v1', globalMedium);
-    const hdrSw = document.getElementById('hdrSmartSwitch');
-    if (hdrSw) hdrSw.setAttribute('data-medium', globalMedium);
     document.getElementById('hdrMedSi').classList.toggle('active', si);
     document.getElementById('hdrMedEn').classList.toggle('active', !si);
+    document.getElementById('hubMedSi').classList.toggle('active', si);
+    document.getElementById('hubMedEn').classList.toggle('active', !si);
+    document.getElementById('gqLangSi').classList.toggle('active', si);
+    document.getElementById('gqLangEn').classList.toggle('active', !si);
 
     document.getElementById('hdrTitle').textContent = si
         ? '8 ශ්‍රේණිය - Interactive Quizzes & Google Forms'
@@ -114,11 +116,15 @@ function setGlobalMedium(med) {
     document.getElementById('hdrSub').textContent = si
         ? 'ගණිතගෙදර • විෂය නිර්දේශයට අනුකූලව (1 - 30 පාඩම්)'
         : 'Ganitha Gedara • Aligned with National Syllabus (Lessons 1 - 30)';
+    document.getElementById('navGradesBtn').textContent = si ? '← ශ්‍රේණි ලැයිස්තුවට' : '← Grades List';
     document.getElementById('navHomeBtn').textContent = si ? '🏠 මුල් පිටුවට' : '🏠 Home';
     document.getElementById('navMenuBtn').textContent = si ? '📂 ප්‍රධාන මෙනුව' : '📂 Main Menu';
     document.getElementById('navResetBtn').textContent = si ? '🏆 ප්‍රගතිය Reset කරන්න' : '🏆 Reset Progress';
     document.getElementById('globalStarLabel').textContent = si ? '⭐ මුළු තරු:' : '⭐ Total Stars:';
     document.getElementById('hdrMedLabel').textContent = si ? 'මාධ්‍යය:' : 'Medium:';
+    document.getElementById('hubMedTitle').textContent = si
+        ? '🌐 ඉගෙනුම් මාධ්‍යය තෝරන්න (Select Medium):'
+        : '🌐 Select Learning Medium:';
 
     document.getElementById('hubGoldTag').textContent = si ? 'අන්තර්ක්‍රියාකාරී ප්‍රශ්නාවලි' : 'Interactive Quizzes';
     document.getElementById('hubGoldTitle').textContent = si
@@ -136,7 +142,7 @@ function setGlobalMedium(med) {
         : 'Access Google Forms assessments covering Grade 8 lessons to test your knowledge.';
     document.getElementById('hubPurpleAction').textContent = si ? 'Google Forms බලන්න ➔' : 'View Google Forms ➔';
 
-    document.getElementById('btnBackToHub').textContent = si ? '🔙 ප්‍රධාන අංශ වෙත' : '🔙 Main Sections';
+    document.getElementById('btnBackToHub').textContent = si ? '⬅ ප්‍රධාන මෙනුවට' : '⬅ Main Menu';
     document.getElementById('btnBackToLessons').textContent = si ? '⬅ පාඩම් ලැයිස්තුවට' : '⬅ Back to Lessons';
     document.getElementById('btnResetLessonStars').textContent = si ? '🗑️ පාඩමේ තරු Reset' : '🗑️ Reset Lesson Stars';
     document.getElementById('btnRegenLevel').textContent = si ? '🎲 වෙනත් අගයන්' : '🎲 New Numbers';
@@ -180,101 +186,98 @@ function showHub() {
     document.getElementById('hubView').style.display = 'block';
     document.getElementById('lessonsListView').style.display = 'none';
     document.getElementById('generalQuizView').style.display = 'none';
+    document.getElementById('commentsSection').style.display = 'block';
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function openCategory(cat) {
-    currentCategory = cat;
+    activeCategory = cat;
     stopQuizTimer();
     document.getElementById('hubView').style.display = 'none';
     document.getElementById('lessonsListView').style.display = 'block';
     document.getElementById('generalQuizView').style.display = 'none';
+    document.getElementById('commentsSection').style.display = 'block';
     renderLessonsList();
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function setTermFilter(term) {
-    currentTermFilter = term;
-    document.getElementById('tfAll').classList.toggle('active', term === 'all');
-    document.getElementById('tf1').classList.toggle('active', term === '1');
-    document.getElementById('tf2').classList.toggle('active', term === '2');
-    document.getElementById('tf3').classList.toggle('active', term === '3');
+    activeTermFilter = term;
+    document.querySelectorAll('.term-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.term === term);
+    });
     renderLessonsList();
 }
 
 function renderLessonsList() {
     const si = globalMedium === 'si';
-    const isForm = currentCategory === 'forms';
-    document.getElementById('listCatTitle').textContent = isForm
-        ? (si ? '📝 Google Forms ඇගයීම් - 8 ශ්‍රේණිය (1 - 30 පාඩම්)' : '📝 Google Forms Assessments - Grade 8 (Lessons 1 - 30)')
-        : (si ? '🎮 ස්වයං-පුහුණුවීම් (Self-Practice) - 8 ශ්‍රේණිය Interactive Quizzes' : '🎮 Self-Practice - Grade 8 Interactive Quizzes');
+    const isInteractive = activeCategory === 'interactive';
+    document.getElementById('listCatTitle').textContent = isInteractive
+        ? (si ? '⚡ 8 ශ්‍රේණිය - අන්තර්ක්‍රියාකාරී ප්‍රශ්නාවලි (පාඩම් 1 - 30)' : '⚡ Grade 8 - Interactive Quizzes (Lessons 1 - 30)')
+        : (si ? '📝 8 ශ්‍රේණිය - Google Forms ඇගයීම්' : '📝 Grade 8 - Google Forms Assessments');
 
+    document.getElementById('termFilterBar').style.display = 'flex';
     const container = document.getElementById('lessonsContainer');
-    const filtered = currentTermFilter === 'all'
-        ? LESSONS_DATA
-        : LESSONS_DATA.filter(l => String(l.term) === String(currentTermFilter));
+    const filtered = LESSONS_DATA.filter(l => activeTermFilter === 'all' || String(l.term) === activeTermFilter);
 
-    container.innerHTML = filtered.map(l => {
-        const earned = countLessonStars(l);
-        const total = l.subs.length;
-        const lessonNum = l.id.replace('L', '');
-        const termLabel = si ? `${lessonNum} පාඩම` : `Lesson ${lessonNum}`;
-        const borderCls = isForm ? 'b-purple' : 'b-gold';
-        const badgeCls = isForm ? 'badge-purple' : 'badge-gold';
+    container.innerHTML = filtered.map(lesson => {
+        const earned = countLessonStars(lesson);
+        const total = lesson.subs.length;
+        const cardClass = isInteractive ? 'b-gold' : 'b-purple';
+        const badgeClass = isInteractive ? 'badge-gold' : 'badge-purple';
+        const lessonLabel = si ? `${lesson.num} පාඩම` : `Lesson ${lesson.num}`;
+        const lessonName = si ? lesson.si : lesson.en;
 
-        let bodyHtml = '';
-        if (isForm) {
-            bodyHtml = `
-                <div class="sub-ex-list">
-                    <div class="sub-ex-row">
-                        <div class="sub-ex-info">
-                            <span class="sub-ex-title">${si ? `${l.si} - Google Form ඇගයීම` : `${l.en} - Google Form Assessment`}</span>
-                            <span class="sub-ex-desc">${si ? 'මාර්ගගත බහුවරණ ඇගයීම (නව කවුළුවකින් විවෘත වේ)' : 'Online multiple-choice assessment (opens in new tab)'}</span>
+        if (!isInteractive) {
+            return `
+                <div class="lesson-card ${cardClass}">
+                    <div class="lesson-bg-num">${lesson.num}</div>
+                    <div class="lesson-card-content">
+                        <div class="lesson-header">
+                            <span class="lesson-badge ${badgeClass}">${lessonLabel}</span>
+                            <span class="lesson-name">${lessonName}</span>
                         </div>
-                        <div class="sub-ex-actions">
-                            <button class="btn-ex-launch btn-ex-form" onclick="openGoogleForm('${l.id}')">
-                                ${si ? 'Form විවෘත කරන්න ➔' : 'Open Form ➔'}
-                            </button>
+                        <div class="sub-items-list">
+                            <div class="sub-item-row">
+                                <div class="sub-item-title">${si ? 'මෙම පාඩම සඳහා Google Form ඇගයීම' : 'Google Form Assessment for this Lesson'}</div>
+                                <div class="sub-btn-group">
+                                    <button type="button" class="btn-quiz-purple" onclick="openGoogleForm('${lesson.id}')">Google Form ➔</button>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
             `;
-        } else {
-            const subRows = l.subs.map((s, idx) => {
-                const starred = isExerciseStarred(l.id, s.key);
-                const starIcon = starred ? '⭐' : '☆';
-                const starCls = starred ? 'starred' : '';
-                const btnCls = si ? 'btn-ex-launch' : 'btn-ex-launch btn-ex-en';
-                const btnLabel = si ? '🚀 පුහුණු වන්න ➔' : '🌐 Start Quiz ➔';
-                const rowDoneCls = starred ? 'completed-row' : '';
-                return `
-                    <div class="sub-ex-row ${rowDoneCls}">
-                        <div class="sub-ex-info">
-                            <span class="sub-ex-title">
-                                <span class="sub-star-badge ${starCls}">${starIcon}</span>
-                                ${si ? s.si : s.en}
-                            </span>
-                            <span class="sub-ex-desc">${si ? 'ප්‍රශ්න 10 | ස්වයංක්‍රීය අගයන් | ඉඟි සහ පියවරෙන් පියවර විසඳුම් | ගණිතගෙදර' : '10 Randomized Questions | Hints & Step-by-Step Solutions | Ganitha Gedara'}</span>
-                        </div>
-                        <div class="sub-ex-actions">
-                            <button class="${btnCls}" onclick="openQuiz('${l.id}', ${idx})">${btnLabel}</button>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-            bodyHtml = `<div class="sub-ex-list">${subRows}</div>`;
         }
 
+        const rowsHtml = lesson.subs.map((sub, idx) => {
+            const starred = isExerciseStarred(lesson.id, sub.key);
+            const titleText = si ? sub.si : sub.en;
+            return `
+                <div class="sub-item-row ${starred ? 'completed-row' : ''}">
+                    <div class="sub-item-title">
+                        <span class="star-status-icon">${starred ? '⭐' : '☆'}</span>
+                        <span class="sub-badge">${sub.key}</span>
+                        <span>${titleText}</span>
+                    </div>
+                    <div class="sub-btn-group">
+                        <button type="button" class="btn-quiz-gold" onclick="openQuiz('${lesson.id}', ${idx}, 'si')">සිංහල ➔</button>
+                        <button type="button" class="btn-quiz-en" onclick="openQuiz('${lesson.id}', ${idx}, 'en')">English ➔</button>
+                    </div>
+                </div>
+            `;
+        }).join('');
+
         return `
-            <div class="lesson-card ${borderCls}">
-                <div class="lesson-bg-num">${lessonNum}</div>
+            <div class="lesson-card ${cardClass}">
+                <div class="lesson-bg-num">${lesson.num}</div>
                 <div class="lesson-card-content">
                     <div class="lesson-header">
-                        <span class="lesson-badge ${badgeCls}">${termLabel}</span>
-                        <span class="lesson-name">${si ? l.si : l.en}</span>
+                        <span class="lesson-badge ${badgeClass}">${lessonLabel}</span>
+                        <span class="lesson-name">${lessonName}</span>
                         <span class="lesson-star-pill">⭐ ${earned} / ${total}</span>
                     </div>
-                    ${bodyHtml}
+                    <div class="sub-items-list">${rowsHtml}</div>
                 </div>
             </div>
         `;
@@ -282,28 +285,33 @@ function renderLessonsList() {
 }
 
 function openGoogleForm(lessonId) {
-    const l = LESSONS_DATA.find(x => x.id === lessonId);
+    const lesson = LESSONS_DATA.find(l => l.id === lessonId);
     const si = globalMedium === 'si';
-    if (l && l.formUrl) {
-        window.open(l.formUrl, '_blank', 'noopener');
+    if (lesson && lesson.formUrl) {
+        window.open(lesson.formUrl, '_blank', 'noopener');
     } else {
-        showToast(si
-            ? `${l ? l.si : lessonId} සඳහා Google Form සබැඳිය ළඟදීම එක් කෙරේ!`
-            : `Google Form link for ${l ? l.en : lessonId} will be added soon!`);
+        showToast(si ? 'මෙම පාඩමේ Google Form සබැඳිය ළඟදීම එක් කෙරේ!' : 'Google Form link for this lesson will be added soon!');
     }
 }
 
 function openQuiz(lessonId, subIdx, lang) {
-    const lesson = LESSONS_DATA.find(x => x.id === lessonId);
+    const lesson = LESSONS_DATA.find(l => l.id === lessonId);
     if (!lesson) return;
     gqLesson = lesson;
-    gqActiveIdx = Math.max(0, Math.min(subIdx, lesson.subs.length - 1));
+    gqLevels = lesson.subs;
+    gqActiveIdx = Math.max(0, Math.min(subIdx || 0, lesson.subs.length - 1));
     gqLang = lang || globalMedium;
+    globalMedium = gqLang;
+
+    document.getElementById('hdrMedSi').classList.toggle('active', gqLang === 'si');
+    document.getElementById('hdrMedEn').classList.toggle('active', gqLang === 'en');
+    document.getElementById('gqLangSi').classList.toggle('active', gqLang === 'si');
+    document.getElementById('gqLangEn').classList.toggle('active', gqLang === 'en');
 
     document.getElementById('hubView').style.display = 'none';
     document.getElementById('lessonsListView').style.display = 'none';
     document.getElementById('generalQuizView').style.display = 'block';
-
+    document.getElementById('commentsSection').style.display = 'none';
 
     renderGeneralQuizHeaderAndTabs();
     loadGeneralLevel(gqActiveIdx);
@@ -314,6 +322,7 @@ function backToLessonsFromQuiz() {
     stopQuizTimer();
     document.getElementById('generalQuizView').style.display = 'none';
     document.getElementById('lessonsListView').style.display = 'block';
+    document.getElementById('commentsSection').style.display = 'block';
     renderLessonsList();
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -325,24 +334,24 @@ function setGeneralLang(lang) {
 function renderGeneralQuizHeaderAndTabs() {
     if (!gqLesson) return;
     const si = gqLang === 'si';
-    document.getElementById('gqLessonHeading').textContent = si ? gqLesson.si : gqLesson.en;
-    const activeSub = gqLesson.subs[gqActiveIdx];
-    document.getElementById('gqStageTitle').textContent = si
-        ? (activeSub.descSi ? `${activeSub.si} • ${activeSub.descSi}` : activeSub.si)
-        : (activeSub.descEn ? `${activeSub.en} • ${activeSub.descEn}` : activeSub.en);
+    document.getElementById('gqLessonHeading').textContent = si
+        ? `${gqLesson.num} පාඩම: ${gqLesson.si}`
+        : `Lesson ${gqLesson.num}: ${gqLesson.en}`;
+
+    const tabsHtml = gqLevels.map((sub, idx) => {
+        const starred = isExerciseStarred(gqLesson.id, sub.key);
+        const activeCls = idx === gqActiveIdx ? 'active' : '';
+        const compCls = starred ? 'completed-tab' : '';
+        return `<button type="button" class="quiz-tab-btn ${activeCls} ${compCls}" onclick="loadGeneralLevel(${idx})">${starred ? '⭐ ' : ''}${sub.key}</button>`;
+    }).join('');
+    document.getElementById('gqTabs').innerHTML = tabsHtml;
 
     const earned = countLessonStars(gqLesson);
-    const total = gqLesson.subs.length;
-    document.getElementById('gqLessonStarBar').innerHTML = si
-        ? `⭐ මෙම පාඩමේ තරු: <strong>${earned} / ${total}</strong>`
-        : `⭐ Lesson Stars: <strong>${earned} / ${total}</strong>`;
-
-    const tabsEl = document.getElementById('gqTabs');
-    tabsEl.innerHTML = gqLesson.subs.map((s, idx) => {
-        const activeCls = idx === gqActiveIdx ? 'active' : '';
-        const star = isExerciseStarred(gqLesson.id, s.key) ? '⭐' : '☆';
-        return `<button class="quiz-tab-btn ${activeCls}" onclick="loadGeneralLevel(${idx})">${star} ${s.key}</button>`;
-    }).join('');
+    const starsSlots = gqLevels.map(s => isExerciseStarred(gqLesson.id, s.key) ? '⭐' : '☆').join(' ');
+    document.getElementById('gqLessonStarBar').innerHTML = `
+        <span>${si ? 'මෙම පාඩමේ තරු ප්‍රගතිය:' : 'Lesson Star Progress:'} ${earned} / ${gqLevels.length}</span>
+        <span class="star-slot-row">${starsSlots}</span>
+    `;
 }
 
 function formatTimer(sec) {
@@ -352,18 +361,19 @@ function formatTimer(sec) {
 }
 
 function stopQuizTimer() {
-    if (gqTimerId) {
-        clearInterval(gqTimerId);
-        gqTimerId = null;
+    if (gqTimerInterval) {
+        clearInterval(gqTimerInterval);
+        gqTimerInterval = null;
     }
 }
 
 function startQuizAnswering() {
+    if (gqStarted) return;
     gqStarted = true;
     document.getElementById('gqStartGate').style.display = 'none';
     document.getElementById('gqQuestionsWrap').style.display = 'block';
     stopQuizTimer();
-    gqTimerId = setInterval(() => {
+    gqTimerInterval = setInterval(() => {
         gqTotalSeconds++;
         gqActiveQSeconds++;
         document.getElementById('gqTotalTimer').textContent = formatTimer(gqTotalSeconds);
@@ -372,27 +382,28 @@ function startQuizAnswering() {
 }
 
 function loadGeneralLevel(idx) {
-    if (!gqLesson) return;
-    stopQuizTimer();
+    if (!gqLesson || idx < 0 || idx >= gqLevels.length) return;
     gqActiveIdx = idx;
+    const sub = gqLevels[idx];
+    const si = gqLang === 'si';
+
+    stopQuizTimer();
     gqStarted = false;
     gqAnsweredCount = 0;
     gqCorrectCount = 0;
     gqTotalSeconds = 0;
     gqActiveQSeconds = 0;
-    gqSelectedMcq = {};
-
-    const sub = gqLesson.subs[idx];
-    const genFn = G8_QUIZZES[sub.key];
-    gqQuestions = genFn ? genFn(gqLang) : [];
 
     document.getElementById('gqTotalTimer').textContent = '00:00';
     document.getElementById('gqActiveQTimer').textContent = '00:00';
-    document.getElementById('gqProgressPill').textContent = `0 / ${gqQuestions.length}`;
-    document.getElementById('gqScoreCard').style.display = 'none';
+    document.getElementById('gqProgressPill').textContent = '0 / 10';
+    document.getElementById('gqStageTitle').textContent = si ? sub.si : sub.en;
     document.getElementById('gqStartGate').style.display = 'block';
     document.getElementById('gqQuestionsWrap').style.display = 'none';
+    document.getElementById('gqScoreCard').classList.remove('show');
 
+    const generator = G8_QUIZZES[sub.key];
+    gqQuestions = generator ? generator(gqLang) : [];
     renderGeneralQuizHeaderAndTabs();
     renderQuestions();
 }
@@ -400,120 +411,129 @@ function loadGeneralLevel(idx) {
 function regenerateGeneralLevel() {
     loadGeneralLevel(gqActiveIdx);
     const si = gqLang === 'si';
-    showToast(si ? '🎲 නව අගයන් සමඟ ප්‍රශ්න 10 සකසන ලදී!' : '🎲 Generated 10 questions with new numbers!');
+    showToast(si ? '🎲 නව අගයන් සමඟ ප්‍රශ්න 10 සකසන ලදී!' : '🎲 Generated 10 questions with new values!');
 }
 
 function renderQuestions() {
-    const si = gqLang === 'si';
     const wrap = document.getElementById('gqQuestionsWrap');
-    wrap.innerHTML = gqQuestions.map((item, qIdx) => {
-        const svgHtml = item.svg ? `<div class="q-svg-box">${item.svg}</div>` : '';
+    const si = gqLang === 'si';
+    const placeholder = si ? 'පිළිතුර ටයිප් කරන්න' : 'Type your answer';
+    const checkLabel = si ? 'පරීක්ෂා කරන්න' : 'Check';
+    const hintLabel = si ? '💡 ඉඟිය' : '💡 Hint';
+
+    wrap.innerHTML = gqQuestions.map((q, idx) => {
+        delete selectedMcqMap[idx];
+        const svgHtml = q.svg ? `<div class="q-svg-wrap">${q.svg}</div>` : '';
         let inputHtml = '';
-        if (item.type === 'mcq') {
-            const optsHtml = item.options.map((opt, oIdx) => `
-                <button type="button" class="mcq-opt-btn" id="mcq_${qIdx}_${oIdx}" onclick="selectMcqOpt(${qIdx}, ${oIdx})">
-                    ${String.fromCharCode(65 + oIdx)}. ${opt}
+        if (q.type === 'num') {
+            inputHtml = `
+                <div class="q-input-row">
+                    <input type="number" step="any" class="q-text-input" id="qInput_${idx}" placeholder="${placeholder}" onkeydown="if(event.key==='Enter') checkQuestion(${idx})">
+                    <button type="button" class="btn-check" id="qCheckBtn_${idx}" onclick="checkQuestion(${idx})">${checkLabel}</button>
+                    <button type="button" class="btn-hint" onclick="toggleHint(${idx})">${hintLabel}</button>
+                </div>
+            `;
+        } else {
+            const labels = ['A', 'B', 'C', 'D'];
+            const optsHtml = q.options.map((opt, oIdx) => `
+                <button type="button" class="mcq-opt-btn" id="qOpt_${idx}_${oIdx}" onclick="selectMcqOpt(${idx}, ${oIdx})">
+                    <strong>${labels[oIdx]}.</strong> <span>${opt}</span>
                 </button>
             `).join('');
-            inputHtml = `<div class="mcq-options">${optsHtml}</div>`;
-        } else {
             inputHtml = `
-                <div class="input-row">
-                    <input type="text" class="ans-input" id="num_in_${qIdx}" placeholder="${si ? 'පිළිතුර ලියන්න...' : 'Enter answer...'}" onkeydown="if(event.key==='Enter')checkQuestion(${qIdx})">
+                <div class="mcq-options">${optsHtml}</div>
+                <div class="q-input-row">
+                    <button type="button" class="btn-check" id="qCheckBtn_${idx}" onclick="checkQuestion(${idx})">${checkLabel}</button>
+                    <button type="button" class="btn-hint" onclick="toggleHint(${idx})">${hintLabel}</button>
                 </div>
             `;
         }
-
         return `
-            <div class="q-card" id="qcard_${qIdx}">
-                <div class="q-num">${si ? `ප්‍රශ්නය ${qIdx + 1}` : `Question ${qIdx + 1}`}</div>
-                <div class="q-text">${item.q}</div>
+            <div class="q-card" id="qCard_${idx}">
+                <div class="q-top-row">
+                    <div class="q-title"><span class="q-num">Q${idx + 1}</span>${q.q}</div>
+                </div>
                 ${svgHtml}
                 ${inputHtml}
-                <div class="q-actions">
-                    <button type="button" class="btn-check" id="btn_chk_${qIdx}" onclick="checkQuestion(${qIdx})">
-                        ${si ? 'පරීක්ෂා කරන්න ✓' : 'Check ✓'}
-                    </button>
-                    <button type="button" class="btn-hint" onclick="toggleHint(${qIdx})">
-                        ${si ? '💡 ඉඟිය' : '💡 Hint'}
-                    </button>
-                </div>
-                <div class="hint-box" id="hint_${qIdx}">${item.hint}</div>
-                <div class="feedback-box" id="fb_${qIdx}"></div>
+                <div class="q-hint-box" id="qHint_${idx}"><strong>${si ? 'ඉඟිය:' : 'Hint:'}</strong> ${q.hint}</div>
+                <div class="q-feedback" id="qFb_${idx}"></div>
+                <div class="q-exp-box" id="qExp_${idx}"><strong>${si ? 'පැහැදිලි කිරීම:' : 'Explanation:'}</strong> ${q.exp}</div>
             </div>
         `;
     }).join('');
 }
 
 function selectMcqOpt(qIdx, oIdx) {
-    const btnChk = document.getElementById(`btn_chk_${qIdx}`);
-    if (btnChk && btnChk.disabled) return;
-    gqSelectedMcq[qIdx] = oIdx;
-    const q = gqQuestions[qIdx];
-    for (let j = 0; j < q.options.length; j++) {
-        const el = document.getElementById(`mcq_${qIdx}_${j}`);
-        if (el) el.classList.toggle('selected', j === oIdx);
+    const checkBtn = document.getElementById(`qCheckBtn_${qIdx}`);
+    if (checkBtn && checkBtn.disabled) return;
+    selectedMcqMap[qIdx] = oIdx;
+    for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`qOpt_${qIdx}_${i}`);
+        if (btn) btn.classList.toggle('selected', i === oIdx);
     }
 }
 
 function toggleHint(qIdx) {
-    const h = document.getElementById(`hint_${qIdx}`);
-    if (h) h.style.display = h.style.display === 'block' ? 'none' : 'block';
+    const box = document.getElementById(`qHint_${qIdx}`);
+    if (box) box.classList.toggle('show');
 }
 
 function checkQuestion(qIdx) {
     const q = gqQuestions[qIdx];
     const si = gqLang === 'si';
-    const fb = document.getElementById(`fb_${qIdx}`);
-    const card = document.getElementById(`qcard_${qIdx}`);
-    const btnChk = document.getElementById(`btn_chk_${qIdx}`);
-    if (!q || !fb || btnChk.disabled) return;
+    const checkBtn = document.getElementById(`qCheckBtn_${qIdx}`);
+    if (!q || !checkBtn || checkBtn.disabled) return;
 
     let isCorrect = false;
-    if (q.type === 'mcq') {
-        const sel = gqSelectedMcq[qIdx];
-        if (sel === undefined) {
-            showToast(si ? 'කරුණාකර පිළිතුරක් තෝරන්න.' : 'Please select an option.');
+    if (q.type === 'num') {
+        const inp = document.getElementById(`qInput_${qIdx}`);
+        const raw = inp ? inp.value.trim() : '';
+        if (raw === '' || Number.isNaN(Number(raw))) {
+            showToast(si ? 'කරුණාකර වලංගු සංඛ්‍යාත්මක පිළිතුරක් ඇතුළත් කරන්න.' : 'Please enter a valid numeric answer.');
             return;
         }
-        isCorrect = sel === q.correctIdx;
-        for (let j = 0; j < q.options.length; j++) {
-            const el = document.getElementById(`mcq_${qIdx}_${j}`);
-            if (!el) continue;
-            el.disabled = true;
-            if (j === q.correctIdx) el.classList.add('correct-opt');
-            else if (j === sel && !isCorrect) el.classList.add('wrong-opt');
-        }
-    } else {
-        const inp = document.getElementById(`num_in_${qIdx}`);
-        const raw = (inp.value || '').trim().replace(/,/g, '');
         const val = Number(raw);
-        if (!raw || Number.isNaN(val)) {
-            showToast(si ? 'කරුණාකර වලංගු සංඛ්‍යාත්මක පිළිතුරක් ඇතුළත් කරන්න.' : 'Please enter a valid number.');
+        isCorrect = Math.abs(val - q.correctValue) <= (q.tol ?? 0.01);
+        inp.disabled = true;
+    } else {
+        const chosen = selectedMcqMap[qIdx];
+        if (chosen === undefined) {
+            showToast(si ? 'කරුණාකර විකල්පයක් තෝරන්න.' : 'Please select an option.');
             return;
         }
-        isCorrect = Math.abs(val - q.correctValue) <= (q.tol || 0.01);
-        inp.disabled = true;
+        isCorrect = chosen === q.correctIdx;
+        for (let i = 0; i < 4; i++) {
+            const btn = document.getElementById(`qOpt_${qIdx}_${i}`);
+            if (!btn) continue;
+            btn.disabled = true;
+            if (i === q.correctIdx) btn.classList.add('correct-opt');
+            else if (i === chosen && !isCorrect) btn.classList.add('wrong-opt');
+        }
     }
 
-    btnChk.disabled = true;
+    checkBtn.disabled = true;
     gqAnsweredCount++;
     if (isCorrect) gqCorrectCount++;
     gqActiveQSeconds = 0;
-    document.getElementById('gqActiveQTimer').textContent = '00:00';
     document.getElementById('gqProgressPill').textContent = `${gqAnsweredCount} / ${gqQuestions.length}`;
 
-    card.classList.add(isCorrect ? 'solved-correct' : 'solved-wrong');
-    fb.className = `feedback-box ${isCorrect ? 'fb-correct' : 'fb-wrong'}`;
-    fb.style.display = 'block';
-    const title = isCorrect ? (si ? '✅ නිවැරදියි!' : '✅ Correct!') : (si ? '❌ වැරදියි!' : '❌ Incorrect!');
-    const ansText = q.type === 'mcq' ? q.options[q.correctIdx] : q.correctValue;
-    fb.innerHTML = `<strong>${title}</strong> ${!isCorrect ? (si ? `නිවැරදි පිළිතුර: <b>${ansText}</b>. ` : `Correct answer: <b>${ansText}</b>. `) : ''}${q.exp}`;
+    const card = document.getElementById(`qCard_${qIdx}`);
+    const fb = document.getElementById(`qFb_${qIdx}`);
+    const exp = document.getElementById(`qExp_${qIdx}`);
+    const hint = document.getElementById(`qHint_${qIdx}`);
 
-    if (!isCorrect) {
-        const h = document.getElementById(`hint_${qIdx}`);
-        if (h) h.style.display = 'block';
+    if (isCorrect) {
+        card.classList.add('correct-card');
+        fb.className = 'q-feedback show fb-ok';
+        fb.textContent = si ? '✅ නිවැරදියි!' : '✅ Correct!';
+    } else {
+        card.classList.add('wrong-card');
+        fb.className = 'q-feedback show fb-err';
+        const ansText = q.type === 'num' ? q.correctValue : q.options[q.correctIdx];
+        fb.textContent = si ? `❌ වැරදියි. නිවැරදි පිළිතුර: ${ansText}` : `❌ Incorrect. Correct answer: ${ansText}`;
+        if (hint) hint.classList.add('show');
     }
+    if (exp) exp.classList.add('show');
 
     if (gqAnsweredCount === gqQuestions.length) {
         finishQuiz();
@@ -523,55 +543,54 @@ function checkQuestion(qIdx) {
 function finishQuiz() {
     stopQuizTimer();
     const si = gqLang === 'si';
-    const sub = gqLesson.subs[gqActiveIdx];
-    const passed = gqCorrectCount >= 7;
-    let newlyEarned = false;
-    if (passed) {
-        newlyEarned = awardExerciseStar(gqLesson.id, sub.key);
-        renderGeneralQuizHeaderAndTabs();
-    }
-
-    const card = document.getElementById('gqScoreCard');
+    const sub = gqLevels[gqActiveIdx];
+    const scoreCard = document.getElementById('gqScoreCard');
     document.getElementById('gqScoreHeading').textContent = si ? '🎉 ප්‍රශ්නාවලිය අවසන්!' : '🎉 Quiz Complete!';
     document.getElementById('gqScoreValue').textContent = `${gqCorrectCount} / ${gqQuestions.length}`;
     document.getElementById('gqScoreSummary').textContent = si
         ? `ගත වූ මුළු කාලය: ${formatTimer(gqTotalSeconds)}`
-        : `Total Time Taken: ${formatTimer(gqTotalSeconds)}`;
+        : `Total time taken: ${formatTimer(gqTotalSeconds)}`;
 
-    const starEl = document.getElementById('gqScoreStarBanner');
-    if (passed) {
-        starEl.style.display = 'block';
-        starEl.textContent = newlyEarned
-            ? (si ? '🌟 සුබ පැතුම්! ඔබට මෙම අභ්‍යාසය සඳහා නව ⭐ තරුවක් හිමි විය!' : '🌟 Congratulations! You earned a new ⭐ star for this exercise!')
-            : (si ? '⭐ විශිෂ්ටයි! ඔබ මෙම අභ්‍යාසයේ තරුව සුරක්ෂිතව තබා ගත්තා.' : '⭐ Great job! You kept your star for this exercise.');
+    const starBanner = document.getElementById('gqScoreStarBanner');
+    if (gqCorrectCount >= 7) {
+        const newlyEarned = awardExerciseStar(gqLesson.id, sub.key);
+        starBanner.textContent = newlyEarned
+            ? (si ? '⭐ සුබ පැතුම්! මෙම අභ්‍යාසය සඳහා නව තරුවක් හිමිවිය!' : '⭐ Congratulations! You earned a new star for this exercise!')
+            : (si ? '⭐ විශිෂ්ටයි! ඔබගේ තරුව සුරැකිව පවතී.' : '⭐ Great job! Your star is saved.');
+        renderGeneralQuizHeaderAndTabs();
     } else {
-        starEl.style.display = 'none';
+        starBanner.textContent = si
+            ? '☆ තරුවක් ලබාගැනීමට ලකුණු 7/10 හෝ ඊට වැඩි විය යුතුය. නැවත උත්සාහ කරන්න!'
+            : '☆ Score 7/10 or more to earn a star. Try again!';
     }
 
-    const hasNext = gqActiveIdx + 1 < gqLesson.subs.length;
-    document.getElementById('gqScoreActions').innerHTML = `
-        <button class="btn-score-action btn-score-retry" onclick="regenerateGeneralLevel()">
-            ${si ? '🔄 නැවත පුහුණු වන්න' : '🔄 Practice Again'}
-        </button>
-        ${hasNext ? `<button class="btn-score-action btn-score-next" onclick="loadGeneralLevel(${gqActiveIdx + 1})">${si ? 'ඊළඟ අභ්‍යාසය ➔' : 'Next Exercise ➔'}</button>` : ''}
-    `;
+    const actionsEl = document.getElementById('gqScoreActions');
+    let actionsHtml = '';
+    if (gqActiveIdx + 1 < gqLevels.length) {
+        const nextLabel = si ? `ඊළඟ අභ්‍යාසය (${gqLevels[gqActiveIdx + 1].key}) ➔` : `Next Exercise (${gqLevels[gqActiveIdx + 1].key}) ➔`;
+        actionsHtml += `<button type="button" class="btn-score-next" onclick="loadGeneralLevel(${gqActiveIdx + 1})">${nextLabel}</button>`;
+    }
+    const retryLabel = si ? 'නැවත පුහුණු වන්න 🎲' : 'Practice Again 🎲';
+    actionsHtml += `<button type="button" class="btn-score-retry" onclick="regenerateGeneralLevel()">${retryLabel}</button>`;
+    actionsEl.innerHTML = actionsHtml;
 
-    card.style.display = 'block';
-    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    scoreCard.classList.add('show');
+    scoreCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 
+// ==================== MODALS & COMMENTS ====================
 function openResetAllModal() {
     const si = globalMedium === 'si';
     document.getElementById('modalAllTitle').textContent = si ? '⚠️ සියලුම තරු ප්‍රගතිය Reset කරන්නද?' : '⚠️ Reset All Star Progress?';
     document.getElementById('modalAllDesc').textContent = si
         ? 'මෙය කළහොත් 8 ශ්‍රේණියේ පාඩම් 30 තුළ ඔබ ලබාගත් සියලුම තරු (⭐) මැකී යනු ඇත.'
-        : 'This will erase all ⭐ stars earned across all 30 Grade 8 lessons.';
+        : 'This will clear all stars (⭐) earned across all 30 Grade 8 lessons.';
     document.getElementById('btnCancelAll').textContent = si ? 'අවලංගු කරන්න' : 'Cancel';
-    document.getElementById('btnConfirmAll').textContent = si ? 'ඔව්, Reset කරන්න' : 'Yes, Reset';
-    document.getElementById('resetAllModal').style.display = 'flex';
+    document.getElementById('btnConfirmAll').textContent = si ? 'ඔව්, Reset කරන්න' : 'Yes, Reset All';
+    document.getElementById('resetAllModal').classList.add('show');
 }
 function closeResetAllModal() {
-    document.getElementById('resetAllModal').style.display = 'none';
+    document.getElementById('resetAllModal').classList.remove('show');
 }
 function confirmResetAllStars() {
     starProgress = {};
@@ -580,50 +599,49 @@ function confirmResetAllStars() {
     closeResetAllModal();
     if (document.getElementById('lessonsListView').style.display === 'block') renderLessonsList();
     if (document.getElementById('generalQuizView').style.display === 'block') renderGeneralQuizHeaderAndTabs();
-    const si = globalMedium === 'si';
-    showToast(si ? 'සියලු තරු ප්‍රගතිය Reset කරන ලදී.' : 'All star progress has been reset.');
+    showToast(globalMedium === 'si' ? 'සියලුම තරු ප්‍රගතිය Reset කරන ලදී.' : 'All star progress has been reset.');
 }
 
 function openResetLessonModal() {
-    if (!gqLesson) return;
     const si = globalMedium === 'si';
-    document.getElementById('modalLessonTitle').textContent = si ? '⚠️ මෙම පාඩමේ තරු Reset කරන්නද?' : '⚠️ Reset Stars for This Lesson?';
+    document.getElementById('modalLessonTitle').textContent = si ? '⚠️ මෙම පාඩමේ තරු Reset කරන්නද?' : '⚠️ Reset Lesson Stars?';
     document.getElementById('modalLessonDesc').textContent = si
-        ? `${gqLesson.si} පාඩමේ සියලු අභ්‍යාස සඳහා ලබාගත් තරු (⭐) මැකී යනු ඇත.`
-        : `All ⭐ stars earned in ${gqLesson.en} will be cleared.`;
+        ? 'මෙම පාඩමේ සියලු අභ්‍යාස සඳහා ලබාගත් තරු (⭐) මැකී යනු ඇත.'
+        : 'All stars (⭐) earned in this lesson will be cleared.';
     document.getElementById('btnCancelLesson').textContent = si ? 'අවලංගු කරන්න' : 'Cancel';
     document.getElementById('btnConfirmLesson').textContent = si ? 'ඔව්, Reset කරන්න' : 'Yes, Reset';
-    document.getElementById('resetLessonModal').style.display = 'flex';
+    document.getElementById('resetLessonModal').classList.add('show');
 }
 function closeResetLessonModal() {
-    document.getElementById('resetLessonModal').style.display = 'none';
+    document.getElementById('resetLessonModal').classList.remove('show');
 }
 function confirmResetLessonStars() {
-    if (!gqLesson) return;
-    delete starProgress[gqLesson.id];
-    saveStars();
-    updateGlobalStarBanner();
+    if (gqLesson && starProgress[gqLesson.id]) {
+        delete starProgress[gqLesson.id];
+        saveStars();
+        updateGlobalStarBanner();
+        renderGeneralQuizHeaderAndTabs();
+    }
     closeResetLessonModal();
-    renderGeneralQuizHeaderAndTabs();
-    const si = globalMedium === 'si';
-    showToast(si ? 'පාඩමේ තරු Reset කරන ලදී.' : 'Lesson stars have been reset.');
+    showToast(globalMedium === 'si' ? 'මෙම පාඩමේ තරු Reset කරන ලදී.' : 'Lesson stars have been reset.');
 }
 
 function populateCommentTopics() {
     const sel = document.getElementById('cmtTopic');
     if (!sel) return;
     const si = globalMedium === 'si';
-    const current = sel.value;
-    const opts = [`<option value="general">${si ? 'පොදු අදහසක් (General)' : 'General'}</option>`];
+    const prev = sel.value;
+    let opts = `<option value="General">${si ? 'පොදු අදහස් (General)' : 'General'}</option>`;
     for (const l of LESSONS_DATA) {
-        opts.push(`<option value="${l.id}">${si ? l.si : l.en}</option>`);
+        const label = si ? `${l.num} පාඩම: ${l.si}` : `Lesson ${l.num}: ${l.en}`;
+        opts += `<option value="${l.num}">${label}</option>`;
     }
-    sel.innerHTML = opts.join('');
-    if (current) sel.value = current;
+    sel.innerHTML = opts;
+    if (prev) sel.value = prev;
 }
 
 function escapeHtml(str) {
-    return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
 function postPublicComment() {
@@ -631,66 +649,63 @@ function postPublicComment() {
     const nameEl = document.getElementById('cmtName');
     const topicEl = document.getElementById('cmtTopic');
     const textEl = document.getElementById('cmtText');
-    const name = (nameEl.value || '').trim();
-    const text = (textEl.value || '').trim();
+    const name = nameEl.value.trim();
+    const text = textEl.value.trim();
     if (!name || !text) {
         showToast(si ? 'කරුණාකර ඔබේ නම සහ අදහස ඇතුළත් කරන්න.' : 'Please enter both your name and comment.');
         return;
     }
-    const comments = safeGetStorage(COMMENTS_STORAGE_KEY, []);
+    safeSetStorage(COMMENT_IDENTITY_KEY, { name });
+    const comments = safeGetStorage(COMMENTS_DEMO_KEY, []);
     comments.unshift({
         name,
-        topic: topicEl.value || 'general',
+        topic: topicEl.options[topicEl.selectedIndex].textContent,
         text,
-        date: new Date().toLocaleDateString(si ? 'si-LK' : 'en-GB')
+        time: new Date().toLocaleString()
     });
-    safeSetStorage(COMMENTS_STORAGE_KEY, comments.slice(0, 50));
-    safeSetStorage(COMMENT_IDENTITY_KEY, name);
+    safeSetStorage(COMMENTS_DEMO_KEY, comments);
     textEl.value = '';
     renderComments();
     showToast(si ? 'ඔබේ අදහස සාර්ථකව පළ කරන ලදී!' : 'Your comment has been posted!');
 }
 
 function renderComments() {
-    const listEl = document.getElementById('commentsList');
-    const countEl = document.getElementById('cmtCountLabel');
-    if (!listEl) return;
+    const comments = safeGetStorage(COMMENTS_DEMO_KEY, []);
     const si = globalMedium === 'si';
-    const comments = safeGetStorage(COMMENTS_STORAGE_KEY, []);
+    const countEl = document.getElementById('cmtCountLabel');
     if (countEl) {
         countEl.textContent = si ? `මුළු අදහස්: ${comments.length}` : `Total comments: ${comments.length}`;
     }
-    if (!comments.length) {
-        listEl.innerHTML = `<div class="comments-empty">${si ? 'තවමත් අදහස් කිසිවක් නොමැත. පළමු අදහස ඔබ එක් කරන්න!' : 'No comments yet. Be the first to share!'}</div>`;
+    const listEl = document.getElementById('commentsList');
+    if (!listEl) return;
+    if (comments.length === 0) {
+        listEl.innerHTML = `<div style="color:#64748b; font-size:0.9rem; padding:0.5rem 0;">${si ? 'තවමත් අදහස් පළ කර නොමැත. පළමු අදහස ඔබ එක් කරන්න!' : 'No comments yet. Be the first to share!'}</div>`;
         return;
     }
-    listEl.innerHTML = comments.map(c => {
-        const lesson = LESSONS_DATA.find(l => l.id === c.topic);
-        const topicLabel = lesson ? (si ? lesson.si : lesson.en) : (si ? 'පොදු' : 'General');
-        return `
-            <div class="comment-card">
-                <div class="comment-meta">
-                    <div>
-                        <span class="comment-author">${escapeHtml(c.name)}</span>
-                        <span class="comment-topic-badge">${escapeHtml(topicLabel)}</span>
-                    </div>
-                    <span class="comment-date">${escapeHtml(c.date || '')}</span>
+    listEl.innerHTML = comments.map(c => `
+        <div class="comment-item">
+            <div class="comment-meta">
+                <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+                    <span class="comment-author">${escapeHtml(c.name)}</span>
+                    <span class="comment-topic-tag">${escapeHtml(c.topic)}</span>
                 </div>
-                <div class="comment-body">${escapeHtml(c.text)}</div>
+                <span class="comment-time">${escapeHtml(c.time)}</span>
             </div>
-        `;
-    }).join('');
+            <div class="comment-body">${escapeHtml(c.text)}</div>
+        </div>
+    `).join('');
 }
 
 (function initGrade8Hub() {
     loadStars();
     updateGlobalStarBanner();
-    const savedName = safeGetStorage(COMMENT_IDENTITY_KEY, '');
-    if (savedName) {
+    const savedIdentity = safeGetStorage(COMMENT_IDENTITY_KEY, null);
+    if (savedIdentity && savedIdentity.name) {
         const nameEl = document.getElementById('cmtName');
-        if (nameEl) nameEl.value = savedName;
+        if (nameEl) nameEl.value = savedIdentity.name;
     }
     const savedMed = safeGetStorage('ganithagedara_g8_medium_v1', 'si');
     setGlobalMedium(savedMed === 'en' ? 'en' : 'si');
     renderComments();
 })();
+
