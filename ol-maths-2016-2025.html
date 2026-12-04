@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2016 - 2025 පසුගිය සා/පෙළ ගණිතය වර්ගීකරණය කරන ලද ගැටළු</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script src="g11-ol-classified.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Sinhala"', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['"Noto Sans Sinhala"', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            crimsonBrand: {
+              50: '#fff5f5',
+              100: '#ffe2e2',
+              200: '#ffc9c9',
+              600: '#9e1b1b',
+              700: '#8b1515',
+              800: '#6f0f0f',
+            },
+          },
+          boxShadow: {
+            card: '0 10px 28px -6px rgba(15, 23, 42, 0.08), 0 4px 12px -4px rgba(15, 23, 42, 0.04)',
+            cardHover: '0 20px 38px -8px rgba(139, 21, 21, 0.14), 0 8px 18px -6px rgba(15, 23, 42, 0.06)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Noto Sans Sinhala', 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+    .math-chip {
+      font-variant-numeric: tabular-nums;
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <button
+        id="homeBrandBtn"
+        type="button"
+        onclick="goToOverview()"
+        class="flex items-center gap-2.5 text-left rounded-xl px-2.5 py-1.5 hover:bg-rose-50 transition focus:outline-none focus:ring-2 focus:ring-crimsonBrand-700 cursor-pointer"
+      >
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-crimsonBrand-100 text-crimsonBrand-700 text-lg font-bold">
+          📚
+        </span>
+        <div>
+          <div class="text-sm sm:text-base font-extrabold text-slate-900 leading-tight">
+            G.C.E. O/L Maths (2016–2025)
+          </div>
+          <div class="text-xs font-semibold text-crimsonBrand-700">
+            ප්‍රශ්න වර්ග 12 • SVG + Paper II
+          </div>
+        </div>
+      </button>
+
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <div role="group" aria-label="Language Mode" class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
+          <button type="button" data-lang="si" onclick="setLanguage('si')" class="lang-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition">සිංහල</button>
+          <button type="button" data-lang="en" onclick="setLanguage('en')" class="lang-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition">English</button>
+          <button type="button" data-lang="bi" onclick="setLanguage('bi')" class="lang-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition">සිංහල + EN</button>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <label for="globalYearSelect" class="sr-only">Filter by Year</label>
+          <select
+            id="globalYearSelect"
+            onchange="setSelectedYear(this.value)"
+            class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-bold text-slate-800 shadow-2xs hover:border-crimsonBrand-700 focus:outline-none focus:ring-2 focus:ring-crimsonBrand-700 cursor-pointer"
+          >
+            <option value="ALL">📅 සියලුම වර්ෂ / All Years (2016–2025)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div
+    id="statusToast"
+    class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-2xl bg-slate-900 text-white px-4 py-3 text-sm font-semibold shadow-xl border border-slate-700 items-center gap-2.5"
+    role="status"
+    aria-live="polite"
+  >
+    <span id="toastIcon">✅</span>
+    <span id="toastMessage">Updated</span>
+  </div>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+    <section id="overviewView" class="fade-in space-y-8">
+      <div class="max-w-3xl mx-auto">
+        <div class="relative bg-white rounded-3xl shadow-card border border-slate-100 border-t-[6px] border-t-crimsonBrand-700 px-6 py-8 sm:px-10 sm:py-9 text-center transition-all">
+          <div class="flex flex-col items-center justify-center gap-4 mb-5">
+            <div class="flex flex-wrap items-center justify-center gap-3">
+              <span class="text-4xl sm:text-5xl select-none" aria-hidden="true">📚</span>
+              <span class="inline-block rounded-2xl bg-crimsonBrand-100 text-crimsonBrand-700 px-4 py-2 text-xs sm:text-sm font-extrabold leading-snug tracking-wide border border-crimsonBrand-200/70">
+                සා/පෙළ පසුගිය විභාග ගැටළු ස්වයං පුනරීක්ෂණය • 2016–2025
+              </span>
+            </div>
+          </div>
+
+          <h1 class="text-2xl sm:text-3xl lg:text-[32px] font-extrabold text-slate-900 leading-snug mb-4">
+            2016 - 2025 පසුගිය සා/පෙළ ගණිතය වර්ගීකරණය කරන ලද ගැටළු
+          </h1>
+
+          <p class="text-xs sm:text-sm font-bold uppercase tracking-wider text-crimsonBrand-700 mb-3">
+            Classified G.C.E. O/L Mathematics Past Papers (Paper II) • 12 Question Categories
+          </p>
+
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto mb-7">
+            පසුගිය සා/පෙළ (II වන පත්‍රය) විභාග ගැටළු ප්‍රශ්න වර්ග 12 ක් යටතේ වර්ෂය අනුව තෝරාගෙන සිංහල සහ English මාධ්‍ය දෙකෙන්ම අන්තර්ක්‍රියාකාරීව පිළිතුරු සපයන්න.
+          </p>
+
+          <div class="grid grid-cols-4 gap-2 sm:gap-3 max-w-2xl mx-auto mb-7 bg-slate-50 rounded-2xl p-3 border border-slate-200/80">
+            <div>
+              <div class="text-lg sm:text-xl font-extrabold text-crimsonBrand-700 math-chip">12</div>
+              <div class="text-[11px] sm:text-xs font-semibold text-slate-600">ප්‍රශ්න වර්ග / Types</div>
+            </div>
+            <div class="border-x border-slate-200">
+              <div id="totalQuestionsStat" class="text-lg sm:text-xl font-extrabold text-slate-900 math-chip">12</div>
+              <div class="text-[11px] sm:text-xs font-semibold text-slate-600">ගැටළු / Problems</div>
+            </div>
+            <div class="border-r border-slate-200">
+              <div id="solvedCountStat" class="text-lg sm:text-xl font-extrabold text-emerald-700 math-chip">0 / 12</div>
+              <div class="text-[11px] sm:text-xs font-semibold text-slate-600">සම්පූර්ණ / Solved</div>
+            </div>
+            <div>
+              <div id="sessionTimerStat" class="text-lg sm:text-xl font-extrabold text-blue-700 math-chip">00:00</div>
+              <div class="text-[11px] sm:text-xs font-semibold text-slate-600">කාලය / Timer</div>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <button
+              type="button"
+              onclick="scrollToCategories()"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-crimsonBrand-700 hover:bg-crimsonBrand-800 active:scale-[0.99] text-white font-extrabold text-sm sm:text-base px-6 py-3.5 shadow-md transition cursor-pointer"
+            >
+              <span>🎯 ප්‍රශ්න වර්ග ලැයිස්තුවට පිවිසෙන්න →</span>
+            </button>
+            <button
+              type="button"
+              onclick="resetAllProgress()"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-xl bg-white hover:bg-rose-50 text-crimsonBrand-700 border border-crimsonBrand-200 font-bold text-xs sm:text-sm px-4 py-3.5 transition cursor-pointer"
+            >
+              <span>↺ Reset Progress</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="categoriesSection" class="scroll-mt-20 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-slate-200 pb-4">
+          <div>
+            <span class="inline-block rounded-lg bg-crimsonBrand-100 text-crimsonBrand-700 text-xs font-extrabold px-2.5 py-1 mb-1.5">
+              COMPLETE SYLLABUS BREAKDOWN • 2016–2025
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+              ප්‍රශ්න වර්ග 12 (12 Classified Question Types)
+            </h2>
+          </div>
+          <div id="activeFilterBadge" class="text-xs sm:text-sm font-bold text-slate-600">
+            Showing all years (2016–2025)
+          </div>
+        </div>
+
+        <div id="categoriesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <section id="practiceView" class="hidden fade-in space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-white rounded-2xl p-4 border border-slate-200 shadow-2xs">
+        <button
+          type="button"
+          onclick="goToOverview()"
+          class="inline-flex items-center gap-2 rounded-xl bg-crimsonBrand-100 hover:bg-crimsonBrand-200 text-crimsonBrand-700 font-extrabold text-xs sm:text-sm px-4 py-2.5 transition cursor-pointer"
+        >
+          <span>← ප්‍රශ්න වර්ග 12 වෙත (All 12 Categories)</span>
+        </button>
+
+        <div class="flex items-center gap-2 w-full sm:w-auto">
+          <label for="categoryJumpSelect" class="text-xs font-bold text-slate-500 whitespace-nowrap">
+            Category:
+          </label>
+          <select
+            id="categoryJumpSelect"
+            onchange="openCategory(Number(this.value))"
+            class="w-full sm:w-auto rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs sm:text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-crimsonBrand-700 cursor-pointer"
+          ></select>
+        </div>
+      </div>
+
+      <div
+        id="activeCategoryHeader"
+        class="bg-white rounded-3xl shadow-card border border-slate-100 border-t-[6px] border-t-crimsonBrand-700 p-6 sm:p-8"
+      ></div>
+
+      <div class="bg-white rounded-2xl p-4 border border-slate-200">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2.5">
+          වර්ෂය අනුව තෝරන්න / Filter by Exam Year (2016–2025)
+        </div>
+        <div id="yearPillsContainer" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div id="questionsListContainer" class="space-y-6"></div>
+    </section>
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-slate-600">
+      <div class="font-semibold">
+        2016 - 2025 පසුගිය සා/පෙළ ගණිතය වර්ගීකරණය කරන ලද ගැටළු • G.C.E. O/L Mathematics (Paper II)
+      </div>
+      <div class="text-slate-500">
+        සිංහල • English • Bilingual Self-Study Companion
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const SVG_MAP = typeof OL_SVG_DIAGRAMS !== "undefined" ? OL_SVG_DIAGRAMS : {};
+
+    const CATEGORIES_DATA = [
+      {
+        id: 1,
+        icon: '⭕',
+        siTitle: 'කුලක',
+        enTitle: 'Sets',
+        siDesc: 'වෙන් රූප සටහන් (Venn Diagrams), ඡේදනය, සංගමය සහ උපකුලක ආශ්‍රිත 2016–2025 II වන පත්‍ර ගැටළු.',
+        enDesc: 'Venn diagrams, intersections, unions, and subsets from 2016–2025 G.C.E. O/L Paper II.',
+        questions: [
+          {
+            id: 'q1-2016',
+            year: 2016,
+            paperRef: '2016 O/L Paper II • Sets',
+            svg: SVG_MAP.setsVenn || '',
+            siPrompt: 'පුද්ගලයින් 50 දෙනකුගේ සමීක්ෂණයකදී 15 දෙනෙකු ටෙස්ට් තරග ද, 13 දෙනෙකු දෙවර්ගයම ද, 5 දෙනෙකු කිසිවක් ද නරඹා නැත. එක් දින තරග නැරඹූ මුළු පිරිස සොයන්න.',
+            enPrompt: 'In a survey of 50 people, 15 watched Test matches, 13 watched both, and 5 watched neither. Find the total number who watched One-day matches.',
+            answerSummary: '43 දෙනෙකි / 43 people',
+            siSteps: ['ටෙස්ට් පමණක් = 15 − 13 = 2.', 'එක් දින පමණක් = 50 − (2 + 13 + 5) = 30.', 'එක් දින මුළු පිරිස = 13 + 30 = 43.'],
+            enSteps: ['Test only = 15 − 13 = 2.', 'One-day only = 50 − (2 + 13 + 5) = 30.', 'Total One-day = 13 + 30 = 43.']
+          }
+        ]
+      },
+      {
+        id: 2,
+        icon: '📐',
+        siTitle: 'මිණිතය',
+        enTitle: 'Mensuration',
+        siDesc: 'සිලින්ඩර, කේතු, ගෝල සහ ප්‍රිස්මවල පරිමාව හා පෘෂ්ඨ වර්ගඵලය සෙවීමේ II වන පත්‍ර ගැටළු.',
+        enDesc: 'Volume and surface area problems for cylinders, cones, spheres, and prisms.',
+        questions: [
+          {
+            id: 'q2-2024',
+            year: 2024,
+            paperRef: '2024 O/L Paper II • Mensuration',
+            svg: SVG_MAP.cylinder || '',
+            siPrompt: 'අරය 7 cm සහ උස 10 cm වූ ඝන සිලින්ඩරයක පරිමාව (cm³ වලින්) සොයන්න (π = 22/7).',
+            enPrompt: 'Find the volume in cm³ of a solid cylinder of radius 7 cm and height 10 cm (π = 22/7).',
+            answerSummary: '1,540 cm³',
+            siSteps: ['V = πr²h = (22/7) × 7 × 7 × 10 = 1,540 cm³.'],
+            enSteps: ['V = πr²h = (22/7) × 7 × 7 × 10 = 1,540 cm³.']
+          }
+        ]
+      },
+      {
+        id: 3,
+        icon: '📏',
+        siTitle: 'ජ්‍යාමිතිය',
+        enTitle: 'Geometry',
+        siDesc: 'වෘත්ත ප්‍රමේය, කේන්ද්‍රික කෝණය, චක්‍රීය චතුරස්‍ර සහ සර්වසම/සමරූපී ත්‍රිකෝණ ගැටළු.',
+        enDesc: 'Circle theorems, angle at centre vs circumference, cyclic quadrilaterals, and congruence.',
+        questions: [
+          {
+            id: 'q3-2023',
+            year: 2023,
+            paperRef: '2023 O/L Paper II • Geometry',
+            svg: SVG_MAP.circleAngle || '',
+            siPrompt: 'O කේන්ද්‍රය වූ වෘත්තයක ∠AOC = 128° නම් පරිධිය මත ∠ABC කෝණයේ විශාලත්වය සොයන්න.',
+            enPrompt: 'In a circle with centre O and ∠AOC = 128°, find the angle ∠ABC at the circumference.',
+            answerSummary: '64°',
+            siSteps: ['පරිධියේ කෝණය = (1/2) × කේන්ද්‍රික කෝණය = 128° ÷ 2 = 64°.'],
+            enSteps: ['Angle at circumference = 128° ÷ 2 = 64°.']
+          }
+        ]
+      },
+      {
+        id: 4,
+        icon: '📐',
+        siTitle: 'ත්‍රිකෝණමිතිය',
+        enTitle: 'Trigonometry',
+        siDesc: 'ආරෝහණ හා අවරෝහණ කෝණ, දිශාමාන සහ සෘජුකෝණී ත්‍රිකෝණ ආශ්‍රිත ගැටළු.',
+        enDesc: 'Angles of elevation/depression, bearings, and right-angled triangle problems.',
+        questions: [
+          {
+            id: 'q4-2022',
+            year: 2022,
+            paperRef: '2022 O/L Paper II • Trigonometry',
+            svg: SVG_MAP.trigElevation || '',
+            siPrompt: '40 m උස කුළුණක මුදුනට ආරෝහණ කෝණය 35° නම් පාද දුර d (ආසන්න නිඛිලයට, tan 35° = 0.7002) සොයන්න.',
+            enPrompt: 'From a point on level ground, angle of elevation to a 40 m tower is 35°. Find d to the nearest integer (tan 35° = 0.7002).',
+            answerSummary: '57 m',
+            siSteps: ['d = 40 ÷ 0.7002 ≈ 57.13 m → 57 m.'],
+            enSteps: ['d = 40 ÷ 0.7002 ≈ 57.13 m → 57 m.']
+          }
+        ]
+      },
+      {
+        id: 5,
+        icon: '🧭',
+        siTitle: 'නිර්මාණ',
+        enTitle: 'Geometric Constructions',
+        siDesc: 'කවකටුව හා සරල දාරය භාවිතයෙන් ලම්බ සමද්විඛණ්ඩක, කෝණ සමද්විඛණ්ඩක සහ ත්‍රිකෝණ/සමාන්තරාස්‍ර නිර්මාණ.',
+        enDesc: 'Straightedge and compass constructions including perpendicular bisectors, angle bisectors, and loci.',
+        questions: [
+          {
+            id: 'q5-2021',
+            year: 2021,
+            paperRef: '2021 O/L Paper II • Constructions',
+            svg: SVG_MAP.construction || '',
+            siPrompt: 'AB = 8 cm රේඛා ඛණ්ඩයේ ලම්බ සමද්විඛණ්ඩකය AB සමඟ ඡේදනය වන ලක්ෂ්‍යයේ සිට A දක්වා දුර සොයන්න.',
+            enPrompt: 'Find the distance from A to the midpoint where the perpendicular bisector of AB = 8 cm meets AB.',
+            answerSummary: '4 cm',
+            siSteps: ['ලම්බ සමද්විඛණ්ඩකය 8 cm දිග සමාන කොටස් දෙකකට බෙදයි: 8 ÷ 2 = 4 cm.'],
+            enSteps: ['Perpendicular bisector bisects 8 cm into two equal parts of 4 cm.']
+          }
+        ]
+      },
+      {
+        id: 6,
+        icon: '💹',
+        siTitle: 'ප්‍රතිශත',
+        enTitle: 'Percentages',
+        siDesc: 'වට්ටම්, ලාභ/අලාභ, වරිපනම් බදු සහ කොටස් වෙළඳපොළ ප්‍රතිශත ගණනය කිරීම්.',
+        enDesc: 'Discounts, profit/loss, assessment rates, and percentage calculations.',
+        questions: [
+          {
+            id: 'q6-2020',
+            year: 2020,
+            paperRef: '2020 O/L Paper II • Percentages',
+            siPrompt: 'රු. 2,500 ක් වූ පොතකට 15% ක වට්ටමක් දුන් පසු විකුණුම් මිල (රු. වලින්) සොයන්න.',
+            enPrompt: 'Find the selling price in Rupees of a Rs. 2,500 book after a 15% discount.',
+            answerSummary: 'Rs. 2,125',
+            siSteps: ['වට්ටම = 2500 × 0.15 = 375. විකුණුම් මිල = 2500 − 375 = 2,125.'],
+            enSteps: ['Discount = 2500 × 0.15 = 375. Selling price = 2500 − 375 = 2,125.']
+          }
+        ]
+      },
+      {
+        id: 7,
+        icon: '📈',
+        siTitle: 'ප්‍රස්තාර',
+        enTitle: 'Graphs',
+        siDesc: 'වර්ගජ ශ්‍රිත ප්‍රස්තාර, සමමිතික අක්ෂය, අවම/උපරිම අගය සහ මූල සෙවීමේ ගැටළු.',
+        enDesc: 'Quadratic graphs, axis of symmetry, turning points, and finding roots from graphs.',
+        questions: [
+          {
+            id: 'q7-2019',
+            year: 2019,
+            paperRef: '2019 O/L Paper II • Graphs',
+            svg: SVG_MAP.graphParabola || '',
+            siPrompt: 'y = x² − 4x + 3 ප්‍රස්තාරය x-අක්ෂය ඡේදනය කරන ලක්ෂ්‍ය අනුව විශාල මූලය සොයන්න.',
+            enPrompt: 'From the x-intercepts of y = x² − 4x + 3 shown in the graph, find the larger root.',
+            answerSummary: 'x = 3',
+            siSteps: ['(x − 1)(x − 3) = 0  ⇒  x = 1 හෝ x = 3.'],
+            enSteps: ['(x − 1)(x − 3) = 0  ⇒  x = 1 or x = 3.']
+          }
+        ]
+      },
+      {
+        id: 8,
+        icon: '📊',
+        siTitle: 'සංඛ්‍යාත ව්‍යාප්ති',
+        enTitle: 'Frequency Distributions',
+        siDesc: 'සංඛ්‍යාත ව්‍යාප්තිවල මධ්‍යන්‍යය, මධ්‍යස්ථය සහ නිවැරදි කළ සාමාන්‍ය සෙවීම.',
+        enDesc: 'Mean, median, and corrected averages from grouped or ungrouped frequency distributions.',
+        questions: [
+          {
+            id: 'q8-2018',
+            year: 2018,
+            paperRef: '2018 O/L Paper II • Statistics',
+            siPrompt: 'සිසුන් 20 දෙනෙකුගේ මධ්‍යන්‍ය ලකුණ 65 කි. එක් සිසුවෙකුගේ 70 වෙනුවට 50 ලෙස ලියැවී ඇත. නිවැරදි මධ්‍යන්‍යය සොයන්න.',
+            enPrompt: 'Mean mark of 20 students is 65. One student’s mark was entered as 50 instead of 70. Find the corrected mean.',
+            answerSummary: '66',
+            siSteps: ['මුල් ඓක්‍යය = 1300. නිවැරදි ඓක්‍යය = 1300 + 20 = 1320. මධ්‍යන්‍යය = 1320 ÷ 20 = 66.'],
+            enSteps: ['Initial sum = 1300. Corrected sum = 1320. Mean = 1320 ÷ 20 = 66.']
+          }
+        ]
+      },
+      {
+        id: 9,
+        icon: '⚖️',
+        siTitle: 'සමගාමී සමීකරණ',
+        enTitle: 'Simultaneous Equations',
+        siDesc: 'ද්විචල රේඛීය සමගාමී සමීකරණ ගොඩනැගීම සහ විසඳීම.',
+        enDesc: 'Forming and solving linear simultaneous equations in two unknowns.',
+        questions: [
+          {
+            id: 'q9-2017',
+            year: 2017,
+            paperRef: '2017 O/L Paper II • Simultaneous Equations',
+            siPrompt: '2x + y = 11 සහ 3x − y = 9 නම් x සහ y සොයන්න.',
+            enPrompt: 'Solve 2x + y = 11 and 3x − y = 9 to find x and y.',
+            answerSummary: 'x = 4, y = 3',
+            siSteps: ['එකතු කිරීමෙන්: 5x = 20  ⇒  x = 4. ආදේශයෙන්: y = 11 − 8 = 3.'],
+            enSteps: ['Adding gives 5x = 20  ⇒  x = 4. Substituting gives y = 3.']
+          }
+        ]
+      },
+      {
+        id: 10,
+        icon: '🧮',
+        siTitle: 'සුළු කිරීම්, ලඝුගණක හා න්‍යාස',
+        enTitle: 'Simplifications, Logarithms & Matrices',
+        siDesc: 'වීජීය භාග සුළු කිරීම්, ලඝුගණක නියම සහ 2×2 න්‍යාස ආශ්‍රිත ගැටළු.',
+        enDesc: 'Algebraic fraction simplification, logarithm laws, and 2×2 matrix operations.',
+        questions: [
+          {
+            id: 'q10-2023',
+            year: 2023,
+            paperRef: '2023 O/L Paper II • Logs & Matrices',
+            siPrompt: 'log₁₀(1000) හි අගය සොයන්න.',
+            enPrompt: 'Find the value of log₁₀(1000).',
+            answerSummary: '3',
+            siSteps: ['10³ = 1000 බැවින් log₁₀(1000) = 3.'],
+            enSteps: ['Since 10³ = 1000, log₁₀(1000) = 3.']
+          }
+        ]
+      },
+      {
+        id: 11,
+        icon: '🎲',
+        siTitle: 'සම්භාවිතාව සහ ශ්‍රේණි',
+        enTitle: 'Probability & Progressions',
+        siDesc: 'සම්භාවිතා රුක් සටහන් (Tree Diagrams) සහ සමාන්තර/ගුණෝත්තර ශ්‍රේණි ගැටළු.',
+        enDesc: 'Probability tree diagrams and arithmetic/geometric progressions.',
+        questions: [
+          {
+            id: 'q11-2025',
+            year: 2025,
+            paperRef: '2025 O/L Paper II • Probability & AP',
+            svg: SVG_MAP.treeDiagram || '',
+            siPrompt: 'P(R) = 2/5 වන අවස්ථාවක දෙවරම රතු (R, R) ලැබීමේ සම්භාවිතාව සොයන්න.',
+            enPrompt: 'Given P(R) = 2/5 on each draw with replacement, find P(R, R).',
+            answerSummary: '4/25',
+            siSteps: ['P(R, R) = (2/5) × (2/5) = 4/25.'],
+            enSteps: ['P(R, R) = (2/5) × (2/5) = 4/25.']
+          }
+        ]
+      },
+      {
+        id: 12,
+        icon: '🔄',
+        siTitle: 'පරිණාමන, දර්ශක හා අසමානතා',
+        enTitle: 'Transformations, Indices & Inequalities',
+        siDesc: 'ස්ථාන මාරු දෛශික, පරාවර්තන/භ්‍රමණ, දර්ශක නියම සහ අසමානතා විසඳීම්.',
+        enDesc: 'Translation vectors, reflections/rotations, index laws, and inequalities.',
+        questions: [
+          {
+            id: 'q12-2025',
+            year: 2025,
+            paperRef: '2025 O/L Paper II • Transformations',
+            siPrompt: 'A(2, −1) ලක්ෂ්‍යය (4, 5) දෛශිකය යටතේ A′ ලක්ෂ්‍යයට පරිණාමනය වේ. A′ හි ඛණ්ඩාංක සොයන්න.',
+            enPrompt: 'Point A(2, −1) maps onto A′ under translation vector (4, 5). Find coordinates of A′.',
+            answerSummary: 'A′(6, 4)',
+            siSteps: ['A′ = (2 + 4, −1 + 5) = (6, 4).'],
+            enSteps: ['A′ = (2 + 4, −1 + 5) = (6, 4).']
+          }
+        ]
+      }
+    ];
+
+    const EXAM_YEARS = [2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016];
+
+    const state = {
+      lang: 'bi',
+      selectedYear: 'ALL',
+      activeCategoryId: null,
+      solvedIds: new Set(),
+      revealedSolutionIds: new Set(),
+      userAnswers: {}
+    };
+
+    function loadSavedState() {
+      try {
+        const raw = localStorage.getItem('ol_maths_2016_2025_progress_v1');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.solvedIds)) state.solvedIds = new Set(parsed.solvedIds);
+          if (parsed.userAnswers && typeof parsed.userAnswers === 'object') state.userAnswers = parsed.userAnswers;
+          if (['si', 'en', 'bi'].includes(parsed.lang)) state.lang = parsed.lang;
+        }
+      } catch (err) {}
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(
+          'ol_maths_2016_2025_progress_v1',
+          JSON.stringify({
+            solvedIds: Array.from(state.solvedIds),
+            userAnswers: state.userAnswers,
+            lang: state.lang
+          })
+        );
+      } catch (err) {}
+    }
+
+    let toastTimeout = null;
+    function showToast(message, icon = '✅') {
+      const toast = document.getElementById('statusToast');
+      const toastMsg = document.getElementById('toastMessage');
+      const toastIcon = document.getElementById('toastIcon');
+      if (!toast || !toastMsg || !toastIcon) return;
+      toastIcon.textContent = icon;
+      toastMsg.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2600);
+    }
+
+    function initSelectors() {
+      const yearSelect = document.getElementById('globalYearSelect');
+      if (yearSelect) {
+        EXAM_YEARS.forEach((yr) => {
+          const opt = document.createElement('option');
+          opt.value = String(yr);
+          opt.textContent = `📆 ${yr} (${yr} Paper II)`;
+          yearSelect.appendChild(opt);
+        });
+      }
+
+      const jumpSelect = document.getElementById('categoryJumpSelect');
+      if (jumpSelect) {
+        jumpSelect.innerHTML = '';
+        CATEGORIES_DATA.forEach((cat) => {
+          const opt = document.createElement('option');
+          opt.value = String(cat.id);
+          opt.textContent = `${cat.id}. ${cat.siTitle} / ${cat.enTitle}`;
+          jumpSelect.appendChild(opt);
+        });
+      }
+    }
+
+    function setLanguage(lang) {
+      if (!['si', 'en', 'bi'].includes(lang)) return;
+      state.lang = lang;
+      saveProgress();
+      updateLangButtons();
+      updateStats();
+      renderCategoriesGrid();
+      if (state.activeCategoryId !== null) renderPracticeView();
+      const labels = {
+        si: 'සිංහල මාධ්‍යය තෝරා ගන්නා ලදී',
+        en: 'English medium selected',
+        bi: 'සිංහල + English ද්විභාෂා මාධ්‍යය සක්‍රීයයි'
+      };
+      showToast(labels[lang], '🌐');
+    }
+
+    function updateLangButtons() {
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        const isActive = btn.getAttribute('data-lang') === state.lang;
+        btn.className = isActive
+          ? 'lang-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold bg-crimsonBrand-700 text-white shadow-2xs transition cursor-pointer'
+          : 'lang-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer';
+      });
+    }
+
+    function setSelectedYear(yearVal) {
+      state.selectedYear = yearVal === 'ALL' ? 'ALL' : Number(yearVal);
+      const selectEl = document.getElementById('globalYearSelect');
+      if (selectEl) selectEl.value = String(state.selectedYear);
+      updateFilterLabel();
+      renderCategoriesGrid();
+      if (state.activeCategoryId !== null) {
+        renderYearPills();
+        renderQuestionsList();
+      }
+    }
+
+    function updateFilterLabel() {
+      const badge = document.getElementById('activeFilterBadge');
+      if (!badge) return;
+      badge.textContent =
+        state.selectedYear === 'ALL'
+          ? '📅 Showing all years (2016–2025) • සියලුම වර්ෂ'
+          : `📅 Filtered by Year: ${state.selectedYear} (${state.selectedYear} වර්ෂය)`;
+    }
+
+    function updateStats() {
+      let totalQ = 0;
+      CATEGORIES_DATA.forEach((cat) => { totalQ += cat.questions.length; });
+      const totalStat = document.getElementById('totalQuestionsStat');
+      const solvedStat = document.getElementById('solvedCountStat');
+      if (totalStat) totalStat.textContent = String(totalQ);
+      if (solvedStat) solvedStat.textContent = `${state.solvedIds.size} / ${totalQ}`;
+    }
+
+    function renderCategoriesGrid() {
+      const grid = document.getElementById('categoriesGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      CATEGORIES_DATA.forEach((cat) => {
+        const filteredQuestions =
+          state.selectedYear === 'ALL'
+            ? cat.questions
+            : cat.questions.filter((q) => q.year === state.selectedYear);
+        const solvedInCat = cat.questions.filter((q) => state.solvedIds.has(q.id)).length;
+        const yearsAvailable = Array.from(new Set(cat.questions.map((q) => q.year))).sort((a, b) => b - a);
+
+        const card = document.createElement('article');
+        card.className =
+          'bg-white rounded-3xl shadow-card hover:shadow-cardHover border border-slate-100 border-t-[5px] border-t-crimsonBrand-700 p-6 flex flex-col justify-between transition-all duration-200 hover:-translate-y-1';
+
+        const titleHtml =
+          state.lang === 'si'
+            ? `<h3 class="text-lg font-extrabold text-slate-900 leading-snug">${cat.id}. ${cat.siTitle}</h3>`
+            : state.lang === 'en'
+            ? `<h3 class="text-lg font-extrabold text-slate-900 leading-snug">${cat.id}. ${cat.enTitle}</h3>`
+            : `<h3 class="text-lg font-extrabold text-slate-900 leading-snug">${cat.id}. ${cat.siTitle}</h3><div class="text-xs font-bold text-crimsonBrand-700 mt-0.5">${cat.enTitle}</div>`;
+
+        const descHtml =
+          state.lang === 'si'
+            ? `<p class="text-sm text-slate-600 leading-relaxed mt-3">${cat.siDesc}</p>`
+            : state.lang === 'en'
+            ? `<p class="text-sm text-slate-600 leading-relaxed mt-3">${cat.enDesc}</p>`
+            : `<p class="text-sm text-slate-600 leading-relaxed mt-3">${cat.siDesc}</p><p class="text-xs text-slate-500 leading-relaxed mt-1.5">${cat.enDesc}</p>`;
+
+        const yearChips = yearsAvailable
+          .map((yr) => `<span class="inline-block rounded-md bg-slate-100 text-slate-700 text-[11px] font-bold px-2 py-0.5 math-chip">${yr}</span>`)
+          .join('');
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2.5">
+                <span class="inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-crimsonBrand-100 text-2xl select-none">${cat.icon}</span>
+                <span class="inline-block rounded-xl bg-crimsonBrand-100 text-crimsonBrand-700 text-[11px] font-extrabold px-2.5 py-1">වර්ගය ${cat.id} / Type ${cat.id}</span>
+              </div>
+              <span class="rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-extrabold px-2 py-1 math-chip">${solvedInCat}/${cat.questions.length} Done</span>
+            </div>
+            ${titleHtml}
+            ${descHtml}
+            <div class="flex flex-wrap items-center gap-1.5 mt-4">${yearChips}</div>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-slate-500 math-chip">${state.selectedYear === 'ALL' ? `${cat.questions.length} Past Paper Qs` : `${filteredQuestions.length} Qs in ${state.selectedYear}`}</span>
+            <button type="button" onclick="openCategory(${cat.id})" class="inline-flex items-center gap-1.5 rounded-xl bg-crimsonBrand-700 hover:bg-crimsonBrand-800 text-white font-extrabold text-xs sm:text-sm px-4 py-2.5 shadow-2xs transition cursor-pointer">
+              <span>පිවිසෙන්න →</span>
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function openCategory(categoryId) {
+      const cat = CATEGORIES_DATA.find((c) => c.id === categoryId);
+      if (!cat) return;
+      state.activeCategoryId = categoryId;
+      const jumpSelect = document.getElementById('categoryJumpSelect');
+      if (jumpSelect) jumpSelect.value = String(categoryId);
+      document.getElementById('overviewView').classList.add('hidden');
+      document.getElementById('practiceView').classList.remove('hidden');
+      renderPracticeView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goToOverview() {
+      state.activeCategoryId = null;
+      document.getElementById('practiceView').classList.add('hidden');
+      document.getElementById('overviewView').classList.remove('hidden');
+      updateStats();
+      renderCategoriesGrid();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function scrollToCategories() {
+      const el = document.getElementById('categoriesSection');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderPracticeView() {
+      const cat = CATEGORIES_DATA.find((c) => c.id === state.activeCategoryId);
+      if (!cat) return;
+      const headerEl = document.getElementById('activeCategoryHeader');
+      if (headerEl) {
+        const showSi = state.lang === 'si' || state.lang === 'bi';
+        const showEn = state.lang === 'en' || state.lang === 'bi';
+        headerEl.innerHTML = `
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span class="text-3xl select-none">${cat.icon}</span>
+            <span class="inline-block rounded-xl bg-crimsonBrand-100 text-crimsonBrand-700 text-xs font-extrabold px-3 py-1">සා/පෙළ ගණිතය (II පත්‍රය) • ප්‍රශ්න වර්ගය ${cat.id} / 12</span>
+          </div>
+          ${showSi ? `<h1 class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-slate-900">${cat.id}. ${cat.siTitle}</h1>` : ''}
+          ${showEn ? `<p class="${showSi ? 'text-sm sm:text-base font-bold text-crimsonBrand-700 mt-1' : 'text-xl sm:text-2xl font-extrabold text-slate-900'}">${cat.id}. ${cat.enTitle}</p>` : ''}
+          ${showSi ? `<p class="text-sm sm:text-base text-slate-600 mt-3 leading-relaxed">${cat.siDesc}</p>` : ''}
+          ${showEn ? `<p class="text-xs sm:text-sm text-slate-500 mt-1.5 leading-relaxed">${cat.enDesc}</p>` : ''}
+        `;
+      }
+      renderYearPills();
+      renderQuestionsList();
+    }
+
+    function renderYearPills() {
+      const container = document.getElementById('yearPillsContainer');
+      if (!container) return;
+      container.innerHTML = '';
+      const options = [{ label: 'සියලුම වර්ෂ / All', val: 'ALL' }].concat(
+        EXAM_YEARS.map((y) => ({ label: String(y), val: y }))
+      );
+      options.forEach((opt) => {
+        const isSelected = String(state.selectedYear) === String(opt.val);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = opt.label;
+        btn.onclick = () => setSelectedYear(opt.val);
+        btn.className = isSelected
+          ? 'px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-crimsonBrand-700 text-white shadow-2xs transition cursor-pointer math-chip'
+          : 'px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-crimsonBrand-700 border border-slate-200 transition cursor-pointer math-chip';
+        container.appendChild(btn);
+      });
+    }
+
+    function renderQuestionsList() {
+      const container = document.getElementById('questionsListContainer');
+      const cat = CATEGORIES_DATA.find((c) => c.id === state.activeCategoryId);
+      if (!container || !cat) return;
+
+      const list =
+        state.selectedYear === 'ALL'
+          ? cat.questions
+          : cat.questions.filter((q) => q.year === state.selectedYear);
+
+      container.innerHTML = '';
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-3xl p-8 text-center border border-slate-200 shadow-2xs">
+            <div class="text-3xl mb-2">📭</div>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">${state.selectedYear} වර්ෂය සඳහා මෙම වර්ගයේ ගැටළු නොමැත / No questions in ${state.selectedYear} for this category</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1 mb-4">සියලුම වර්ෂවල ගැටළු බැලීමට "All" තෝරන්න.</p>
+            <button type="button" onclick="setSelectedYear('ALL')" class="inline-flex items-center gap-2 rounded-xl bg-crimsonBrand-700 hover:bg-crimsonBrand-800 text-white font-extrabold text-xs sm:text-sm px-4 py-2.5 transition cursor-pointer">
+              <span>Show All Years (2016–2025)</span>
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const showSi = state.lang === 'si' || state.lang === 'bi';
+      const showEn = state.lang === 'en' || state.lang === 'bi';
+
+      list.forEach((q, idx) => {
+        const isSolved = state.solvedIds.has(q.id);
+        const isRevealed = state.revealedSolutionIds.has(q.id);
+        const savedDraft = state.userAnswers[q.id] || '';
+        const stepsToShow = state.lang === 'en' ? q.enSteps : q.siSteps;
+
+        const qCard = document.createElement('div');
+        qCard.className = 'bg-white rounded-3xl shadow-card border border-slate-200/90 p-6 sm:p-7 space-y-5';
+
+        qCard.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center justify-center rounded-xl bg-crimsonBrand-100 text-crimsonBrand-700 text-xs font-extrabold px-3 py-1 math-chip">Q${idx + 1} • ${q.year}</span>
+              <span class="text-xs font-bold text-slate-500">${q.paperRef}</span>
+            </div>
+            <button type="button" onclick="toggleSolved('${q.id}')" class="${isSolved ? 'inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold px-3.5 py-1.5 shadow-2xs transition cursor-pointer' : 'inline-flex items-center gap-1.5 rounded-xl bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 border border-slate-200 text-xs font-bold px-3.5 py-1.5 transition cursor-pointer'}">
+              <span>${isSolved ? '✓ Solved / සම්පූර්ණයි' : '○ Mark as Solved'}</span>
+            </button>
+          </div>
+
+          <div class="space-y-3">
+            ${showSi ? `<p class="text-base sm:text-[17px] font-bold text-slate-900 leading-relaxed">${q.siPrompt}</p>` : ''}
+            ${showEn ? `<p class="${showSi ? 'text-sm sm:text-base font-semibold text-slate-700 leading-relaxed bg-slate-50 rounded-2xl p-3.5 border border-slate-200/70' : 'text-base sm:text-[17px] font-bold text-slate-900 leading-relaxed'}">${q.enPrompt}</p>` : ''}
+            ${q.svg || ''}
+          </div>
+
+          <div>
+            <label for="notes-${q.id}" class="block text-xs font-extrabold text-slate-600 mb-1.5">✍️ ඔබගේ පිළිතුරු සටහන / Working Notes:</label>
+            <textarea id="notes-${q.id}" rows="2" oninput="handleNoteInput('${q.id}', this.value)" placeholder="Write your steps or final answer here... / ඔබගේ පියවර මෙහි සටහන් කරන්න..." class="w-full rounded-2xl border border-slate-300 bg-slate-50/70 focus:bg-white px-4 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-crimsonBrand-700 transition">${escapeHtml(savedDraft)}</textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <button type="button" onclick="toggleSolution('${q.id}')" class="inline-flex items-center gap-2 rounded-xl bg-crimsonBrand-700 hover:bg-crimsonBrand-800 text-white font-extrabold text-xs sm:text-sm px-5 py-2.5 shadow-2xs transition cursor-pointer">
+              <span>${isRevealed ? '🙈 පිළිතුර සඟවන්න (Hide Solution)' : '💡 පියවරෙන් පියවර පිළිතුර බලන්න (Show Solution)'}</span>
+            </button>
+          </div>
+
+          ${
+            isRevealed
+              ? `<div class="rounded-2xl bg-emerald-50/80 border border-emerald-200 p-4 sm:p-5 space-y-2.5 fade-in">
+                   <div class="flex flex-wrap items-center justify-between gap-2">
+                     <span class="text-xs sm:text-sm font-extrabold text-emerald-900">✅ Marking Scheme / විසඳුම් පියවර</span>
+                     <span class="rounded-lg bg-white text-emerald-800 border border-emerald-200 text-xs font-extrabold px-3 py-1 math-chip">Answer: ${q.answerSummary}</span>
+                   </div>
+                   <div class="space-y-1.5 text-xs sm:text-sm font-semibold text-emerald-950 leading-relaxed">
+                     ${stepsToShow.map((step) => `<div>• ${step}</div>`).join('')}
+                   </div>
+                 </div>`
+              : ''
+          }
+        `;
+        container.appendChild(qCard);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function handleNoteInput(questionId, value) {
+      state.userAnswers[questionId] = value;
+      saveProgress();
+    }
+
+    function toggleSolution(questionId) {
+      if (state.revealedSolutionIds.has(questionId)) state.revealedSolutionIds.delete(questionId);
+      else state.revealedSolutionIds.add(questionId);
+      renderQuestionsList();
+    }
+
+    function toggleSolved(questionId) {
+      if (state.solvedIds.has(questionId)) {
+        state.solvedIds.delete(questionId);
+        showToast('Marked as unsolved', '↩️');
+      } else {
+        state.solvedIds.add(questionId);
+        showToast('ගැටළුව සම්පූර්ණ ලෙස සලකුණු කරන ලදී!', '🎉');
+      }
+      saveProgress();
+      updateStats();
+      renderQuestionsList();
+    }
+
+    function resetAllProgress() {
+      state.solvedIds.clear();
+      state.userAnswers = {};
+      state.revealedSolutionIds.clear();
+      saveProgress();
+      updateStats();
+      renderCategoriesGrid();
+      if (state.activeCategoryId !== null) renderQuestionsList();
+      showToast('All progress reset / සියලුම ප්‍රගතිය යළි සකසන ලදී', '↺');
+    }
+
+    let elapsedSeconds = 0;
+    setInterval(() => {
+      elapsedSeconds += 1;
+      const mins = String(Math.floor(elapsedSeconds / 60)).padStart(2, '0');
+      const secs = String(elapsedSeconds % 60).padStart(2, '0');
+      const timerEl = document.getElementById('sessionTimerStat');
+      if (timerEl) timerEl.textContent = `${mins}:${secs}`;
+    }, 1000);
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadSavedState();
+      initSelectors();
+      updateLangButtons();
+      updateFilterLabel();
+      updateStats();
+      renderCategoriesGrid();
+    });
+  </script>
+</body>
+</html>
