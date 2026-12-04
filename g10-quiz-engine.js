@@ -355,4 +355,28 @@ function ggScaleSvg(angDeg, distLbl) {
     </svg>`;
 }
 
+function pickDistinct(arr, count) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy.slice(0, Math.min(count, copy.length));
+}
+
+function makeDistinctOpts(correct, candidates, fallbackFn) {
+    const uniq = [correct];
+    for (const c of candidates) {
+        if (c && !uniq.includes(c)) uniq.push(c);
+        if (uniq.length === 4) break;
+    }
+    let guard = 0;
+    while (uniq.length < 4 && guard < 40) {
+        guard++;
+        const f = fallbackFn(guard);
+        if (f && !uniq.includes(f)) uniq.push(f);
+    }
+    return uniq;
+}
+
 const G10_QUIZZES = {};
