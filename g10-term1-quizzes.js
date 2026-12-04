@@ -66,18 +66,88 @@ G10_QUIZZES.L01 = function(lang) {
         {
             title: si ? 'අභ්‍යාසය 1.3 — සංයුක්ත තල රූපවල පරිමිතිය' : 'Exercise 1.3 — Composite Perimeters',
             sub: si ? 'අභ්‍යාසය 1.3 (ප්‍රශ්න 10)' : 'Ex 1.3 (10 Questions)',
-            build: () => Array.from({ length: 10 }, () => {
-                const L = randInt(14, 30), r = pick([7, 14, 21]), w = 2 * r;
-                const perim = 2 * L + w + (22 * r) / 7;
-                const svg = ggCompositeRectSemiSvg(L, r, false);
-                return buildNumQ(si ? 'අභ්‍යාසය 1.3' : 'Exercise 1.3',
-                    si ? `දිග ${L} cm සහ පළල ${w} cm වූ සෘජුකෝණාස්‍රයක එක් පළල පාදයකට අර්ධ වෘත්තයක් සම්බන්ධ කර ඇත. සංයුක්ත රූපයේ පරිමිතිය cm කීයද? (π = 22/7)` : `A semicircle is attached to one ${w} cm width of a ${L} cm × ${w} cm rectangle. Find the composite perimeter (π = 22/7).`,
-                    perim, 'cm',
-                    si ? `2 × ${L} + ${w} + πr (r = ${r}).` : `2 × ${L} + ${w} + πr (r = ${r}).`,
-                    si ? `${2 * L} + ${w} + ${(22 * r) / 7} = <b>${perim} cm</b>` : `Perimeter = <b>${perim} cm</b>`,
-                    svg
-                );
-            })
+            build: () => {
+                const shapesPool = [
+                    () => {
+                        const L = pick([14, 18, 22, 26, 30]), r = pick([7, 14]), w = 2 * r;
+                        const perim = 2 * L + (36 * r) / 7;
+                        return buildNumQ(
+                            si ? 'අභ්‍යාසය 1.3' : 'Exercise 1.3',
+                            si ? `දිග ${L} cm සහ පළල ${w} cm වූ සෘජුකෝණාස්‍රයක එක් පළල පාදයකට අර්ධ වෘත්තයක් (180°) සම්බන්ධ කර ඇත. සංයුක්ත රූපයේ පරිමිතිය cm කීයද? (π = 22/7)`
+                               : `A semicircle (180°) is attached to the ${w} cm side of a ${L} cm × ${w} cm rectangle. Find the outer perimeter in cm (π = 22/7).`,
+                            perim, 'cm',
+                            si ? `පිටත දාර = 2 × ${L} + 2 × ${r} + (22/7) × ${r}.` : `Outer edges = 2 × ${L} + 2 × ${r} + π × ${r}.`,
+                            si ? `2(${L}) + ${w} + ${(22 * r) / 7} = <b>${perim} cm</b>` : `Perimeter = <b>${perim} cm</b>`,
+                            ggCompositeShapeSvg('rect_semi', { L, r })
+                        );
+                    },
+                    () => {
+                        const L = pick([16, 20, 24, 28]), r = pick([7, 14]);
+                        const perim = 2 * L + (11 * r) / 7;
+                        return buildNumQ(
+                            si ? 'අභ්‍යාසය 1.3' : 'Exercise 1.3',
+                            si ? `${L} cm × ${r} cm සෘජුකෝණාස්‍රයක කෙළවරකින් අරය ${r} cm වූ වෘත්ත කාලක (90°) කේන්ද්‍රික ඛණ්ඩයක් කපා ඉවත් කර ඇත. ඉතිරි රූපයේ පරිමිතිය cm කීයද? (π = 22/7)`
+                               : `A 90° quadrant of radius ${r} cm is cut out from a corner of a ${L} cm × ${r} cm rectangle. Find the remaining perimeter in cm (π = 22/7).`,
+                            perim, 'cm',
+                            si ? `පරිමිතිය = ${L} + ${r} + (${L} - ${r}) + (22/7) × ${r} × (90/360).` : `Perimeter = ${L} + ${r} + (${L} - ${r}) + arc(r=${r}, 90°).`,
+                            si ? `2(${L}) + ${(11 * r) / 7} = <b>${perim} cm</b>` : `Perimeter = <b>${perim} cm</b>`,
+                            ggCompositeShapeSvg('rect_cut_quad', { L, r })
+                        );
+                    },
+                    () => {
+                        const s = pick([14, 28]);
+                        const perim = (25 * s) / 7;
+                        return buildNumQ(
+                            si ? 'අභ්‍යාසය 1.3' : 'Exercise 1.3',
+                            si ? `පැත්තක දිග ${s} cm වූ සමපාද ත්‍රිකෝණයක පාදම මත විෂ්කම්භය ${s} cm වූ අර්ධ වෘත්තයක් පිටතින් සවි කර ඇත. සම්පූර්ණ රූපයේ පරිමිතිය cm කීයද? (π = 22/7)`
+                               : `A semicircle of diameter ${s} cm is attached to the base of an equilateral triangle of side ${s} cm. Find the total perimeter in cm (π = 22/7).`,
+                            perim, 'cm',
+                            si ? `සමාන පාද දෙක (${s} + ${s}) + අර්ධ වෘත්ත චාපය [(22/7) × (${s}/2)].` : `Two sides (${s} + ${s}) + semicircle arc [(22/7) × (${s}/2)].`,
+                            si ? `${2 * s} + ${(11 * s) / 7} = <b>${perim} cm</b>` : `Perimeter = <b>${perim} cm</b>`,
+                            ggCompositeShapeSvg('tri_semi', { s })
+                        );
+                    },
+                    () => {
+                        const [R, r, ang] = pick([
+                            [21, 14, 180],
+                            [28, 7, 180],
+                            [35, 7, 90],
+                            [28, 14, 90],
+                            [21, 7, 90],
+                            [35, 14, 180]
+                        ]);
+                        const perim = (22 * ang * (R + r)) / (7 * 180) + 2 * (R - r);
+                        return buildNumQ(
+                            si ? 'අභ්‍යාසය 1.3' : 'Exercise 1.3',
+                            si ? `කේන්ද්‍ර කෝණය ${ang}° වූ විශාල කේන්ද්‍රික ඛණ්ඩයකින් (අරය R = ${R} cm), එම කේන්ද්‍රයම ඇති කුඩා කේන්ද්‍රික ඛණ්ඩයක් (අරය r = ${r} cm) කපා ඉවත් කර ඇත. ඉතිරි පටි හැඩැති රූපයේ පරිමිතිය cm කීයද? (π = 22/7)`
+                               : `A smaller concentric sector (radius r = ${r} cm) is cut out from a sector of radius R = ${R} cm and angle ${ang}°. Find the perimeter of the remaining band in cm (π = 22/7).`,
+                            perim, 'cm',
+                            si ? `පිටත චාපය + ඇතුළත චාපය + සෘජු පාද 2 × (${R} - ${r}).` : `Outer arc + Inner arc + 2 × (${R} - ${r}).`,
+                            si ? `පරිමිතිය = <b>${perim} cm</b>` : `Perimeter = <b>${perim} cm</b>`,
+                            ggCompositeShapeSvg('annular_sector', { R, r, ang })
+                        );
+                    },
+                    () => {
+                        const [s, ang] = pick([
+                            [14, 90],
+                            [28, 90],
+                            [21, 180],
+                            [35, 180]
+                        ]);
+                        const perim = 3 * s + (22 * s * ang) / (7 * 180);
+                        return buildNumQ(
+                            si ? 'අභ්‍යාසය 1.3' : 'Exercise 1.3',
+                            si ? `පැත්තක දිග ${s} cm වූ සමචතුරස්‍රයක ඉහළ පාදයේ මැද ලක්ෂ්‍යයෙන්, අරය ${s} cm සහ කේන්ද්‍ර කෝණය ${ang}° වූ කේන්ද්‍රික ඛණ්ඩයක් පිටතින් ඇඳ ඇත. සංයුක්ත රූපයේ පරිමිතිය cm කීයද? (π = 22/7)`
+                               : `A sector of radius ${s} cm and angle ${ang}° is drawn from the midpoint of the top side of a ${s} cm square. Find the composite perimeter in cm (π = 22/7).`,
+                            perim, 'cm',
+                            si ? `සමචතුරස්‍ර පාද 3 × ${s} + කේන්ද්‍රික ඛණ්ඩයේ චාප දිග.` : `3 square sides (${3 * s} cm) + sector arc length.`,
+                            si ? `පරිමිතිය = <b>${perim} cm</b>` : `Perimeter = <b>${perim} cm</b>`,
+                            ggCompositeShapeSvg('sq_sector', { s, ang })
+                        );
+                    }
+                ];
+                return Array.from({ length: 10 }, (_, idx) => shapesPool[idx % shapesPool.length]());
+            }
         }
     ];
 };

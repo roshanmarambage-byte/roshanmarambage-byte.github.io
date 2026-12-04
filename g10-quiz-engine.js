@@ -379,4 +379,81 @@ function makeDistinctOpts(correct, candidates, fallbackFn) {
     return uniq;
 }
 
+function ggCompositeShapeSvg(variant, params) {
+    if (variant === 'rect_semi') {
+        const { L, r } = params;
+        const w = 2 * r;
+        const scale = 105 / Math.max(L + r, w);
+        const rw = L * scale, rh = w * scale, sr = r * scale;
+        const x0 = 32, y0 = (150 - rh) / 2;
+        const cx = x0 + rw, cy = y0 + rh / 2;
+        return `<svg width="245" height="150" viewBox="0 0 245 150">
+            <path d="M ${x0} ${y0} L ${cx} ${y0} A ${sr} ${sr} 0 0 1 ${cx} ${y0 + rh} L ${x0} ${y0 + rh} Z" fill="rgba(245, 158, 11, 0.16)" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"/>
+            <line x1="${cx}" y1="${y0}" x2="${cx}" y2="${y0 + rh}" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+            <text x="${(x0 + rw / 2).toFixed(1)}" y="${(y0 - 7).toFixed(1)}" font-size="11" font-weight="800" fill="#0f172a" text-anchor="middle">${L} cm</text>
+            <text x="${(x0 - 16).toFixed(1)}" y="${(y0 + rh / 2 + 4).toFixed(1)}" font-size="11" font-weight="800" fill="#1e3a8a" text-anchor="middle">${w} cm</text>
+            <text x="${(cx + sr + 14).toFixed(1)}" y="${(cy + 4).toFixed(1)}" font-size="11" font-weight="800" fill="#b45309" text-anchor="middle">180°</text>
+        </svg>`;
+    }
+    if (variant === 'rect_cut_quad') {
+        const { L, r } = params;
+        const scale = 115 / Math.max(L, r * 1.4);
+        const rw = L * scale, rh = r * scale;
+        const x0 = 35, y0 = 28;
+        const qr = rh;
+        return `<svg width="235" height="145" viewBox="0 0 235 145">
+            <path d="M ${x0} ${y0} L ${x0 + rw} ${y0} L ${x0 + rw} ${y0 + rh - qr} A ${qr} ${qr} 0 0 0 ${x0 + rw - qr} ${y0 + rh} L ${x0} ${y0 + rh} Z" fill="rgba(59, 130, 246, 0.16)" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M ${x0 + rw - qr} ${y0 + rh} L ${x0 + rw} ${y0 + rh} L ${x0 + rw} ${y0 + rh - qr}" fill="none" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3,3"/>
+            <text x="${(x0 + rw / 2).toFixed(1)}" y="${(y0 - 7).toFixed(1)}" font-size="11" font-weight="800" fill="#0f172a" text-anchor="middle">${L} cm</text>
+            <text x="${(x0 - 16).toFixed(1)}" y="${(y0 + rh / 2 + 4).toFixed(1)}" font-size="11" font-weight="800" fill="#1e3a8a" text-anchor="middle">${r} cm</text>
+        </svg>`;
+    }
+    if (variant === 'tri_semi') {
+        const { s } = params;
+        const sidePx = 92;
+        const hPx = sidePx * Math.sin(60 * Math.PI / 180);
+        const bx = 115, by = 112;
+        const lx = bx - sidePx / 2, rx = bx + sidePx / 2, ty = by - hPx;
+        const sr = sidePx / 2;
+        return `<svg width="230" height="162" viewBox="0 0 230 162">
+            <polygon points="${bx},${ty.toFixed(1)} ${lx.toFixed(1)},${by} ${rx.toFixed(1)},${by}" fill="rgba(59, 130, 246, 0.14)" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M ${lx.toFixed(1)} ${by} A ${sr.toFixed(1)} ${sr.toFixed(1)} 0 0 0 ${rx.toFixed(1)} ${by}" fill="rgba(245, 158, 11, 0.22)" stroke="#d97706" stroke-width="2.2"/>
+            <text x="${(lx - 18).toFixed(1)}" y="${((ty + by) / 2).toFixed(1)}" font-size="11" font-weight="800" fill="#0f172a" text-anchor="middle">${s} cm</text>
+            <text x="${(rx + 18).toFixed(1)}" y="${((ty + by) / 2).toFixed(1)}" font-size="11" font-weight="800" fill="#0f172a" text-anchor="middle">${s} cm</text>
+            <text x="${bx}" y="${(by + sr + 14).toFixed(1)}" font-size="11" font-weight="800" fill="#b45309" text-anchor="middle">d = ${s} cm</text>
+        </svg>`;
+    }
+    if (variant === 'annular_sector') {
+        const { R, r, ang } = params;
+        const cx = 115, cy = 104, Rout = 62, Rin = Math.max(22, Rout * (r / R));
+        const rad = ang * Math.PI / 180;
+        const ox1 = cx + Rout, oy1 = cy;
+        const ox2 = cx + Rout * Math.cos(rad), oy2 = cy - Rout * Math.sin(rad);
+        const ix1 = cx + Rin, iy1 = cy;
+        const ix2 = cx + Rin * Math.cos(rad), iy2 = cy - Rin * Math.sin(rad);
+        const large = ang > 180 ? 1 : 0;
+        return `<svg width="230" height="165" viewBox="0 0 230 165">
+            <path d="M ${ox1} ${oy1} A ${Rout} ${Rout} 0 ${large} 0 ${ox2.toFixed(1)} ${oy2.toFixed(1)} L ${ix2.toFixed(1)} ${iy2.toFixed(1)} A ${Rin} ${Rin} 0 ${large} 1 ${ix1} ${iy1} Z" fill="rgba(245, 158, 11, 0.22)" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"/>
+            ${ggAngleArc(cx, cy, 17, 0, ang, `${ang}°`, '#d97706')}
+            <text x="${(cx + (Rin + Rout) / 2).toFixed(1)}" y="${(cy + 14).toFixed(1)}" font-size="10.5" font-weight="800" fill="#1e3a8a" text-anchor="middle">${R - r} cm</text>
+            <text x="${(cx + Rout + 14).toFixed(1)}" y="${(cy + 4).toFixed(1)}" font-size="10.5" font-weight="800" fill="#0f172a" text-anchor="middle">R=${R}</text>
+            <text x="${(cx + Rin + 12).toFixed(1)}" y="${(cy - 6).toFixed(1)}" font-size="10.5" font-weight="800" fill="#b45309" text-anchor="middle">r=${r}</text>
+        </svg>`;
+    }
+    const { s, ang } = params;
+    const sqPx = 62, x0 = 75, y0 = 78;
+    const rad = ang * Math.PI / 180;
+    const topMidX = x0 + sqPx / 2, topMidY = y0;
+    const secR = 46;
+    const ex = topMidX + secR * Math.cos(rad), ey = topMidY - secR * Math.sin(rad);
+    const large = ang > 180 ? 1 : 0;
+    return `<svg width="230" height="162" viewBox="0 0 230 162">
+        <rect x="${x0}" y="${y0}" width="${sqPx}" height="${sqPx}" fill="rgba(59, 130, 246, 0.14)" stroke="#0f172a" stroke-width="2"/>
+        <path d="M ${topMidX} ${topMidY} L ${topMidX + secR} ${topMidY} A ${secR} ${secR} 0 ${large} 0 ${ex.toFixed(1)} ${ey.toFixed(1)} Z" fill="rgba(245, 158, 11, 0.22)" stroke="#d97706" stroke-width="2" stroke-linejoin="round"/>
+        <text x="${(x0 + sqPx / 2).toFixed(1)}" y="${(y0 + sqPx + 14).toFixed(1)}" font-size="11" font-weight="800" fill="#0f172a" text-anchor="middle">${s} cm</text>
+        <text x="${(x0 - 16).toFixed(1)}" y="${(y0 + sqPx / 2 + 4).toFixed(1)}" font-size="11" font-weight="800" fill="#1e3a8a" text-anchor="middle">${s} cm</text>
+        <text x="${(topMidX + 26).toFixed(1)}" y="${(topMidY - 12).toFixed(1)}" font-size="10.5" font-weight="800" fill="#b45309" text-anchor="middle">${ang}°</text>
+    </svg>`;
+}
+
 const G10_QUIZZES = {};
