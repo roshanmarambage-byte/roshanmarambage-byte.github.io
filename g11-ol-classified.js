@@ -89,34 +89,28 @@ const OL_CLASSIFIED_TOPICS = [
 
 const OL_QUIZ_BANKS = {
   "sets": {
-    "si": [
-      {
-        "yearLabel": "2016 (නව)",
-        "shortTopic": "ටෙස්ට් හා එක් දින ක්‍රිකට් තරග",
-        "title": "01. වර්ෂ 2016 (නව) — අ.පො.ස. (සා.පෙළ) ගණිතය II පත්‍රය",
-        "introHtml": "<p>01. ටෙස්ට් හා එක් දින ක්‍රිකට් තරගවල ජනප්‍රියත්වය මැනීමේ සමීක්ෂණයක දී පුද්ගලයින් 50 දෙනකු ලබා දුන් තොරතුරුවලින් පහත දැක්වෙන දෑ අනාවරණය විය.</p><ul class=\"problem-bullets\"><li>15 දෙනකු ටෙස්ට් තරග නරඹා තිබුණි.</li><li>13 දෙනකු ටෙස්ට් හා එක් දින යන දෙයාකාරයේ ම තරග නරඹා තිබුණි.</li><li>5 දෙනකු මෙම ආකාර දෙකෙන් එක් ආකාරයකවත් තරග නරඹා නොතිබුණි.</li></ul>" + OL_SVG_DIAGRAMS.setsVenn,
-        "questions": [
-          { "badge": "i කොටස", "type": "mcq", "text": "i. එක් එක් පෙදෙසට අයත් අවයව ගණන නිවැරදිව දැක්වෙන පිළිතුර තෝරන්න.", "options": ["ටෙස්ට් පමණක් = 2, ටෙස්ට් හා එක් දින = 13, එක් දින පමණක් = 30, පිටත = 5", "ටෙස්ට් පමණක් = 15, ටෙස්ට් හා එක් දින = 13, එක් දින පමණක් = 17, පිටත = 5", "ටෙස්ට් පමණක් = 2, ටෙස්ට් හා එක් දින = 13, එක් දින පමණක් = 35, පිටත = 0", "ටෙස්ට් පමණක් = 13, ටෙස්ට් හා එක් දින = 2, එක් දින පමණක් = 30, පිටත = 5"], "correctIdx": 0, "hint": "💡 ඉඟිය: ටෙස්ට් පමණක් = 15 − 13 = 2. මුළු පුද්ගලයින් 50 න් (2 + 13 + 5) අඩු කර එක් දින පමණක් සොයන්න.", "explanation": "ටෙස්ට් පමණක් = 15 − 13 = 2; ඡේදනය = 13; පිටත = 5; එක් දින පමණක් = 50 − (2 + 13 + 5) = <strong>30</strong>." },
-          { "badge": "ii කොටස", "type": "num", "text": "ii. එක් දින තරග නරඹා තිබූ පිරිස කොපමණ වී ද?", "prefix": "පිරිස =", "suffix": "දෙනෙකි", "correctValue": 43, "hint": "💡 ඉඟිය: එක් දින පමණක් නරඹන (30) හා දෙවර්ගයම නරඹන (13) එකතු කරන්න.", "explanation": "13 + 30 = <strong>43</strong>" },
-          { "badge": "iii කොටස", "midContext": "මෙම 50 දෙනාගෙන් 33 දෙනකු පිරිමින් වන අතර ඔවුන් සියලු දෙනා ම එක් දින තරග නරඹා තිබුණි. තව ද පිරිමින් 9 දෙනකු ටෙස්ට් තරග ද නරඹා තිබුණි.", "type": "mcq", "text": "iii. “පිරිමි” දැක්වෙන උපකුලකය ඇතුළත් කළ විට එක් එක් පෙදෙසට අයත් අවයව ගණන කුමක් ද?", "options": ["පිරිමි කුලකය 'එක් දින' තුළ ඇත: (ටෙස්ට් හා පිරිමි = 9, එක් දින පමණක් පිරිමි = 24, ටෙස්ට් හා එක් දින ගැහැනු = 4, එක් දින පමණක් ගැහැනු = 6)", "පිරිමි කුලකය 'ටෙස්ට්' තුළ ඇත: (ටෙස්ට් හා පිරිමි = 9, ටෙස්ට් පමණක් = 2, එක් දින පමණක් = 30)", "පිරිමි කුලකය 'එක් දින' තුළ ඇත: (ටෙස්ට් හා පිරිමි = 13, එක් දින පමණක් පිරිමි = 20, ගැහැනු = 10)", "පිරිමි කුලකය 'එක් දින' ට පිටතින් ඇත: (පිරිමි = 33, ගැහැනු = 17)"], "correctIdx": 0, "hint": "💡 ඉඟිය: සියලු පිරිමින් එක් දින නරඹා ඇති බැවින් 'පිරිමි' යනු 'එක් දින' හි උපකුලකයකි.", "explanation": "'පිරිමි' ⊂ 'එක් දින' වේ. ටෙස්ට් හා පිරිමි = 9; ටෙස්ට් හා එක් දින ගැහැනු = 4; එක් දින පමණක් පිරිමි = 24; එක් දින පමණක් ගැහැනු = 6." },
-          { "badge": "iv කොටස", "type": "num", "text": "iv. එක් දින තරග නරඹා තිබූ ගැහැනු කොපමණ වී ද?", "prefix": "ගැහැනු =", "suffix": "දෙනෙකි", "correctValue": 10, "hint": "💡 ඉඟිය: එක් දින නරඹා තිබූ මුළු පිරිස 43 න් පිරිමින් 33 අඩු කරන්න.", "explanation": "43 − 33 = <strong>10</strong>" }
-        ]
-      }
-    ],
-    "en": [
-      {
-        "yearLabel": "2016 (New)",
-        "shortTopic": "Test & One-day Cricket Matches",
-        "title": "01. Year 2016 (New) — G.C.E. (O/L) Mathematics Paper II",
-        "introHtml": "<p>01. In a survey conducted to measure the popularity of Test and One-day cricket matches, the information given by 50 people revealed the following.</p><ul class=\"problem-bullets\"><li>15 people had watched Test matches.</li><li>13 people had watched both Test and One-day matches.</li><li>5 people had not watched either of these two types of matches.</li></ul>" + OL_SVG_DIAGRAMS.setsVenn,
-        "questions": [
-          { "badge": "Part (i)", "type": "mcq", "text": "i. Select the option showing the correct number of elements belonging to each region.", "options": ["Test only = 2, Test & One-day = 13, One-day only = 30, Outside = 5", "Test only = 15, Test & One-day = 13, One-day only = 17, Outside = 5", "Test only = 2, Test & One-day = 13, One-day only = 35, Outside = 0", "Test only = 13, Test & One-day = 2, One-day only = 30, Outside = 5"], "correctIdx": 0, "hint": "💡 Hint: Test only = 15 − 13 = 2. Subtract (2 + 13 + 5) from 50.", "explanation": "Test only = 2; Intersection = 13; Outside = 5; One-day only = <strong>30</strong>." },
-          { "badge": "Part (ii)", "type": "num", "text": "ii. How many people had watched One-day matches?", "prefix": "People =", "suffix": "", "correctValue": 43, "hint": "💡 Hint: Add One-day only (30) and both (13).", "explanation": "13 + 30 = <strong>43</strong>" },
-          { "badge": "Part (iii)", "midContext": "Of these 50 people, 33 were males and all of them had watched One-day matches. Furthermore, 9 males had also watched Test matches.", "type": "mcq", "text": "iii. When the subset representing 'Males' is included, what are the counts for each region?", "options": ["'Males' is inside 'One-day': (Test & Males = 9, One-day only Males = 24, Test & One-day Females = 4, One-day only Females = 6)", "'Males' is inside 'Test': (Test & Males = 9, Test only = 2, One-day only = 30)", "'Males' is inside 'One-day': (Test & Males = 13, One-day only Males = 20, Females = 10)", "'Males' is outside 'One-day': (Males = 33, Females = 17)"], "correctIdx": 0, "hint": "💡 Hint: Since all males watched One-day matches, 'Males' is a subset of 'One-day'.", "explanation": "'Males' ⊂ 'One-day'. Test & Males = 9; Test & One-day Females = 4; One-day only Males = 24; One-day only Females = 6." },
-          { "badge": "Part (iv)", "type": "num", "text": "iv. How many females had watched One-day matches?", "prefix": "Females =", "suffix": "", "correctValue": 10, "hint": "💡 Hint: Subtract 33 males from 43.", "explanation": "43 − 33 = <strong>10</strong>" }
-        ]
-      }
-    ]
+    "si": [{
+      "yearLabel": "2016 (නව)", "shortTopic": "ටෙස්ට් හා එක් දින ක්‍රිකට් තරග",
+      "title": "01. වර්ෂ 2016 (නව) — අ.පො.ස. (සා.පෙළ) ගණිතය II පත්‍රය",
+      "introHtml": "<p>01. ටෙස්ට් හා එක් දින ක්‍රිකට් තරගවල ජනප්‍රියත්වය මැනීමේ සමීක්ෂණයක දී පුද්ගලයින් 50 දෙනකු ලබා දුන් තොරතුරුවලින් පහත දැක්වෙන දෑ අනාවරණය විය.</p><ul class=\"problem-bullets\"><li>15 දෙනකු ටෙස්ට් තරග නරඹා තිබුණි.</li><li>13 දෙනකු ටෙස්ට් හා එක් දින යන දෙයාකාරයේ ම තරග නරඹා තිබුණි.</li><li>5 දෙනකු මෙම ආකාර දෙකෙන් එක් ආකාරයකවත් තරග නරඹා නොතිබුණි.</li></ul>" + OL_SVG_DIAGRAMS.setsVenn,
+      "questions": [
+        { "badge": "i කොටස", "type": "mcq", "text": "i. එක් එක් පෙදෙසට අයත් අවයව ගණන නිවැරදිව දැක්වෙන පිළිතුර තෝරන්න.", "options": ["ටෙස්ට් පමණක් = 2, ටෙස්ට් හා එක් දින = 13, එක් දින පමණක් = 30, පිටත = 5", "ටෙස්ට් පමණක් = 15, ටෙස්ට් හා එක් දින = 13, එක් දින පමණක් = 17, පිටත = 5", "ටෙස්ට් පමණක් = 2, ටෙස්ට් හා එක් දින = 13, එක් දින පමණක් = 35, පිටත = 0", "ටෙස්ට් පමණක් = 13, ටෙස්ට් හා එක් දින = 2, එක් දින පමණක් = 30, පිටත = 5"], "correctIdx": 0, "hint": "💡 ඉඟිය: ටෙස්ට් පමණක් = 15 − 13 = 2. මුළු පුද්ගලයින් 50 න් (2 + 13 + 5) අඩු කර එක් දින පමණක් සොයන්න.", "explanation": "ටෙස්ට් පමණක් = 15 − 13 = 2; ඡේදනය = 13; පිටත = 5; එක් දින පමණක් = 50 − (2 + 13 + 5) = <strong>30</strong>." },
+        { "badge": "ii කොටස", "type": "num", "text": "ii. එක් දින තරග නරඹා තිබූ පිරිස කොපමණ වී ද?", "prefix": "පිරිස =", "suffix": "දෙනෙකි", "correctValue": 43, "hint": "💡 ඉඟිය: එක් දින පමණක් නරඹන (30) හා දෙවර්ගයම නරඹන (13) එකතු කරන්න.", "explanation": "13 + 30 = <strong>43</strong>" },
+        { "badge": "iii කොටස", "midContext": "මෙම 50 දෙනාගෙන් 33 දෙනකු පිරිමින් වන අතර ඔවුන් සියලු දෙනා ම එක් දින තරග නරඹා තිබුණි. තව ද පිරිමින් 9 දෙනකු ටෙස්ට් තරග ද නරඹා තිබුණි.", "type": "mcq", "text": "iii. “පිරිමි” දැක්වෙන උපකුලකය ඇතුළත් කළ විට එක් එක් පෙදෙසට අයත් අවයව ගණන කුමක් ද?", "options": ["පිරිමි කුලකය 'එක් දින' තුළ ඇත: (ටෙස්ට් හා පිරිමි = 9, එක් දින පමණක් පිරිමි = 24, ටෙස්ට් හා එක් දින ගැහැනු = 4, එක් දින පමණක් ගැහැනු = 6)", "පිරිමි කුලකය 'ටෙස්ට්' තුළ ඇත: (ටෙස්ට් හා පිරිමි = 9, ටෙස්ට් පමණක් = 2, එක් දින පමණක් = 30)", "පිරිමි කුලකය 'එක් දින' තුළ ඇත: (ටෙස්ට් හා පිරිමි = 13, එක් දින පමණක් පිරිමි = 20, ගැහැනු = 10)", "පිරිමි කුලකය 'එක් දින' ට පිටතින් ඇත: (පිරිමි = 33, ගැහැනු = 17)"], "correctIdx": 0, "hint": "💡 ඉඟිය: සියලු පිරිමින් එක් දින නරඹා ඇති බැවින් 'පිරිමි' යනු 'එක් දින' හි උපකුලකයකි.", "explanation": "'පිරිමි' ⊂ 'එක් දින' වේ. ටෙස්ට් හා පිරිමි = 9; ටෙස්ට් හා එක් දින ගැහැනු = 4; එක් දින පමණක් පිරිමි = 24; එක් දින පමණක් ගැහැනු = 6." },
+        { "badge": "iv කොටස", "type": "num", "text": "iv. එක් දින තරග නරඹා තිබූ ගැහැනු කොපමණ වී ද?", "prefix": "ගැහැනු =", "suffix": "දෙනෙකි", "correctValue": 10, "hint": "💡 ඉඟිය: එක් දින නරඹා තිබූ මුළු පිරිස 43 න් පිරිමින් 33 අඩු කරන්න.", "explanation": "43 − 33 = <strong>10</strong>" }
+      ]
+    }],
+    "en": [{
+      "yearLabel": "2016 (New)", "shortTopic": "Test & One-day Cricket Matches",
+      "title": "01. Year 2016 (New) — G.C.E. (O/L) Mathematics Paper II",
+      "introHtml": "<p>01. In a survey conducted to measure the popularity of Test and One-day cricket matches, the information given by 50 people revealed the following.</p><ul class=\"problem-bullets\"><li>15 people had watched Test matches.</li><li>13 people had watched both Test and One-day matches.</li><li>5 people had not watched either of these two types of matches.</li></ul>" + OL_SVG_DIAGRAMS.setsVenn,
+      "questions": [
+        { "badge": "Part (i)", "type": "mcq", "text": "i. Select the option showing the correct number of elements belonging to each region.", "options": ["Test only = 2, Test & One-day = 13, One-day only = 30, Outside = 5", "Test only = 15, Test & One-day = 13, One-day only = 17, Outside = 5", "Test only = 2, Test & One-day = 13, One-day only = 35, Outside = 0", "Test only = 13, Test & One-day = 2, One-day only = 30, Outside = 5"], "correctIdx": 0, "hint": "💡 Hint: Test only = 15 − 13 = 2. Subtract (2 + 13 + 5) from 50.", "explanation": "Test only = 2; Intersection = 13; Outside = 5; One-day only = <strong>30</strong>." },
+        { "badge": "Part (ii)", "type": "num", "text": "ii. How many people had watched One-day matches?", "prefix": "People =", "suffix": "", "correctValue": 43, "hint": "💡 Hint: Add One-day only (30) and both (13).", "explanation": "13 + 30 = <strong>43</strong>" },
+        { "badge": "Part (iii)", "midContext": "Of these 50 people, 33 were males and all of them had watched One-day matches. Furthermore, 9 males had also watched Test matches.", "type": "mcq", "text": "iii. When the subset representing 'Males' is included, what are the counts for each region?", "options": ["'Males' is inside 'One-day': (Test & Males = 9, One-day only Males = 24, Test & One-day Females = 4, One-day only Females = 6)", "'Males' is inside 'Test': (Test & Males = 9, Test only = 2, One-day only = 30)", "'Males' is inside 'One-day': (Test & Males = 13, One-day only Males = 20, Females = 10)", "'Males' is outside 'One-day': (Males = 33, Females = 17)"], "correctIdx": 0, "hint": "💡 Hint: Since all males watched One-day matches, 'Males' is a subset of 'One-day'.", "explanation": "'Males' ⊂ 'One-day'. Test & Males = 9; Test & One-day Females = 4; One-day only Males = 24; One-day only Females = 6." },
+        { "badge": "Part (iv)", "type": "num", "text": "iv. How many females had watched One-day matches?", "prefix": "Females =", "suffix": "", "correctValue": 10, "hint": "💡 Hint: Subtract 33 males from 43.", "explanation": "43 − 33 = <strong>10</strong>" }
+      ]
+    }]
   },
   "mensuration": {
     "si": [{
@@ -335,12 +329,6 @@ let olActiveQIndex = -1;
 let olTimerRunning = false;
 let olMasterTimer = null;
 
-function formatOlTime(sec, lang) {
-  const m = String(Math.floor(sec / 60)).padStart(2, '0');
-  const s = String(sec % 60).padStart(2, '0');
-  return lang === 'en' ? `${m}m ${s}s` : `${m} මි. ${s} තත්.`;
-}
-
 function loadOlTopicStars() {
   if (!olTopicMeta) return {};
   try {
@@ -415,14 +403,14 @@ function updateOlTimersUI() {
     total += olQSeconds[i];
     const badge = document.getElementById(`olQTimer-${i}`);
     if (badge) {
-      badge.textContent = '⏱️ ' + formatOlTime(olQSeconds[i], olLang);
+      badge.textContent = '⏱️ ' + formatTime(olQSeconds[i], olLang);
       badge.classList.remove('running', 'done');
       if (olQSolved[i]) badge.classList.add('done');
       else if (olTimerRunning && i === olActiveQIndex) badge.classList.add('running');
     }
   }
   const disp = document.getElementById('olTotalTimeDisplay');
-  if (disp) disp.textContent = formatOlTime(total, olLang);
+  if (disp) disp.textContent = formatTime(total, olLang);
 }
 
 function setOlActiveQuestion(idx) {
@@ -591,7 +579,7 @@ function renderOlYearUI(autoStart = false) {
             <span class="q-exercise-badge">${prob.yearLabel} — ${q.badge}</span>
             <div class="question-text">${q.text}</div>
           </div>
-          <div class="q-timer-badge" id="olQTimer-${i}">⏱️ ${formatOlTime(0, olLang)}</div>
+          <div class="q-timer-badge" id="olQTimer-${i}">⏱️ ${formatTime(0, olLang)}</div>
         </div>
         ${inputHtml}
         <div class="explanation-box" id="olExp-${i}"></div>
@@ -614,139 +602,3 @@ function openOlTopicQuiz(topicId) {
   olYearIdx = 0;
   const bankArr = (OL_QUIZ_BANKS[topicId] && OL_QUIZ_BANKS[topicId][olLang]) ? OL_QUIZ_BANKS[topicId][olLang] : [];
   olActiveData = bankArr[0] || null;
-
-  ['mainHubView', 'lessonsListView', 'reducingBalanceView', 'generalQuizView'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.style.display = 'none';
-  });
-  const olView = document.getElementById('olQuizView');
-  if (olView) olView.style.display = 'block';
-
-  const hHub = document.getElementById('headerBackToHubBtn');
-  const hLes = document.getElementById('headerBackToLessonsBtn');
-  const hOl = document.getElementById('headerBackToOlListBtn');
-  if (hHub) hHub.style.display = 'inline-block';
-  if (hLes) hLes.style.display = 'none';
-  if (hOl) hOl.style.display = 'inline-block';
-
-  renderOlYearUI(false);
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-function selectOlYear(idx, autoStart = false) {
-  olYearIdx = idx;
-  const bankArr = (OL_QUIZ_BANKS[olTopicMeta.id] && OL_QUIZ_BANKS[olTopicMeta.id][olLang]) ? OL_QUIZ_BANKS[olTopicMeta.id][olLang] : [];
-  olActiveData = bankArr[idx] || null;
-  renderOlYearUI(autoStart);
-}
-
-function switchOlTopicMedium(lang) {
-  if (olLang === lang) return;
-  olLang = lang;
-  olListLang = lang;
-  selectOlYear(olYearIdx, false);
-}
-
-function goToNextOlYear() {
-  const bankArr = (OL_QUIZ_BANKS[olTopicMeta.id] && OL_QUIZ_BANKS[olTopicMeta.id][olLang]) ? OL_QUIZ_BANKS[olTopicMeta.id][olLang] : [];
-  if (bankArr.length === 0) return;
-  selectOlYear((olYearIdx + 1) % bankArr.length, false);
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-function resetOlCurrentAnswers() {
-  renderOlYearUI(true);
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-function checkOlAnswers() {
-  const isEn = (olLang === 'en');
-  const prob = olActiveData;
-  if (!prob) return;
-  const totalQ = prob.questions.length;
-  const problems = OL_QUIZ_BANKS[olTopicMeta.id][olLang];
-  const tol = olTopicMeta.tol || 0.05;
-
-  for (let i = 0; i < totalQ; i++) {
-    if (olQSolved[i]) continue;
-    const q = prob.questions[i];
-    if (q.type === 'mcq' && olQSelectedMcq[i] === -1) {
-      const alertBox = document.getElementById('olAlertMsg');
-      alertBox.textContent = isEn ? `Please select an option for (${q.badge})!` : `කරුණාකර (${q.badge}) සඳහා පිළිතුරක් තෝරන්න!`;
-      alertBox.style.display = 'block';
-      return;
-    } else if (q.type !== 'mcq') {
-      const inp = document.getElementById(`olQInput-${i}`);
-      if (inp && inp.value.trim() === '') {
-        const alertBox = document.getElementById('olAlertMsg');
-        alertBox.textContent = isEn ? `Please enter your answer for (${q.badge})!` : `කරුණාකර (${q.badge}) සඳහා පිළිතුර ඇතුළත් කරන්න!`;
-        alertBox.style.display = 'block';
-        inp.focus();
-        return;
-      }
-    }
-  }
-
-  let score = 0;
-  prob.questions.forEach((q, i) => {
-    const expBox = document.getElementById(`olExp-${i}`);
-    const card = document.getElementById(`olQCard-${i}`);
-    if (olQSolved[i]) { score++; return; }
-
-    if (q.type === 'mcq') {
-      const chosen = olQSelectedMcq[i];
-      const opts = document.querySelectorAll(`#olMcqGroup-${i} .mcq-opt-btn`);
-      if (chosen === q.correctIdx) {
-        score++;
-        olQSolved[i] = true;
-        card.classList.remove('active-q');
-        opts.forEach((btn, idx) => {
-          btn.disabled = true;
-          btn.classList.remove('selected', 'opt-wrong');
-          if (idx === q.correctIdx) btn.classList.add('opt-correct');
-        });
-        expBox.className = 'explanation-box show is-correct';
-        expBox.innerHTML = `<div class="status-badge correct">${isEn ? '✔ Correct!' : '✔ නිවැරදියි!'} (${formatOlTime(olQSeconds[i], olLang)})</div><div>${q.explanation}</div>`;
-      } else {
-        opts.forEach((btn, idx) => { if (idx === chosen) btn.classList.add('opt-wrong'); });
-        expBox.className = 'explanation-box show is-hint';
-        expBox.innerHTML = `<div class="status-badge wrong">${isEn ? '✘ Incorrect' : '✘ වැරදියි'}</div><span class="hint-title">${q.hint}</span>`;
-      }
-    } else {
-      const inp = document.getElementById(`olQInput-${i}`);
-      const userVal = parseOlShortAnswer(inp.value);
-      if (!isNaN(userVal) && Math.abs(userVal - q.correctValue) < tol) {
-        score++;
-        olQSolved[i] = true;
-        inp.disabled = true;
-        inp.classList.remove('input-wrong');
-        inp.classList.add('input-correct');
-        card.classList.remove('active-q');
-        expBox.className = 'explanation-box show is-correct';
-        expBox.innerHTML = `<div class="status-badge correct">${isEn ? '✔ Correct!' : '✔ නිවැරදියි!'} (${formatOlTime(olQSeconds[i], olLang)})</div><div>${q.explanation}</div>`;
-      } else {
-        inp.classList.remove('input-correct');
-        inp.classList.add('input-wrong');
-        expBox.className = 'explanation-box show is-hint';
-        expBox.innerHTML = `<div class="status-badge wrong">${isEn ? '✘ Incorrect' : '✘ වැරදියි'}</div><span class="hint-title">${q.hint}</span>`;
-      }
-    }
-  });
-
-  document.getElementById('olLiveScoreDisplay').textContent = `${score} / ${totalQ}`;
-  const submitBtn = document.getElementById('olSubmitBtn');
-  const scoreCard = document.getElementById('olScoreCard');
-
-  if (score === totalQ) {
-    stopOlMasterTimer();
-    olActiveQIndex = -1;
-    updateOlTimersUI();
-    awardOlYearStar(olYearIdx);
-    buildOlYearCards();
-    document.getElementById('olScoreTitle').textContent = isEn ? `🎉 ${prob.yearLabel} Completed!` : `🎉 ${prob.yearLabel} සම්පූර්ණයි!`;
-    document.getElementById('olScoreValue').textContent = `${score} / ${totalQ}`;
-    scoreCard.classList.add('show');
-    submitBtn.disabled = true;
-  }
-  updateOlTimersUI();
-}
