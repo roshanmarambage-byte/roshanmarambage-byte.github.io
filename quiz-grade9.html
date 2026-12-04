@@ -15,6 +15,7 @@
     <h1 id="hdrTitle">9 ශ්‍රේණිය - Interactive Quizzes &amp; Google Forms</h1>
     <div class="sub-meta" id="hdrSub">ගණිතගෙදර • විෂය නිර්දේශයට අනුකූලව (1 - 28 පාඩම්)</div>
     <div class="nav-links">
+        <a href="quizzes.html" id="navGradesBtn">← ශ්‍රේණි ලැයිස්තුවට</a>
         <a href="index.html" id="navHomeBtn">🏠 මුල් පිටුවට</a>
         <button type="button" onclick="showHub()" id="navMenuBtn">📂 ප්‍රධාන මෙනුව</button>
         <button type="button" onclick="openResetAllModal()" id="navResetBtn">🏆 ප්‍රගතිය Reset කරන්න</button>
@@ -26,8 +27,11 @@
         </div>
         <div class="medium-switcher-bar">
             <span class="medium-switcher-label" id="hdrMedLabel">මාධ්‍යය:</span>
-            <button type="button" class="medium-pill-btn active" id="hdrMedSi" onclick="setGlobalMedium('si')">සිංහල</button>
-            <button type="button" class="medium-pill-btn" id="hdrMedEn" onclick="setGlobalMedium('en')">English</button>
+            <div class="smart-switch smart-switch-dark" id="hdrSmartSwitch" data-medium="si" role="group" aria-label="Language Medium Switch">
+                <span class="smart-switch-thumb"></span>
+                <button type="button" class="smart-switch-opt active" id="hdrMedSi" onclick="setGlobalMedium('si')">🇱🇰 සිංහල</button>
+                <button type="button" class="smart-switch-opt" id="hdrMedEn" onclick="setGlobalMedium('en')">🇬🇧 English</button>
+            </div>
         </div>
     </div>
 </header>
@@ -35,14 +39,6 @@
 <div class="container">
     <!-- HUB VIEW -->
     <div id="hubView">
-        <div class="hub-medium-banner">
-            <div class="hub-medium-title" id="hubMedTitle">🌐 ඉගෙනුම් මාධ්‍යය තෝරන්න (Select Medium):</div>
-            <div class="hub-medium-btns">
-                <button type="button" class="hub-med-btn active" id="hubMedSi" onclick="setGlobalMedium('si')">🇱🇰 සිංහල මාධ්‍යය</button>
-                <button type="button" class="hub-med-btn" id="hubMedEn" onclick="setGlobalMedium('en')">🇬🇧 English Medium</button>
-            </div>
-        </div>
-
         <div class="main-cards-grid">
             <div class="hub-card hub-gold" onclick="openCategory('interactive')">
                 <div>

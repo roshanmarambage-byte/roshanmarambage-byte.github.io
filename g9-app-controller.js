@@ -103,10 +103,11 @@ function setGlobalMedium(med) {
     gqLang = globalMedium;
     const si = globalMedium === 'si';
 
+    safeSetStorage('ganithagedara_g9_medium_v1', globalMedium);
+    const hdrSw = document.getElementById('hdrSmartSwitch');
+    if (hdrSw) hdrSw.setAttribute('data-medium', globalMedium);
     document.getElementById('hdrMedSi').classList.toggle('active', si);
     document.getElementById('hdrMedEn').classList.toggle('active', !si);
-    document.getElementById('hubMedSi').classList.toggle('active', si);
-    document.getElementById('hubMedEn').classList.toggle('active', !si);
     document.getElementById('gqLangSi').classList.toggle('active', si);
     document.getElementById('gqLangEn').classList.toggle('active', !si);
 
@@ -116,14 +117,12 @@ function setGlobalMedium(med) {
     document.getElementById('hdrSub').textContent = si
         ? 'ගණිතගෙදර • විෂය නිර්දේශයට අනුකූලව (1 - 28 පාඩම්)'
         : 'Ganitha Gedara • Aligned with National Syllabus (Lessons 1 - 28)';
+    document.getElementById('navGradesBtn').textContent = si ? '← ශ්‍රේණි ලැයිස්තුවට' : '← Grades List';
     document.getElementById('navHomeBtn').textContent = si ? '🏠 මුල් පිටුවට' : '🏠 Home';
     document.getElementById('navMenuBtn').textContent = si ? '📂 ප්‍රධාන මෙනුව' : '📂 Main Menu';
     document.getElementById('navResetBtn').textContent = si ? '🏆 ප්‍රගතිය Reset කරන්න' : '🏆 Reset Progress';
     document.getElementById('globalStarLabel').textContent = si ? '⭐ මුළු තරු:' : '⭐ Total Stars:';
     document.getElementById('hdrMedLabel').textContent = si ? 'මාධ්‍යය:' : 'Medium:';
-    document.getElementById('hubMedTitle').textContent = si
-        ? '🌐 ඉගෙනුම් මාධ්‍යය තෝරන්න (Select Medium):'
-        : '🌐 Select Learning Medium:';
 
     document.getElementById('hubGoldTag').textContent = si ? 'අන්තර්ක්‍රියාකාරී ප්‍රශ්නාවලි' : 'Interactive Quizzes';
     document.getElementById('hubGoldTitle').textContent = si
@@ -232,11 +231,14 @@ function renderLessonsList() {
                             <span class="lesson-badge ${badgeClass}">${lessonLabel}</span>
                             <span class="lesson-name">${lessonName}</span>
                         </div>
-                        <div class="sub-items-list">
-                            <div class="sub-item-row">
-                                <div class="sub-item-title">${si ? 'මෙම පාඩම සඳහා Google Form ඇගයීම' : 'Google Form Assessment for this Lesson'}</div>
-                                <div class="sub-btn-group">
-                                    <button type="button" class="btn-quiz-purple" onclick="openGoogleForm('${lesson.id}')">Google Form ➔</button>
+                        <div class="sub-ex-list">
+                            <div class="sub-ex-row">
+                                <div class="sub-ex-info">
+                                    <span class="sub-ex-title">${si ? 'මෙම පාඩම සඳහා Google Form ඇගයීම' : 'Google Form Assessment for this Lesson'}</span>
+                                    <span class="sub-ex-desc">${si ? 'මාර්ගගත බහුවරණ ඇගයීම (නව කවුළුවකින් විවෘත වේ)' : 'Online multiple-choice assessment (opens in new tab)'}</span>
+                                </div>
+                                <div class="sub-ex-actions">
+                                    <button type="button" class="btn-ex-launch btn-ex-form" onclick="openGoogleForm('${lesson.id}')">${si ? 'Form විවෘත කරන්න ➔' : 'Open Form ➔'}</button>
                                 </div>
                             </div>
                         </div>
@@ -247,17 +249,21 @@ function renderLessonsList() {
 
         const rowsHtml = lesson.subs.map((sub, idx) => {
             const starred = isExerciseStarred(lesson.id, sub.key);
+            const starIcon = starred ? '⭐' : '☆';
             const titleText = si ? sub.si : sub.en;
             return `
-                <div class="sub-item-row ${starred ? 'completed-row' : ''}">
-                    <div class="sub-item-title">
-                        <span class="star-status-icon">${starred ? '⭐' : '☆'}</span>
-                        <span class="sub-badge">${sub.key}</span>
-                        <span>${titleText}</span>
+                <div class="sub-ex-row ${starred ? 'completed-row' : ''}">
+                    <div class="sub-ex-info">
+                        <span class="sub-ex-title">
+                            <span class="sub-star-badge ${starred ? 'starred' : ''}">${starIcon}</span>
+                            <span class="sub-badge">${sub.key}</span>
+                            <span>${titleText}</span>
+                        </span>
+                        <span class="sub-ex-desc">${si ? 'ප්‍රශ්න 10 | ස්වයංක්‍රීය අගයන් | ඉඟි සහ පියවරෙන් පියවර විසඳුම් | ගණිතගෙදර' : '10 Randomized Questions | Hints & Step-by-Step Solutions | Ganitha Gedara'}</span>
                     </div>
-                    <div class="sub-btn-group">
-                        <button type="button" class="btn-quiz-gold" onclick="openQuiz('${lesson.id}', ${idx}, 'si')">සිංහල ➔</button>
-                        <button type="button" class="btn-quiz-en" onclick="openQuiz('${lesson.id}', ${idx}, 'en')">English ➔</button>
+                    <div class="sub-ex-actions">
+                        <button type="button" class="btn-ex-launch" onclick="openQuiz('${lesson.id}', ${idx}, 'si')">සිංහල ➔</button>
+                        <button type="button" class="btn-ex-launch btn-ex-en" onclick="openQuiz('${lesson.id}', ${idx}, 'en')">English ➔</button>
                     </div>
                 </div>
             `;
@@ -272,7 +278,7 @@ function renderLessonsList() {
                         <span class="lesson-name">${lessonName}</span>
                         <span class="lesson-star-pill">⭐ ${earned} / ${total}</span>
                     </div>
-                    <div class="sub-items-list">${rowsHtml}</div>
+                    <div class="sub-ex-list">${rowsHtml}</div>
                 </div>
             </div>
         `;
@@ -697,6 +703,7 @@ function renderComments() {
         const nameEl = document.getElementById('cmtName');
         if (nameEl) nameEl.value = savedIdentity.name;
     }
-    setGlobalMedium('si');
+    const savedMed = safeGetStorage('ganithagedara_g9_medium_v1', 'si');
+    setGlobalMedium(savedMed === 'en' ? 'en' : 'si');
     renderComments();
 })();

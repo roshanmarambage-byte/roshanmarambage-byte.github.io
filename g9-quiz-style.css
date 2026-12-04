@@ -461,3 +461,135 @@
             .quiz-stage { padding: 1.1rem; }
             .lesson-bg-num { font-size: 3.4rem; right: 10px; }
         }
+
+/* SMART SLIDING MEDIUM SWITCH */
+        .smart-switch {
+            position: relative;
+            display: inline-grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            padding: 4px;
+            border-radius: 999px;
+            user-select: none;
+            cursor: pointer;
+            min-width: 210px;
+            transition: box-shadow 0.2s ease;
+        }
+        .smart-switch-sm { min-width: 178px; padding: 3px; }
+        .smart-switch-dark {
+            background: rgba(15, 23, 42, 0.72);
+            border: 1.5px solid rgba(252, 211, 77, 0.65);
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35);
+        }
+        .smart-switch-light {
+            background: #e2e8f0;
+            border: 1.5px solid #cbd5e1;
+            box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.08);
+        }
+        .smart-switch-thumb {
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            width: calc(50% - 4px);
+            height: calc(100% - 8px);
+            border-radius: 999px;
+            transition: transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.25s ease;
+            z-index: 1;
+            pointer-events: none;
+        }
+        .smart-switch-sm .smart-switch-thumb {
+            top: 3px;
+            left: 3px;
+            width: calc(50% - 3px);
+            height: calc(100% - 6px);
+        }
+        .smart-switch-dark .smart-switch-thumb {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            box-shadow: 0 3px 10px rgba(245, 158, 11, 0.45);
+        }
+        .smart-switch-light .smart-switch-thumb {
+            background: linear-gradient(135deg, #7f1d1d, #991b1b);
+            box-shadow: 0 3px 10px rgba(127, 29, 29, 0.28);
+        }
+        .smart-switch[data-medium="en"] .smart-switch-thumb {
+            transform: translateX(100%);
+        }
+        .smart-switch-opt {
+            position: relative;
+            z-index: 2;
+            border: none;
+            background: transparent;
+            padding: 0.38rem 0.85rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            cursor: pointer;
+            text-align: center;
+            white-space: nowrap;
+            transition: color 0.24s ease, transform 0.15s ease;
+        }
+        .smart-switch-sm .smart-switch-opt {
+            padding: 0.3rem 0.7rem;
+            font-size: 0.82rem;
+        }
+        .smart-switch-dark .smart-switch-opt { color: #e2e8f0; }
+        .smart-switch-dark .smart-switch-opt.active { color: #0f172a; }
+        .smart-switch-light .smart-switch-opt { color: #475569; }
+        .smart-switch-light .smart-switch-opt.active { color: #ffffff; }
+        .smart-switch-opt:active { transform: scale(0.96); }
+
+        /* ATTRACTIVE LESSON & SUB-EXERCISE CARDS (MATCHING REFERENCE STYLE) */
+        .cat-box { background: #ffffff; border-radius: 16px; padding: 1.6rem; margin-bottom: 2rem; box-shadow: 0 6px 22px rgba(15, 23, 42, 0.06); border: 1px solid #e2e8f0; }
+        .lesson-card { background: #ffffff; border-radius: 12px; padding: 1.25rem 1.4rem; margin-bottom: 1.15rem; border: 1px solid #e2e8f0; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03); }
+        .lesson-card:hover { box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07); }
+        .btn-back { background: #475569; color: #ffffff; border: none; padding: 0.52rem 1.05rem; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.88rem; display: inline-flex; align-items: center; gap: 0.45rem; transition: 0.15s; box-shadow: 0 2px 6px rgba(71, 85, 105, 0.25); }
+        .btn-back:hover { background: #334155; }
+
+        .sub-ex-list { margin-top: 0.9rem; display: flex; flex-direction: column; gap: 0.7rem; }
+        .sub-ex-row {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 0.95rem 1.15rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.85rem;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        .sub-ex-row:hover { border-color: #cbd5e1; box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04); }
+        .sub-ex-row.completed-row { background: #f0fdf4; border-color: #86efac; }
+        .sub-ex-info { display: flex; flex-direction: column; gap: 0.2rem; flex: 1 1 320px; }
+        .sub-ex-title { font-size: 0.96rem; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 0.45rem; line-height: 1.45; }
+        .sub-ex-desc { font-size: 0.82rem; color: #64748b; font-weight: 500; padding-left: 1.5rem; }
+        .sub-star-badge { font-size: 1.05rem; line-height: 1; color: #94a3b8; }
+        .sub-star-badge.starred { color: #f59e0b; }
+        .sub-ex-actions { display: flex; gap: 0.55rem; align-items: center; flex-wrap: wrap; }
+
+        .btn-ex-launch {
+            background: #d97706;
+            color: #ffffff;
+            border: none;
+            padding: 0.54rem 1.15rem;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 0.86rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: background 0.15s ease, transform 0.12s ease;
+            box-shadow: 0 2px 6px rgba(217, 119, 6, 0.25);
+        }
+        .btn-ex-launch:hover { background: #b45309; transform: translateY(-1px); }
+        .btn-ex-launch.btn-ex-en {
+            background: #1d4ed8;
+            box-shadow: 0 2px 6px rgba(29, 78, 216, 0.25);
+        }
+        .btn-ex-launch.btn-ex-en:hover { background: #1e40af; }
+        .btn-ex-launch.btn-ex-form {
+            background: #6d28d9;
+            box-shadow: 0 2px 6px rgba(109, 40, 217, 0.25);
+        }
+        .btn-ex-launch.btn-ex-form:hover { background: #5b21b6; }
