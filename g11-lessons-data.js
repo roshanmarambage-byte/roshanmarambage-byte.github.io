@@ -16,16 +16,20 @@ const GRADE_11_LESSONS = [
         num: "01",
         title: "තාත්වික සංඛ්‍යා (Real Numbers)",
         quizzes: [
-            {
-                title: "තාත්වික සංඛ්‍යා සහ කරණි (අභ්‍යාස 1.1, 1.2 & 1.3) - Self-Practice Quiz",
-                info: "මට්ටම් 3 (ගැටළු 30) | අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 3ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර",
-                type: "lessonQuiz",
-                lessonKey: "L01",
-                maxStars: 3
-            },
-            // --- 01 පාඩමට අලුත් Interactive Quiz එකක් එක් කිරීමට පහත පේළි භාවිත කරන්න ---
-            // { title: "අලුත් පැවරුමේ නම", info: "විස්තරය", externalUrl: "g11-l01-ex1.html", maxStars: 1 },
-        ],
+      {
+        title: "තාත්වික සංඛ්‍යා සහ කරණී (අභ්‍යාස 1.1, 1.2 & 1.3) - Self-Practice Quiz",
+        info: "මට්ටම් 3 (ගැටලු 30) | අභ්‍යාසයෙන් අභ්‍යාසයට තෝරාගත හැක | තරු 3ක් දිනාගන්න | සිංහල & English මාධ්‍ය | ගණිතගෙදර",
+        type: "lessonQuiz",
+        lessonKey: "L01",
+        maxStars: 3
+      },
+      {
+        title: "01 - තාත්වික සංඛ්‍යා (Interactive Lesson / Quiz)",
+        info: "පාඩම් 01 සම්පූර්ණ ක්‍රියාකාරකම | ගණිතගෙදර",
+        externalUrl: "G11 - 01 - තාත්වික සංඛ්‍යා.html",
+        maxStars: 1
+      }
+    ],
         forms: [
             // --- 01 පාඩමට Google Form එකක් එක් කිරීමට පහත පේළිය භාවිත කරන්න ---
             // { title: "01 පාඩම ඇගයීම", info: "Google Form", url: "https://forms.gle/..." },
