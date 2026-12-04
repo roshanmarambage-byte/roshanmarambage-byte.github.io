@@ -116,7 +116,7 @@ const GRADE_11_LESSONS = [
       {
         title: "09 පාඩම: ප්‍රතිශත - Interactive Quiz",
         info: "පාඩම් 09 ක්‍රියාකාරකම | සිංහල & English මාධ්‍ය | ගණිතගෙදර",
-        externalUrl: "g11-l09-percentages.html",
+        externalUrl: "g11-l09-reducing-balance.html",
         maxStars: 3
       }
     ],
