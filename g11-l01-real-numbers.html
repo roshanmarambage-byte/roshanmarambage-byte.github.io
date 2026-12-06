@@ -451,4 +451,1213 @@
                     <span id="l01StarLabel">⭐ තාත්වික සංඛ්‍යා තරු මට්ටම:</span>
                     <span class="stars-visual" id="l01StarsVisual"></span>
                 </div>
-                <div class="star-level-sub"
+                <div class="star-level-sub" id="l01StarSummary">උපයාගත් තරු: 0 / 3</div>
+            </div>
+
+            <!-- මට්ටම් 01 සිට 03 දක්වා වෙන වෙනම Cards (ගැටළු 10 බැගින්) -->
+            <div class="rb-prob-cards-grid" id="levelCardsContainer"></div>
+
+            <!-- විචල්‍ය අගයන් ලබාදී නව ගැටළු සකසා ගැනීමේ පැනලය -->
+            <div class="custom-var-box" id="customVarPanel">
+                <div class="custom-var-header">
+                    <div class="custom-var-title" id="customVarTitle">🎛️ විචල්‍ය අගයන් ඇතුළත් කර නව ගැටළු සකසන්න</div>
+                </div>
+                <div class="custom-var-grid" id="customVarInputs"></div>
+            </div>
+
+            <!-- පිළිතුරු සැපයීම අරඹන්නට පෙර ප්‍රදර්ශනය වන Start Gate කොටස -->
+            <div id="l01StartGate" class="start-gate-card">
+                <div class="start-gate-title" id="l01GateTitle">📘 මට්ටම 01 - පිළිතුරු සැපයීමට සූදානම් ද?</div>
+                <div class="start-gate-desc" id="l01GateDesc">
+                    පහත <strong>"පිළිතුරු සැපයීම අරඹන්න"</strong> බොත්තම මත click කළ සැණින් ගැටළු 10 ප්‍රදර්ශනය වන අතර එම මොහොතේ සිට ම ඔබට ගත වන කාලය ගණනය වීම ආරම්භ වේ.
+                </div>
+                <button type="button" class="btn-begin-quiz" id="l01BeginBtn" onclick="startSession()">
+                    ▶️ පිළිතුරු සැපයීම අරඹන්න (ගැටළු 10)
+                </button>
+            </div>
+
+            <!-- "පිළිතුරු සැපයීම අරඹන්න" click කළ පසු දිස්වන සක්‍රීය ප්‍රශ්න කොටස -->
+            <div id="l01ActiveWorkspace" style="display:none;">
+                <div class="status-bar">
+                    <div class="status-left">
+                        <div class="status-pill">
+                            <span id="lblTotalTime">⏱️ මුළු ගත වූ කාලය:</span>
+                            <span class="status-val" id="totalTimeDisplay">00 මි. 00 තත්.</span>
+                        </div>
+                        <div class="status-pill" style="background:#fef2f2; border:1px solid #fecaca;">
+                            <span id="lblScore">🎯 ලකුණු:</span>
+                            <span class="status-val" id="liveScoreDisplay">0 / 10</span>
+                        </div>
+                    </div>
+                    <div class="status-right">
+                        <button type="button" class="btn-random-top" id="topRandomBtn" onclick="randomizeCurrentLevel()">🎲 වෙනත් අගයන්</button>
+                    </div>
+                </div>
+
+                <section class="problem-card">
+                    <div class="problem-title" id="levelTitle"></div>
+                    <div class="problem-text" id="levelOverview"></div>
+                    <div class="instruction-note" id="instructionNote"></div>
+                </section>
+
+                <div id="scoreCard" class="score-card">
+                    <div class="reward-star-badge" id="l01RewardBadge">⭐ තරුවක් හිමි විය!</div>
+                    <div class="score-title" id="scoreTitle"></div>
+                    <div id="scoreValue" class="score-value"></div>
+                    <div id="scoreMessage" class="score-message"></div>
+                    <div class="score-next-actions">
+                        <button type="button" class="act-btn btn-random" id="l01PracticeAgainBtn" onclick="practiceSameLevelNewValues()">🎲 වෙනත් අගයන් (එම තරු මට්ටමේම පුහුණු වන්න)</button>
+                        <button type="button" class="act-btn btn-next-lvl" id="l01NextLevelBtn" onclick="goToNextLevel()">➡️ ඊළඟ මට්ටමට යන්න</button>
+                    </div>
+                </div>
+
+                <div id="alertMsg" class="alert-msg"></div>
+
+                <form id="quizForm" onsubmit="return false;">
+                    <div id="questionsContainer"></div>
+
+                    <div class="actions-bar">
+                        <button type="button" class="act-btn btn-submit" id="submitBtn" onclick="checkAnswers()"></button>
+                        <button type="button" class="act-btn btn-random" id="bottomRandomBtn" onclick="randomizeCurrentLevel()"></button>
+                        <button type="button" class="act-btn btn-reset" id="resetBtn" onclick="resetCurrentAnswers()"></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 <strong>වල්ගම - ගණිතගෙදර</strong> | සැකසුම: <strong>රොෂාන් මාරඹගේ</strong>. සියලුම හිමිකම් ඇවිරිණි.</p>
+    </footer>
+
+    <script>
+        /* =====================================================================
+           තරු ප්‍රගතිය සුරැකීම (Star Storage - Lesson 01: Real Numbers)
+           ===================================================================== */
+        const STAR_STORAGE_KEY = 'ganithagedara_g11_l01_stars_v2';
+        let memoryStarStore = {};
+
+        function loadStars() {
+            try {
+                const raw = window.localStorage.getItem(STAR_STORAGE_KEY);
+                if (raw) {
+                    memoryStarStore = JSON.parse(raw);
+                }
+            } catch (e) {}
+            return { ...memoryStarStore };
+        }
+
+        function saveStars(data) {
+            memoryStarStore = { ...data };
+            try {
+                window.localStorage.setItem(STAR_STORAGE_KEY, JSON.stringify(memoryStarStore));
+            } catch (e) {}
+            updateStarHeaderUI();
+        }
+
+        function hasStar(lvlIdx) {
+            const d = loadStars();
+            return Boolean(d[String(lvlIdx)] || d[lvlIdx]);
+        }
+
+        function awardStar(lvlIdx) {
+            const d = loadStars();
+            const key = String(lvlIdx);
+            const isNew = !Boolean(d[key] || d[lvlIdx]);
+            d[key] = true;
+            d[lvlIdx] = true;
+            saveStars(d);
+            return isNew;
+        }
+
+        function getStarCount() {
+            const d = loadStars();
+            let c = 0;
+            for (let i = 0; i < 3; i++) {
+                if (Boolean(d[String(i)] || d[i])) c++;
+            }
+            return c;
+        }
+
+        function renderStarsHtml(earned, total) {
+            let html = '';
+            for (let i = 0; i < total; i++) {
+                html += i < earned ? `<span class="star-earned">⭐</span>` : `<span class="star-dim">⭐</span>`;
+            }
+            return html;
+        }
+
+        function updateStarHeaderUI() {
+            const count = getStarCount();
+            const isEn = (currentLang === 'en');
+            document.getElementById('globalStarBanner').innerHTML = isEn
+                ? `<span>⭐ Stars Earned (Lesson 01):</span> <span class="global-star-count">${count} / 3 ⭐</span>`
+                : `<span>⭐ ඔබ උපයාගත් තරු (01 පාඩම):</span> <span class="global-star-count">${count} / 3 ⭐</span>`;
+            document.getElementById('l01StarLabel').textContent = isEn
+                ? '⭐ Real Numbers Star Level:'
+                : '⭐ තාත්වික සංඛ්‍යා තරු මට්ටම:';
+            document.getElementById('l01StarsVisual').innerHTML = renderStarsHtml(count, 3);
+            document.getElementById('l01StarSummary').textContent = isEn
+                ? `Stars Earned: ${count} / 3`
+                : `උපයාගත් තරු: ${count} / 3`;
+        }
+
+        /* =====================================================================
+           සහයක ශ්‍රිත (Helper Functions)
+           ===================================================================== */
+        function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+        function shuffle(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+        function padZero(n) { return n < 10 ? '0' + n : '' + n; }
+        function formatTime(sec, lang) {
+            const m = Math.floor(sec / 60), s = sec % 60;
+            return lang === 'en' ? `${padZero(m)}m ${padZero(s)}s` : `${padZero(m)} මි. ${padZero(s)} තත්.`;
+        }
+        function frac(n, d) {
+            return `<span class="fraction"><span class="num">${n}</span><span class="den">${d}</span></span>`;
+        }
+        function surd(x) {
+            return `<span class="surd">√<span class="surd-bar">${x}</span></span>`;
+        }
+        function gcd(a, b) {
+            a = Math.abs(a); b = Math.abs(b);
+            while (b) { [a, b] = [b, a % b]; }
+            return a || 1;
+        }
+        function isOnly2And5Factors(d) {
+            let n = Math.abs(d);
+            if (n <= 1) return true;
+            while (n % 2 === 0) n /= 2;
+            while (n % 5 === 0) n /= 5;
+            return n === 1;
+        }
+        function isPerfectSquare(n) {
+            if (n < 0) return false;
+            const r = Math.floor(Math.sqrt(n));
+            return r * r === n;
+        }
+
+        /* =====================================================================
+           විචල්‍ය පාලකය (Custom Variable Controls per Level)
+           ===================================================================== */
+        let customVars = {
+            lvl0: { numA: 7, denA: 16, numB: 4, denB: 11, digitRec: 6 },
+            lvl1: { surdX: 10, sqY: 36, decZ: 8.25, ratP: 7, ratQ: 9 },
+            lvl2: { coeffK: 4, baseP: 3, addA: 5, addB: 7, ratM: 6 }
+        };
+
+        function renderCustomVariableControls() {
+            const isEn = (currentLang === 'en');
+            const wrap = document.getElementById('customVarInputs');
+            document.getElementById('customVarTitle').textContent = isEn
+                ? '🎛️ Enter Custom Variable Values & Generate Creative Problems'
+                : '🎛️ ඔබට කැමති විචල්‍ය අගයන් ලබාදී නව නිර්මාණශීලී ගැටළු සකසන්න';
+
+            if (currentLevelIdx === 0) {
+                wrap.innerHTML = `
+                    <div class="var-field">
+                        <label>${isEn ? 'Terminating Denom (2^a·5^b)' : 'අන්ත දශම හරය (2^a·5^b)'}</label>
+                        <select id="cv-denA">
+                            <option value="4" ${customVars.lvl0.denA==4?'selected':''}>4 (2²)</option>
+                            <option value="8" ${customVars.lvl0.denA==8?'selected':''}>8 (2³)</option>
+                            <option value="16" ${customVars.lvl0.denA==16?'selected':''}>16 (2⁴)</option>
+                            <option value="20" ${customVars.lvl0.denA==20?'selected':''}>20 (2²×5)</option>
+                            <option value="25" ${customVars.lvl0.denA==25?'selected':''}>25 (5²)</option>
+                            <option value="40" ${customVars.lvl0.denA==40?'selected':''}>40 (2³×5)</option>
+                        </select>
+                    </div>
+                    <div class="var-field">
+                        <label>${isEn ? 'Recurring Denom (≠2,5)' : 'සමාවර්ත හරය (≠2,5)'}</label>
+                        <select id="cv-denB">
+                            <option value="6" ${customVars.lvl0.denB==6?'selected':''}>6 (2×3)</option>
+                            <option value="9" ${customVars.lvl0.denB==9?'selected':''}>9 (3²)</option>
+                            <option value="11" ${customVars.lvl0.denB==11?'selected':''}>11</option>
+                            <option value="12" ${customVars.lvl0.denB==12?'selected':''}>12 (2²×3)</option>
+                            <option value="15" ${customVars.lvl0.denB==15?'selected':''}>15 (3×5)</option>
+                            <option value="22" ${customVars.lvl0.denB==22?'selected':''}>22 (2×11)</option>
+                        </select>
+                    </div>
+                    <div class="var-field">
+                        <label>${isEn ? 'Repeating Digit (1-9)' : 'සමාවර්ත ඉලක්කම (1-9)'}</label>
+                        <input type="number" id="cv-digitRec" min="1" max="9" value="${customVars.lvl0.digitRec}">
+                    </div>
+                    <div class="var-field">
+                        <button type="button" class="btn-apply-vars" onclick="applyCustomVariables()">${isEn ? '✨ Apply Values' : '✨ අගයන් යොදන්න'}</button>
+                    </div>
+                `;
+            } else if (currentLevelIdx === 1) {
+                wrap.innerHTML = `
+                    <div class="var-field">
+                        <label>${isEn ? 'Non-square x (√x)' : 'වර්ග නොවන x (√x)'}</label>
+                        <input type="number" id="cv-surdX" min="2" max="99" value="${customVars.lvl1.surdX}">
+                    </div>
+                    <div class="var-field">
+                        <label>${isEn ? 'Perfect square y (√y)' : 'පරිපූර්ණ වර්ග y (√y)'}</label>
+                        <select id="cv-sqY">
+                            ${[4,9,16,25,36,49,64,81,100,121,144].map(v => `<option value="${v}" ${customVars.lvl1.sqY==v?'selected':''}>${v} (√${v}=${Math.sqrt(v)})</option>`).join('')}
+                        </select>
+                    </div>
+                    <div class="var-field">
+                        <label>${isEn ? 'Rational Fraction p/q' : 'පරිමේය භාගය p/q'}</label>
+                        <div style="display:flex; gap:4px;">
+                            <input type="number" id="cv-ratP" min="1" max="30" value="${customVars.lvl1.ratP}" title="p">
+                            <input type="number" id="cv-ratQ" min="2" max="30" value="${customVars.lvl1.ratQ}" title="q">
+                        </div>
+                    </div>
+                    <div class="var-field">
+                        <button type="button" class="btn-apply-vars" onclick="applyCustomVariables()">${isEn ? '✨ Apply Values' : '✨ අගයන් යොදන්න'}</button>
+                    </div>
+                `;
+            } else {
+                wrap.innerHTML = `
+                    <div class="var-field">
+                        <label>${isEn ? 'Surd Factor k (1-8)' : 'කරණි සාධකය k (1-8)'}</label>
+                        <input type="number" id="cv-coeffK" min="2" max="8" value="${customVars.lvl2.coeffK}">
+                    </div>
+                    <div class="var-field">
+                        <label>${isEn ? 'Prime Base p (2,3,5,7)' : 'මූලික කරණිය p'}</label>
+                        <select id="cv-baseP">
+                            ${[2,3,5,7].map(v => `<option value="${v}" ${customVars.lvl2.baseP==v?'selected':''}>√${v}</option>`).join('')}
+                        </select>
+                    </div>
+                    <div class="var-field">
+                        <label>${isEn ? 'Coefficients a, b' : 'සංගුණක a, b'}</label>
+                        <div style="display:flex; gap:4px;">
+                            <input type="number" id="cv-addA" min="1" max="12" value="${customVars.lvl2.addA}">
+                            <input type="number" id="cv-addB" min="1" max="12" value="${customVars.lvl2.addB}">
+                        </div>
+                    </div>
+                    <div class="var-field">
+                        <button type="button" class="btn-apply-vars" onclick="applyCustomVariables()">${isEn ? '✨ Apply Values' : '✨ අගයන් යොදන්න'}</button>
+                    </div>
+                `;
+            }
+        }
+
+        function applyCustomVariables() {
+            if (currentLevelIdx === 0) {
+                const denA = parseInt(document.getElementById('cv-denA').value, 10) || 16;
+                const denB = parseInt(document.getElementById('cv-denB').value, 10) || 11;
+                let dRec = parseInt(document.getElementById('cv-digitRec').value, 10) || 6;
+                dRec = Math.min(9, Math.max(1, dRec));
+                customVars.lvl0 = { ...customVars.lvl0, denA, denB, digitRec: dRec };
+            } else if (currentLevelIdx === 1) {
+                let xVal = parseInt(document.getElementById('cv-surdX').value, 10) || 10;
+                if (isPerfectSquare(xVal)) xVal += 1;
+                const yVal = parseInt(document.getElementById('cv-sqY').value, 10) || 36;
+                const pVal = parseInt(document.getElementById('cv-ratP').value, 10) || 7;
+                const qVal = parseInt(document.getElementById('cv-ratQ').value, 10) || 9;
+                customVars.lvl1 = { ...customVars.lvl1, surdX: xVal, sqY: yVal, ratP: pVal, ratQ: qVal || 5 };
+            } else {
+                const kVal = Math.min(9, Math.max(2, parseInt(document.getElementById('cv-coeffK').value, 10) || 4));
+                const pVal = parseInt(document.getElementById('cv-baseP').value, 10) || 3;
+                const aVal = Math.min(20, Math.max(1, parseInt(document.getElementById('cv-addA').value, 10) || 5));
+                const bVal = Math.min(20, Math.max(1, parseInt(document.getElementById('cv-addB').value, 10) || 7));
+                customVars.lvl2 = { ...customVars.lvl2, coeffK: kVal, baseP: pVal, addA: aVal, addB: bVal };
+            }
+            activeLevelData = generateLevelData(currentLang, currentLevelIdx, true);
+            renderLevelUI(true);
+        }
+
+        /* =====================================================================
+           මට්ටම් 3 සඳහා නව නිර්මාණශීලී ගැටළු 10 බැගින් උත්පාදනය කිරීම
+           (පෙළපොතේ අභ්‍යාස ප්‍රශ්න ඒ අයුරින් නොයොදා නව ගැටළු සැකසීම)
+           ===================================================================== */
+        function generateLevelData(lang, lvlIdx, useCustom = false) {
+            const isEn = (lang === 'en');
+
+            // -----------------------------------------------------------------
+            // මට්ටම 01: අන්ත දශම, සමාවර්ත දශම හා තිත් අංකනය (නව ගැටළු 10)
+            // -----------------------------------------------------------------
+            if (lvlIdx === 0) {
+                const cv = customVars.lvl0;
+                const dA = useCustom ? cv.denA : pick([4, 8, 16, 20, 25, 40, 64]);
+                const nA = pick([3, 5, 7, 9, 11, 13]).toString() * 1;
+                const dB = useCustom ? cv.denB : pick([6, 9, 11, 12, 15, 22, 30]);
+                const nB = pick([2, 4, 5, 7, 8, 10]);
+                const dRec = useCustom ? cv.digitRec : pick([2, 3, 4, 6, 7, 8]);
+
+                const termOpt = isEn ? "Terminating decimal" : "අන්ත දශමයකි";
+                const recOpt = isEn ? "Recurring decimal" : "සමාවර්ත දශමයකි";
+                const irrOpt = isEn ? "Irrational decimal" : "අපරිමේය දශමයකි";
+                const noneOpt = isEn ? "Not a decimal" : "දශමයක් නොවේ";
+
+                const g1 = gcd(nA, dA);
+                const simpDA = dA / g1;
+                const isTerm1 = isOnly2And5Factors(simpDA);
+
+                const g2 = gcd(nB, dB);
+                const simpDB = dB / g2;
+                const isTerm2 = isOnly2And5Factors(simpDB);
+
+                // නව නිර්මාණශීලී ගැටළු: සමීකරණ/හරයේ හැඩය ඇසුරෙන් නිර්ණය කිරීම, සමාන දශම සෙවීම, තිත් අංකනය
+                const eqM = pick([2, 3, 4, 5]);
+                const targetDen = pick([8, 16, 20, 25]);
+                const xValForEq = targetDen / eqM; // m * x = targetDen => x = targetDen / m
+
+                const blockPair = pick([
+                    { d: `3.${dRec}5${dRec}5${dRec}5...`, c: `3.<span class="dot-rec">${dRec}</span><span class="dot-rec">5</span>`, w: [`3.0<span class="dot-rec">${dRec}</span>5`, `3.<span class="dot-rec">${dRec}</span>55`, `3.3<span class="dot-rec">5</span>`] },
+                    { d: `0.1${dRec}${dRec}${dRec}...`, c: `0.1<span class="dot-rec">${dRec}</span>`, w: [`0.<span class="dot-rec">1</span><span class="dot-rec">${dRec}</span>`, `0.<span class="dot-rec">1${dRec}</span>`, `0.10<span class="dot-rec">${dRec}</span>`] }
+                ]);
+
+                const recExp = pick([
+                    { c: `2.<span class="dot-rec">4</span><span class="dot-rec">8</span>`, d: "2.484848...", w: ["2.4888...", "2.4488...", "2.4800"] },
+                    { c: `6.2<span class="dot-rec">9</span>`, d: "6.29999...", w: ["6.292929...", "6.2299...", "6.2900"] },
+                    { c: `1.<span class="dot-rec">3</span>0<span class="dot-rec">7</span>`, d: "1.307307307...", w: ["1.30777...", "1.3007007...", "1.373737..."] }
+                ]);
+
+                const dRecStr = `${dRec}${dRec}${dRec}`;
+
+                return {
+                    title: isEn
+                        ? "📘 Level 01 (Creative Set 1.1): Decimal Nature, Denominator Structure & Dot Form (10 Qs)"
+                        : "📘 මට්ටම 01 (නිර්මාණශීලී 1.1): දශම ස්වභාවය, හරයේ ව්‍යුහය හා තිත් අංකනය (ගැටළු 10)",
+                    overview: isEn
+                        ? "Test your understanding with newly crafted problems on terminating vs. recurring decimals, prime factor structure of denominators, and dot notation."
+                        : "පෙළපොතේ අභ්‍යාස ප්‍රශ්නවලින් ඔබ්බට ගිය නව නිර්මාණශීලී ගැටළු 10ක් මගින් හරයේ ප්‍රථමක සාධක (2 හා 5 පමණක් ද, නැතහොත් වෙනත් සාධක ද) සහ සමාවර්ත දශම අංකනය පරීක්ෂා කරන්න.",
+                    questions: [
+                        {
+                            ex: isEn ? "Creative 1.1 — Q01" : "නිර්මාණශීලී 1.1 — ගැටළුව 01",
+                            type: "mcq",
+                            text: isEn
+                                ? `1. A student writes the simplified fraction ${frac(nA / g1, simpDA)}. What decimal type does it produce?`
+                                : `1. සිසුවෙකු සරලම ආකාරයෙන් ${frac(nA / g1, simpDA)} භාගය ලබා ගනී. එමගින් සෑදෙන දශම වර්ගය කුමක් ද?`,
+                            options: [termOpt, recOpt, irrOpt, noneOpt],
+                            correctIdx: isTerm1 ? 0 : 1,
+                            hint: isEn ? `💡 Hint: Check if denominator ${simpDA} has prime factors ONLY from {2, 5}.` : `💡 ඉඟිය: හරය වන ${simpDA} හි ප්‍රථමක සාධක ලෙස 2 සහ/හෝ 5 පමණක් තිබේදැයි බලන්න.`,
+                            explanation: isEn ? `Denominator ${simpDA} ⇒ <strong>${isTerm1 ? termOpt : recOpt}</strong>` : `හරය ${simpDA} බැවින් <strong>${isTerm1 ? termOpt : recOpt}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Creative 1.1 — Q02" : "නිර්මාණශීලී 1.1 — ගැටළුව 02",
+                            type: "mcq",
+                            text: isEn
+                                ? `2. Without dividing, examine ${frac(nB / g2, simpDB)}. Which decimal type is formed?`
+                                : `2. බෙදා නොබලා ${frac(nB / g2, simpDB)} භාගය පරීක්ෂා කරන්න. එය කුමන දශමයක් වේ ද?`,
+                            options: [termOpt, recOpt, irrOpt, noneOpt],
+                            correctIdx: isTerm2 ? 0 : 1,
+                            hint: isEn ? `💡 Hint: Inspect prime factors of ${simpDB}. Any prime factor other than 2 or 5 makes it recurring.` : `💡 ඉඟිය: ${simpDB} හි ප්‍රථමක සාධක සොයන්න. 2 හා 5 හැර වෙනත් ප්‍රථමක සාධකයක් ඇත්නම් සමාවර්ත වේ.`,
+                            explanation: isEn ? `Denominator ${simpDB} ⇒ <strong>${isTerm2 ? termOpt : recOpt}</strong>` : `හරය ${simpDB} බැවින් <strong>${isTerm2 ? termOpt : recOpt}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Creative 1.1 — Q03" : "නිර්මාණශීලී 1.1 — ගැටළුව 03",
+                            type: "mcq",
+                            text: isEn
+                                ? `3. In a simplified fraction ${frac("k", "m")}, the denominator is m = 2³ × 5². What is guaranteed?`
+                                : `3. සරලම ආකාරයෙන් ඇති ${frac("k", "m")} භාගයක හරය m = 2³ × 5² නම්, පහත ප්‍රකාශවලින් සත්‍ය වන්නේ කුමක් ද?`,
+                            options: [
+                                isEn ? "It is always a terminating decimal" : "එය සැමවිටම අන්ත දශමයකි",
+                                isEn ? "It is always a recurring decimal" : "එය සැමවිටම සමාවර්ත දශමයකි",
+                                isEn ? "It is an irrational number" : "එය අපරිමේය සංඛ්‍යාවකි",
+                                isEn ? "It has 3 recurring digits" : "එහි සමාවර්ත ඉලක්කම් 3ක් ඇත"
+                            ],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: Prime factors of m are only 2 and 5.` : `💡 ඉඟිය: හරයේ ප්‍රථමක සාධක 2 හා 5 පමණක් වන විට එය අන්ත දශමයකි.`,
+                            explanation: isEn ? `m = 2³ × 5² ⇒ <strong>Terminating decimal</strong>` : `m = 2³ × 5² බැවින් <strong>සැමවිටම අන්ත දශමයකි</strong>`
+                        },
+                        {
+                            ex: isEn ? "Creative 1.1 — Q04" : "නිර්මාණශීලී 1.1 — ගැටළුව 04",
+                            type: "mcq",
+                            text: isEn
+                                ? `4. A fraction ${frac("p", "q")} in lowest terms has q = 2² × 3 × 5. Which decimal form does it take?`
+                                : `4. සරලතම භාගයක හරය q = 2² × 3 × 5 ලෙස පවතී නම්, එහි දශම නිරූපණය කුමක් ද?`,
+                            options: [recOpt, termOpt, irrOpt, noneOpt],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: Notice the prime factor 3 inside q = 2² × 3 × 5!` : `💡 ඉඟිය: q = 2² × 3 × 5 තුළ 2 හා 5ට අමතරව 3 යන ප්‍රථමක සාධකය ද ඇත!`,
+                            explanation: isEn ? `Factor 3 present ⇒ <strong>${recOpt}</strong>` : `3 සාධකය පවතින බැවින් <strong>${recOpt}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Creative 1.1 — Q05" : "නිර්මාණශීලී 1.1 — ගැටළුව 05",
+                            type: "mcq",
+                            text: isEn
+                                ? `5. If ${eqM}x = ${targetDen} (with numerator 1, i.e., ${frac(1, "x")}), what decimal type is ${frac(1, "x")}?`
+                                : `5. ${eqM}x = ${targetDen} නම්, ${frac(1, "x")} යන භාගය කුමන දශම වර්ගයකට අයත් ද?`,
+                            options: [termOpt, recOpt, irrOpt, noneOpt],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: x = ${targetDen} ÷ ${eqM} = ${xValForEq}, whose factors are only 2 and/or 5.` : `💡 ඉඟිය: x = ${targetDen} ÷ ${eqM} = ${xValForEq}. එහි ප්‍රථමක සාධක 2 හෝ 5 පමණි.`,
+                            explanation: isEn ? `x = ${xValForEq} ⇒ ${frac(1, xValForEq)} is a <strong>${termOpt}</strong>` : `x = ${xValForEq} ⇒ ${frac(1, xValForEq)} යනු <strong>${termOpt}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Creative 1.1 — Q06" : "නිර්මාණශීලී 1.1 — ගැටළුව 06",
+                            type: "mcq",
+                            text: isEn
+                                ? `6. Which of the following numbers is a RECURRING decimal rather than terminating?`
+                                : `6. පහත ඒවායින් අන්ත දශමයක් නොවන **සමාවර්ත දශමය** කුමක් ද?`,
+                            options: [frac(7, 25), frac(11, 16), frac(7, 15), frac(3, 8)],
+                            correctIdx: 2,
+                            hint: isEn ? `💡 Hint: 15 = 3 × 5 has prime factor 3; 25, 16, and 8 only use 2 and/or 5.` : `💡 ඉඟිය: 15 = 3 × 5 හි 3 සාධකය ඇත; අනෙක් හරයන්හි ඇත්තේ 2 හෝ 5 පමණි.`,
+                            explanation: isEn ? `${frac(7, 15)} has denominator 15 = 3×5 ⇒ <strong>Recurring decimal</strong>` : `${frac(7, 15)} හි හරය 15 = 3×5 බැවින් එය <strong>සමාවර්ත දශමයකි</strong>`
+                        },
+                        {
+                            ex: isEn ? "Creative 1.1 — Q07" : "නිර්මාණශීලී 1.1 — ගැටළුව 07",
+                            type: "mcq",
+                            text: isEn
+                                ? `7. Simplify ${frac(14, 21)} first. Which decimal type does it represent?`
+                                : `7. ${frac(14, 21)} භාගය පළමුව සුළු කර එහි දශම ස්වභාවය තෝරන්න.`,
+                            options: [recOpt, termOpt, irrOpt, noneOpt],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: Divide top and bottom by 7: 14/21 = 2/3. Denominator is 3.` : `💡 ඉඟිය: ලවය හා හරය 7න් බෙදූ විට 2/3 ලැබේ. හරය 3 වේ.`,
+                            explanation: isEn ? `14/21 = 2/3 = 0.666... ⇒ <strong>${recOpt}</strong>` : `14/21 = 2/3 = 0.666... බැවින් <strong>${recOpt}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Creative 1.1 — Q08" : "නිර්මාණශීලී 1.1 — ගැටළුව 08",
+                            type: "mcq",
+                            text: isEn
+                                ? `8. Write the repeating decimal <strong>${blockPair.d}</strong> in compact dot notation.`
+                                : `8. <strong>${blockPair.d}</strong> යන සමාවර්ත දශමය තිත් අංකනයෙන් (කැටි කර) දක්වන්න.`,
+                            options: [blockPair.c, blockPair.w[0], blockPair.w[1], blockPair.w[2]],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: Put dots on the first and last digit of the repeating part.` : `💡 ඉඟිය: සමාවර්ත වන කොටසේ මුල් හා අග ඉලක්කම් මත තිත් තබන්න.`,
+                            explanation: isEn ? `Compact form: <strong>${blockPair.c}</strong>` : `කැටි කළ ආකාරය: <strong>${blockPair.c}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Creative 1.1 — Q09" : "නිර්මාණශීලී 1.1 — ගැටළුව 09",
+                            type: "mcq",
+                            text: isEn
+                                ? `9. Expand the compact recurring decimal <strong>${recExp.c}</strong>.`
+                                : `9. <strong>${recExp.c}</strong> යන තිත් අංකිත දශමය විස්තීරණ සමාවර්ත දශමයක් ලෙස ලියන්න.`,
+                            options: [recExp.d, recExp.w[0], recExp.w[1], recExp.w[2]],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: Repeat the dotted digits endlessly.` : `💡 ඉඟිය: තිත් ඇති ඉලක්කම් ඛණ්ඩය අඛණ්ඩව නැවත ලියන්න.`,
+                            explanation: isEn ? `Expanded form: <strong>${recExp.d}</strong>` : `විස්තීරණ ආකාරය: <strong>${recExp.d}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Creative 1.1 — Q10" : "නිර්මාණශීලී 1.1 — ගැටළුව 10",
+                            type: "mcq",
+                            text: isEn
+                                ? `10. Which decimal equals <strong>0.${dRecStr}...</strong> in compact form?`
+                                : `10. <strong>0.${dRecStr}...</strong> යන සමාවර්ත දශමය කැටි කර ලියූ විට නිවැරදි ආකාරය කුමක් ද?`,
+                            options: [
+                                `0.<span class="dot-rec">${dRec}</span>`,
+                                `0.<span class="dot-rec">${dRec}</span>0`,
+                                `${dRec}.0`,
+                                `0.0<span class="dot-rec">${dRec}</span>`
+                            ],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: Only digit ${dRec} repeats right after the decimal point.` : `💡 ඉඟිය: දශම තිතෙන් පසු ${dRec} ඉලක්කම පමණක් සමාවර්ත වේ.`,
+                            explanation: isEn ? `0.${dRecStr}... = <strong>0.<span class="dot-rec">${dRec}</span></strong>` : `0.${dRecStr}... = <strong>0.<span class="dot-rec">${dRec}</span></strong>`
+                        }
+                    ]
+                };
+            }
+
+            // -----------------------------------------------------------------
+            // මට්ටම 02: පරිමේය හා අපරිමේය සංඛ්‍යා (නව නිර්මාණශීලී ගැටළු 10 + තරු ක්‍රියාකාරී)
+            // -----------------------------------------------------------------
+            if (lvlIdx === 1) {
+                const cv = customVars.lvl1;
+                let xVal = useCustom ? cv.surdX : pick([10, 12, 14, 15, 18, 20, 21]);
+                if (isPerfectSquare(xVal)) xVal += 2;
+                const yVal = useCustom ? cv.sqY : pick([16, 25, 36, 49, 64, 81, 100]);
+                const pVal = useCustom ? cv.ratP : pick([5, 7, 9, 11, 13]);
+                const qVal = useCustom ? cv.ratQ : pick([6, 8, 9, 11, 14]);
+                const decVal = pick(["4.75", "12.5", "0.875", "3.125"]);
+
+                const ratOpt = isEn ? "Rational (ℚ)" : "පරිමේය සංඛ්‍යාවකි (ℚ)";
+                const irrOpt = isEn ? "Irrational (ℚ')" : "අපරිමේය සංඛ්‍යාවකි (ℚ')";
+                const trueOpt = isEn ? "True" : "සත්‍යයි";
+                const falseOpt = isEn ? "False" : "අසත්‍යයි";
+
+                return {
+                    title: isEn
+                        ? "📘 Level 02 (Creative Set 1.2): Rational vs. Irrational & Number Sets (10 Qs)"
+                        : "📘 මට්ටම 02 (නිර්මාණශීලී 1.2): පරිමේය හා අපරිමේය සංඛ්‍යා සහ කුලක (ගැටළු 10)",
+                    overview: isEn
+                        ? "Explore fresh problems on classifying square roots, fractions, non-repeating pattern decimals, and Venn/subset relations among number sets."
+                        : "වර්ගමූල, භාග, රටා සහිත සමාවර්ත නොවන දශම සහ සංඛ්‍යා කුලක අතර සම්බන්ධතා ඇසුරෙන් සැකසූ නව ගැටළු 10 විසඳා 2 වන ⭐ තරුව දිනාගන්න.",
+                    questions: [
+                        {
+                            ex: isEn ? "Creative 1.2 — Q01" : "නිර්මාණශීලී 1.2 — ගැටළුව 01",
+                            type: "mcq",
+                            text: isEn
+                                ? `1. Since ${xVal} is not a perfect square, classify ${surd(xVal)}.`
+                                : `1. ${xVal} යනු පරිපූර්ණ වර්ගයක් නොවන බැවින්, ${surd(xVal)} සංඛ්‍යාව වර්ග කරන්න.`,
+                            options: [ratOpt, irrOpt],
+                            correctIdx: 1,
+                            hint: isEn ? `💡 Hint: Square root of a non-square positive integer is irrational.` : `💡 ඉඟිය: පරිපූර්ණ වර්ගයක් නොවන ධන නිඛිලයක වර්ගමූලය අපරිමේය වේ.`,
+                            explanation: isEn ? `${surd(xVal)} is <strong>${irrOpt}</strong>` : `${surd(xVal)} යනු <strong>${irrOpt}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Creative 1.2 — Q02" : "නිර්මාණශීලී 1.2 — ගැටළුව 02",
+                            type: "mcq",
+                            text: isEn
+                                ? `2. Evaluate ${surd(yVal)} and classify the result.`
+                                : `2. ${surd(yVal)} හි අගය සලකා එය කුමන වර්ගයකට අයත් දැයි තෝරන්න.`,
+                            options: [ratOpt, irrOpt],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: ${Math.sqrt(yVal)} × ${Math.sqrt(yVal)} = ${yVal}, so ${surd(yVal)} = ${Math.sqrt(yVal)}.` : `💡 ඉඟිය: ${Math.sqrt(yVal)}² = ${yVal} බැවින් ${surd(yVal)} = ${Math.sqrt(yVal)} (නිඛිලයකි).`,
+                            explanation: isEn ? `${surd(yVal)} = ${Math.sqrt(yVal)} ⇒ <strong>${ratOpt}</strong>` : `${surd(yVal)} = ${Math.sqrt(yVal)} ⇒ <strong>${ratOpt}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Creative 1.2 — Q03" : "නිර්මාණශීලී 1.2 — ගැටළුව 03",
+                            type: "mcq",
+                            text: isEn
+                                ? `3. Can ${frac(pVal, qVal)} be expressed in the form a/b where a, b ∈ ℤ and b ≠ 0?`
+                                : `3. ${frac(pVal, qVal)} යන සංඛ්‍යාව a, b ∈ ℤ (b ≠ 0) වන පරිදි a/b ආකාරයෙන් පවතී ද? Classify it.` ,
+                            options: [ratOpt, irrOpt],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: Ratio of two integers with non-zero denominator is rational.` : `💡 ඉඟිය: නිඛිල දෙකක භාගයක් (හරය ≠ 0) පරිමේය සංඛ්‍යාවකි.`,
+                            explanation: isEn ? `${frac(pVal, qVal)} is <strong>${ratOpt}</strong>` : `${frac(pVal, qVal)} යනු <strong>${ratOpt}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Creative 1.2 — Q04" : "නිර්මාණශීලී 1.2 — ගැටළුව 04",
+                            type: "mcq",
+                            text: isEn
+                                ? `4. Classify the terminating decimal <strong>${decVal}</strong>.`
+                                : `4. <strong>${decVal}</strong> යන අන්ත දශමය කුමන සංඛ්‍යා වර්ගයකට අයත් ද?`,
+                            options: [ratOpt, irrOpt],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: Every terminating decimal can be written as a fraction of integers.` : `💡 ඉඟිය: සෑම අන්ත දශමයක්ම භාගයක් ලෙස ලිවිය හැකි බැවින් පරිමේය වේ.`,
+                            explanation: isEn ? `${decVal} is <strong>${ratOpt}</strong>` : `${decVal} යනු <strong>${ratOpt}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Creative 1.2 — Q05" : "නිර්මාණශීලී 1.2 — ගැටළුව 05",
+                            type: "mcq",
+                            text: isEn
+                                ? `5. Classify <strong>0.202002000200002...</strong>`
+                                : `5. <strong>0.202002000200002...</strong> යන දශම සංඛ්‍යාව කුමන වර්ගයකට අයත් ද?`,
+                            options: [irrOpt, ratOpt],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: The number of zeros increases each time; no repeating block exists.` : `💡 ඉඟිය: ශූන්‍ය ගණන ක්‍රමයෙන් වැඩි වන බැවින් සමාවර්ත වන ඛණ්ඩයක් නැත.`,
+                            explanation: isEn ? `Non-recurring infinite decimal ⇒ <strong>${irrOpt}</strong>` : `සමාවර්ත නොවන අනන්ත දශමයකි ⇒ <strong>${irrOpt}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Creative 1.2 — Q06" : "නිර්මාණශීලී 1.2 — ගැටළුව 06",
+                            type: "mcq",
+                            text: isEn
+                                ? `6. What is the approximate value 22/7 used for π? Is 22/7 rational or irrational?`
+                                : `6. π සඳහා ආසන්න අගයක් ලෙස ගන්නා ${frac(22, 7)} යනු කුමන සංඛ්‍යාවක් ද?`,
+                            options: [ratOpt, irrOpt],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: π is irrational, whereas the fraction 22/7 is a ratio of two integers.` : `💡 ඉඟිය: π අපරිමේය වුවද, 22/7 යනු නිඛිල දෙකක භාගයකි.`,
+                            explanation: isEn ? `${frac(22, 7)} is <strong>${ratOpt}</strong> (π is irrational)` : `${frac(22, 7)} යනු <strong>${ratOpt}</strong> (π අපරිමේය වේ)`
+                        },
+                        {
+                            ex: isEn ? "Creative 1.2 — Q07" : "නිර්මාණශීලී 1.2 — ගැටළුව 07",
+                            type: "mcq",
+                            text: isEn
+                                ? `7. Statement: "Having a visible pattern in digits automatically makes an infinite decimal rational."`
+                                : `7. ප්‍රකාශය: "අනන්ත දශමයක ඉලක්කම් අතර රටාවක් පැවතීමෙන් පමණක් එය පරිමේය වේ."`,
+                            options: [falseOpt, trueOpt],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: 0.1010010001... has a clear pattern yet is irrational (no recurring block).` : `💡 ඉඟිය: 0.1010010001... හි රටාවක් තිබුණද, සමාවර්ත ඛණ්ඩයක් නොමැති බැවින් අපරිමේය වේ.`,
+                            explanation: isEn ? `<strong>${falseOpt}</strong> — A recurring block is required for rationality` : `<strong>${falseOpt}</strong> — පරිමේය වීමට සමාවර්ත ඛණ්ඩයක් තිබිය යුතුය`
+                        },
+                        {
+                            ex: isEn ? "Creative 1.2 — Q08" : "නිර්මාණශීලී 1.2 — ගැටළුව 08",
+                            type: "mcq",
+                            text: isEn
+                                ? `8. Statement: "Every integer belongs to the set of rational numbers (ℤ ⊂ ℚ)."`
+                                : `8. ප්‍රකාශය: "සෑම නිඛිලයක්ම පරිමේය සංඛ්‍යා කුලකයට අයත් වේ (ℤ ⊂ ℚ)."`,
+                            options: [trueOpt, falseOpt],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: Any integer n can be written as n/1.` : `💡 ඉඟිය: ඕනෑම නිඛිලයක් n/1 ලෙස භාගයක් ලෙස ලිවිය හැක.`,
+                            explanation: isEn ? `<strong>${trueOpt}</strong>` : `<strong>${trueOpt}</strong>`
+                        },
+                        {
+                            ex: isEn ? "Creative 1.2 — Q09" : "නිර්මාණශීලී 1.2 — ගැටළුව 09",
+                            type: "mcq",
+                            text: isEn
+                                ? `9. In the real number set ℝ, which statement is TRUE about ℚ and ℚ'?`
+                                : `9. තාත්වික සංඛ්‍යා කුලකය (ℝ) තුළ ℚ සහ ℚ' පිළිබඳ නිවැරදි ප්‍රකාශය කුමක් ද?`,
+                            options: [
+                                isEn ? "ℚ ∪ ℚ' = ℝ and ℚ ∩ ℚ' = ∅" : "ℚ ∪ ℚ' = ℝ සහ ℚ ∩ ℚ' = ∅",
+                                isEn ? "ℚ ∩ ℚ' ≠ ∅" : "ℚ ∩ ℚ' ≠ ∅",
+                                isEn ? "ℚ' ⊂ ℚ" : "ℚ' ⊂ ℚ",
+                                isEn ? "ℝ = ℚ only" : "ℝ = ℚ පමණි"
+                            ],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: Rational and irrational numbers have no common elements and together form ℝ.` : `💡 ඉඟිය: පරිමේය හා අපරිමේය සංඛ්‍යාවල පොදු අවයව නැති අතර එකතුව ℝ වේ.`,
+                            explanation: isEn ? `<strong>ℚ ∪ ℚ' = ℝ and ℚ ∩ ℚ' = ∅</strong>` : `<strong>ℚ ∪ ℚ' = ℝ සහ ℚ ∩ ℚ' = ∅</strong>`
+                        },
+                        {
+                            ex: isEn ? "Creative 1.2 — Q10" : "නිර්මාණශීලී 1.2 — ගැටළුව 10",
+                            type: "mcq",
+                            text: isEn
+                                ? `10. Which pair consists of one rational and one irrational number?`
+                                : `10. පහත යුගල අතරින් එක් පරිමේය සංඛ්‍යාවක් සහ එක් අපරිමේය සංඛ්‍යාවක් ඇති යුගලය කුමක් ද?`,
+                            options: [
+                                `${frac(5, 8)} , ${surd(7)}`,
+                                `${surd(2)} , ${surd(3)}`,
+                                `${frac(1, 2)} , 0.75`,
+                                `${surd(5)} , π`
+                            ],
+                            correctIdx: 0,
+                            hint: isEn ? `💡 Hint: 5/8 is rational (ℚ) and √7 is irrational (ℚ').` : `💡 ඉඟිය: 5/8 පරිමේය වන අතර √7 අපරිමේය වේ.`,
+                            explanation: isEn ? `${frac(5, 8)} ∈ ℚ and ${surd(7)} ∈ ℚ'` : `${frac(5, 8)} ∈ ℚ සහ ${surd(7)} ∈ ℚ'`
+                        }
+                    ]
+                };
+            }
+
+            // -----------------------------------------------------------------
+            // මට්ටම 03: කරණි සුළු කිරීම (නව නිර්මාණශීලී ගැටළු 10)
+            // -----------------------------------------------------------------
+            const cv = customVars.lvl2;
+            const k1 = useCustom ? cv.coeffK : pick([2, 3, 4, 5, 6]);
+            const p1 = useCustom ? cv.baseP : pick([2, 3, 5, 7]);
+            const rad1 = k1 * k1 * p1;
+
+            const k2 = pick([2, 3, 4, 5]);
+            const p2 = pick([2, 3, 5, 7]);
+            const rad2 = k2 * k2 * p2;
+
+            const a3 = useCustom ? cv.addA : pick([3, 4, 5, 6]);
+            const b3 = useCustom ? cv.addB : pick([4, 5, 6, 7]);
+            const c3 = pick([1, 2, 3]);
+            const p3 = p1;
+
+            const x4 = pick([4, 5, 6]), y4 = pick([5, 6, 7]);
+            const m4 = pick([1, 2, 3]), n4 = pick([1, 2, 3]);
+
+            const g5a = pick([2, 3, 4]), g5b = pick([2, 3, 5]);
+            const gp5a = pick([2, 3]), gp5b = pick([5, 7]);
+
+            const dK = pick([2, 3, 4]), dBase = pick([2, 3, 5]);
+            const dMult = pick([2, 3, 4]); // (dMult * dK * sqrt(dBase)) / (dK * sqrt(dBase)) = dMult
+
+            const rM = pick([2, 3, 4, 5, 7]), rP = pick([2, 3, 5]);
+            const rDen = pick([2, 3, 5, 7]), rNum = pick([4, 6, 8, 10]);
+
+            const combA = pick([2, 3, 4]), combB = pick([1, 2, 3]), combP = pick([2, 3, 5]);
+            // combA * sqrt(4 * combP) + combB * sqrt(9 * combP) = (2*combA + 3*combB) * sqrt(combP)
+            const ans9 = 2 * combA + 3 * combB;
+
+            const p10 = pick([2, 3]);
+            const t10a = pick([3, 4, 5]), t10b = pick([1, 2]), t10c = pick([2, 3, 4]);
+            // t10a * sqrt(9*p10) - t10b * sqrt(4*p10) + (t10c * p10)/sqrt(p10)
+            // = (3*t10a - 2*t10b + t10c) * sqrt(p10)
+            const ans10 = 3 * t10a - 2 * t10b + t10c;
+
+            return {
+                title: isEn
+                    ? "📘 Level 03 (Creative Set 1.3): Surd Equations, Simplification & Rationalization (10 Qs)"
+                    : "📘 මට්ටම 03 (නිර්මාණශීලී 1.3): කරණි සමීකරණ, සුළු කිරීම් හා හරය පරිමේය කිරීම (ගැටළු 10)",
+                overview: isEn
+                    ? "Solve newly created surd problems involving unknown coefficients, entire surds, combined operations, and rationalized denominators. Enter integer answers."
+                    : "අඥාත සංගුණක, අඛිල කරණි, සංයුක්ත සුළු කිරීම් සහ හරය පරිමේය කිරීම ආශ්‍රිත නව නිර්මාණශීලී ගැටළු 10ට නිවැරදි නිඛිල පිළිතුරු ලබා දෙන්න.",
+                questions: [
+                    {
+                        ex: isEn ? "Creative 1.3 — Q01" : "නිර්මාණශීලී 1.3 — ගැටළුව 01",
+                        type: "num",
+                        text: isEn
+                            ? `1. Given ${surd(rad1)} = m${surd(p1)}, find the integer value of <strong>m</strong>.`
+                            : `1. ${surd(rad1)} = m${surd(p1)} නම්, <strong>m</strong> හි අගය සොයන්න.`,
+                        prefix: "m =", suffix: "", correctValue: k1,
+                        hint: isEn ? `💡 Hint: ${rad1} = ${k1 * k1} × ${p1}, so √${rad1} = ${k1}√${p1}.` : `💡 ඉඟිය: ${rad1} = ${k1 * k1} × ${p1} ලෙස වෙන් කර සුළු කරන්න.`,
+                        explanation: isEn ? `${surd(rad1)} = <strong>${k1}${surd(p1)}</strong> ⇒ m = <strong>${k1}</strong>` : `${surd(rad1)} = <strong>${k1}${surd(p1)}</strong> ⇒ m = <strong>${k1}</strong>`
+                    },
+                    {
+                        ex: isEn ? "Creative 1.3 — Q02" : "නිර්මාණශීලී 1.3 — ගැටළුව 02",
+                        type: "num",
+                        text: isEn
+                            ? `2. If ${k2}${surd(p2)} = ${surd("w")}, find <strong>w</strong>.`
+                            : `2. ${k2}${surd(p2)} = ${surd("w")} අඛිල කරණියක් ලෙස දැක්වූ විට <strong>w</strong> සොයන්න.`,
+                        prefix: "w =", suffix: "", correctValue: rad2,
+                        hint: isEn ? `💡 Hint: Square ${k2} inside the radical: ${k2 * k2} × ${p2}.` : `💡 ඉඟිය: ${k2} වර්ග කර (√${k2 * k2}) ${p2} සමඟ ගුණ කරන්න.`,
+                        explanation: isEn ? `${k2}${surd(p2)} = <strong>${surd(rad2)}</strong> ⇒ w = <strong>${rad2}</strong>` : `${k2}${surd(p2)} = <strong>${surd(rad2)}</strong> ⇒ w = <strong>${rad2}</strong>`
+                    },
+                    {
+                        ex: isEn ? "Creative 1.3 — Q03" : "නිර්මාණශීලී 1.3 — ගැටළුව 03",
+                        type: "num",
+                        text: isEn
+                            ? `3. Find <strong>t</strong> when ${a3}${surd(p3)} + ${b3}${surd(p3)} − ${c3}${surd(p3)} = t${surd(p3)}.`
+                            : `3. ${a3}${surd(p3)} + ${b3}${surd(p3)} − ${c3}${surd(p3)} = t${surd(p3)} නම්, <strong>t</strong> හි අගය සොයන්න.`,
+                        prefix: "t =", suffix: "", correctValue: a3 + b3 - c3,
+                        hint: isEn ? `💡 Hint: Calculate ${a3} + ${b3} − ${c3}.` : `💡 ඉඟිය: ${a3} + ${b3} − ${c3} ගණනය කරන්න.`,
+                        explanation: isEn ? `t = ${a3} + ${b3} − ${c3} = <strong>${a3 + b3 - c3}</strong>` : `t = ${a3} + ${b3} − ${c3} = <strong>${a3 + b3 - c3}</strong>`
+                    },
+                    {
+                        ex: isEn ? "Creative 1.3 — Q04" : "නිර්මාණශීලී 1.3 — ගැටළුව 04",
+                        type: "num",
+                        text: isEn
+                            ? `4. Simplify ${x4}${surd(2)} + ${y4}${surd(3)} − ${m4}${surd(2)} + ${n4}${surd(3)} = p${surd(2)} + q${surd(3)}. Find <strong>p + q</strong>.`
+                            : `4. ${x4}${surd(2)} + ${y4}${surd(3)} − ${m4}${surd(2)} + ${n4}${surd(3)} = p${surd(2)} + q${surd(3)} නම්, <strong>p + q</strong> සොයන්න.`,
+                        prefix: "p + q =", suffix: "", correctValue: (x4 - m4) + (y4 + n4),
+                        hint: isEn ? `💡 Hint: p = ${x4} − ${m4} and q = ${y4} + ${n4}.` : `💡 ඉඟිය: p = ${x4} − ${m4} සහ q = ${y4} + ${n4} සොයා එකතු කරන්න.`,
+                        explanation: isEn ? `p = ${x4 - m4}, q = ${y4 + n4} ⇒ p + q = <strong>${(x4 - m4) + (y4 + n4)}</strong>` : `p = ${x4 - m4}, q = ${y4 + n4} ⇒ p + q = <strong>${(x4 - m4) + (y4 + n4)}</strong>`
+                    },
+                    {
+                        ex: isEn ? "Creative 1.3 — Q05" : "නිර්මාණශීලී 1.3 — ගැටළුව 05",
+                        type: "num",
+                        text: isEn
+                            ? `5. Given ${g5a}${surd(gp5a)} × ${g5b}${surd(gp5b)} = c${surd(gp5a * gp5b)}, find <strong>c</strong>.`
+                            : `5. ${g5a}${surd(gp5a)} × ${g5b}${surd(gp5b)} = c${surd(gp5a * gp5b)} නම්, <strong>c</strong> හි අගය සොයන්න.`,
+                        prefix: "c =", suffix: "", correctValue: g5a * g5b,
+                        hint: isEn ? `💡 Hint: Multiply the rational numbers ${g5a} and ${g5b}.` : `💡 ඉඟිය: පරිමේය සංඛ්‍යා වන ${g5a} හා ${g5b} ගුණ කරන්න.`,
+                        explanation: isEn ? `c = ${g5a} × ${g5b} = <strong>${g5a * g5b}</strong>` : `c = ${g5a} × ${g5b} = <strong>${g5a * g5b}</strong>`
+                    },
+                    {
+                        ex: isEn ? "Creative 1.3 — Q06" : "නිර්මාණශීලී 1.3 — ගැටළුව 06",
+                        type: "num",
+                        text: isEn
+                            ? `6. Simplify: (${dMult * dK})${surd(dK * dK * dBase)} ÷ ${dK}${surd(dBase)}`
+                            : `6. සුළු කරන්න: (${dMult * dK})${surd(dK * dK * dBase)} ÷ ${dK}${surd(dBase)}`,
+                        prefix: "", suffix: "", correctValue: dMult * dK,
+                        hint: isEn ? `💡 Hint: ${surd(dK * dK * dBase)} = ${dK}${surd(dBase)}. Cancel common terms.` : `💡 ඉඟිය: ${surd(dK * dK * dBase)} = ${dK}${surd(dBase)} ලෙස ආදේශ කර බෙදන්න.`,
+                        explanation: isEn ? `Result = <strong>${dMult * dK}</strong>` : `පිළිතුර = <strong>${dMult * dK}</strong>`
+                    },
+                    {
+                        ex: isEn ? "Creative 1.3 — Q07" : "නිර්මාණශීලී 1.3 — ගැටළුව 07",
+                        type: "num",
+                        text: isEn
+                            ? `7. Rationalize ${frac(rM * rP, surd(rP))} into the form a${surd(rP)}. Find <strong>a</strong>.`
+                            : `7. ${frac(rM * rP, surd(rP))} හි හරය පරිමේය කර a${surd(rP)} ලෙස ලියූ විට <strong>a</strong> සොයන්න.`,
+                        prefix: "a =", suffix: "", correctValue: rM,
+                        hint: isEn ? `💡 Hint: Multiply numerator and denominator by ${surd(rP)}.` : `💡 ඉඟිය: ලවය හා හරය ${surd(rP)} න් ගුණ කර සුළු කරන්න.`,
+                        explanation: isEn ? `(${rM * rP}${surd(rP)}) ÷ ${rP} = ${rM}${surd(rP)} ⇒ a = <strong>${rM}</strong>` : `(${rM * rP}${surd(rP)}) ÷ ${rP} = ${rM}${surd(rP)} ⇒ a = <strong>${rM}</strong>`
+                    },
+                    {
+                        ex: isEn ? "Creative 1.3 — Q08" : "නිර්මාණශීලී 1.3 — ගැටළුව 08",
+                        type: "num",
+                        text: isEn
+                            ? `8. Rationalize the denominator of ${frac(rNum, surd(rDen))}. What is the resulting integer denominator?`
+                            : `8. ${frac(rNum, surd(rDen))} හි හරය පරිමේය කළ විට හරයේ ලැබෙන නිඛිලය කුමක් ද?`,
+                        prefix: "", suffix: "", correctValue: rDen,
+                        hint: isEn ? `💡 Hint: ${surd(rDen)} × ${surd(rDen)} = ${rDen}.` : `💡 ඉඟිය: ${surd(rDen)} × ${surd(rDen)} = ${rDen} වේ.`,
+                        explanation: isEn ? `Integer denominator = <strong>${rDen}</strong>` : `හරයේ නිඛිලය = <strong>${rDen}</strong>`
+                    },
+                    {
+                        ex: isEn ? "Creative 1.3 — Q09" : "නිර්මාණශීලී 1.3 — ගැටළුව 09",
+                        type: "num",
+                        text: isEn
+                            ? `9. Given ${combA}${surd(4 * combP)} + ${combB}${surd(9 * combP)} = r${surd(combP)}, find <strong>r</strong>.`
+                            : `9. ${combA}${surd(4 * combP)} + ${combB}${surd(9 * combP)} = r${surd(combP)} නම්, <strong>r</strong> හි අගය සොයන්න.`,
+                        prefix: "r =", suffix: "", correctValue: ans9,
+                        hint: isEn ? `💡 Hint: ${surd(4 * combP)} = 2${surd(combP)} and ${surd(9 * combP)} = 3${surd(combP)}.` : `💡 ඉඟිය: ${surd(4 * combP)} = 2${surd(combP)} සහ ${surd(9 * combP)} = 3${surd(combP)} ලෙස සුළු කරන්න.`,
+                        explanation: isEn ? `r = 2(${combA}) + 3(${combB}) = <strong>${ans9}</strong>` : `r = 2(${combA}) + 3(${combB}) = <strong>${ans9}</strong>`
+                    },
+                    {
+                        ex: isEn ? "Creative 1.3 — Q10" : "නිර්මාණශීලී 1.3 — ගැටළුව 10",
+                        type: "num",
+                        text: isEn
+                            ? `10. Simplify ${t10a}${surd(9 * p10)} − ${t10b}${surd(4 * p10)} + ${frac(t10c * p10, surd(p10))} = s${surd(p10)}. Find <strong>s</strong>.`
+                            : `10. ${t10a}${surd(9 * p10)} − ${t10b}${surd(4 * p10)} + ${frac(t10c * p10, surd(p10))} = s${surd(p10)} නම්, <strong>s</strong> සොයන්න.`,
+                        prefix: "s =", suffix: "", correctValue: ans10,
+                        hint: isEn ? `💡 Hint: Express each term with ${surd(p10)}: 3(${t10a}) − 2(${t10b}) + ${t10c}.` : `💡 ඉඟිය: සියලු පද ${surd(p10)} ඇසුරෙන් ලියන්න: 3(${t10a}) − 2(${t10b}) + ${t10c}.`,
+                        explanation: isEn ? `s = ${3 * t10a} − ${2 * t10b} + ${t10c} = <strong>${ans10}</strong>` : `s = ${3 * t10a} − ${2 * t10b} + ${t10c} = <strong>${ans10}</strong>`
+                    }
+                ]
+            };
+        }
+
+        /* =====================================================================
+           පාලන ක්‍රියාවලිය (State, Timers & UI Rendering)
+           ===================================================================== */
+        const LEVEL_META = {
+            si: [
+                { num: "මට්ටම 01 • 1.1 අභ්‍යාසය", name: "අන්ත හා සමාවර්ත දශම", desc: "නව ගැටළු, විචල්‍ය අගයන් හා තිත් අංකනය (ගැටළු 10)" },
+                { num: "මට්ටම 02 • 1.2 අභ්‍යාසය", name: "පරිමේය හා අපරිමේය සංඛ්‍යා", desc: "සංඛ්‍යා වර්ගීකරණය, කුලක හා ⭐ තරුව (ගැටළු 10)" },
+                { num: "මට්ටම 03 • 1.3 අභ්‍යාසය", name: "කරණි සුළු කිරීම", desc: "නව කරණි ගැටළු, විචල්‍ය අගයන් හා පරිමේය කිරීම (ගැටළු 10)" }
+            ],
+            en: [
+                { num: "Level 01 • Exercise 1.1", name: "Terminating & Recurring Decimals", desc: "Creative problems, custom variables & dot form (10 Qs)" },
+                { num: "Level 02 • Exercise 1.2", name: "Rational & Irrational Numbers", desc: "Classification, number sets & ⭐ star (10 Qs)" },
+                { num: "Level 03 • Exercise 1.3", name: "Simplifying Surds", desc: "Creative surds, custom variables & rationalization (10 Qs)" }
+            ]
+        };
+
+        let currentLang = 'si', currentLevelIdx = 0, activeLevelData = null;
+        let qSeconds = [], qSolved = [], qSelectedMcq = [], activeQIndex = -1, timerRunning = false, masterTimer = null;
+
+        function buildLevelCards() {
+            const container = document.getElementById('levelCardsContainer');
+            const isEn = (currentLang === 'en');
+            const cards = LEVEL_META[currentLang];
+            container.innerHTML = cards.map((c, idx) => {
+                const earned = hasStar(idx);
+                const activeCls = (idx === currentLevelIdx) ? 'active' : '';
+                const starCls = earned ? 'completed-star' : '';
+                const enCls = isEn ? 'en-mode' : '';
+                const starBadge = earned
+                    ? `<span class="card-star-status">⭐ ${isEn ? 'Star Earned' : 'තරුව ලබාගෙන ඇත'}</span>`
+                    : `<span class="card-star-status pending">☆ ${isEn ? '1 Star' : 'තරුවක් සඳහා'}</span>`;
+                return `
+                    <div class="rb-prob-card ${enCls} ${activeCls} ${starCls}" onclick="selectLevel(${idx}, false)">
+                        <div>
+                            <div class="rb-pcard-top">
+                                <span class="rb-pcard-badge">${c.num}</span>
+                                ${starBadge}
+                            </div>
+                            <div class="rb-pcard-title">${c.name}</div>
+                            <div class="rb-pcard-sub">${c.desc}</div>
+                        </div>
+                        <div class="rb-pcard-btn">${isEn ? 'Select Level (10 Qs) →' : 'මට්ටම තෝරන්න (ගැටළු 10) →'}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function startSession() {
+            document.getElementById('l01StartGate').style.display = 'none';
+            document.getElementById('l01ActiveWorkspace').style.display = 'block';
+            timerRunning = true;
+            activeQIndex = 0;
+            startMasterTimer();
+            updateTimersUI();
+            const firstInp = document.getElementById('qInput-0');
+            if (firstInp) { setActiveQuestion(0); firstInp.focus(); }
+            else { setActiveQuestion(0); }
+        }
+
+        function startMasterTimer() {
+            if (masterTimer) return;
+            masterTimer = setInterval(() => {
+                if (timerRunning && activeQIndex !== -1 && !qSolved[activeQIndex]) {
+                    qSeconds[activeQIndex]++;
+                    updateTimersUI();
+                }
+            }, 1000);
+        }
+
+        function stopMasterTimer() {
+            timerRunning = false;
+            if (masterTimer) { clearInterval(masterTimer); masterTimer = null; }
+        }
+
+        function updateTimersUI() {
+            let total = 0;
+            for (let i = 0; i < qSeconds.length; i++) {
+                total += qSeconds[i];
+                const badge = document.getElementById(`qTimer-${i}`);
+                if (badge) {
+                    badge.textContent = '⏱️ ' + formatTime(qSeconds[i], currentLang);
+                    badge.classList.remove('running', 'done');
+                    if (qSolved[i]) badge.classList.add('done');
+                    else if (timerRunning && i === activeQIndex) badge.classList.add('running');
+                }
+            }
+            document.getElementById('totalTimeDisplay').textContent = formatTime(total, currentLang);
+        }
+
+        function setActiveQuestion(idx) {
+            if (qSolved[idx]) return;
+            activeQIndex = idx;
+            document.querySelectorAll('#questionsContainer .question-card').forEach((card, i) => {
+                card.classList.toggle('active-q', i === idx && !qSolved[i]);
+            });
+            updateTimersUI();
+        }
+
+        function selectMcqOption(qIdx, optIdx) {
+            if (qSolved[qIdx]) return;
+            document.getElementById('alertMsg').style.display = 'none';
+            setActiveQuestion(qIdx);
+            qSelectedMcq[qIdx] = optIdx;
+            document.querySelectorAll(`#mcqGroup-${qIdx} .mcq-opt-btn`).forEach((btn, idx) => {
+                btn.classList.remove('opt-wrong');
+                btn.classList.toggle('selected', idx === optIdx);
+            });
+        }
+
+        function onInputTyping(i) {
+            document.getElementById('alertMsg').style.display = 'none';
+            setActiveQuestion(i);
+            const inp = document.getElementById(`qInput-${i}`);
+            if (inp && inp.classList.contains('input-wrong')) inp.classList.remove('input-wrong');
+        }
+
+        function handleKey(e, i) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                for (let next = i + 1; next < activeLevelData.questions.length; next++) {
+                    if (!qSolved[next]) {
+                        const nxtEl = document.getElementById(`qInput-${next}`);
+                        if (nxtEl) nxtEl.focus();
+                        return;
+                    }
+                }
+                checkAnswers();
+            }
+        }
+
+        function parseShortAnswer(rawStr) {
+            if (!rawStr) return NaN;
+            let cleaned = rawStr.replace(/[\s,]/g, '').replace(/−/g, '-').trim().replace(/\.$/, '');
+            if (cleaned === '' || !/^-?\d+(\.\d+)?$/.test(cleaned)) return NaN;
+            return Number(cleaned);
+        }
+
+        function renderLevelUI(autoStart = false) {
+            stopMasterTimer();
+            const isEn = (currentLang === 'en');
+            const lvl = activeLevelData;
+            const totalQ = lvl.questions.length;
+
+            qSeconds = new Array(totalQ).fill(0);
+            qSolved = new Array(totalQ).fill(false);
+            qSelectedMcq = new Array(totalQ).fill(-1);
+            activeQIndex = -1;
+
+            document.getElementById('langBtnSi').classList.toggle('active', !isEn);
+            document.getElementById('langBtnEn').classList.toggle('active', isEn);
+            updateStarHeaderUI();
+            buildLevelCards();
+            renderCustomVariableControls();
+
+            document.getElementById('l01MainTitle').textContent = isEn
+                ? '🔢 Lesson 01: Real Numbers (Exercises 1.1, 1.2 & 1.3)'
+                : '🔢 01 පාඩම: තාත්වික සංඛ්‍යා (අභ්‍යාස 1.1, 1.2 & 1.3)';
+
+            const meta = LEVEL_META[currentLang][currentLevelIdx];
+            const alreadyEarned = hasStar(currentLevelIdx);
+            document.getElementById('l01GateTitle').textContent = isEn
+                ? `📘 ${meta.num}: ${meta.name} ${alreadyEarned ? '(⭐ Star Earned)' : ''}`
+                : `📘 ${meta.num}: ${meta.name} ${alreadyEarned ? '(⭐ තරුව ලබාගෙන ඇත)' : ''}`;
+            document.getElementById('l01GateDesc').innerHTML = isEn
+                ? 'Click <strong>"Start Answering (10 Problems)"</strong> below to reveal all 10 problems. Complete all 10 problems to earn a ⭐ Star for this level!'
+                : 'පහත <strong>"පිළිතුරු සැපයීම අරඹන්න (ගැටළු 10)"</strong> මත click කළ පසු ගැටළු 10 ප්‍රදර්ශනය වේ. ගැටළු 10ම නිවැරදිව විසඳා මෙම මට්ටමට අදාළ ⭐ තරුව දිනාගන්න!';
+            document.getElementById('l01BeginBtn').textContent = isEn
+                ? '▶️ Start Answering (10 Problems)'
+                : '▶️ පිළිතුරු සැපයීම අරඹන්න (ගැටළු 10)';
+
+            document.getElementById('l01StartGate').style.display = 'block';
+            document.getElementById('l01ActiveWorkspace').style.display = 'none';
+
+            document.getElementById('lblTotalTime').textContent = isEn ? '⏱️ Total Time:' : '⏱️ මුළු ගත වූ කාලය:';
+            document.getElementById('lblScore').textContent = isEn ? '🎯 Score:' : '🎯 ලකුණු:';
+            document.getElementById('liveScoreDisplay').textContent = `0 / ${totalQ}`;
+
+            document.getElementById('topRandomBtn').textContent = isEn ? '🎲 New Values' : '🎲 වෙනත් අගයන්';
+            document.getElementById('bottomRandomBtn').textContent = isEn ? '🎲 New Values' : '🎲 වෙනත් අගයන්';
+            document.getElementById('l01PracticeAgainBtn').textContent = isEn
+                ? '🎲 New Values (Practise Same Star Level)'
+                : '🎲 වෙනත් අගයන් (එම තරු මට්ටමේම පුහුණු වන්න)';
+
+            document.getElementById('levelTitle').innerHTML = lvl.title;
+            document.getElementById('levelOverview').innerHTML = lvl.overview;
+            document.getElementById('instructionNote').innerHTML = isEn
+                ? '✍️ Instructions: Timer is running! Answer all 10 problems below to earn your ⭐ Star for this level.'
+                : '✍️ උපදෙස්: ගැටළු දිස් වූ මොහොතේ සිට කාලය ගණනය වේ! ගැටළු 10ටම නිවැරදි පිළිතුරු ලබා දී මෙම මට්ටමේ ⭐ තරුව දිනාගන්න.';
+
+            document.getElementById('scoreCard').classList.remove('show');
+            document.getElementById('alertMsg').style.display = 'none';
+
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.textContent = isEn ? '✅ Check All 10 Answers' : '✅ පිළිතුරු 10 පරීක්ෂා කරන්න';
+            submitBtn.className = 'act-btn btn-submit';
+            submitBtn.disabled = false;
+            submitBtn.style.opacity = '1';
+            submitBtn.style.cursor = 'pointer';
+            document.getElementById('resetBtn').textContent = isEn ? '🔄 Clear Answers' : '🔄 පිළිතුරු මකන්න';
+
+            document.getElementById('questionsContainer').innerHTML = lvl.questions.map((q, i) => {
+                let inputHtml = '';
+                if (q.type === 'mcq') {
+                    inputHtml = `<div class="mcq-options-grid" id="mcqGroup-${i}">
+                        ${q.options.map((opt, oIdx) => `<button type="button" class="mcq-opt-btn" id="opt-${i}-${oIdx}" onclick="selectMcqOption(${i}, ${oIdx})">${opt}</button>`).join('')}
+                    </div>`;
+                } else {
+                    inputHtml = `<div class="short-answer-group">
+                        ${q.prefix ? `<span class="currency-prefix">${q.prefix}</span>` : ''}
+                        <input type="text" class="short-answer-input" id="qInput-${i}" placeholder="${isEn ? 'Type whole number' : 'පූර්ණ සංඛ්‍යාව ටයිප් කරන්න'}" onfocus="setActiveQuestion(${i})" oninput="onInputTyping(${i})" onkeydown="handleKey(event, ${i})" autocomplete="off">
+                        ${q.suffix ? `<span class="unit-suffix">${q.suffix}</span>` : ''}
+                    </div>`;
+                }
+                return `
+                    <div class="question-card" id="qCard-${i}">
+                        <div class="q-header-row">
+                            <div style="flex:1;">
+                                <span class="q-exercise-badge">${q.ex}</span>
+                                <div class="question-text">${q.text}</div>
+                            </div>
+                            <div class="q-timer-badge" id="qTimer-${i}">⏱️ ${formatTime(0, currentLang)}</div>
+                        </div>
+                        ${inputHtml}
+                        <div class="explanation-box" id="exp-${i}"></div>
+                    </div>
+                `;
+            }).join('');
+
+            updateTimersUI();
+            if (autoStart) startSession();
+        }
+
+        function selectLevel(lvlIdx, autoStart = false) {
+            currentLevelIdx = lvlIdx;
+            activeLevelData = generateLevelData(currentLang, lvlIdx, false);
+            renderLevelUI(autoStart);
+        }
+
+        function switchMedium(lang) {
+            if (currentLang === lang) return;
+            currentLang = lang;
+            selectLevel(currentLevelIdx, false);
+        }
+
+        function randomizeCurrentLevel() {
+            activeLevelData = generateLevelData(currentLang, currentLevelIdx, false);
+            renderLevelUI(true);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function practiceSameLevelNewValues() {
+            randomizeCurrentLevel();
+        }
+
+        function goToNextLevel() {
+            const nextLvl = (currentLevelIdx + 1) % 3;
+            selectLevel(nextLvl, false);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetCurrentAnswers() {
+            renderLevelUI(true);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function checkAnswers() {
+            const isEn = (currentLang === 'en');
+            const lvl = activeLevelData;
+            const totalQ = lvl.questions.length;
+
+            for (let i = 0; i < totalQ; i++) {
+                if (qSolved[i]) continue;
+                const q = lvl.questions[i];
+                if (q.type === 'mcq' && qSelectedMcq[i] === -1) {
+                    const alertBox = document.getElementById('alertMsg');
+                    alertBox.textContent = isEn
+                        ? `Please select an option for Problem (${i + 1}) before checking!`
+                        : `කරුණාකර පිළිතුරු පරීක්ෂා කිරීමට පෙර (${i + 1}) වන ගැටළුව සඳහා පිළිතුරක් තෝරන්න!`;
+                    alertBox.style.display = 'block';
+                    alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    return;
+                } else if (q.type !== 'mcq') {
+                    const inp = document.getElementById(`qInput-${i}`);
+                    if (inp.value.trim() === '') {
+                        const alertBox = document.getElementById('alertMsg');
+                        alertBox.textContent = isEn
+                            ? `Please enter your answer for Problem (${i + 1}) before checking!`
+                            : `කරුණාකර පිළිතුරු පරීක්ෂා කිරීමට පෙර (${i + 1}) වන ගැටළුව සඳහා පිළිතුර ඇතුළත් කරන්න!`;
+                        alertBox.style.display = 'block';
+                        alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        inp.focus();
+                        return;
+                    }
+                }
+            }
+
+            let score = 0, firstWrongIdx = -1;
+            lvl.questions.forEach((q, i) => {
+                const expBox = document.getElementById(`exp-${i}`);
+                const card = document.getElementById(`qCard-${i}`);
+                if (qSolved[i]) { score++; return; }
+
+                if (q.type === 'mcq') {
+                    const chosen = qSelectedMcq[i];
+                    const opts = document.querySelectorAll(`#mcqGroup-${i} .mcq-opt-btn`);
+                    if (chosen === q.correctIdx) {
+                        score++;
+                        qSolved[i] = true;
+                        card.classList.remove('active-q');
+                        opts.forEach((btn, idx) => {
+                            btn.disabled = true;
+                            btn.classList.remove('selected', 'opt-wrong');
+                            if (idx === q.correctIdx) btn.classList.add('opt-correct');
+                        });
+                        expBox.className = 'explanation-box show is-correct';
+                        expBox.innerHTML = `<div class="status-badge correct">${isEn ? '✔ Correct!' : '✔ නිවැරදියි!'} (${formatTime(qSeconds[i], currentLang)})</div><div>${q.explanation}</div>`;
+                    } else {
+                        if (firstWrongIdx === -1) firstWrongIdx = i;
+                        opts.forEach((btn, idx) => { if (idx === chosen) btn.classList.add('opt-wrong'); });
+                        expBox.className = 'explanation-box show is-hint';
+                        expBox.innerHTML = `<div class="status-badge wrong">${isEn ? '✘ Incorrect — Try another option!' : '✘ වැරදියි — පහත උපදෙස් අනුව නිවැරදි පිළිතුර තෝරන්න!'}</div><span class="hint-title">${q.hint}</span>`;
+                    }
+                } else {
+                    const inp = document.getElementById(`qInput-${i}`);
+                    const userVal = parseShortAnswer(inp.value);
+                    if (!isNaN(userVal) && Math.abs(userVal - q.correctValue) < 0.001) {
+                        score++;
+                        qSolved[i] = true;
+                        inp.disabled = true;
+                        inp.classList.remove('input-wrong');
+                        inp.classList.add('input-correct');
+                        card.classList.remove('active-q');
+                        expBox.className = 'explanation-box show is-correct';
+                        expBox.innerHTML = `<div class="status-badge correct">${isEn ? '✔ Correct!' : '✔ නිවැරදියි!'} (${formatTime(qSeconds[i], currentLang)})</div><div>${q.explanation}</div>`;
+                    } else {
+                        if (firstWrongIdx === -1) firstWrongIdx = i;
+                        inp.classList.remove('input-correct');
+                        inp.classList.add('input-wrong');
+                        expBox.className = 'explanation-box show is-hint';
+                        expBox.innerHTML = `<div class="status-badge wrong">${isEn ? '✘ Incorrect — Try correcting this step!' : '✘ වැරදියි — පහත උපදෙස් අනුව නිවැරදි කරන්න!'}</div><span class="hint-title">${q.hint}</span>`;
+                    }
+                }
+            });
+
+            document.getElementById('liveScoreDisplay').textContent = `${score} / ${totalQ}`;
+            const submitBtn = document.getElementById('submitBtn');
+            const scoreCard = document.getElementById('scoreCard');
+
+            if (score === totalQ) {
+                stopMasterTimer();
+                activeQIndex = -1;
+                updateTimersUI();
+
+                const isNewStar = awardStar(currentLevelIdx);
+                updateStarHeaderUI();
+                buildLevelCards();
+
+                const earnedStars = getStarCount();
+                const totalTimeStr = document.getElementById('totalTimeDisplay').textContent;
+                const rewardBadge = document.getElementById('l01RewardBadge');
+
+                if (isNewStar) {
+                    rewardBadge.textContent = isEn
+                        ? `🌟 New Star Earned! (${earnedStars} / 3 Stars)`
+                        : `🌟 සුබ පැතුම්! ඔබට නව තරුවක් හිමි විය! (${earnedStars} / 3 තරු)`;
+                } else {
+                    rewardBadge.textContent = isEn
+                        ? `⭐ Star Level Maintained! (${earnedStars} / 3 Stars)`
+                        : `⭐ තරු මට්ටම තහවුරු කර ගන්නා ලදී! (${earnedStars} / 3 තරු)`;
+                }
+
+                document.getElementById('scoreTitle').textContent = isEn
+                    ? '🎉 Congratulations! All 10 Problems Completed'
+                    : '🎉 විශිෂ්ටයි! ගැටළු 10ම සම්පූර්ණයි';
+                document.getElementById('scoreValue').textContent = `${score} / ${totalQ}`;
+                document.getElementById('scoreMessage').textContent = isEn
+                    ? `Total time taken: ${totalTimeStr}. Click "New Values" to practise this level again, or move to the next level!`
+                    : `මුළු ගත වූ කාලය: ${totalTimeStr}. මෙම තරු මට්ටමේම තවදුරටත් පුහුණු වීමට "වෙනත් අගයන්" තෝරන්න, නැතහොත් ඊළඟ මට්ටමට යන්න!`;
+
+                const nextBtn = document.getElementById('l01NextLevelBtn');
+                if (currentLevelIdx < 2) {
+                    nextBtn.textContent = isEn
+                        ? `➡️ Go to Level 0${currentLevelIdx + 2}`
+                        : `➡️ 0${currentLevelIdx + 2} වන මට්ටමට යන්න`;
+                } else {
+                    nextBtn.textContent = isEn
+                        ? '🔄 Restart from Level 01'
+                        : '🔄 01 වන මට්ටමේ සිට නැවත පුහුණු වන්න';
+                }
+
+                scoreCard.classList.add('show');
+                scoreCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                submitBtn.textContent = isEn ? '🏆 Completed!' : '🏆 සම්පූර්ණයි!';
+                submitBtn.className = 'act-btn btn-submit';
+                submitBtn.disabled = true;
+                submitBtn.style.opacity = '0.65';
+                submitBtn.style.cursor = 'not-allowed';
+            } else {
+                submitBtn.textContent = isEn ? '🔄 Re-check Corrected Answers' : '🔄 නිවැරදි කළ පිළිතුරු නැවත පරීක්ෂා කරන්න';
+                submitBtn.className = 'act-btn btn-recheck';
+                if (firstWrongIdx !== -1) {
+                    setActiveQuestion(firstWrongIdx);
+                    const w = document.getElementById(`qInput-${firstWrongIdx}`);
+                    if (w) { w.focus(); w.select(); }
+                }
+            }
+            updateTimersUI();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            selectLevel(0, false);
+        });
+    </script>
+</body>
+</html>
