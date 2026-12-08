@@ -4,19 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>11 ශ්‍රේණිය - ගණිතය PDF සම්පත් | ගණිතගෙදර</title>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root { --primary:#7f1d1d; --secondary:#991b1b; --dark:#0f172a; --accent:#f59e0b; --light:#f8fafc; }
         * { margin:0; padding:0; box-sizing:border-box; font-family:'Noto Sans Sinhala',sans-serif; }
         body { background:var(--light); color:#1e293b; line-height:1.6; }
         header { background:linear-gradient(135deg,var(--primary),var(--dark)); color:white; text-align:center; padding:2.2rem 1rem; border-bottom:4px solid var(--accent); }
         header h1 { font-size:1.65rem; }
+        .sub-meta { font-size:0.9rem; color:#fde68a; margin-top:0.35rem; font-weight:600; }
         .nav-links { margin-top:1rem; display:flex; justify-content:center; gap:0.75rem; flex-wrap:wrap; }
         .nav-links a { color:#fcd34d; text-decoration:none; font-size:0.9rem; font-weight:600; border:1px solid var(--accent); padding:0.4rem 1rem; border-radius:6px; transition:0.2s; }
         .nav-links a:hover { background:var(--accent); color:var(--dark); }
-        .container { max-width:900px; margin:2rem auto; padding:0 1.25rem; }
+        .container { max-width:980px; margin:2rem auto; padding:0 1.25rem; }
         .cat-box { background:white; border-radius:12px; padding:1.5rem; margin-bottom:1.75rem; box-shadow:0 4px 15px rgba(0,0,0,0.05); }
-        .cat-title { font-size:1.25rem; font-weight:700; color:var(--dark); margin-bottom:1rem; padding-bottom:0.6rem; border-bottom:2px solid #e2e8f0; display:flex; align-items:center; gap:0.5rem; }
+        .cat-title { font-size:1.25rem; font-weight:700; color:var(--dark); margin-bottom:1rem; padding-bottom:0.6rem; border-bottom:2px solid #e2e8f0; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; }
         .pdf-row { background:#f8fafc; border-radius:8px; padding:1rem 1.25rem; margin-bottom:0.75rem; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem; border-left:4px solid var(--secondary); transition:transform 0.15s; }
         .pdf-row:last-child { margin-bottom:0; }
         .pdf-row:hover { transform:translateX(4px); background:#f1f5f9; }
@@ -30,6 +31,30 @@
         .dl-btn:hover { background:var(--primary); }
         .dl-btn-blue { background:#1d4ed8; }
         .dl-btn-blue:hover { background:#1e3a8a; }
+        .dl-btn-gold { background:#b45309; }
+        .dl-btn-gold:hover { background:#92400e; }
+
+        /* වාර පෙරහන් බොත්තම් */
+        .term-filter-bar { display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:1.1rem; }
+        .term-pill { padding:0.42rem 0.95rem; border-radius:999px; border:1px solid #cbd5e1; background:#f8fafc; color:#334155; font-size:0.85rem; font-weight:700; cursor:pointer; transition:0.15s; }
+        .term-pill:hover { border-color:var(--primary); color:var(--primary); }
+        .term-pill.active { background:var(--primary); color:#ffffff; border-color:var(--primary); }
+
+        /* එක් එක් පාඩමේ නමින් වෙන් වූ Cards */
+        .lesson-cards-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(275px, 1fr)); gap:1rem; }
+        .lesson-card { background:#f8fafc; border:1px solid #e2e8f0; border-top:4px solid var(--accent); border-radius:10px; padding:1.1rem; display:flex; flex-direction:column; justify-content:space-between; gap:0.85rem; transition:transform 0.15s, box-shadow 0.15s; }
+        .lesson-card:hover { transform:translateY(-3px); box-shadow:0 8px 20px rgba(15,23,42,0.08); background:#ffffff; }
+        .lesson-card-top { display:flex; justify-content:space-between; align-items:center; gap:0.5rem; }
+        .lesson-badge { background:#fef3c7; color:#92400e; font-size:0.78rem; font-weight:800; padding:0.2rem 0.6rem; border-radius:999px; }
+        .lesson-term-tag { font-size:0.76rem; color:#64748b; font-weight:600; }
+        .lesson-card-title { font-size:1.02rem; font-weight:800; color:var(--dark); margin-top:0.35rem; }
+        .lesson-card-en { font-size:0.82rem; color:#475569; }
+        .lesson-card-actions { display:flex; flex-wrap:wrap; gap:0.5rem; padding-top:0.5rem; border-top:1px dashed #cbd5e1; }
+        .card-btn { flex:1; text-align:center; text-decoration:none; padding:0.45rem 0.65rem; border-radius:6px; font-size:0.82rem; font-weight:700; color:#ffffff; background:var(--secondary); transition:0.15s; }
+        .card-btn:hover { background:var(--primary); }
+        .card-btn-blue { background:#1d4ed8; }
+        .card-btn-blue:hover { background:#1e3a8a; }
+
         footer { background-color:var(--dark); color:#94a3b8; text-align:center; padding:1.75rem 1rem; font-size:0.9rem; margin-top:2rem; }
         footer strong { color:white; }
     </style>
@@ -37,6 +62,7 @@
 <body>
     <header>
         <h1>📚 11 ශ්‍රේණිය - ගණිතය PDF සම්පත් | ගණිතගෙදර</h1>
+        <div class="sub-meta">සැකසුම - රොෂාන් මාරඹගේ | වල්ගම - ගණිතගෙදර</div>
         <div class="nav-links">
             <a href="papers.html">← ශ්‍රේණි ලැයිස්තුවට</a>
             <a href="index.html">🏠 මුල් පිටුවට</a>
@@ -54,13 +80,29 @@
                     <div class="pdf-info">සම්පූර්ණ PDF ගොනුව | Google Drive (සිංහල මාධ්‍ය / English Medium)</div>
                 </div>
                 <div class="btn-group">
-                    <a href="https://drive.google.com/file/d/14312sWY20bL6oMyaQmwoEbxygle2LQFQ/view?usp=drive_link" target="_blank" class="dl-btn">📥 සිංහල මාධ්‍ය</a>
-                    <a href="https://drive.google.com/file/d/1YjAMVUf9Qgwa7tML7cLx4SiaFehLnTz-/view?usp=drive_link" target="_blank" class="dl-btn dl-btn-blue">📥 English Medium</a>
+                    <a href="https://drive.google.com/file/d/14312sWY20bL6oMyaQmwoEbxygle2LQFQ/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="dl-btn">📥 සිංහල මාධ්‍ය</a>
+                    <a href="https://drive.google.com/file/d/1YjAMVUf9Qgwa7tML7cLx4SiaFehLnTz-/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="dl-btn dl-btn-blue">📥 English Medium</a>
                 </div>
             </div>
         </div>
 
-        <!-- 2. වැඩපොත් (Workbooks) -->
+        <!-- 2. පාඩම් 25 අනුව වෙන් වූ PDF සම්පත් Cards -->
+        <div class="cat-box">
+            <div class="cat-title">
+                <span>🗂️ පාඩම් අනුව PDF සම්පත් හා නිබන්ධන (පාඩම් 25)</span>
+            </div>
+
+            <div class="term-filter-bar" id="termFilterBar">
+                <button type="button" class="term-pill active" onclick="filterLessonCards('all', this)">සියලුම පාඩම් (1–25)</button>
+                <button type="button" class="term-pill" onclick="filterLessonCards(1, this)">පළමු වාරය (1–8)</button>
+                <button type="button" class="term-pill" onclick="filterLessonCards(2, this)">දෙවන වාරය (9–16)</button>
+                <button type="button" class="term-pill" onclick="filterLessonCards(3, this)">තෙවන වාරය (17–25)</button>
+            </div>
+
+            <div class="lesson-cards-grid" id="g11LessonCardsGrid"></div>
+        </div>
+
+        <!-- 3. වැඩපොත් (Workbooks) -->
         <div class="cat-box">
             <div class="cat-title">📙 වැඩපොත් (Workbooks)</div>
             <div class="pdf-row b-green">
@@ -68,11 +110,11 @@
                     <div class="pdf-name">11 ශ්‍රේණිය ගණිතය අභ්‍යාස වැඩපොත - 01</div>
                     <div class="pdf-info">PDF ගොනුව | ගණිතගෙදර ප්‍රකාශන</div>
                 </div>
-                <a href="GOOGLE_DRIVE_LINK_HERE" target="_blank" class="dl-btn">📥 PDF බාගත කරන්න</a>
+                <a href="GOOGLE_DRIVE_LINK_HERE" target="_blank" rel="noopener noreferrer" class="dl-btn">📥 PDF බාගත කරන්න</a>
             </div>
         </div>
 
-        <!-- 3. පසුගිය විභාග ප්‍රශ්න පත්‍ර (Past Papers) -->
+        <!-- 4. පසුගිය විභාග ප්‍රශ්න පත්‍ර (Past Papers) -->
         <div class="cat-box">
             <div class="cat-title">📝 පසුගිය සා.පෙළ විභාග ප්‍රශ්න පත්‍ර (O/L Past Papers)</div>
             <div class="pdf-row b-red">
@@ -80,7 +122,7 @@
                     <div class="pdf-name">අ.පො.ස. (සා.පෙළ) ගණිතය ප්‍රශ්න පත්‍රය</div>
                     <div class="pdf-info">I සහ II පත්‍රය | ලකුණු දීමේ පටිපාටිය සහිතයි</div>
                 </div>
-                <a href="GOOGLE_DRIVE_LINK_HERE" target="_blank" class="dl-btn">📥 PDF බාගත කරන්න</a>
+                <a href="GOOGLE_DRIVE_LINK_HERE" target="_blank" rel="noopener noreferrer" class="dl-btn">📥 PDF බාගත කරන්න</a>
             </div>
         </div>
     </div>
@@ -88,6 +130,71 @@
     <footer>
         <p>&copy; 2026 <strong>ගණිතගෙදර (Ganitha Gedara)</strong> - රොෂාන් මාරඹගේ. සියලුම හිමිකම් ඇවිරිණි.</p>
     </footer>
+
+    <script>
+        const G11_PDF_LESSONS = [
+            // 1 වන වාරය (01 - 08)
+            { num: "01", term: 1, si: "තාත්වික සංඛ්‍යා", en: "Real Numbers", siPdf: "GOOGLE_DRIVE_LINK_HERE", enPdf: "GOOGLE_DRIVE_LINK_HERE" },
+            { num: "02", term: 1, si: "දර්ශක හා ලඝු ගණක I", en: "Indices and Logarithms I", siPdf: "GOOGLE_DRIVE_LINK_HERE", enPdf: "GOOGLE_DRIVE_LINK_HERE" },
+            { num: "03", term: 1, si: "දර්ශක හා ලඝු ගණක II", en: "Indices and Logarithms II", siPdf: "GOOGLE_DRIVE_LINK_HERE", enPdf: "GOOGLE_DRIVE_LINK_HERE" },
+            { num: "04", term: 1, si: "ඝන වස්තුවල පෘෂ්ඨ වර්ගඵලය", en: "Surface Area of Solids", siPdf: "GOOGLE_DRIVE_LINK_HERE", enPdf: "GOOGLE_DRIVE_LINK_HERE" },
+            { num: "05", term: 1, si: "ඝන වස්තුවල පරිමාව", en: "Volume of Solids", siPdf: "GOOGLE_DRIVE_LINK_HERE", enPdf: "GOOGLE_DRIVE_LINK_HERE" },
+            { num: "06", term: 1, si: "ද්විපද ප්‍රකාශන", en: "Binomial Expressions", siPdf: "GOOGLE_DRIVE_LINK_HERE", enPdf: "GOOGLE_DRIVE_LINK_HERE" },
+            { num: "07", term: 1, si: "වීජීය භාග", en: "Algebraic Fractions", siPdf: "GOOGLE_DRIVE_LINK_HERE", enPdf: "GOOGLE_DRIVE_LINK_HERE" },
+            { num: "08", term: 1, si: "සමාන්තර රේඛා අතර තල රූපවල වර්ගඵලය", en: "Area of Plane Figures Between Parallel Lines", siPdf: "GOOGLE_DRIVE_LINK_HERE", enPdf: "GOOGLE_DRIVE_LINK_HERE" },
+
+            // 2 වන වාරය (09 - 16)
+            { num: "09", term: 2, si: "ප්‍රතිශත", en: "Percentages", siPdf: "GOOGLE_DRIVE_LINK_HERE", enPdf: "GOOGLE_DRIVE_LINK_HERE" },
+            { num: "10", term: 2, si: "කොටස් වෙළෙඳපොළ", en: "The Stock Market", siPdf: "GOOGLE_DRIVE_LINK_HERE", enPdf: "GOOGLE_DRIVE_LINK_HERE" },
+            { num: "11", term: 2, si: "මධ්‍ය ලක්ෂ්‍ය ප්‍රමේයය", en: "Midpoint Theorem", siPdf: "GOOGLE_DRIVE_LINK_HERE", enPdf: "GOOGLE_DRIVE_LINK_HERE" },
+            { num: "12", term: 2, si: "ප්‍රස්තාර", en: "Graphs", siPdf: "GOOGLE_DRIVE_LINK_HERE", enPdf: "GOOGLE_DRIVE_LINK_HERE" },
+            { num: "13", term: 2, si: "සමීකරණ", en: "Equations", siPdf: "GOOGLE_DRIVE_LINK_HERE", enPdf: "GOOGLE_DRIVE_LINK_HERE" },
+            { num: "14", term: 2, si: "සමකෝණික ත්‍රිකෝණ", en: "Equiangular Triangles", siPdf: "GOOGLE_DRIVE_LINK_HERE", enPdf: "GOOGLE_DRIVE_LINK_HERE" },
+            { num: "15", term: 2, si: "දත්ත නිරූපණය හා අර්ථකථනය", en: "Data Representation and Interpretation", siPdf: "GOOGLE_DRIVE_LINK_HERE", enPdf: "GOOGLE_DRIVE_LINK_HERE" },
+            { num: "16", term: 2, si: "ගුණෝත්තර ශ්‍රේඪි", en: "Geometric Progressions", siPdf: "GOOGLE_DRIVE_LINK_HERE", enPdf: "GOOGLE_DRIVE_LINK_HERE" },
+
+            // 3 වන වාරය (17 - 25)
+            { num: "17", term: 3, si: "පයිතගරස් ප්‍රමේයය", en: "Pythagoras Theorem", siPdf: "GOOGLE_DRIVE_LINK_HERE", enPdf: "GOOGLE_DRIVE_LINK_HERE" },
+            { num: "18", term: 3, si: "ත්‍රිකෝණමිතිය", en: "Trigonometry", siPdf: "GOOGLE_DRIVE_LINK_HERE", enPdf: "GOOGLE_DRIVE_LINK_HERE" },
+            { num: "19", term: 3, si: "න්‍යාස", en: "Matrices", siPdf: "GOOGLE_DRIVE_LINK_HERE", enPdf: "GOOGLE_DRIVE_LINK_HERE" },
+            { num: "20", term: 3, si: "අසමානතා", en: "Inequalities", siPdf: "GOOGLE_DRIVE_LINK_HERE", enPdf: "GOOGLE_DRIVE_LINK_HERE" },
+            { num: "21", term: 3, si: "වෘත්ත චතුරස්‍ර", en: "Cyclic Quadrilaterals", siPdf: "GOOGLE_DRIVE_LINK_HERE", enPdf: "GOOGLE_DRIVE_LINK_HERE" },
+            { num: "22", term: 3, si: "ස්පර්ශක", en: "Tangents", siPdf: "GOOGLE_DRIVE_LINK_HERE", enPdf: "GOOGLE_DRIVE_LINK_HERE" },
+            { num: "23", term: 3, si: "නිර්මාණ", en: "Constructions", siPdf: "GOOGLE_DRIVE_LINK_HERE", enPdf: "GOOGLE_DRIVE_LINK_HERE" },
+            { num: "24", term: 3, si: "කුලක", en: "Sets", siPdf: "GOOGLE_DRIVE_LINK_HERE", enPdf: "GOOGLE_DRIVE_LINK_HERE" },
+            { num: "25", term: 3, si: "සම්භාවිතාව", en: "Probability", siPdf: "GOOGLE_DRIVE_LINK_HERE", enPdf: "GOOGLE_DRIVE_LINK_HERE" }
+        ];
+
+        function renderG11LessonCards(term = 'all') {
+            const grid = document.getElementById('g11LessonCardsGrid');
+            const list = G11_PDF_LESSONS.filter(l => term === 'all' || l.term === term);
+
+            grid.innerHTML = list.map(l => `
+                <div class="lesson-card">
+                    <div>
+                        <div class="lesson-card-top">
+                            <span class="lesson-badge">පාඩම ${l.num}</span>
+                            <span class="lesson-term-tag">${l.term} වන වාරය</span>
+                        </div>
+                        <div class="lesson-card-title">${l.num}. ${l.si}</div>
+                        <div class="lesson-card-en">${l.en}</div>
+                    </div>
+                    <div class="lesson-card-actions">
+                        <a href="${l.siPdf}" target="_blank" rel="noopener noreferrer" class="card-btn">📥 සිංහල PDF</a>
+                        <a href="${l.enPdf}" target="_blank" rel="noopener noreferrer" class="card-btn card-btn-blue">📥 English PDF</a>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterLessonCards(term, btn) {
+            document.querySelectorAll('#termFilterBar .term-pill').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            renderG11LessonCards(term);
+        }
+
+        renderG11LessonCards('all');
+    </script>
     <script src="news.js"></script>
 </body>
 </html>
