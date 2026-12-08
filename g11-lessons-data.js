@@ -1,359 +1,589 @@
-<!DOCTYPE html>
-<html lang="si">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>11 ශ්‍රේණිය - Interactive Quizzes & Google Forms | ගණිතගෙදර</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="quiz-style.css">
-</head>
-<body>
+/* =====================================================================
+   11 ශ්‍රේණිය — පාඩම් 25 හි දත්ත සහ සැකසුම්
+   ගොනු නාමය: g11-lessons-data.js
+   සැකසුම: රොෂාන් මාරඹගේ | වල්ගම - ගණිතගෙදර
+   ===================================================================== */
 
-    <header>
-        <h1>📝 11 ශ්‍රේණිය - Interactive Quizzes & Google Forms</h1>
-        <div class="sub-meta">සැකසුම - රොෂාන් මාරඹගේ | වල්ගම - ගණිතගෙදර</div>
-        <div class="global-star-banner" id="globalStarBanner">
-            <span>⭐ ඔබ උපයාගත් මුළු තරු:</span>
-            <span class="global-star-count" id="globalStarCount">0 ⭐</span>
-        </div>
-        <div class="nav-links">
-            <a href="quizzes.html">← ශ්‍රේණි ලැයිස්තුවට</a>
-            <a href="index.html">🏠 මුල් පිටුවට</a>
-            <button type="button" id="headerBackToHubBtn" onclick="openMainHubView()" style="display:none;">🔙 ප්‍රධාන අංශ වෙත</button>
-            <button type="button" id="headerBackToLessonsBtn" onclick="closeQuizView()" style="display:none;">📋 පාඩම් ලැයිස්තුවට</button>
-            <button type="button" id="headerBackToOlListBtn" onclick="openCategoryLessons('ol_classified')" style="display:none;">🎯 ප්‍රශ්න වර්ග ලැයිස්තුවට</button>
-        </div>
-    </header>
+const STARS_STORAGE_KEY = 'gg_g11_stars_v1';
+const COMMENTS_DEMO_KEY = 'gg_g11_comments_v1';
+const COMMENT_IDENTITY_KEY = 'gg_comment_user_v1';
+const PASSING_SCORE_FOR_STAR = 7;
 
-    <div class="container">
+const GRADE_11_LESSONS = [
+    // 1 වන වාරය (පාඩම් 01 - 08)
+    { key: 'g11_l01', num: '01', term: 1, si: 'තාත්වික සංඛ්‍යා', en: 'Real Numbers', gformUrl: 'https://forms.gle/S3ggsCeU1nMUaiFS9' },
+    { key: 'g11_l02', num: '02', term: 1, si: 'දර්ශක හා ලඝු ගණක I', en: 'Indices and Logarithms I', gformUrl: '' },
+    { key: 'g11_l03', num: '03', term: 1, si: 'දර්ශක හා ලඝු ගණක II', en: 'Indices and Logarithms II', gformUrl: '' },
+    { key: 'g11_l04', num: '04', term: 1, si: 'ඝන වස්තුවල පෘෂ්ඨ වර්ගඵලය', en: 'Surface Area of Solids', gformUrl: '' },
+    { key: 'g11_l05', num: '05', term: 1, si: 'ඝන වස්තුවල පරිමාව', en: 'Volume of Solids', gformUrl: '' },
+    { key: 'g11_l06', num: '06', term: 1, si: 'ද්විපද ප්‍රකාශන', en: 'Binomial Expressions', gformUrl: '' },
+    { key: 'g11_l07', num: '07', term: 1, si: 'වීජීය භාග', en: 'Algebraic Fractions', gformUrl: '' },
+    { key: 'g11_l08', num: '08', term: 1, si: 'සමාන්තර රේඛා අතර තල රූපවල වර්ගඵලය', en: 'Area of Plane Figures Between Parallel Lines', gformUrl: '' },
 
-        <!-- 1. ප්‍රධාන කාඩ්පත් -->
-        <div id="mainHubView">
-            <div class="main-cards-grid">
-                <div class="hub-card hub-gold" onclick="openCategoryLessons('interactive')">
+    // 2 වන වාරය (පාඩම් 09 - 16)
+    { key: 'g11_l09', num: '09', term: 2, si: 'ප්‍රතිශත', en: 'Percentages', gformUrl: '' },
+    { key: 'g11_l10', num: '10', term: 2, si: 'කොටස් වෙළෙඳපොළ', en: 'The Stock Market', gformUrl: '' },
+    { key: 'g11_l11', num: '11', term: 2, si: 'මධ්‍ය ලක්ෂ්‍ය ප්‍රමේයය', en: 'Midpoint Theorem', gformUrl: '' },
+    { key: 'g11_l12', num: '12', term: 2, si: 'ප්‍රස්තාර', en: 'Graphs', gformUrl: '' },
+    { key: 'g11_l13', num: '13', term: 2, si: 'සමීකරණ', en: 'Equations', gformUrl: '' },
+    { key: 'g11_l14', num: '14', term: 2, si: 'සමකෝණික ත්‍රිකෝණ', en: 'Equiangular Triangles', gformUrl: '' },
+    { key: 'g11_l15', num: '15', term: 2, si: 'දත්ත නිරූපණය හා අර්ථකථනය', en: 'Data Representation and Interpretation', gformUrl: '' },
+    { key: 'g11_l16', num: '16', term: 2, si: 'ගුණෝත්තර ශ්‍රේඪි', en: 'Geometric Progressions', gformUrl: '' },
+
+    // 3 වන වාරය (පාඩම් 17 - 25)
+    { key: 'g11_l17', num: '17', term: 3, si: 'පයිතගරස් ප්‍රමේයය', en: 'Pythagoras Theorem', gformUrl: '' },
+    { key: 'g11_l18', num: '18', term: 3, si: 'ත්‍රිකෝණමිතිය', en: 'Trigonometry', gformUrl: '' },
+    { key: 'g11_l19', num: '19', term: 3, si: 'න්‍යාස', en: 'Matrices', gformUrl: '' },
+    { key: 'g11_l20', num: '20', term: 3, si: 'අසමානතා', en: 'Inequalities', gformUrl: '' },
+    { key: 'g11_l21', num: '21', term: 3, si: 'වෘත්ත චතුරස්‍ර', en: 'Cyclic Quadrilaterals', gformUrl: '' },
+    { key: 'g11_l22', num: '22', term: 3, si: 'ස්පර්ශක', en: 'Tangents', gformUrl: '' },
+    { key: 'g11_l23', num: '23', term: 3, si: 'නිර්මාණ', en: 'Constructions', gformUrl: '' },
+    { key: 'g11_l24', num: '24', term: 3, si: 'කුලක', en: 'Sets', gformUrl: '' },
+    { key: 'g11_l25', num: '25', term: 3, si: 'සම්භාවිතාව', en: 'Probability', gformUrl: '' }
+];
+
+const G11_QUIZZES = window.G11_QUIZZES || {};
+```[cite: 7, 170, 290]
+
+---
+
+### 2. `g11-app-controller.js` (11 ශ්‍රේණියේ පිටු පාලන කේතය)
+
+ඔබ එවූ 10 ශ්‍රේණියේ `g10-app-controller.js` ආකෘතියටම අනුකූලව 11 ශ්‍රේණිය සඳහා සැකසූ සම්පූර්ණ JavaScript ගොනුව:
+
+```javascript
+/* =====================================================================
+   11 ශ්‍රේණිය — පිටු පාලනය, තරු ප්‍රගතිය සහ අදහස් පද්ධතිය
+   ගොනු නාමය: g11-app-controller.js
+   සැකසුම: රොෂාන් මාරඹගේ | වල්ගම - ගණිතගෙදර
+   ===================================================================== */
+
+// ==================== APP CONTROLLER, STARS, QUIZ RUNNER & COMMENTS ====================
+let currentCategoryMode = 'interactive';
+let currentTermFilter = 'all';
+let activeLesson = null;
+let gqLang = 'si';
+let gqActiveIdx = 0;
+let gqQuestions = [];
+let gqUserMcq = {};
+let gqChecked = false;
+let gqTotalSeconds = 0;
+let gqTimerInterval = null;
+let gqQuestionTimers = [];
+let gqActiveQIdx = 0;
+
+function getStarsStore() {
+    try { return JSON.parse(safeStorageGet(STARS_STORAGE_KEY, '{}')) || {}; } catch (e) { return {}; }
+}
+function saveStarsStore(obj) {
+    safeStorageSet(STARS_STORAGE_KEY, JSON.stringify(obj));
+}
+function getLessonStarTotal(lessonKey) {
+    const s = getStarsStore();
+    const l = s[lessonKey] || {};
+    return Object.values(l).filter(Boolean).length;
+}
+function getLessonMaxStars(lessonKey) {
+    if (!G11_QUIZZES[lessonKey]) return 2;
+    return G11_QUIZZES[lessonKey]('si').length;
+}
+function getGlobalStarCounts() {
+    let earned = 0, total = 0;
+    GRADE_11_LESSONS.forEach(item => {
+        earned += getLessonStarTotal(item.key);
+        total += getLessonMaxStars(item.key);
+    });
+    return { earned, total };
+}
+function updateGlobalStarsUI() {
+    const { earned, total } = getGlobalStarCounts();
+    const el = document.getElementById('globalStarDisplay');
+    if (el) el.textContent = `${earned} / ${total}`;
+}
+
+function resetAllStarsPrompt() {
+    openConfirmModal(
+        'තරු සියල්ල මකන්නද?',
+        'ඔබ මෙතෙක් උපයාගත් සියලුම තරු ප්‍රගතිය මකා දැමීමට අවශ්‍යද?',
+        () => {
+            saveStarsStore({});
+            updateGlobalStarsUI();
+            if (document.getElementById('lessonsListView').style.display === 'block') {
+                renderLessonsList();
+            }
+            if (activeLesson) renderGqStarLevels();
+            showToast('සියලු තරු මකා දමන ලදී.');
+        }
+    );
+}
+
+function resetCurrentLessonStars() {
+    if (!activeLesson) return;
+    openConfirmModal(
+        'මෙම පාඩමේ තරු මකන්නද?',
+        `පාඩම ${activeLesson.num} (${activeLesson.si}) සඳහා උපයාගත් තරු මකා දැමීමට අවශ්‍යද?`,
+        () => {
+            const store = getStarsStore();
+            delete store[activeLesson.key];
+            saveStarsStore(store);
+            updateGlobalStarsUI();
+            renderGqStarLevels();
+            renderGqTabs();
+            showToast('මෙම පාඩමේ තරු මකා දමන ලදී.');
+        }
+    );
+}
+
+function updateHeaderNav(view) {
+    document.getElementById('headerBackToHubBtn').style.display = view === 'lessons' ? 'inline-block' : 'none';
+    document.getElementById('headerBackToLessonsBtn').style.display = view === 'quiz' ? 'inline-block' : 'none';
+    document.getElementById('headerToQuizzesBtn').style.display = view === 'hub' ? 'inline-block' : 'none';
+}
+
+function backToMainHub() {
+    stopGqTimer();
+    document.getElementById('mainHubView').style.display = 'block';
+    document.getElementById('lessonsListView').style.display = 'none';
+    document.getElementById('generalQuizView').style.display = 'none';
+    document.getElementById('commentsSection').style.display = 'block';
+    updateHeaderNav('hub');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function backToLessonsList() {
+    stopGqTimer();
+    document.getElementById('mainHubView').style.display = 'none';
+    document.getElementById('lessonsListView').style.display = 'block';
+    document.getElementById('generalQuizView').style.display = 'none';
+    document.getElementById('commentsSection').style.display = 'block';
+    updateHeaderNav('lessons');
+    renderLessonsList();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function openCategory(mode) {
+    currentCategoryMode = mode;
+    stopGqTimer();
+    document.getElementById('mainHubView').style.display = 'none';
+    document.getElementById('lessonsListView').style.display = 'block';
+    document.getElementById('generalQuizView').style.display = 'none';
+    document.getElementById('commentsSection').style.display = 'block';
+    updateHeaderNav('lessons');
+    document.getElementById('lessonsCategoryTitle').innerHTML = mode === 'interactive'
+        ? '🎯 11 ශ්‍රේණිය — Interactive HTML Quizzes (පාඩම් 25)'
+        : '📋 11 ශ්‍රේණිය — Google Forms විභාග මාලාව (පාඩම් 25)';
+    renderLessonsList();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function setTermFilter(term, btnEl) {
+    currentTermFilter = term;
+    document.querySelectorAll('#termFilterBar .term-pill').forEach(btn => btn.classList.remove('active'));
+    if (btnEl) btnEl.classList.add('active');
+    renderLessonsList();
+}
+
+function renderLessonsList() {
+    const container = document.getElementById('lessonsListContainer');
+    const filtered = GRADE_11_LESSONS.filter(l => currentTermFilter === 'all' || l.term === currentTermFilter);
+    const isQuiz = currentCategoryMode === 'interactive';
+    const cardClass = isQuiz ? 'b-gold' : 'b-purple';
+    const badgeClass = isQuiz ? 'badge-gold' : 'badge-purple';
+    const si = gqLang === 'si';
+
+    container.innerHTML = filtered.map(item => {
+        const earned = getLessonStarTotal(item.key);
+        const maxStars = getLessonMaxStars(item.key);
+        const starPill = isQuiz ? `<span class="lesson-star-pill">⭐ ${earned}/${maxStars}</span>` : '';
+        let actionHtml = '';
+
+        if (isQuiz) {
+            if (typeof G11_QUIZZES[item.key] === 'function') {
+                const levels = G11_QUIZZES[item.key](gqLang);
+                const rows = levels.map((lvl, idx) => `
+                    <div class="sub-item-row">
+                        <div>
+                            <div class="quiz-name">${lvl.title}</div>
+                            <div class="quiz-info">${lvl.sub} • ${si ? 'සිංහල / English මාධ්‍ය' : 'Sinhala / English Medium'}</div>
+                        </div>
+                        <div class="btn-group">
+                            <button type="button" class="btn-card btn-gold" onclick="openLessonQuiz('${item.key}', ${idx}, 'si')">සිංහල ➔</button>
+                            <button type="button" class="btn-card btn-blue" onclick="openLessonQuiz('${item.key}', ${idx}, 'en')">English ➔</button>
+                        </div>
+                    </div>
+                `).join('');
+                actionHtml = `<div class="sub-items-list">${rows}</div>`;
+            } else {
+                actionHtml = `<p class="empty-note">${si ? 'මෙම පාඩම සඳහා අන්තර්ක්‍රියාකාරී ප්‍රශ්න ළඟදීම එක් කෙරේ.' : 'Interactive quiz for this lesson is coming soon.'}</p>`;
+            }
+        } else {
+            actionHtml = item.gformUrl
+                ? `<div class="sub-items-list">
+                    <div class="sub-item-row">
+                        <div>
+                            <div class="quiz-name">${si ? 'Google Form මාර්ගගත ඇගයීම' : 'Google Form Online Exam'}</div>
+                            <div class="quiz-info">${item.si} (${item.en})</div>
+                        </div>
+                        <a class="btn-card btn-purple" href="${item.gformUrl}" target="_blank" rel="noopener noreferrer">${si ? 'විභාගය අරඹන්න ↗' : 'Open Form ↗'}</a>
+                    </div>
+                   </div>`
+                : `<p class="empty-note">${si ? 'මෙම පාඩම සඳහා Google Form විභාග සබැඳිය ළඟදීම එක් කෙරේ.' : 'Google Form link coming soon.'}</p>`;
+        }
+
+        return `
+            <div class="lesson-card ${cardClass}">
+                <div class="lesson-bg-num">${item.num}</div>
+                <div class="lesson-card-content">
+                    <div class="lesson-header">
+                        <span class="lesson-badge ${badgeClass}">${si ? `පාඩම ${item.num} • වාරය ${item.term}` : `Lesson ${item.num} • Term ${item.term}`}</span>
+                        <span class="lesson-name">${si ? `${item.si} (${item.en})` : `${item.en} (${item.si})`}</span>
+                        ${starPill}
+                    </div>
+                    ${actionHtml}
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
+function openLessonQuiz(lessonKey, exIdx, chosenLang) {
+    activeLesson = GRADE_11_LESSONS.find(l => l.key === lessonKey);
+    if (!activeLesson || typeof G11_QUIZZES[lessonKey] !== 'function') return;
+    if (chosenLang === 'si' || chosenLang === 'en') {
+        gqLang = chosenLang;
+        syncLangButtons();
+    }
+    gqActiveIdx = exIdx || 0;
+    document.getElementById('mainHubView').style.display = 'none';
+    document.getElementById('lessonsListView').style.display = 'none';
+    document.getElementById('generalQuizView').style.display = 'block';
+    document.getElementById('commentsSection').style.display = 'none';
+    updateHeaderNav('quiz');
+    renderGqHeaderAndLevels();
+    prepareGeneralLevel(gqActiveIdx);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function syncLangButtons() {
+    const isSi = gqLang === 'si';
+    ['gqLangSiBtn', 'hdrLangSiBtn'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('active', isSi);
+    });
+    ['gqLangEnBtn', 'hdrLangEnBtn'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('active', !isSi);
+    });
+}
+
+function setGeneralLang(lang) {
+    gqLang = lang;
+    syncLangButtons();
+    if (document.getElementById('lessonsListView').style.display === 'block') {
+        renderLessonsList();
+    }
+    if (activeLesson && document.getElementById('generalQuizView').style.display === 'block') {
+        renderGqHeaderAndLevels();
+        prepareGeneralLevel(gqActiveIdx);
+    }
+}
+
+function renderGqHeaderAndLevels() {
+    if (!activeLesson) return;
+    const si = gqLang === 'si';
+    document.getElementById('gqMainHeading').textContent = si
+        ? `📐 පාඩම ${activeLesson.num}: ${activeLesson.si}`
+        : `📐 Lesson ${activeLesson.num}: ${activeLesson.en}`;
+    document.getElementById('gqStarLabel').textContent = si ? 'මෙම පාඩමේ තරු:' : 'Lesson Stars:';
+    document.getElementById('gqResetLessonStarsBtn').textContent = si ? '🔄 මෙම පාඩමේ තරු මකන්න' : '🔄 Reset Lesson Stars';
+    document.getElementById('gqBackBtn').textContent = si ? '← ආපසු' : '← Back';
+    renderGqStarLevels();
+    renderGqTabs();
+}
+
+function renderGqStarLevels() {
+    if (!activeLesson) return;
+    const store = getStarsStore()[activeLesson.key] || {};
+    const levels = G11_QUIZZES[activeLesson.key](gqLang);
+    const earned = levels.filter((_, idx) => !!store[idx]).length;
+    document.getElementById('gqStarsVisual').innerHTML = levels.map((_, idx) =>
+        `<span class="${store[idx] ? 'star-earned' : 'star-dim'}">⭐</span>`
+    ).join('');
+    document.getElementById('gqStarCountText').textContent = `(${earned} / ${levels.length})`;
+}
+
+function renderGqTabs() {
+    if (!activeLesson) return;
+    const store = getStarsStore()[activeLesson.key] || {};
+    const levels = G11_QUIZZES[activeLesson.key](gqLang);
+    document.getElementById('gqTabsGrid').innerHTML = levels.map((lvl, idx) => `
+        <button type="button" class="prob-tab-btn ${idx === gqActiveIdx ? 'active' : ''} ${store[idx] ? 'completed-tab' : ''}" onclick="switchGqTab(${idx})">
+            <div class="prob-tab-top">
+                <span class="prob-tab-title">${lvl.title}</span>
+                <span class="prob-tab-star">${store[idx] ? '⭐' : '☆'}</span>
+            </div>
+            <div class="prob-tab-sub">${lvl.sub}</div>
+        </button>
+    `).join('');
+}
+
+function switchGqTab(idx) {
+    gqActiveIdx = idx;
+    renderGqTabs();
+    prepareGeneralLevel(idx);
+}
+
+function prepareGeneralLevel(idx) {
+    stopGqTimer();
+    gqChecked = false;
+    gqUserMcq = {};
+    gqTotalSeconds = 0;
+    gqActiveQIdx = 0;
+    const levels = G11_QUIZZES[activeLesson.key](gqLang);
+    const levelObj = levels[idx] || levels[0];
+    gqQuestions = levelObj.build();
+    gqQuestionTimers = gqQuestions.map(() => 0);
+
+    const si = gqLang === 'si';
+    document.getElementById('gqGateTitle').textContent = levelObj.title;
+    document.getElementById('gqGateDesc').textContent = si
+        ? `${levelObj.sub} • පහත බොත්තම එබූ වහාම ප්‍රශ්න 10 දිස්වන අතර කාල ගණනය ආරම්භ වේ. තරුවක් දිනා ගැනීමට ලකුණු ${PASSING_SCORE_FOR_STAR} ක් හෝ වැඩියෙන් ලබාගන්න!`
+        : `${levelObj.sub} • Click below to start the 10-question timer. Score ${PASSING_SCORE_FOR_STAR}/10 or higher to earn a star!`;
+    document.getElementById('gqStartBtn').textContent = si ? '▶️ පිළිතුරු සැපයීම අරඹන්න' : '▶️ Start Quiz';
+    document.getElementById('gqCheckBtn').textContent = si ? '✔️ පිළිතුරු පරීක්ෂා කරන්න' : '✔️ Check Answers';
+    document.getElementById('gqResetBtn').textContent = si ? '🔄 නැවත උත්සාහ කරන්න' : '🔄 Try Again';
+    document.getElementById('gqRegenBtn').textContent = si ? '🎲 වෙනත් අගයන්' : '🎲 New Numbers';
+
+    document.getElementById('gqStartGate').style.display = 'block';
+    document.getElementById('gqQuizContent').style.display = 'none';
+    document.getElementById('gqScoreCard').classList.remove('show');
+    document.getElementById('gqTimer').textContent = '⏱️ 00:00';
+    document.getElementById('gqLiveScore').textContent = si ? `ලකුණු: 0 / ${gqQuestions.length}` : `Score: 0 / ${gqQuestions.length}`;
+}
+
+function startGeneralQuiz() {
+    document.getElementById('gqStartGate').style.display = 'none';
+    document.getElementById('gqQuizContent').style.display = 'block';
+    document.getElementById('gqScoreCard').classList.remove('show');
+    renderGeneralQuestions();
+    startGqTimer();
+}
+
+function regenerateGeneralLevel() {
+    prepareGeneralLevel(gqActiveIdx);
+    startGeneralQuiz();
+}
+
+function resetGeneralLevel() {
+    prepareGeneralLevel(gqActiveIdx);
+    startGeneralQuiz();
+}
+
+function formatClock(sec) {
+    const m = String(Math.floor(sec / 60)).padStart(2, '0');
+    const s = String(sec % 60).padStart(2, '0');
+    return `${m}:${s}`;
+}
+
+function startGqTimer() {
+    stopGqTimer();
+    gqTimerInterval = setInterval(() => {
+        gqTotalSeconds++;
+        document.getElementById('gqTimer').textContent = `⏱️ ${formatClock(gqTotalSeconds)}`;
+        if (gqQuestionTimers[gqActiveQIdx] !== undefined) {
+            gqQuestionTimers[gqActiveQIdx]++;
+            const el = document.getElementById(`gq-qtime-${gqActiveQIdx}`);
+            if (el) el.textContent = formatClock(gqQuestionTimers[gqActiveQIdx]);
+        }
+    }, 1000);
+}
+
+function stopGqTimer() {
+    if (gqTimerInterval) { clearInterval(gqTimerInterval); gqTimerInterval = null; }
+}
+
+function focusGeneralQ(idx) {
+    gqActiveQIdx = idx;
+}
+
+function selectGeneralMcq(qIdx, optIdx) {
+    if (gqChecked) return;
+    gqActiveQIdx = qIdx;
+    gqUserMcq[qIdx] = optIdx;
+    document.querySelectorAll(`#gq-opts-${qIdx} .mcq-option`).forEach((btn, i) => {
+        btn.classList.toggle('selected', i === optIdx);
+    });
+}
+
+function renderGeneralQuestions() {
+    const si = gqLang === 'si';
+    document.getElementById('gqQuestionsContainer').innerHTML = gqQuestions.map((q, idx) => {
+        const inputHtml = q.type === 'mcq'
+            ? `<div class="mcq-grid" id="gq-opts-${idx}">${q.options.map((opt, oi) => `
+                <button type="button" class="mcq-option" onclick="selectGeneralMcq(${idx}, ${oi})">
+                    <span class="mcq-letter">${String.fromCharCode(65 + oi)}</span>
+                    <span>${opt}</span>
+                </button>
+              `).join('')}</div>`
+            : `<div class="input-row">
+                <input type="number" step="any" class="num-input" id="gq-num-${idx}" placeholder="${si ? 'පිළිතුර' : 'Answer'}" onfocus="focusGeneralQ(${idx})">
+                ${q.unit ? `<span class="unit-lbl">${q.unit}</span>` : ''}
+               </div>`;
+        return `
+            <div class="question-card" id="gq-card-${idx}" onclick="focusGeneralQ(${idx})">
+                <div class="q-header">
+                    <span class="q-num-badge">${si ? 'ප්‍රශ්නය' : 'Question'} ${idx + 1}</span>
+                    <div class="q-right-meta">
+                        <span class="q-ex-tag">${q.ex}</span>
+                        <span class="q-timer-tag">⏱️ <span id="gq-qtime-${idx}">00:00</span></span>
+                    </div>
+                </div>
+                <div class="q-text">${q.text}</div>
+                ${q.svg ? `<div class="q-svg-wrap">${q.svg}</div>` : ''}
+                ${inputHtml}
+                <div class="feedback-box" id="gq-fb-${idx}"></div>
+                <div class="hint-box" id="gq-hint-${idx}">💡 <b>${si ? 'ඉඟිය:' : 'Hint:'}</b> ${q.hint}</div>
+                <div class="explain-box" id="gq-exp-${idx}">
+                    <span class="explain-title">${si ? '📘 පියවරෙන් පියවර විසඳුම:' : '📘 Step-by-Step Solution:'}</span>
+                    <div class="math-step">${q.explain}</div>
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
+function checkGeneralAnswers() {
+    if (gqChecked) return;
+    gqChecked = true;
+    stopGqTimer();
+    const si = gqLang === 'si';
+    let score = 0;
+
+    gqQuestions.forEach((q, idx) => {
+        let isCorrect = false;
+        if (q.type === 'mcq') {
+            const chosen = gqUserMcq[idx];
+            isCorrect = chosen === q.correctIdx;
+            document.querySelectorAll(`#gq-opts-${idx} .mcq-option`).forEach((btn, oi) => {
+                btn.disabled = true;
+                if (oi === q.correctIdx) btn.classList.add('correct-opt');
+                else if (oi === chosen) btn.classList.add('wrong-opt');
+            });
+        } else {
+            const inp = document.getElementById(`gq-num-${idx}`);
+            inp.disabled = true;
+            const val = parseFloat(inp.value);
+            isCorrect = !Number.isNaN(val) && Math.abs(val - q.correctValue) < 0.02;
+        }
+
+        const card = document.getElementById(`gq-card-${idx}`);
+        const fb = document.getElementById(`gq-fb-${idx}`);
+        const hint = document.getElementById(`gq-hint-${idx}`);
+        const exp = document.getElementById(`gq-exp-${idx}`);
+
+        card.classList.add(isCorrect ? 'is-correct' : 'is-wrong');
+        fb.classList.add('show', isCorrect ? 'ok' : 'err');
+        fb.textContent = isCorrect ? (si ? '✅ නිවැරදියි!' : '✅ Correct!') : (si ? '❌ වැරදියි!' : '❌ Incorrect!');
+        if (!isCorrect) hint.classList.add('show');
+        exp.classList.add('show');
+        if (isCorrect) score++;
+    });
+
+    document.getElementById('gqLiveScore').textContent = si ? `ලකුණු: ${score} / ${gqQuestions.length}` : `Score: ${score} / ${gqQuestions.length}`;
+    const passed = score >= PASSING_SCORE_FOR_STAR;
+    if (passed && activeLesson) {
+        const store = getStarsStore();
+        if (!store[activeLesson.key]) store[activeLesson.key] = {};
+        store[activeLesson.key][gqActiveIdx] = true;
+        saveStarsStore(store);
+        updateGlobalStarsUI();
+        renderGqStarLevels();
+        renderGqTabs();
+    }
+
+    document.getElementById('gqScoreTitle').textContent = si ? 'ඔබේ ප්‍රතිඵලය' : 'Your Result';
+    document.getElementById('gqScoreValue').textContent = `${score} / ${gqQuestions.length}`;
+    document.getElementById('gqScoreTime').textContent = si ? `මුළු කාලය: ${formatClock(gqTotalSeconds)}` : `Total Time: ${formatClock(gqTotalSeconds)}`;
+    document.getElementById('gqScoreMsg').textContent = passed
+        ? (si ? 'විශිෂ්ටයි! ඔබ සාර්ථකව අභ්‍යාසය නිම කළා.' : 'Great job! You passed this exercise.')
+        : (si ? 'නැවත උත්සාහ කර ලකුණු 7 හෝ ඊට වැඩි ගණනක් ලබාගන්න.' : 'Try again to score 7 or higher.');
+
+    const banner = document.getElementById('gqStarRewardBanner');
+    banner.style.display = 'block';
+    banner.style.background = passed ? '#fef3c7' : 'rgba(255,255,255,0.1)';
+    banner.style.color = passed ? '#92400e' : '#e2e8f0';
+    banner.innerHTML = passed
+        ? (si ? '⭐ සුබ පැතුම්! ඔබ මෙම මට්ටම සඳහා තරුවක් දිනා ගත්තා!' : '⭐ Congratulations! You earned a star for this level!')
+        : (si ? `☆ තරුවක් දිනා ගැනීමට ලකුණු ${PASSING_SCORE_FOR_STAR} ක් හෝ වැඩි ගණනක් අවශ්‍යයි.` : `☆ Score ${PASSING_SCORE_FOR_STAR}+ to earn a star.`);
+
+    const sc = document.getElementById('gqScoreCard');
+    sc.classList.add('show');
+    sc.scrollIntoView({ behavior: 'smooth' });
+}
+
+// ==================== COMMENTS SYSTEM ====================
+function getStoredComments() {
+    try { return JSON.parse(safeStorageGet(COMMENTS_DEMO_KEY, '[]')) || []; } catch (e) { return []; }
+}
+function saveStoredComments(arr) {
+    safeStorageSet(COMMENTS_DEMO_KEY, JSON.stringify(arr));
+}
+function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+}
+function renderComments() {
+    const list = document.getElementById('commentsListContainer');
+    const items = getStoredComments();
+    const badge = document.getElementById('commentsModeBadge');
+    if (badge) badge.textContent = `පොදු අදහස් පුවරුව (${items.length})`;
+    if (!items.length) {
+        list.innerHTML = `<div class="comments-empty">තවමත් අදහස් පළ කර නොමැත. පළමු අදහස එක් කරන්න!</div>`;
+        return;
+    }
+    list.innerHTML = items.slice().reverse().map(c => `
+        <div class="comment-card">
+            <div class="comment-header">
+                <div class="comment-author-wrap">
+                    <span class="comment-avatar">${escapeHtml((c.name || 'S')[0].toUpperCase())}</span>
                     <div>
-                        <div class="hub-top-row">
-                            <span class="hub-icon">🎮</span>
-                            <span class="hub-tag">ස්වයං-පුහුණුවීම් • Self-Practice</span>
-                        </div>
-                        <div class="hub-title">Interactive HTML Quizzes (අන්තර්ක්‍රියාකාරී ප්‍රශ්නාවලි)</div>
-                        <div class="hub-desc">11 ශ්‍රේණිය පාඩම් 25 හි එක් එක් අභ්‍යාසය වෙන වෙනම තෝරාගෙන, තරු (⭐) උපයමින් සිංහල සහ English මාධ්‍යයෙන් සසම්භාවී සංඛ්‍යා සමඟ පුහුණු වන්න.</div>
+                        <div class="comment-author-name">${escapeHtml(c.name)}</div>
+                        <div class="comment-meta">${escapeHtml(c.lesson || '')}</div>
                     </div>
-                    <div class="hub-action">🚀 පාඩම් ලැයිස්තුවට පිවිසෙන්න →</div>
                 </div>
-
-                <div class="hub-card hub-red" onclick="openCategoryLessons('ol_classified')">
-                    <div>
-                        <div class="hub-top-row">
-                            <span class="hub-icon">📚</span>
-                            <span class="hub-tag">සා/පෙළ පසුගිය විභාග ගැටළු ස්වයං පුනරීක්ෂණය • 2016–2025</span>
-                        </div>
-                        <div class="hub-title">2016 - 2025 පසුගිය සා/පෙළ ගණිතය වර්ගීකරණය කරන ලද ගැටළු</div>
-                        <div class="hub-desc">පසුගිය සා/පෙළ (II වන පත්‍රය) විභාග ගැටළු ප්‍රශ්න වර්ග 12 ක් යටතේ වර්ෂය අනුව තෝරාගෙන සිංහල සහ English මාධ්‍ය දෙකෙන්ම අන්තර්ක්‍රියාකාරීව පිළිතුරු සපයන්න.</div>
-                    </div>
-                    <div class="hub-action">🎯 ප්‍රශ්න වර්ග ලැයිස්තුවට පිවිසෙන්න →</div>
-                </div>
-
-                <div class="hub-card hub-purple" onclick="openCategoryLessons('forms')">
-                    <div>
-                        <div class="hub-top-row">
-                            <span class="hub-icon">📋</span>
-                            <span class="hub-tag">විභාග • Exams</span>
-                        </div>
-                        <div class="hub-title">Google Forms (මාර්ගගත ඇගයීම්)</div>
-                        <div class="hub-desc">11 ශ්‍රේණිය පාඩම් 25 සඳහා සැකසූ Google Forms මාර්ගගත ඇගයීම් වෙත පිවිස එසැණින් ලකුණු ලබා ගන්න.</div>
-                    </div>
-                    <div class="hub-action">✍️ පාඩම් ලැයිස්තුවට පිවිසෙන්න →</div>
-                </div>
+                <span class="comment-meta">${escapeHtml(c.date || '')}</span>
             </div>
+            <div class="comment-body">${escapeHtml(c.message)}</div>
         </div>
+    `).join('');
+}
 
+function submitPublicComment() {
+    const name = document.getElementById('commentAuthorName').value.trim();
+    const lesson = document.getElementById('commentLessonSelect').value;
+    const message = document.getElementById('commentBodyText').value.trim();
+    const status = document.getElementById('commentStatusMsg');
+    if (!name || !message) {
+        status.className = 'comment-status-msg show err';
+        status.textContent = 'කරුණාකර ඔබේ නම සහ අදහස ඇතුළත් කරන්න.';
+        return;
+    }
+    safeStorageSet(COMMENT_IDENTITY_KEY, JSON.stringify({ name }));
+    const items = getStoredComments();
+    items.push({ name, lesson, message, date: new Date().toLocaleDateString('si-LK') });
+    saveStoredComments(items);
+    document.getElementById('commentBodyText').value = '';
+    status.className = 'comment-status-msg show ok';
+    status.textContent = 'ඔබගේ අදහස සාර්ථකව පළ කෙරිණි!';
+    renderComments();
+    showToast('ඔබගේ අදහස සාර්ථකව පළ කෙරිණි!');
+}
 
-
-
-        <!-- ========================================================= -->
-        <!-- ආරම්භය: විභාග මාලාව එකතු කරන කොටස (EXAM SERIES SECTION) -->
-        <!-- ========================================================= -->
-
-        <section id="examSeriesSection" class="cat-box" style="margin-top: 2rem;">
-            <div class="cat-header-bar">
-                <div class="cat-title">📝 විභාග මාලාව — තාත්වික සංඛ්‍යා (Real Numbers)</div>
-            </div>
-
-            <p>
-                ශ්‍රේණි 10 / 11 ගණිත විෂය නිර්දේශයට අදාළ <strong>තාත්වික සංඛ්‍යා</strong> පාඩමේ මාර්ගගත ඇගයීමට පහත බොත්තම මගින් පිවිසෙන්න.
-            </p>
-
-            <a href="https://forms.gle/S3ggsCeU1nMUaiFS9" target="_blank" rel="noopener noreferrer" class="hub-action">
-                🚀 තාත්වික සංඛ්‍යා ඇගයීම ආරම්භ කරන්න →
-            </a>
-        </section>
-
-
-
-
-        <!-- ========================================================= -->
-        <!-- අවසානය: විභාග මාලාව එකතු කරන කොටස (EXAM SERIES SECTION) -->
-        <!-- ========================================================= -->
-
-
-
-
-        <!-- 2. පාඩම් 25 ලැයිස්තුව -->
-        <div id="lessonsListView">
-            <div class="cat-box">
-                <div class="cat-header-bar">
-                    <div class="cat-title" id="selectedCategoryTitle"></div>
-                    <button type="button" class="btn-back-top" onclick="openMainHubView()">🔙 ප්‍රධාන අංශ වෙත</button>
-                </div>
-                <div id="lessonsContainer"></div>
-            </div>
-        </div>
-
-        <!-- 3A. 09 පාඩම: හීන වන ශේෂය Interactive Quiz පිටුව -->
-        <div id="reducingBalanceView">
-            <div class="rb-wrapper">
-                <div class="rb-header-bar">
-                    <div class="rb-heading" id="rbMainTitle">🔢 09 පාඩම: හීන වන ශේෂය (Reducing Balance Method)</div>
-                    <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
-                        <div class="lang-switch">
-                            <button type="button" class="lang-btn active" id="langBtnSi" onclick="switchMedium('si')">සිංහල</button>
-                            <button type="button" class="lang-btn" id="langBtnEn" onclick="switchMedium('en')">English</button>
-                        </div>
-                        <button type="button" class="btn-back-top" id="backBtnTop" onclick="closeQuizView()">🔙 පාඩම් ලැයිස්තුවට</button>
-                    </div>
-                </div>
-
-                <div class="star-level-bar" id="rbStarLevelBar">
-                    <div class="star-level-info">
-                        <span id="rbStarLabel">⭐ හීන වන ශේෂය තරු මට්ටම:</span>
-                        <span class="stars-visual" id="rbStarsVisual"></span>
-                    </div>
-                    <div style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
-                        <div class="star-level-sub" id="rbStarSummary">උපයාගත් තරු: 0 / 4</div>
-                        <button type="button" class="btn-reset-stars" id="rbResetStarsBtn" onclick="resetRbStars()">🔄 තරු Reset</button>
-                    </div>
-                </div>
-
-                <div class="rb-prob-cards-grid" id="probTabsContainer"></div>
-
-                <div id="rbStartGate" class="start-gate-card">
-                    <div class="start-gate-title" id="rbGateTitle">📘 ගැටළුව 01 - පිළිතුරු සැපයීමට සූදානම් ද?</div>
-                    <div class="start-gate-desc" id="rbGateDesc">
-                        පහත <strong>"පිළිතුරු සැපයීම අරඹන්න"</strong> බොත්තම මත click කළ සැණින් ගැටළුව ප්‍රදර්ශනය වන අතර එම මොහොතේ සිට ම ඔබට ගත වන කාලය ගණනය වීම ආරම්භ වේ.
-                    </div>
-                    <button type="button" class="btn-begin-quiz" id="rbBeginBtn" onclick="startRbProblemSession()">
-                        ▶️ පිළිතුරු සැපයීම අරඹන්න
-                    </button>
-                </div>
-
-                <div id="rbActiveWorkspace" style="display:none;">
-                    <div class="status-bar">
-                        <div class="status-left">
-                            <div class="status-pill">
-                                <span id="lblTotalTime">⏱️ මුළු ගත වූ කාලය:</span>
-                                <span class="status-val" id="totalTimeDisplay">00 මි. 00 තත්.</span>
-                            </div>
-                            <div class="status-pill" style="background:#fef2f2; border:1px solid #fecaca;">
-                                <span id="lblScore">🎯 ලකුණු:</span>
-                                <span class="status-val" id="liveScoreDisplay">0 / 5</span>
-                            </div>
-                        </div>
-                        <div class="status-right">
-                            <button type="button" class="btn-random-top" id="topRandomBtn" onclick="randomizeCurrentProblem()">🎲 වෙනත් අගයන්</button>
-                        </div>
-                    </div>
-
-                    <section class="problem-card">
-                        <div class="problem-title" id="problemTitle"></div>
-                        <div class="problem-text" id="problemText"></div>
-                        <div class="instruction-note" id="instructionNote"></div>
-                    </section>
-
-                    <div id="scoreCard" class="score-card">
-                        <div class="reward-star-badge" id="rbRewardBadge">⭐ තරුවක් හිමි විය!</div>
-                        <div class="score-title" id="scoreTitle"></div>
-                        <div id="scoreValue" class="score-value"></div>
-                        <div id="scoreMessage" class="score-message"></div>
-                        <div class="score-next-actions" id="rbScoreNextActions">
-                            <button type="button" class="act-btn btn-random" id="rbPracticeAgainBtn" onclick="practiceSameLevelNewValues()">🎲 වෙනත් අගයන් (එම තරු මට්ටමේම පුහුණු වන්න)</button>
-                            <button type="button" class="act-btn btn-next-lvl" id="rbNextLevelBtn" onclick="goToNextRbLevel()">➡️ ඊළඟ මට්ටමට යන්න</button>
-                        </div>
-                    </div>
-
-                    <div id="alertMsg" class="alert-msg"></div>
-
-                    <form id="quizForm" onsubmit="return false;">
-                        <div id="questionsContainer"></div>
-
-                        <div class="actions-bar">
-                            <button type="button" class="act-btn btn-submit" id="submitBtn" onclick="checkAnswers()"></button>
-                            <button type="button" class="act-btn btn-random" id="bottomRandomBtn" onclick="randomizeCurrentProblem()"></button>
-                            <button type="button" class="act-btn btn-reset" id="resetBtn" onclick="resetCurrentAnswers()"></button>
-                            <button type="button" class="act-btn btn-reset" id="backBtnBottom" onclick="closeQuizView()"></button>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
-
-        <!-- 3B. සාමාන්‍ය පාඩම් Quiz පිටුව -->
-        <div id="generalQuizView">
-            <div class="rb-wrapper">
-                <div class="rb-header-bar">
-                    <div class="rb-heading" id="gqMainTitle"></div>
-                    <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
-                        <div class="lang-switch">
-                            <button type="button" class="lang-btn active" id="gqLangBtnSi" onclick="switchGeneralMedium('si')">සිංහල</button>
-                            <button type="button" class="lang-btn" id="gqLangBtnEn" onclick="switchGeneralMedium('en')">English</button>
-                        </div>
-                        <button type="button" class="btn-back-top" id="gqBackBtnTop" onclick="closeQuizView()">🔙 පාඩම් ලැයිස්තුවට</button>
-                    </div>
-                </div>
-
-                <div class="star-level-bar" id="gqStarLevelBar">
-                    <div class="star-level-info">
-                        <span id="gqStarLabel">⭐ මෙම පාඩමේ තරු මට්ටම:</span>
-                        <span class="stars-visual" id="gqStarsVisual"></span>
-                    </div>
-                    <div style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
-                        <div class="star-level-sub" id="gqStarSummary">උපයාගත් තරු: 0 / 2</div>
-                        <button type="button" class="btn-reset-stars" id="gqResetStarsBtn" onclick="resetCurrentLessonStars()">🔄 තරු Reset</button>
-                    </div>
-                </div>
-
-                <div class="prob-tabs-grid" id="gqExerciseTabsContainer"></div>
-
-                <div id="gqStartGate" class="start-gate-card">
-                    <div class="start-gate-title" id="gqGateTitle">📘 මට්ටම 01 - පිළිතුරු සැපයීමට සූදානම් ද?</div>
-                    <div class="start-gate-desc" id="gqGateDesc">
-                        පහත <strong>"පිළිතුරු සැපයීම අරඹන්න"</strong> බොත්තම මත click කළ සැණින් ගැටළු ප්‍රදර්ශනය වන අතර එම මොහොතේ සිට ම ඔබට ගත වන කාලය ගණනය වීම ආරම්භ වේ.
-                    </div>
-                    <button type="button" class="btn-begin-quiz" id="gqBeginBtn" onclick="startGqProblemSession()">
-                        ▶️ පිළිතුරු සැපයීම අරඹන්න
-                    </button>
-                </div>
-
-                <div id="gqActiveWorkspace" style="display:none;">
-                    <div class="status-bar">
-                        <div class="status-left">
-                            <div class="status-pill">
-                                <span id="gqLblTotalTime">⏱️ මුළු ගත වූ කාලය:</span>
-                                <span class="status-val" id="gqTotalTimeDisplay">00 මි. 00 තත්.</span>
-                            </div>
-                            <div class="status-pill" style="background:#fef2f2; border:1px solid #fecaca;">
-                                <span id="gqLblScore">🎯 ලකුණු:</span>
-                                <span class="status-val" id="gqLiveScoreDisplay">0 / 0</span>
-                            </div>
-                        </div>
-                        <div class="status-right">
-                            <button type="button" class="btn-random-top" id="gqTopRandomBtn" onclick="randomizeGeneralQuiz()">🎲 වෙනත් අගයන්</button>
-                        </div>
-                    </div>
-
-                    <section class="problem-card">
-                        <div class="problem-title" id="gqOverviewTitle"></div>
-                        <div class="problem-text" id="gqOverviewText"></div>
-                        <div class="instruction-note" id="gqInstructionNote"></div>
-                    </section>
-
-                    <div id="gqScoreCard" class="score-card">
-                        <div class="reward-star-badge" id="gqRewardBadge">⭐ තරුවක් හිමි විය!</div>
-                        <div class="score-title" id="gqScoreTitle"></div>
-                        <div id="gqScoreValue" class="score-value"></div>
-                        <div id="gqScoreMessage" class="score-message"></div>
-                        <div class="score-next-actions" id="gqScoreNextActions">
-                            <button type="button" class="act-btn btn-random" id="gqPracticeAgainBtn" onclick="practiceSameGqLevelNewValues()">🎲 වෙනත් අගයන් (එම තරු මට්ටමේම පුහුණු වන්න)</button>
-                            <button type="button" class="act-btn btn-next-lvl" id="gqNextLevelBtn" onclick="goToNextGqLevel()">➡️ ඊළඟ මට්ටමට යන්න</button>
-                        </div>
-                    </div>
-
-                    <div id="gqAlertMsg" class="alert-msg"></div>
-
-                    <form id="gqQuizForm" onsubmit="return false;">
-                        <div id="gqQuestionsContainer"></div>
-
-                        <div class="actions-bar">
-                            <button type="button" class="act-btn btn-submit" id="gqSubmitBtn" onclick="checkGeneralAnswers()"></button>
-                            <button type="button" class="act-btn btn-random" id="gqBottomRandomBtn" onclick="randomizeGeneralQuiz()"></button>
-                            <button type="button" class="act-btn btn-reset" id="gqResetBtn" onclick="resetGeneralAnswers()"></button>
-                            <button type="button" class="act-btn btn-reset" id="gqBackBtnBottom" onclick="closeQuizView()"></button>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
-
-        <!-- 4B. සා/පෙළ වර්ගීකරණය කළ ගැටළු Quiz View -->
-        <div id="olQuizView" style="display:none;">
-            <div class="rb-wrapper">
-                <div class="rb-header-bar">
-                    <div class="rb-heading" id="olTopicHeading">📚 සා/පෙළ පසුගිය විභාග ගැටළු</div>
-                    <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
-                        <div class="lang-switch">
-                            <button type="button" class="lang-btn active" id="olLangBtnSi" onclick="switchOlTopicMedium('si')">සිංහල</button>
-                            <button type="button" class="lang-btn" id="olLangBtnEn" onclick="switchOlTopicMedium('en')">English</button>
-                        </div>
-                        <button type="button" class="btn-back-top" id="olBackBtnTop" onclick="openCategoryLessons('ol_classified')">🎯 ප්‍රශ්න වර්ග ලැයිස්තුවට</button>
-                    </div>
-                </div>
-
-                <div class="star-level-bar">
-                    <div class="star-level-info">
-                        <span id="olStarBarLabel">⭐ විභාග ගැටළු තරු මට්ටම:</span>
-                        <span class="stars-visual" id="olStarsVisual"></span>
-                    </div>
-                    <div class="star-level-sub" id="olStarSummary">උපයාගත් තරු: 0 / 10</div>
-                </div>
-
-                <div class="rb-prob-cards-grid" id="olYearCardsContainer"></div>
-
-                <div id="olStartGate" class="start-gate-card">
-                    <div class="start-gate-title" id="olGateTitle">📘 විභාග ගැටළුව - පිළිතුරු සැපයීමට සූදානම් ද?</div>
-                    <div class="start-gate-desc" id="olGateDesc"></div>
-                    <button type="button" class="btn-begin-quiz" id="olBeginBtn" onclick="startOlSession()">▶️ පිළිතුරු සැපයීම අරඹන්න</button>
-                </div>
-
-                <div id="olActiveWorkspace" style="display:none;">
-                    <div class="status-bar">
-                        <div class="status-left">
-                            <div class="status-pill">
-                                <span id="olLblTotalTime">⏱️ මුළු ගත වූ කාලය:</span>
-                                <span class="status-val" id="olTotalTimeDisplay">00 මි. 00 තත්.</span>
-                            </div>
-                            <div class="status-pill" style="background:#fef2f2; border:1px solid #fecaca;">
-                                <span id="olLblScore">🎯 ලකුණු:</span>
-                                <span class="status-val" id="olLiveScoreDisplay">0 / 4</span>
-                            </div>
-                        </div>
-                        <div class="status-right">
-                            <span class="year-pill" id="olActiveYearPill">වර්ෂය 2016</span>
-                        </div>
-                    </div>
-
-                    <section class="problem-card">
-                        <div class="problem-title" id="olProblemTitle"></div>
-                        <div class="problem-text" id="olProblemBody"></div>
-                        <div class="instruction-note" id="olInstructionNote"></div>
-                    </section>
-
-                    <div id="olScoreCard" class="score-card">
-                        <div class="reward-star-badge" id="olRewardBadge">⭐ තරුවක් හිමි විය!</div>
-                        <div class="score-title" id="olScoreTitle"></div>
-                        <div id="olScoreValue" class="score-value"></div>
-                        <div id="olScoreMessage" class="score-message"></div>
-                        <div class="score-next-actions">
-                            <button type="button" class="act-btn btn-reset" id="olPracticeAgainBtn" onclick="resetOlCurrentAnswers()">🔄 නැවත පුහුණු වන්න</button>
-                            <button type="button" class="act-btn btn-next-lvl" id="olNextYearBtn" onclick="goToNextOlYear()">➡️ ඊළඟ වර්ෂයට යන්න</button>
-                            <button type="button" class="act-btn btn-reset" id="olScoreBackBtn" onclick="openCategoryLessons('ol_classified')">🎯 ප්‍රශ්න වර්ග ලැයිස්තුවට</button>
-                        </div>
-                    </div>
-
-                    <div id="olAlertMsg" class="alert-msg"></div>
-
-                    <form id="olQuizForm" onsubmit="return false;">
-                        <div id="olQuestionsContainer"></div>
-                        <div class="actions-bar">
-                            <button type="button" class="act-btn btn-submit" id="olSubmitBtn" onclick="checkOlAnswers()">✅ පි
+(function initApp() {
+    try {
+        const id = JSON.parse(safeStorageGet(COMMENT_IDENTITY_KEY, '{}'));
+        if (id.name) document.getElementById('commentAuthorName').value = id.name;
+    } catch (e) {}
+    updateGlobalStarsUI();
+    updateHeaderNav('hub');
+    renderComments();
+})();
