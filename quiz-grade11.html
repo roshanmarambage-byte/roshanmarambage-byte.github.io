@@ -3,16 +3,99 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>11 ශ්‍රේණිය - Interactive Quizzes & Google Forms | ගණිතගෙදර</title>
+    <title>11 ශ්‍රේණිය - Interactive Quizzes &amp; Google Forms | ගණිතගෙදර</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="quiz-style.css">
+    <style>
+        .gg-lessons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .gg-lesson-item-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 5px solid #7c3aed;
+            border-radius: 10px;
+            padding: 1rem 1.1rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 0.85rem;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .gg-lesson-item-card.gold-card {
+            border-left-color: #d97706;
+        }
+        .gg-lesson-item-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+            background: #ffffff;
+        }
+        .gg-lesson-num {
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: #5b21b6;
+        }
+        .gg-lesson-item-card.gold-card .gg-lesson-num {
+            color: #b45309;
+        }
+        .gg-lesson-title-si {
+            font-size: 1rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin-top: 0.2rem;
+            line-height: 1.45;
+        }
+        .gg-lesson-title-en {
+            font-size: 0.82rem;
+            color: #475569;
+            margin-top: 0.15rem;
+        }
+        .gg-card-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+            padding: 0.5rem 0.85rem;
+            border-radius: 7px;
+            border: none;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-decoration: none;
+            cursor: pointer;
+            color: #ffffff;
+            background: #7c3aed;
+            transition: background 0.15s ease;
+        }
+        .gg-card-btn:hover {
+            background: #6d28d9;
+        }
+        .gg-card-btn.gold-btn {
+            background: #d97706;
+        }
+        .gg-card-btn.gold-btn:hover {
+            background: #b45309;
+        }
+        .gg-card-disabled {
+            display: inline-block;
+            text-align: center;
+            padding: 0.45rem 0.75rem;
+            border-radius: 7px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #64748b;
+            background: #e2e8f0;
+        }
+    </style>
 </head>
 <body>
 
     <header>
-        <h1>📝 11 ශ්‍රේණිය - Interactive Quizzes & Google Forms</h1>
+        <h1>📝 11 ශ්‍රේණිය - Interactive Quizzes &amp; Google Forms</h1>
         <div class="sub-meta">සැකසුම - රොෂාන් මාරඹගේ | වල්ගම - ගණිතගෙදර</div>
         <div class="global-star-banner" id="globalStarBanner">
             <span>⭐ ඔබ උපයාගත් මුළු තරු:</span>
@@ -56,7 +139,7 @@
                     <div class="hub-action">🎯 ප්‍රශ්න වර්ග ලැයිස්තුවට පිවිසෙන්න →</div>
                 </div>
 
-                <div class="hub-card hub-purple" onclick="openCategoryLessons('forms')">
+                <div class="hub-card hub-purple" id="examHubCard" onclick="openCategoryLessons('forms')">
                     <div>
                         <div class="hub-top-row">
                             <span class="hub-icon">📋</span>
@@ -70,11 +153,24 @@
             </div>
         </div>
 
+        <!-- විභාග මාලාව (EXAM SERIES SECTION) -->
+        <section id="examSeriesSection" class="cat-box" style="margin-top: 2rem;">
+            <div class="cat-header-bar">
+                <div class="cat-title">📝 විභාග මාලාව — තාත්වික සංඛ්‍යා (Real Numbers)</div>
+            </div>
+            <p style="margin-bottom:0.85rem;">
+                ශ්‍රේණි 10 / 11 ගණිත විෂය නිර්දේශයට අදාළ <strong>තාත්වික සංඛ්‍යා</strong> පාඩමේ මාර්ගගත ඇගයීමට පහත බොත්තම මගින් පිවිසෙන්න.
+            </p>
+            <a href="https://forms.gle/S3ggsCeU1nMUaiFS9" target="_blank" rel="noopener noreferrer" class="hub-action">
+                🚀 තාත්වික සංඛ්‍යා ඇගයීම ආරම්භ කරන්න →
+            </a>
+        </section>
+
         <!-- 2. පාඩම් 25 ලැයිස්තුව -->
-        <div id="lessonsListView">
+        <div id="lessonsListView" style="display:none;">
             <div class="cat-box">
                 <div class="cat-header-bar">
-                    <div class="cat-title" id="selectedCategoryTitle"></div>
+                    <div class="cat-title" id="selectedCategoryTitle">11 ශ්‍රේණිය - පාඩම් 25</div>
                     <button type="button" class="btn-back-top" onclick="openMainHubView()">🔙 ප්‍රධාන අංශ වෙත</button>
                 </div>
                 <div id="lessonsContainer"></div>
@@ -82,7 +178,7 @@
         </div>
 
         <!-- 3A. 09 පාඩම: හීන වන ශේෂය Interactive Quiz පිටුව -->
-        <div id="reducingBalanceView">
+        <div id="reducingBalanceView" style="display:none;">
             <div class="rb-wrapper">
                 <div class="rb-header-bar">
                     <div class="rb-heading" id="rbMainTitle">🔢 09 පාඩම: හීන වන ශේෂය (Reducing Balance Method)</div>
@@ -158,10 +254,10 @@
                         <div id="questionsContainer"></div>
 
                         <div class="actions-bar">
-                            <button type="button" class="act-btn btn-submit" id="submitBtn" onclick="checkAnswers()"></button>
-                            <button type="button" class="act-btn btn-random" id="bottomRandomBtn" onclick="randomizeCurrentProblem()"></button>
-                            <button type="button" class="act-btn btn-reset" id="resetBtn" onclick="resetCurrentAnswers()"></button>
-                            <button type="button" class="act-btn btn-reset" id="backBtnBottom" onclick="closeQuizView()"></button>
+                            <button type="button" class="act-btn btn-submit" id="submitBtn" onclick="checkAnswers()">✅ පිළිතුරු පරීක්ෂා කරන්න</button>
+                            <button type="button" class="act-btn btn-random" id="bottomRandomBtn" onclick="randomizeCurrentProblem()">🎲 වෙනත් අගයන්</button>
+                            <button type="button" class="act-btn btn-reset" id="resetBtn" onclick="resetCurrentAnswers()">🔄 Reset</button>
+                            <button type="button" class="act-btn btn-reset" id="backBtnBottom" onclick="closeQuizView()">🔙 ආපසු</button>
                         </div>
                     </form>
                 </div>
@@ -169,10 +265,10 @@
         </div>
 
         <!-- 3B. සාමාන්‍ය පාඩම් Quiz පිටුව -->
-        <div id="generalQuizView">
+        <div id="generalQuizView" style="display:none;">
             <div class="rb-wrapper">
                 <div class="rb-header-bar">
-                    <div class="rb-heading" id="gqMainTitle"></div>
+                    <div class="rb-heading" id="gqMainTitle">📐 11 ශ්‍රේණිය අභ්‍යාස</div>
                     <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
                         <div class="lang-switch">
                             <button type="button" class="lang-btn active" id="gqLangBtnSi" onclick="switchGeneralMedium('si')">සිංහල</button>
@@ -196,212 +292,4 @@
                 <div class="prob-tabs-grid" id="gqExerciseTabsContainer"></div>
 
                 <div id="gqStartGate" class="start-gate-card">
-                    <div class="start-gate-title" id="gqGateTitle">📘 මට්ටම 01 - පිළිතුරු සැපයීමට සූදානම් ද?</div>
-                    <div class="start-gate-desc" id="gqGateDesc">
-                        පහත <strong>"පිළිතුරු සැපයීම අරඹන්න"</strong> බොත්තම මත click කළ සැණින් ගැටළු ප්‍රදර්ශනය වන අතර එම මොහොතේ සිට ම ඔබට ගත වන කාලය ගණනය වීම ආරම්භ වේ.
-                    </div>
-                    <button type="button" class="btn-begin-quiz" id="gqBeginBtn" onclick="startGqProblemSession()">
-                        ▶️ පිළිතුරු සැපයීම අරඹන්න
-                    </button>
-                </div>
-
-                <div id="gqActiveWorkspace" style="display:none;">
-                    <div class="status-bar">
-                        <div class="status-left">
-                            <div class="status-pill">
-                                <span id="gqLblTotalTime">⏱️ මුළු ගත වූ කාලය:</span>
-                                <span class="status-val" id="gqTotalTimeDisplay">00 මි. 00 තත්.</span>
-                            </div>
-                            <div class="status-pill" style="background:#fef2f2; border:1px solid #fecaca;">
-                                <span id="gqLblScore">🎯 ලකුණු:</span>
-                                <span class="status-val" id="gqLiveScoreDisplay">0 / 0</span>
-                            </div>
-                        </div>
-                        <div class="status-right">
-                            <button type="button" class="btn-random-top" id="gqTopRandomBtn" onclick="randomizeGeneralQuiz()">🎲 වෙනත් අගයන්</button>
-                        </div>
-                    </div>
-
-                    <section class="problem-card">
-                        <div class="problem-title" id="gqOverviewTitle"></div>
-                        <div class="problem-text" id="gqOverviewText"></div>
-                        <div class="instruction-note" id="gqInstructionNote"></div>
-                    </section>
-
-                    <div id="gqScoreCard" class="score-card">
-                        <div class="reward-star-badge" id="gqRewardBadge">⭐ තරුවක් හිමි විය!</div>
-                        <div class="score-title" id="gqScoreTitle"></div>
-                        <div id="gqScoreValue" class="score-value"></div>
-                        <div id="gqScoreMessage" class="score-message"></div>
-                        <div class="score-next-actions" id="gqScoreNextActions">
-                            <button type="button" class="act-btn btn-random" id="gqPracticeAgainBtn" onclick="practiceSameGqLevelNewValues()">🎲 වෙනත් අගයන් (එම තරු මට්ටමේම පුහුණු වන්න)</button>
-                            <button type="button" class="act-btn btn-next-lvl" id="gqNextLevelBtn" onclick="goToNextGqLevel()">➡️ ඊළඟ මට්ටමට යන්න</button>
-                        </div>
-                    </div>
-
-                    <div id="gqAlertMsg" class="alert-msg"></div>
-
-                    <form id="gqQuizForm" onsubmit="return false;">
-                        <div id="gqQuestionsContainer"></div>
-
-                        <div class="actions-bar">
-                            <button type="button" class="act-btn btn-submit" id="gqSubmitBtn" onclick="checkGeneralAnswers()"></button>
-                            <button type="button" class="act-btn btn-random" id="gqBottomRandomBtn" onclick="randomizeGeneralQuiz()"></button>
-                            <button type="button" class="act-btn btn-reset" id="gqResetBtn" onclick="resetGeneralAnswers()"></button>
-                            <button type="button" class="act-btn btn-reset" id="gqBackBtnBottom" onclick="closeQuizView()"></button>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
-
-        <!-- 4B. සා/පෙළ වර්ගීකරණය කළ ගැටළු Quiz View -->
-        <div id="olQuizView" style="display:none;">
-            <div class="rb-wrapper">
-                <div class="rb-header-bar">
-                    <div class="rb-heading" id="olTopicHeading">📚 සා/පෙළ පසුගිය විභාග ගැටළු</div>
-                    <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
-                        <div class="lang-switch">
-                            <button type="button" class="lang-btn active" id="olLangBtnSi" onclick="switchOlTopicMedium('si')">සිංහල</button>
-                            <button type="button" class="lang-btn" id="olLangBtnEn" onclick="switchOlTopicMedium('en')">English</button>
-                        </div>
-                        <button type="button" class="btn-back-top" id="olBackBtnTop" onclick="openCategoryLessons('ol_classified')">🎯 ප්‍රශ්න වර්ග ලැයිස්තුවට</button>
-                    </div>
-                </div>
-
-                <div class="star-level-bar">
-                    <div class="star-level-info">
-                        <span id="olStarBarLabel">⭐ විභාග ගැටළු තරු මට්ටම:</span>
-                        <span class="stars-visual" id="olStarsVisual"></span>
-                    </div>
-                    <div class="star-level-sub" id="olStarSummary">උපයාගත් තරු: 0 / 10</div>
-                </div>
-
-                <div class="rb-prob-cards-grid" id="olYearCardsContainer"></div>
-
-                <div id="olStartGate" class="start-gate-card">
-                    <div class="start-gate-title" id="olGateTitle">📘 විභාග ගැටළුව - පිළිතුරු සැපයීමට සූදානම් ද?</div>
-                    <div class="start-gate-desc" id="olGateDesc"></div>
-                    <button type="button" class="btn-begin-quiz" id="olBeginBtn" onclick="startOlSession()">▶️ පිළිතුරු සැපයීම අරඹන්න</button>
-                </div>
-
-                <div id="olActiveWorkspace" style="display:none;">
-                    <div class="status-bar">
-                        <div class="status-left">
-                            <div class="status-pill">
-                                <span id="olLblTotalTime">⏱️ මුළු ගත වූ කාලය:</span>
-                                <span class="status-val" id="olTotalTimeDisplay">00 මි. 00 තත්.</span>
-                            </div>
-                            <div class="status-pill" style="background:#fef2f2; border:1px solid #fecaca;">
-                                <span id="olLblScore">🎯 ලකුණු:</span>
-                                <span class="status-val" id="olLiveScoreDisplay">0 / 4</span>
-                            </div>
-                        </div>
-                        <div class="status-right">
-                            <span class="year-pill" id="olActiveYearPill">වර්ෂය 2016</span>
-                        </div>
-                    </div>
-
-                    <section class="problem-card">
-                        <div class="problem-title" id="olProblemTitle"></div>
-                        <div class="problem-text" id="olProblemBody"></div>
-                        <div class="instruction-note" id="olInstructionNote"></div>
-                    </section>
-
-                    <div id="olScoreCard" class="score-card">
-                        <div class="reward-star-badge" id="olRewardBadge">⭐ තරුවක් හිමි විය!</div>
-                        <div class="score-title" id="olScoreTitle"></div>
-                        <div id="olScoreValue" class="score-value"></div>
-                        <div id="olScoreMessage" class="score-message"></div>
-                        <div class="score-next-actions">
-                            <button type="button" class="act-btn btn-reset" id="olPracticeAgainBtn" onclick="resetOlCurrentAnswers()">🔄 නැවත පුහුණු වන්න</button>
-                            <button type="button" class="act-btn btn-next-lvl" id="olNextYearBtn" onclick="goToNextOlYear()">➡️ ඊළඟ වර්ෂයට යන්න</button>
-                            <button type="button" class="act-btn btn-reset" id="olScoreBackBtn" onclick="openCategoryLessons('ol_classified')">🎯 ප්‍රශ්න වර්ග ලැයිස්තුවට</button>
-                        </div>
-                    </div>
-
-                    <div id="olAlertMsg" class="alert-msg"></div>
-
-                    <form id="olQuizForm" onsubmit="return false;">
-                        <div id="olQuestionsContainer"></div>
-                        <div class="actions-bar">
-                            <button type="button" class="act-btn btn-submit" id="olSubmitBtn" onclick="checkOlAnswers()">✅ පිළිතුරු පරීක්ෂා කරන්න</button>
-                            <button type="button" class="act-btn btn-reset" id="olResetBtn" onclick="resetOlCurrentAnswers()">🔄 පිළිතුරු මකන්න</button>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
-
-        <!-- සිසුන්ගේ පොදු අදහස් සහ ප්‍රශ්න (Public Comments Section) -->
-        <section class="comments-section" id="commentsSection">
-            <div class="comments-header">
-                <div class="comments-title">💬 සිසුන්ගේ අදහස් සහ ප්‍රශ්න (Comments)</div>
-                <span class="comments-count-badge" id="commentsCountBadge">0 Comments</span>
-            </div>
-
-            <div class="comments-setup-banner" id="commentsSetupBanner" style="display:none;">
-                ⚙️ <strong>පරිපාලක සටහන:</strong> සියලුම සිසුන්ට පෙනෙන ලෙස Google Sheet එකේ Comments Save වීමට, <code>quiz-engine.js</code> ගොනුවේ <code>COMMENTS_API_URL</code> ස්ථානයට ඔබේ Google Apps Script Web App URL එක ඇතුළත් කරන්න.
-            </div>
-
-            <form class="comment-form" onsubmit="submitPublicComment(event)">
-                <div class="comment-form-row">
-                    <input type="text" id="commentIdentityInput" class="comment-input"
-                        placeholder="Email හෝ නම (අත්‍යවශ්‍ය නොවේ — හිස්ව තැබිය හැක)">
-                    <select id="commentLessonSelect" class="comment-select">
-                        <option value="පොදු අදහසක් (General)">📚 පොදු අදහසක් (General)</option>
-                        <option value="2016 - 2025 පසුගිය සා/පෙළ වර්ගීකරණය කළ ගැටළු">🎯 2016 - 2025 පසුගිය සා/පෙළ වර්ගීකරණය කළ ගැටළු</option>
-                        <option value="01 පාඩම: තාත්වික සංඛ්‍යා">01 පාඩම: තාත්වික සංඛ්‍යා</option>
-                        <option value="02 පාඩම: දර්ශක හා ලඝුගණක I">02 පාඩම: දර්ශක හා ලඝුගණක I</option>
-                        <option value="03 පාඩම: දර්ශක හා ලඝුගණක II">03 පාඩම: දර්ශක හා ලඝුගණක II</option>
-                        <option value="04 පාඩම: ඝන වස්තුවල පෘෂ්ඨ වර්ගඵලය">04 පාඩම: ඝන වස්තුවල පෘෂ්ඨ වර්ගඵලය</option>
-                        <option value="05 පාඩම: ඝන වස්තුවල පරිමාව">05 පාඩම: ඝන වස්තුවල පරිමාව</option>
-                        <option value="06 පාඩම: ද්විපද ප්‍රකාශන">06 පාඩම: ද්විපද ප්‍රකාශන</option>
-                        <option value="07 පාඩම: වීජීය භාග">07 පාඩම: වීජීය භාග</option>
-                        <option value="08 පාඩම: සමාන්තර රේඛා අතර තල රූපවල වර්ගඵලය">08 පාඩම: සමාන්තර රේඛා අතර තල රූපවල වර්ගඵලය</option>
-                        <option value="09 පාඩම: ප්‍රතිශත">09 පාඩම: ප්‍රතිශත</option>
-                        <option value="10 පාඩම: කොටස් වෙළෙඳපොළ">10 පාඩම: කොටස් වෙළෙඳපොළ</option>
-                        <option value="11 පාඩම: මධ්‍ය ලක්ෂ්‍ය ප්‍රමේයය">11 පාඩම: මධ්‍ය ලක්ෂ්‍ය ප්‍රමේයය</option>
-                        <option value="12 පාඩම: ප්‍රස්තාර">12 පාඩම: ප්‍රස්තාර</option>
-                        <option value="13 පාඩම: සමීකරණ">13 පාඩම: සමීකරණ</option>
-                        <option value="14 පාඩම: සමකෝණික ත්‍රිකෝණ">14 පාඩම: සමකෝණික ත්‍රිකෝණ</option>
-                        <option value="15 පාඩම: දත්ත නිරූපණය හා අර්ථකථනය">15 පාඩම: දත්ත නිරූපණය හා අර්ථකථනය</option>
-                        <option value="16 පාඩම: ගුණෝත්තර ශ්‍රේඪි">16 පාඩම: ගුණෝත්තර ශ්‍රේඪි</option>
-                        <option value="17 පාඩම: පයිතගරස් ප්‍රමේයය">17 පාඩම: පයිතගරස් ප්‍රමේයය</option>
-                        <option value="18 පාඩම: ත්‍රිකෝණමිතිය">18 පාඩම: ත්‍රිකෝණමිතිය</option>
-                        <option value="19 පාඩම: න්‍යාස">19 පාඩම: න්‍යාස</option>
-                        <option value="20 පාඩම: අසමානතා">20 පාඩම: අසමානතා</option>
-                        <option value="21 පාඩම: වෘත්ත චතුරස්‍ර">21 පාඩම: වෘත්ත චතුරස්‍ර</option>
-                        <option value="22 පාඩම: ස්පර්ශක">22 පාඩම: ස්පර්ශක</option>
-                        <option value="23 පාඩම: නිර්මාණ">23 පාඩම: නිර්මාණ</option>
-                        <option value="24 පාඩම: කුලක">24 පාඩම: කුලක</option>
-                        <option value="25 පාඩම: සම්භාවිතාව">25 පාඩම: සම්භාවිතාව</option>
-                    </select>
-                </div>
-                <textarea id="commentTextInput" class="comment-textarea" required
-                    placeholder="පාඩම පිළිබඳ ඔබේ අදහස, ප්‍රශ්නය හෝ යෝජනාව මෙහි ලියන්න..."></textarea>
-                <div class="comment-form-actions">
-                    <span class="comment-hint-note">🔒 Email ඇතුළත් කළහොත් පෞද්ගලිකත්වය සඳහා කෙටි නමක් ලෙස පමණක් පෙන්වයි.</span>
-                    <button type="submit" class="btn-post-comment" id="postCommentBtn">💬 Comment එක පළ කරන්න</button>
-                </div>
-            </form>
-
-            <div class="comments-list" id="commentsList">
-                <div class="comments-status-msg">අදහස් පූරණය වෙමින් පවතී...</div>
-            </div>
-        </section>
-
-    </div>
-
-    <footer>
-        <p>&copy; 2026 <strong>වල්ගම - ගණිතගෙදර</strong> | සැකසුම: <strong>රොෂාන් මාරඹගේ</strong>. සියලුම හිමිකම් ඇවිරිණි.</p>
-    </footer>
-
-    <!-- වෙන් කළ දත්ත හා පොදු එන්ජින් ගොනු සම්බන්ධ කිරීම -->
-    <script src="g11-lessons-data.js"></script>
-    <script src="g11-l09-rb.js"></script>
-    <script src="g11-ol-classified.js"></script>
-    <script src="quiz-engine.js"></script>
-    <script src="news.js"></script>
-</body>
-</html>
+                    <div class="start-gate-title" id="gqGateTitle">📘 මට්ටම 01 - පිළිතුරු
