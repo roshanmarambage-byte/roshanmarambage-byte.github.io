@@ -57,6 +57,26 @@
             color: #475569;
             margin-top: 0.15rem;
         }
+        .gg-exam-slots {
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+        .gg-exam-slot-box {
+            background: #ffffff;
+            border: 1px solid #ddd6fe;
+            border-radius: 8px;
+            padding: 0.55rem 0.65rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+        .gg-exam-slot-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #334155;
+            line-height: 1.35;
+        }
         .gg-action-btn {
             display: inline-flex;
             align-items: center;
@@ -438,31 +458,39 @@
     <script>
         (function () {
             const G11_LESSONS = [
-                { num: "01", si: "තාත්වික සංඛ්‍යා", en: "Real Numbers", formUrl: "https://forms.gle/S3ggsCeU1nMUaiFS9" },
-                { num: "02", si: "දර්ශක හා ලඝු ගණක I", en: "Indices and Logarithms I", formUrl: "" },
-                { num: "03", si: "දර්ශක හා ලඝු ගණක II", en: "Indices and Logarithms II", formUrl: "" },
-                { num: "04", si: "ඝන වස්තුවල පෘෂ්ඨ වර්ගඵලය", en: "Surface Area of Solids", formUrl: "" },
-                { num: "05", si: "ඝන වස්තුවල පරිමාව", en: "Volume of Solids", formUrl: "" },
-                { num: "06", si: "ද්විපද ප්‍රකාශන", en: "Binomial Expressions", formUrl: "" },
-                { num: "07", si: "වීජීය භාග", en: "Algebraic Fractions", formUrl: "" },
-                { num: "08", si: "සමාන්තර රේඛා අතර තල රූපවල වර්ගඵලය", en: "Area of Plane Figures Between Parallel Lines", formUrl: "" },
-                { num: "09", si: "ප්‍රතිශත", en: "Percentages", formUrl: "" },
-                { num: "10", si: "කොටස් වෙළෙඳපොළ", en: "The Stock Market", formUrl: "" },
-                { num: "11", si: "මධ්‍ය ලක්ෂ්‍ය ප්‍රමේයය", en: "Midpoint Theorem", formUrl: "" },
-                { num: "12", si: "ප්‍රස්තාර", en: "Graphs", formUrl: "" },
-                { num: "13", si: "සමීකරණ", en: "Equations", formUrl: "" },
-                { num: "14", si: "සමකෝණික ත්‍රිකෝණ", en: "Equiangular Triangles", formUrl: "" },
-                { num: "15", si: "දත්ත නිරූපණය හා අර්ථකථනය", en: "Data Representation and Interpretation", formUrl: "" },
-                { num: "16", si: "ගුණෝත්තර ශ්‍රේඪි", en: "Geometric Progressions", formUrl: "" },
-                { num: "17", si: "පයිතගරස් ප්‍රමේයය", en: "Pythagoras Theorem", formUrl: "" },
-                { num: "18", si: "ත්‍රිකෝණමිතිය", en: "Trigonometry", formUrl: "" },
-                { num: "19", si: "න්‍යාස", en: "Matrices", formUrl: "" },
-                { num: "20", si: "අසමානතා", en: "Inequalities", formUrl: "" },
-                { num: "21", si: "වෘත්ත චතුරස්‍ර", en: "Cyclic Quadrilaterals", formUrl: "" },
-                { num: "22", si: "ස්පර්ශක", en: "Tangents", formUrl: "" },
-                { num: "23", si: "නිර්මාණ", en: "Constructions", formUrl: "" },
-                { num: "24", si: "කුලක", en: "Sets", formUrl: "" },
-                { num: "25", si: "සම්භාවිතාව", en: "Probability", formUrl: "" }
+                {
+                    num: "01",
+                    si: "තාත්වික සංඛ්‍යා",
+                    en: "Real Numbers",
+                    tests: [
+                        { label: "පළමු පරීක්ෂණය (First Test)", url: "https://forms.gle/S3ggsCeU1nMUaiFS9" },
+                        { label: "දෙවැනි විභාගය (Second Test)", url: "https://forms.gle/F8fAjU6eFgWp9qRM6" }
+                    ]
+                },
+                { num: "02", si: "දර්ශක හා ලඝු ගණක I", en: "Indices and Logarithms I", tests: [] },
+                { num: "03", si: "දර්ශක හා ලඝු ගණක II", en: "Indices and Logarithms II", tests: [] },
+                { num: "04", si: "ඝන වස්තුවල පෘෂ්ඨ වර්ගඵලය", en: "Surface Area of Solids", tests: [] },
+                { num: "05", si: "ඝන වස්තුවල පරිමාව", en: "Volume of Solids", tests: [] },
+                { num: "06", si: "ද්විපද ප්‍රකාශන", en: "Binomial Expressions", tests: [] },
+                { num: "07", si: "වීජීය භාග", en: "Algebraic Fractions", tests: [] },
+                { num: "08", si: "සමාන්තර රේඛා අතර තල රූපවල වර්ගඵලය", en: "Area of Plane Figures Between Parallel Lines", tests: [] },
+                { num: "09", si: "ප්‍රතිශත", en: "Percentages", tests: [] },
+                { num: "10", si: "කොටස් වෙළෙඳපොළ", en: "The Stock Market", tests: [] },
+                { num: "11", si: "මධ්‍ය ලක්ෂ්‍ය ප්‍රමේයය", en: "Midpoint Theorem", tests: [] },
+                { num: "12", si: "ප්‍රස්තාර", en: "Graphs", tests: [] },
+                { num: "13", si: "සමීකරණ", en: "Equations", tests: [] },
+                { num: "14", si: "සමකෝණික ත්‍රිකෝණ", en: "Equiangular Triangles", tests: [] },
+                { num: "15", si: "දත්ත නිරූපණය හා අර්ථකථනය", en: "Data Representation and Interpretation", tests: [] },
+                { num: "16", si: "ගුණෝත්තර ශ්‍රේඪි", en: "Geometric Progressions", tests: [] },
+                { num: "17", si: "පයිතගරස් ප්‍රමේයය", en: "Pythagoras Theorem", tests: [] },
+                { num: "18", si: "ත්‍රිකෝණමිතිය", en: "Trigonometry", tests: [] },
+                { num: "19", si: "න්‍යාස", en: "Matrices", tests: [] },
+                { num: "20", si: "අසමානතා", en: "Inequalities", tests: [] },
+                { num: "21", si: "වෘත්ත චතුරස්‍ර", en: "Cyclic Quadrilaterals", tests: [] },
+                { num: "22", si: "ස්පර්ශක", en: "Tangents", tests: [] },
+                { num: "23", si: "නිර්මාණ", en: "Constructions", tests: [] },
+                { num: "24", si: "කුලක", en: "Sets", tests: [] },
+                { num: "25", si: "සම්භාවිතාව", en: "Probability", tests: [] }
             ];
 
             function toggleView(viewName) {
@@ -499,6 +527,23 @@
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }
 
+            function renderExamSlotHtml(item) {
+                const validTests = Array.isArray(item.tests) ? item.tests.filter(t => t && t.url) : [];
+                if (!validTests.length) {
+                    return `<span class="gg-soon-badge">විභාග සබැඳිය ළඟදීම එක් කෙරේ</span>`;
+                }
+                return `
+                    <div class="gg-exam-slots">
+                        ${validTests.map(t => `
+                            <div class="gg-exam-slot-box">
+                                <div class="gg-exam-slot-label">${t.label}</div>
+                                <a href="${t.url}" target="_blank" rel="noopener noreferrer" class="gg-action-btn">✍️ විභාගය අරඹන්න ↗</a>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+
             function renderCards(type) {
                 const titleEl = document.getElementById('selectedCategoryTitle');
                 const container = document.getElementById('lessonsContainer');
@@ -516,10 +561,7 @@
                                         <div class="gg-lesson-sub">${item.en}</div>
                                     </div>
                                     <div>
-                                        ${item.formUrl
-                                            ? `<a href="${item.formUrl}" target="_blank" rel="noopener noreferrer" class="gg-action-btn">✍️ විභාගය අරඹන්න ↗</a>`
-                                            : `<span class="gg-soon-badge">විභාග සබැඳිය ළඟදීම එක් කෙරේ</span>`
-                                        }
+                                        ${renderExamSlotHtml(item)}
                                     </div>
                                 </div>
                             `).join('')}
