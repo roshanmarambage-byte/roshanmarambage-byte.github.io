@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="si">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ගණිත ගෙදර | Ganitha Gedara - Roshan Marambage</title>
 
     <!-- 1. Google Fonts වේගවත් කිරීම සඳහා Preconnect -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;800&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;800&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
 
     <style>
         :root {
@@ -323,7 +323,7 @@
             color: var(--white);
         }
 
-        /* Large 2027 Timetable Showcase Cards (කපා දැමූ bullet list ඉවත් කර ඇත) */
+        /* Large 2027 Timetable Showcase Cards */
         .timetable-showcase-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -517,7 +517,7 @@
 <body>
     <!-- Cover Image Section -->
     <div class="cover-wrapper">
-        <img src="cover-blue.jpg" alt="ගණිත ගෙදර - රොෂාන් මාරඹගේ" class="cover-image" fetchpriority="high" />
+        <img src="cover-blue.jpg" alt="ගණිත ගෙදර - රොෂාන් මාරඹගේ" class="cover-image" fetchpriority="high">
     </div>
 
     <!-- Sub Header -->
@@ -699,13 +699,16 @@
     <!-- O/L Exam Countdown Script -->
     <script>
         const examDate = new Date("December 07, 2027 08:30:00").getTime();
+        let timerInterval;
 
         function updateCountdown() {
             const now = new Date().getTime();
             const distance = examDate - now;
 
             if (distance < 0) {
-                clearInterval(timerInterval);
+                if (timerInterval) {
+                    clearInterval(timerInterval);
+                }
                 document.getElementById("countdown-timer").innerHTML =
                     "<div style='color:#fcd34d; font-size:1.2rem; font-weight:700;'>සියලුම සිසු දරුවන්ට විභාගයට සුභ පැතුම්!</div>";
                 return;
@@ -723,7 +726,7 @@
         }
 
         updateCountdown();
-        const timerInterval = setInterval(updateCountdown, 1000);
+        timerInterval = setInterval(updateCountdown, 1000);
     </script>
 
     <!-- පොදු Newsline ගොනුව සම්බන්ධ කිරීම -->
