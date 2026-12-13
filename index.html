@@ -18,7 +18,6 @@
             --dark-2: #1e293b;
             --accent: #f59e0b;
             --accent-hover: #d97706;
-            --gold-soft: #fef3c7;
             --gold-text: #fcd34d;
             --light: #f8fafc;
             --white: #ffffff;
@@ -93,10 +92,10 @@
         }
 
         .sub-header p {
-            max-width: 780px;
+            max-width: 760px;
             margin: 0 auto 1.35rem;
             color: #e2e8f0;
-            font-size: 1.02rem;
+            font-size: 1rem;
         }
 
         .social-bar {
@@ -219,16 +218,16 @@
             font-size: 1.85rem;
             font-weight: 800;
             color: var(--dark);
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.45rem;
             position: relative;
         }
 
         .section-subtitle {
             text-align: center;
             color: var(--text-muted);
-            font-size: 0.98rem;
-            max-width: 720px;
-            margin: 0 auto 2.2rem;
+            font-size: 0.96rem;
+            max-width: 680px;
+            margin: 0 auto 2.1rem;
         }
 
         .section-title::after {
@@ -241,10 +240,10 @@
             border-radius: 3px;
         }
 
-        /* Study Resources Grid */
+        /* Minimal Study Resources Grid */
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
             gap: 1.4rem;
             margin-bottom: 3.25rem;
         }
@@ -252,13 +251,15 @@
         .card {
             background: var(--white);
             border-radius: 14px;
-            padding: 1.65rem;
+            padding: 1.75rem 1.5rem;
             box-shadow: 0 5px 18px rgba(0, 0, 0, 0.06);
             border-top: 4px solid var(--secondary);
             transition: transform 0.22s ease, box-shadow 0.22s ease;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            gap: 1.5rem;
+            min-height: 220px;
         }
 
         .card:hover {
@@ -271,28 +272,10 @@
         }
 
         .card h3 {
-            font-size: 1.18rem;
-            font-weight: 700;
+            font-size: 1.25rem;
+            font-weight: 800;
             color: var(--dark);
-            margin-bottom: 0.65rem;
             line-height: 1.45;
-        }
-
-        .card p {
-            color: var(--text-muted);
-            font-size: 0.92rem;
-            margin-bottom: 1.25rem;
-        }
-
-        .card-news-highlight {
-            background: var(--gold-soft);
-            border-left: 4px solid #dc2626;
-            padding: 0.7rem 0.85rem;
-            border-radius: 8px;
-            font-size: 0.86rem;
-            font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 1.25rem;
         }
 
         .btn {
@@ -301,7 +284,7 @@
             background-color: var(--secondary);
             color: var(--white);
             text-decoration: none;
-            padding: 0.7rem 1.2rem;
+            padding: 0.75rem 1.2rem;
             border-radius: 9px;
             font-weight: 700;
             font-size: 0.92rem;
@@ -522,12 +505,12 @@
 
     <!-- Sub Header -->
     <div class="sub-header">
-        <div class="badge">3 සිට 11 ශ්‍රේණිය දක්වා | සිංහල සහ ඉංග්‍රීසි මාධ්‍ය</div>
-        <p>පාසල් සිසුන්ගේ ගණිත දැනුම ඉහළ නැංවීම සඳහා සකස් කළ අන්තර්ක්‍රියාකාරී ප්‍රශ්නාවලි, පෙළපොත්, ආදර්ශ ප්‍රශ්න පත්‍ර සහ වීඩියෝ පාඩම් එකම තැනකින්.</p>
+        <div class="badge">3 – 11 ශ්‍රේණි | සිංහල හා ඉංග්‍රීසි</div>
+        <p>ප්‍රශ්නාවලි, පෙළපොත්, ප්‍රශ්න පත්‍ර සහ වීඩියෝ පාඩම් එකම තැනකින්.</p>
         <div class="social-bar">
-            <a href="https://www.youtube.com/@kalabaraganithaya2249" target="_blank" rel="noopener" class="social-btn yt">▶ YouTube නාලිකාව</a>
-            <a href="https://www.facebook.com/roshan.marambage.2025/" target="_blank" rel="noopener" class="social-btn fb">f Facebook පිටුව</a>
-            <a href="https://whatsapp.com/channel/0029VbE5jpN3GJOpRldP6Q2U" target="_blank" rel="noopener" class="social-btn wa">💬 WhatsApp Channel</a>
+            <a href="https://www.youtube.com/@kalabaraganithaya2249" target="_blank" rel="noopener" class="social-btn yt">▶ YouTube</a>
+            <a href="https://www.facebook.com/roshan.marambage.2025/" target="_blank" rel="noopener" class="social-btn fb">f Facebook</a>
+            <a href="https://whatsapp.com/channel/0029VbE5jpN3GJOpRldP6Q2U" target="_blank" rel="noopener" class="social-btn wa">💬 WhatsApp</a>
         </div>
     </div>
 
@@ -536,25 +519,25 @@
         <div class="highlights-strip">
             <div class="highlight-pill">
                 <strong>3 – 11 ශ්‍රේණි</strong>
-                <span>ප්‍රාථමික සිට සා/පෙළ දක්වා</span>
+                <span>ප්‍රාථමික සිට සා/පෙළ</span>
             </div>
             <div class="highlight-pill">
                 <strong>සිංහල &amp; English</strong>
-                <span>ද්විභාෂා මාධ්‍ය පහසුකම්</span>
+                <span>මාධ්‍ය දෙකම</span>
             </div>
             <div class="highlight-pill">
                 <strong>ආයතන 03ක්</strong>
-                <span>මාතර ප්‍රධාන මධ්‍යස්ථාන</span>
+                <span>මාතර</span>
             </div>
             <div class="highlight-pill">
                 <strong>2027 Timetables</strong>
-                <span>නවතම පන්ති කාලසටහන්</span>
+                <span>කාලසටහන්</span>
             </div>
         </div>
 
         <!-- O/L Exam Countdown Timer -->
         <div class="countdown-wrapper">
-            <div class="countdown-title">⏳ 2027-12-07 අඟහරුවාදා පෙ.ව. 8.30 සා/පෙළ ආගම ප්‍රශ්න පත්‍රය ඔබේ අතට පත්වීමට ඇති කාලය...</div>
+            <div class="countdown-title">⏳ 2027-12-07 සා/පෙළ ආගම ප්‍රශ්න පත්‍රයට ඇති කාලය</div>
             <div class="countdown-boxes" id="countdown-timer">
                 <div class="time-box">
                     <span class="time-number" id="days">--</span>
@@ -575,43 +558,31 @@
             </div>
         </div>
 
-        <!-- Study Resources -->
+        <!-- Minimal Study Resources -->
         <h2 class="section-title">අධ්‍යයන සම්පත් (Study Resources)</h2>
-        <p class="section-subtitle">සිසුන්ට පහසුවෙන් ඉගෙනීමට සහ පුහුණු වීමට අවශ්‍ය සියලු සම්පත් එකම තැනකින්.</p>
+        <p class="section-subtitle">සියලු සම්පත් එකම තැනකින්.</p>
         <div class="grid">
             <div class="card gold-border">
-                <div>
-                    <h3>📝 Interactive Online Quizzes And Google Forms</h3>
-                    <p>පිළිතුරු සහ ලකුණු එසැණින් පරීක්ෂා කරගත හැකි, 3–11 ශ්‍රේණි සඳහා සැකසූ මාර්ගගත ප්‍රශ්නාවලි.</p>
-                </div>
-                <a href="quizzes.html" class="btn btn-gold">ප්‍රශ්නාවලි වෙත පිවිසෙන්න</a>
+                <h3>📝 Online Quizzes</h3>
+                <a href="quizzes.html" class="btn btn-gold">පිවිසෙන්න</a>
             </div>
             <div class="card">
-                <div>
-                    <h3>📚 ගණිතය PDF Textbooks, වැඩපොත්, වාර විභාග ප්‍රශ්න පත්‍ර හා නිබන්ධන</h3>
-                    <p>3–11 ශ්‍රේණි සඳහා පෙළපොත්, වාර විභාග ප්‍රශ්න පත්‍ර, Marking Schemes සහ වැඩපොත්.</p>
-                </div>
-                <a href="papers.html" class="btn">බාගත කරගන්න</a>
+                <h3>📚 PDF පොත් &amp; පත්‍ර</h3>
+                <a href="papers.html" class="btn">බාගත කරන්න</a>
             </div>
             <div class="card">
-                <div>
-                    <h3>▶️ වීඩියෝ පාඩම් (Video Lessons)</h3>
-                    <p>විෂය ඒකක පැහැදිලි කිරීම් සහ ප්‍රශ්න පත්‍ර සාකච්ඡා ඇතුළත් ගණිත වීඩියෝ පාඩම් මාලාව.</p>
-                </div>
-                <a href="videos.html" class="btn">වීඩියෝ පාඩම් නරඹන්න</a>
+                <h3>▶️ වීඩියෝ පාඩම්</h3>
+                <a href="videos.html" class="btn">නරඹන්න</a>
             </div>
             <div class="card gold-border">
-                <div>
-                    <h3>📢 විශේෂ දැනුවත් කිරීම් සහ අමතර පාඨමාලා</h3>
-                    <div id="card-weekly-news" class="card-news-highlight">නවතම පන්ති විස්තර සහ විශේෂ වැඩමුළු තොරතුරු මෙතනින් බලන්න.</div>
-                </div>
-                <a href="notices.html" class="btn btn-gold">සියලු විස්තර බලන්න</a>
+                <h3>📢 දැනුවත් කිරීම්</h3>
+                <a href="notices.html" class="btn btn-gold">බලන්න</a>
             </div>
         </div>
 
         <!-- Large 2027 Timetables Showcase -->
         <h2 class="section-title">📅 2027 පන්ති කාලසටහන් (මාතර)</h2>
-        <p class="section-subtitle">2027 වර්ෂය සඳහා ආයතන 3හි කාලසටහන් මෙතනින් ලබාගන්න.</p>
+        <p class="section-subtitle">ආයතන 3හි 2027 කාලසටහන්.</p>
 
         <div class="timetable-showcase-grid">
             <div class="tt-large-card">
@@ -620,7 +591,7 @@
                     <h3>🏠 ගණිත ගෙදර</h3>
                     <div class="tt-place">📍 වල්ගම, මාතර</div>
                 </div>
-                <a href="timetable-ganithagedara.html" class="tt-large-btn">📅 2027 Timetable බලන්න</a>
+                <a href="timetable-ganithagedara.html" class="tt-large-btn">📅 2027 Timetable</a>
             </div>
 
             <div class="tt-large-card">
@@ -629,7 +600,7 @@
                     <h3>🏫 රෝයල් ඇකඩමි</h3>
                     <div class="tt-place">📍 රාහුල හන්දිය, මාතර</div>
                 </div>
-                <a href="timetable-royal.html" class="tt-large-btn">📅 2027 Timetable බලන්න</a>
+                <a href="timetable-royal.html" class="tt-large-btn">📅 2027 Timetable</a>
             </div>
 
             <div class="tt-large-card">
@@ -638,7 +609,7 @@
                     <h3>🎓 APEX ආයතනය</h3>
                     <div class="tt-place">📍 මාතර</div>
                 </div>
-                <a href="timetable-apex.html" class="tt-large-btn">📅 2027 Timetable බලන්න</a>
+                <a href="timetable-apex.html" class="tt-large-btn">📅 2027 Timetable</a>
             </div>
         </div>
 
@@ -646,7 +617,7 @@
         <div class="extra-class-card">
             <div class="extra-class-header">
                 <h3>🗓️ අමතර පන්ති කාලසටහන්</h3>
-                <span class="holiday-tag">නිවාඩු කාලයේ අමතර පන්ති</span>
+                <span class="holiday-tag">නිවාඩු කාලය</span>
             </div>
 
             <div class="extra-schedule-table-wrap">
@@ -688,12 +659,12 @@
                 </table>
             </div>
 
-            <a href="extra-classes.html" class="btn-extra">සම්පූර්ණ අමතර පන්ති පිටුවට පිවිසෙන්න</a>
+            <a href="extra-classes.html" class="btn-extra">අමතර පන්ති පිටුව</a>
         </div>
     </div>
 
     <footer>
-        <p>&copy; 2026 <strong>ගණිත ගෙදර (Ganitha Gedara)</strong> - රොෂාන් මාරඹගේ. සියලුම හිමිකම් ඇවිරිණි.</p>
+        <p>&copy; 2026 <strong>ගණිත ගෙදර (Ganitha Gedara)</strong> - රොෂාන් මාරඹගේ.</p>
     </footer>
 
     <!-- O/L Exam Countdown Script -->
@@ -710,7 +681,7 @@
                     clearInterval(timerInterval);
                 }
                 document.getElementById("countdown-timer").innerHTML =
-                    "<div style='color:#fcd34d; font-size:1.2rem; font-weight:700;'>සියලුම සිසු දරුවන්ට විභාගයට සුභ පැතුම්!</div>";
+                    "<div style='color:#fcd34d; font-size:1.2rem; font-weight:700;'>විභාගයට සුභ පැතුම්!</div>";
                 return;
             }
 
