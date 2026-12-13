@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>අමතර පන්ති කාලසටහන් | ගණිත ගෙදර</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;800&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+    <style>
+        :root {
+            --extra-primary: #065f46;
+            --extra-secondary: #0f766e;
+            --extra-dark: #042f2e;
+            --extra-accent: #f97316;
+            --extra-accent-hover: #ea580c;
+            --extra-soft: #ecfdf5;
+            --extra-mint: #99f6e4;
+            --white: #ffffff;
+            --text-muted: #475569;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Noto Sans Sinhala', 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(180deg, var(--extra-soft) 0%, #f0fdfa 100%);
+            color: var(--extra-dark);
+            line-height: 1.65;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--extra-primary) 0%, var(--extra-dark) 100%);
+            color: var(--white);
+            padding: 2rem 1.5rem;
+            text-align: center;
+            border-bottom: 4px solid var(--extra-accent);
+        }
+
+        .top-badge {
+            display: inline-block;
+            background: rgba(249, 115, 22, 0.2);
+            color: #fed7aa;
+            border: 1px solid var(--extra-accent);
+            padding: 0.3rem 1rem;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        header h1 {
+            font-size: 1.95rem;
+            font-weight: 800;
+        }
+
+        main {
+            max-width: 1050px;
+            width: 100%;
+            margin: 2.25rem auto;
+            padding: 0 1.25rem;
+            flex: 1;
+        }
+
+        .schedule-card {
+            background: var(--white);
+            border: 2px solid var(--extra-accent);
+            border-top: 6px solid var(--extra-primary);
+            border-radius: 18px;
+            padding: 1.85rem;
+            box-shadow: 0 12px 28px rgba(6, 95, 70, 0.12);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .schedule-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 18px 36px rgba(6, 95, 70, 0.18);
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            border-radius: 12px;
+            border: 1px solid #a7f3d0;
+            margin-bottom: 1.5rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 580px;
+        }
+
+        th {
+            background: linear-gradient(135deg, var(--extra-primary) 0%, var(--extra-dark) 100%);
+            color: var(--white);
+            padding: 1rem 1.1rem;
+            text-align: left;
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        td {
+            padding: 0.95rem 1.1rem;
+            border-bottom: 1px solid #d1fae5;
+            font-size: 0.98rem;
+            font-weight: 600;
+            color: var(--extra-dark);
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #f0fdfa;
+        }
+
+        tbody tr:hover {
+            background-color: #ffedd5;
+        }
+
+        .back-btn {
+            display: inline-block;
+            text-decoration: none;
+            background: linear-gradient(135deg, var(--extra-accent) 0%, var(--extra-accent-hover) 100%);
+            color: var(--white);
+            padding: 0.75rem 1.4rem;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            transition: transform 0.2s ease;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        footer {
+            background: var(--extra-dark);
+            color: var(--extra-mint);
+            text-align: center;
+            padding: 1.5rem 1rem;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="top-badge">නිවාඩු කාලයේ අමතර පන්ති</div>
+        <h1>🗓️ අමතර පන්ති කාලසටහන්</h1>
+    </header>
+
+    <main>
+        <div class="schedule-card">
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ශ්‍රේණිය</th>
+                            <th>දිනය</th>
+                            <th>වේලාව</th>
+                            <th>ආයතනය</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>3 – 5 ශ්‍රේණි</td>
+                            <td>සඳුදා</td>
+                            <td>පෙ.ව. 8.00 – 10.00</td>
+                            <td>ගණිත ගෙදර - වල්ගම, මාතර</td>
+                        </tr>
+                        <tr>
+                            <td>6 – 8 ශ්‍රේණි</td>
+                            <td>අඟහරුවාදා</td>
+                            <td>පෙ.ව. 10.30 – ප.ව. 12.30</td>
+                            <td>රෝයල් ඇකඩමි - රාහුල හන්දිය, මාතර</td>
+                        </tr>
+                        <tr>
+                            <td>9 – 10 ශ්‍රේණි</td>
+                            <td>බදාදා</td>
+                            <td>ප.ව. 1.00 – 3.00</td>
+                            <td>APEX ආයතනය - මාතර</td>
+                        </tr>
+                        <tr>
+                            <td>11 ශ්‍රේණිය</td>
+                            <td>බ්‍රහස්පතින්දා</td>
+                            <td>ප.ව. 3.30 – 5.30</td>
+                            <td>ගණිත ගෙදර - වල්ගම, මාතර</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <a href="index.html" class="back-btn">← මුල් පිටුවට යන්න</a>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 <strong>ගණිත ගෙදර (Ganitha Gedara)</strong> - රොෂාන් මාරඹගේ.</p>
+    </footer>
+</body>
+</html>
