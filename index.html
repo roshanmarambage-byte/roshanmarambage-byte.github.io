@@ -382,106 +382,66 @@
             transform: translateY(-2px);
         }
 
-        /* Distinct Color Theme Card: අමතර පන්ති කාලසටහන් (Emerald & Coral) */
-        .extra-class-card {
-            background: linear-gradient(180deg, var(--white) 0%, var(--extra-soft) 100%);
-            border: 2px solid var(--extra-accent);
-            border-top: 6px solid var(--extra-primary);
-            border-radius: 18px;
-            padding: 2rem 1.85rem;
-            box-shadow: 0 10px 26px rgba(6, 95, 70, 0.12);
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        /* Distinct Color Theme Card Only: අමතර පන්ති කාලසටහන් (Emerald & Coral) */
+        .extra-card-link {
+            display: block;
+            text-decoration: none;
             margin-bottom: 2.5rem;
         }
 
-        .extra-class-card:hover {
-            transform: translateY(-7px);
-            box-shadow: 0 16px 34px rgba(6, 95, 70, 0.2);
-        }
-
-        .extra-class-header {
+        .extra-class-card {
+            background: linear-gradient(135deg, var(--extra-primary) 0%, var(--extra-secondary) 60%, var(--extra-dark) 100%);
+            border: 2px solid var(--extra-accent);
+            border-top: 6px solid var(--extra-accent);
+            border-radius: 18px;
+            padding: 2rem 1.85rem;
+            box-shadow: 0 10px 26px rgba(6, 95, 70, 0.18);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
             display: flex;
             flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            gap: 0.75rem;
-            margin-bottom: 1.4rem;
-            padding-bottom: 0.9rem;
-            border-bottom: 2px solid var(--extra-mint);
+            gap: 1.25rem;
         }
 
-        .extra-class-header h3 {
-            font-size: 1.5rem;
-            font-weight: 800;
-            color: var(--extra-dark);
+        .extra-class-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 16px 34px rgba(6, 95, 70, 0.28);
         }
 
-        .holiday-tag {
-            background: linear-gradient(135deg, var(--extra-secondary) 0%, var(--extra-primary) 100%);
-            color: var(--extra-mint);
+        .extra-card-badge {
+            display: inline-block;
+            background: rgba(249, 115, 22, 0.22);
+            color: #fed7aa;
             border: 1px solid var(--extra-accent);
-            padding: 0.35rem 1rem;
+            padding: 0.3rem 0.95rem;
             border-radius: 999px;
-            font-size: 0.9rem;
+            font-size: 0.86rem;
             font-weight: 700;
+            margin-bottom: 0.65rem;
         }
 
-        .extra-schedule-table-wrap {
-            overflow-x: auto;
-            margin-bottom: 1.5rem;
-            border-radius: 12px;
-            border: 1px solid #a7f3d0;
-            background: var(--white);
-        }
-
-        .extra-schedule-table {
-            width: 100%;
-            border-collapse: collapse;
-            min-width: 560px;
-        }
-
-        .extra-schedule-table th {
-            background: linear-gradient(135deg, var(--extra-primary) 0%, var(--extra-dark) 100%);
+        .extra-class-card h3 {
+            font-size: 1.6rem;
+            font-weight: 800;
             color: var(--white);
-            padding: 0.95rem 1.05rem;
-            text-align: left;
-            font-size: 0.98rem;
-            font-weight: 700;
-        }
-
-        .extra-schedule-table td {
-            padding: 0.9rem 1.05rem;
-            border-bottom: 1px solid #d1fae5;
-            font-size: 0.96rem;
-            font-weight: 600;
-            color: var(--extra-dark);
-        }
-
-        .extra-schedule-table tbody tr:nth-child(even) {
-            background-color: #f0fdfa;
-        }
-
-        .extra-schedule-table tbody tr:hover {
-            background-color: #ffedd5;
+            line-height: 1.35;
         }
 
         .btn-extra {
             display: inline-block;
-            text-align: center;
             background: linear-gradient(135deg, var(--extra-accent) 0%, var(--extra-accent-hover) 100%);
             color: var(--white);
-            text-decoration: none;
-            padding: 0.8rem 1.5rem;
-            border-radius: 10px;
+            padding: 0.9rem 1.6rem;
+            border-radius: 11px;
             font-weight: 800;
-            font-size: 0.98rem;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-            box-shadow: 0 6px 14px rgba(249, 115, 22, 0.28);
+            font-size: 1rem;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
+            transition: transform 0.2s ease;
         }
 
-        .btn-extra:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(249, 115, 22, 0.36);
+        .extra-class-card:hover .btn-extra {
+            transform: translateX(3px);
         }
 
         footer {
@@ -613,54 +573,16 @@
             </div>
         </div>
 
-        <!-- Distinct Color Card: අමතර පන්ති කාලසටහන් -->
-        <div class="extra-class-card">
-            <div class="extra-class-header">
-                <h3>🗓️ අමතර පන්ති කාලසටහන්</h3>
-                <span class="holiday-tag">නිවාඩු කාලය</span>
+        <!-- Distinct Color Card Only: අමතර පන්ති කාලසටහන් -->
+        <a href="extra-classes.html" class="extra-card-link">
+            <div class="extra-class-card">
+                <div>
+                    <span class="extra-card-badge">නිවාඩු කාලය</span>
+                    <h3>🗓️ අමතර පන්ති කාලසටහන්</h3>
+                </div>
+                <span class="btn-extra">කාලසටහන බලන්න →</span>
             </div>
-
-            <div class="extra-schedule-table-wrap">
-                <table class="extra-schedule-table">
-                    <thead>
-                        <tr>
-                            <th>ශ්‍රේණිය</th>
-                            <th>දිනය</th>
-                            <th>වේලාව</th>
-                            <th>ආයතනය</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>3 – 5 ශ්‍රේණි</td>
-                            <td>සඳුදා</td>
-                            <td>පෙ.ව. 8.00 – 10.00</td>
-                            <td>ගණිත ගෙදර - වල්ගම, මාතර</td>
-                        </tr>
-                        <tr>
-                            <td>6 – 8 ශ්‍රේණි</td>
-                            <td>අඟහරුවාදා</td>
-                            <td>පෙ.ව. 10.30 – ප.ව. 12.30</td>
-                            <td>රෝයල් ඇකඩමි - රාහුල හන්දිය, මාතර</td>
-                        </tr>
-                        <tr>
-                            <td>9 – 10 ශ්‍රේණි</td>
-                            <td>බදාදා</td>
-                            <td>ප.ව. 1.00 – 3.00</td>
-                            <td>APEX ආයතනය - මාතර</td>
-                        </tr>
-                        <tr>
-                            <td>11 ශ්‍රේණිය</td>
-                            <td>බ්‍රහස්පතින්දා</td>
-                            <td>ප.ව. 3.30 – 5.30</td>
-                            <td>ගණිත ගෙදර - වල්ගම, මාතර</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <a href="extra-classes.html" class="btn-extra">අමතර පන්ති පිටුව</a>
-        </div>
+        </a>
     </div>
 
     <footer>
