@@ -6,41 +6,187 @@
     <title>වීඩියෝ පාඩම් | ගණිත ගෙදර</title>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
-        :root { --primary:#7f1d1d; --secondary:#991b1b; --dark:#0f172a; --accent:#f59e0b; --light:#f8fafc; }
-        * { margin:0; padding:0; box-sizing:border-box; font-family:'Noto Sans Sinhala',sans-serif; }
-        body { background:var(--light); color:#1e293b; }
-        header { background:linear-gradient(135deg,var(--primary),var(--dark)); color:white; text-align:center; padding:2.2rem 1rem; border-bottom:4px solid var(--accent); }
-        .back-btn { display:inline-block; margin-top:1rem; color:#fcd34d; text-decoration:none; font-weight:600; border:1px solid var(--accent); padding:0.4rem 1rem; border-radius:6px; }
-        .container { max-width:900px; margin:2rem auto; padding:0 1.25rem; }
-        .video-item { background:white; border-radius:10px; padding:1.25rem 1.5rem; margin-bottom:1rem; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem; box-shadow:0 3px 10px rgba(0,0,0,0.05); border-left:5px solid #dc2626; }
-        .vid-title { font-weight:700; font-size:1.05rem; color:var(--dark); }
-        .vid-meta { font-size:0.85rem; color:#64748b; margin-top:0.2rem; }
-        .yt-btn { background:#dc2626; color:white; text-decoration:none; padding:0.55rem 1.15rem; border-radius:6px; font-weight:600; font-size:0.9rem; }
-        .yt-btn:hover { background:#b91c1c; }
+        :root { 
+            --primary: #7f1d1d; 
+            --secondary: #991b1b; 
+            --dark: #0f172a; 
+            --accent: #f59e0b; 
+            --light: #f1f5f9; 
+        }
+        
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            font-family: 'Noto Sans Sinhala', sans-serif; 
+        }
+        
+        body { 
+            background: var(--light); 
+            color: #1e293b; 
+            line-height: 1.6;
+        }
+        
+        header { 
+            background: linear-gradient(135deg, var(--primary), var(--dark)); 
+            color: white; 
+            text-align: center; 
+            padding: 2.5rem 1rem; 
+            border-bottom: 4px solid var(--accent); 
+        }
+        
+        .back-btn { 
+            display: inline-block; 
+            margin-top: 1.2rem; 
+            color: #fcd34d; 
+            text-decoration: none; 
+            font-weight: 600; 
+            border: 1px solid var(--accent); 
+            padding: 0.45rem 1.2rem; 
+            border-radius: 6px; 
+            transition: background 0.2s;
+        }
+
+        .back-btn:hover {
+            background: rgba(245, 158, 11, 0.15);
+        }
+        
+        .container { 
+            max-width: 900px; 
+            margin: 2.5rem auto; 
+            padding: 0 1.25rem; 
+        }
+
+        /* =========================================
+           එක් එක් වීඩියෝ කාඩ් එක සඳහා පෙනුම (CSS)
+           ========================================= */
+        .video-item { 
+            background: white; 
+            border-radius: 12px; 
+            padding: 1.5rem 1.75rem; 
+            margin-bottom: 1.5rem; /* කාඩ් දෙකක් අතර පරතරය */
+            display: flex; 
+            flex-wrap: wrap; 
+            justify-content: space-between; 
+            align-items: center; 
+            gap: 1.2rem; 
+            border: 1px solid #cbd5e1; /* කාඩ් එක වටා පැහැදිලි රේඛාවක් */
+            border-left: 6px solid #dc2626; /* වම් පස රතු තීරුව */
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06); 
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .video-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+            border-color: #94a3b8;
+        }
+
+        .vid-info {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .vid-title { 
+            font-weight: 700; 
+            font-size: 1.12rem; 
+            color: var(--dark); 
+        }
+        
+        .vid-meta { 
+            font-size: 0.9rem; 
+            color: #475569; 
+            margin-top: 0.35rem; 
+        }
+        
+        .yt-btn { 
+            background: #dc2626; 
+            color: white; 
+            text-decoration: none; 
+            padding: 0.65rem 1.3rem; 
+            border-radius: 8px; 
+            font-weight: 600; 
+            font-size: 0.95rem; 
+            white-space: nowrap;
+            transition: background 0.2s;
+        }
+        
+        .yt-btn:hover { 
+            background: #b91c1c; 
+        }
     </style>
 </head>
 <body>
+
     <header>
         <h1>▶️ ගණිත වීඩියෝ පාඩම් මාලාව</h1>
         <p>රොෂාන් මාරඹගේ - ගණිත ගෙදර YouTube නාලිකාව හරහා ඉදිරිපත් කරන වීඩියෝ පාඩම්</p>
         <a href="index.html" class="back-btn">← මුල් පිටුවට (Home)</a>
     </header>
+
     <div class="container">
+
+        <!-- ==================== වීඩියෝ කාඩ් 01 (ආරම්භය) ==================== -->
         <div class="video-item">
-            <div>
+            <div class="vid-info">
                 <div class="vid-title">6–11 ශ්‍රේණි ගණිත පාඩම් සහ ප්‍රශ්න පත්‍ර සාකච්ඡා (සම්පූර්ණ නාලිකාව)</div>
                 <div class="vid-meta">YouTube Channel: Kalabara Ganithaya</div>
             </div>
             <a href="https://www.youtube.com/@kalabaraganithaya2249" target="_blank" class="yt-btn">▶ YouTube වෙත පිවිසෙන්න</a>
         </div>
+        <!-- ==================== වීඩියෝ කාඩ් 01 (අවසානය) ==================== -->
 
+
+        <!-- ==================== වීඩියෝ කාඩ් 02 (ආරම්භය) ==================== -->
         <div class="video-item">
-            <div>
-                <div class="vid-title">භාග - විශේෂ පාඩම් මාලාව </div>
+            <div class="vid-info">
+                <div class="vid-title">භාග - විශේෂ පාඩම් මාලාව</div>
+                <div class="vid-meta">(PDF සහිතයි)</div>
+            </div>
+            <a href="https://www.youtube.com/watch?v=tfWW72oMRjQ&list=PLPxOFPIZp5PUOHrVh4fyDbEjW6Rzt_piF" target="_blank" class="yt-btn">▶ වීඩියෝව නරඹන්න</a>
+        </div>
+        <!-- ==================== වීඩියෝ කාඩ් 02 (අවසානය) ==================== -->
+
+
+<!-- ==================== වීඩියෝ කාඩ් 03 (ආරම්භය) ==================== -->
+        <div class="video-item">
+            <div class="vid-info">
+                <div class="vid-title">සමීකරණ - විශේෂ පාඩම් මාලාව</div>
+                <div class="vid-meta"> (PDF සහිතයි) </div>
+            </div>
+            <a href="https://www.youtube.com/watch?v=xprwkf_q28Y&list=PLPxOFPIZp5PWqndXryDUymOjx5Uyr1duK" target="_blank" class="yt-btn">▶ වීඩියෝව නරඹන්න</a>
+        </div>
+        <!-- ==================== වීඩියෝ කාඩ් 03 (අවසානය) ==================== -->
+
+
+        <!-- ==================== වීඩියෝ කාඩ් 04 (ආරම්භය) ==================== -->
+        <div class="video-item">
+            <div class="vid-info">
+                <div class="vid-title">භාග - විශේෂ පාඩම් මාලාව</div>
                 <div class="vid-meta">O/L විභාග ඉලක්කගත පාඩම</div>
             </div>
             <a href="YOUTUBE_VIDEO_LINK_HERE" target="_blank" class="yt-btn">▶ වීඩියෝව නරඹන්න</a>
         </div>
+        <!-- ==================== වීඩියෝ කාඩ් 04 (අවසානය) ==================== -->
+
+
+
+<!-- ==================== වීඩියෝ කාඩ් 05 (ආරම්භය) ==================== -->
+        <div class="video-item">
+            <div class="vid-info">
+                <div class="vid-title">භාග - විශේෂ පාඩම් මාලාව</div>
+                <div class="vid-meta">O/L විභාග ඉලක්කගත පාඩම</div>
+            </div>
+            <a href="YOUTUBE_VIDEO_LINK_HERE" target="_blank" class="yt-btn">▶ වීඩියෝව නරඹන්න</a>
+        </div>
+        <!-- ==================== වීඩියෝ කාඩ් 05 (අවසානය) ==================== -->
+        
+        <!-- 
+        අලුත් වීඩියෝවක් එක් කිරීමට ඉහත "වීඩියෝ කාඩ් 02" කොටස Copy කර 
+        මෙතැනට Paste කරන්න. ඉන්පසු මාතෘකාව, විස්තරය සහ Link එක වෙනස් කරන්න.
+        -->
+
     </div>
+
 </body>
 </html>
