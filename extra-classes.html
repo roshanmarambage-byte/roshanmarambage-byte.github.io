@@ -3,11 +3,14 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>අමතර පන්ති කාලසටහන | ගණිත ගෙදර</title>
+    <title>අමතර පන්ති කාලසටහන | ගණිතගෙදර</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;800&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- වගුව පින්තූරයක් ලෙස Download කිරීමට අවශ්‍ය html2canvas පුස්තකාලය -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
     <style>
         :root {
@@ -86,11 +89,32 @@
             box-shadow: 0 18px 36px rgba(6, 95, 70, 0.18);
         }
 
+        /* Download වන ප්‍රදේශයේ මාතෘකාව (පින්තූරය තුළ පැහැදිලිව පෙනීමට) */
+        .capture-header {
+            text-align: center;
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.9rem;
+            border-bottom: 2px dashed #a7f3d0;
+        }
+
+        .capture-header h2 {
+            color: var(--extra-primary);
+            font-size: 1.35rem;
+            font-weight: 800;
+        }
+
+        .capture-header p {
+            color: var(--extra-accent-hover);
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-top: 0.2rem;
+        }
+
         .table-wrap {
             overflow-x: auto;
             border-radius: 12px;
             border: 1px solid #a7f3d0;
-            margin-bottom: 1.5rem;
+            margin-bottom: 1rem;
         }
 
         table {
@@ -124,6 +148,26 @@
             background-color: #ffedd5;
         }
 
+        .capture-footer {
+            text-align: center;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--extra-secondary);
+            margin-top: 0.5rem;
+        }
+
+        /* බොත්තම් පෙළ (Download වන පින්තූරයට හසු නොවේ) */
+        .action-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1.5rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid #e2e8f0;
+        }
+
         .back-btn {
             display: inline-block;
             text-decoration: none;
@@ -140,6 +184,31 @@
             transform: translateY(-2px);
         }
 
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, var(--extra-primary) 0%, var(--extra-secondary) 100%);
+            color: var(--white);
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(6, 95, 70, 0.25);
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .download-btn:disabled {
+            opacity: 0.65;
+            cursor: wait;
+        }
+
         footer {
             background: var(--extra-dark);
             color: var(--extra-mint);
@@ -147,86 +216,154 @@
             padding: 1.5rem 1rem;
             font-size: 0.9rem;
         }
+
+        @media (max-width: 600px) {
+            .action-bar {
+                flex-direction: column-reverse;
+                align-items: stretch;
+                text-align: center;
+            }
+            .download-btn, .back-btn {
+                justify-content: center;
+            }
+        }
     </style>
 </head>
 <body>
     <header>
-        <div class="top-badge"> දෙසැම්බර් නිවාඩු කාලයේ අමතර පන්ති</div>
+        <div class="top-badge">දෙසැම්බර් නිවාඩු කාලයේ අමතර පන්ති</div>
         <h1>🗓️ අමතර පන්ති කාලසටහන්</h1>
     </header>
 
     <main>
         <div class="schedule-card">
-            <div class="table-wrap">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>ශ්‍රේණිය</th>
-                            <th>දිනය</th>
-                            <th>වේලාව</th>
-                            <th>ආයතනය</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td> 7 ශ්‍රේණිය </td>
-                            <td>15 අඟහරුවාදා</td>
-                            <td>පෙ.ව. 11.00 – ප.ව.1.00</td>
-                            <td>Royal Academy - රාහුල හන්දිය</td>
+            <!-- පින්තූරයක් ලෙස Download වන කොටස ආරම්භය -->
+            <div id="capture-area" style="background: #ffffff; padding: 12px; border-radius: 12px;">
+                <div class="capture-header">
+                    <h2>🗓️ අමතර පන්ති කාලසටහන - 2026 දෙසැම්බර්</h2>
+                    <p>ගණිතගෙදර - රොෂාන් මාරඹගේ</p>
+                </div>
 
-                        </tr>
-                        <tr>
-                            <td> 7 ශ්‍රේණිය </td>
-                            <td>16 බදාදා</td>
-                            <td>පෙ.ව. 11.00 – ප.ව.1.00</td>
-                            <td>Royal Academy - රාහුල හන්දිය</td>
-                        </tr>
-                        <tr>
-                            <td> 8 ශ්‍රේණිය </td>
-                            <td>15 අඟහරුවාදා</td>
-                            <td>පෙ.ව. 8.00 – 11.00</td>
-                            <td>Royal Academy - රාහුල හන්දිය</td>
-                        </tr>
-                        <tr>
-                            <td> 8 ශ්‍රේණිය </td>
-                            <td>16 බදාදා</td>
-                            <td>පෙ.ව. 8.00 – 11.00</td>
-                            <td>Royal Academy - රාහුල හන්දිය</td>
-                        </tr>
-                        <tr>
-                            <td> 9 ශ්‍රේණිය </td>
-                            <td>11 සිකුරාදා</td>
-                            <td>පෙ.ව. 8.00 – 12.00</td>
-                            <td>ගණිතගෙදර - වල්ගම</td>
-                        </tr>
-                        <tr>
-                            <td> 9 ශ්‍රේණිය </td>
-                            <td>14 සඳුදා</td>
-                            <td>පෙ.ව. 8.00 – 12.00</td>
-                            <td>ගණිතගෙදර - වල්ග</td>
-                        </tr>
-                        <tr>
-                            <td> 10 ශ්‍රේණිය </td>
-                            <td>18 සිකුරාදා</td>
-                            <td>පෙ.ව. 8.00 – 12.00</td>
-                            <td>Royal Academy - රාහුල හන්දිය</td>
-                        </tr>
-                        <tr>
-                            <td> 10 ශ්‍රේණිය </td>
-                            <td>20 ඉරිදා</td>
-                            <td>ප.ව. 7.00 – 9.30</td>
-                            <td> Royal Academy - රාහුල හන්දිය</td>
-                        </tr>
-                    </tbody>
-                </table>
+                <div class="table-wrap" id="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ශ්‍රේණිය</th>
+                                <th>දිනය</th>
+                                <th>වේලාව</th>
+                                <th>ආයතනය</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>7 ශ්‍රේණිය</td>
+                                <td>15 අඟහරුවාදා</td>
+                                <td>පෙ.ව. 11.00 – ප.ව. 1.00</td>
+                                <td>Royal Academy - රාහුල හන්දිය</td>
+                            </tr>
+                            <tr>
+                                <td>7 ශ්‍රේණිය</td>
+                                <td>16 බදාදා</td>
+                                <td>පෙ.ව. 11.00 – ප.ව. 1.00</td>
+                                <td>Royal Academy - රාහුල හන්දිය</td>
+                            </tr>
+                            <tr>
+                                <td>8 ශ්‍රේණිය</td>
+                                <td>15 අඟහරුවාදා</td>
+                                <td>පෙ.ව. 8.00 – 11.00</td>
+                                <td>Royal Academy - රාහුල හන්දිය</td>
+                            </tr>
+                            <tr>
+                                <td>8 ශ්‍රේණිය</td>
+                                <td>16 බදාදා</td>
+                                <td>පෙ.ව. 8.00 – 11.00</td>
+                                <td>Royal Academy - රාහුල හන්දිය</td>
+                            </tr>
+                            <tr>
+                                <td>9 ශ්‍රේණිය</td>
+                                <td>11 සිකුරාදා</td>
+                                <td>පෙ.ව. 8.00 – 12.00</td>
+                                <td>ගණිතගෙදර - වල්ගම</td>
+                            </tr>
+                            <tr>
+                                <td>9 ශ්‍රේණිය</td>
+                                <td>14 සඳුදා</td>
+                                <td>පෙ.ව. 8.00 – 12.00</td>
+                                <td>ගණිතගෙදර - වල්ගම</td>
+                            </tr>
+                            <tr>
+                                <td>10 ශ්‍රේණිය</td>
+                                <td>18 සිකුරාදා</td>
+                                <td>පෙ.ව. 8.00 – 12.00</td>
+                                <td>Royal Academy - රාහුල හන්දිය</td>
+                            </tr>
+                            <tr>
+                                <td>10 ශ්‍රේණිය</td>
+                                <td>20 ඉරිදා</td>
+                                <td>ප.ව. 7.00 – 9.30</td>
+                                <td>Royal Academy - රාහුල හන්දිය</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="capture-footer">
+                    ගණිතගෙදර - වල්ගම, මාතර | විමසීම්: 077 33 89 479
+                </div>
             </div>
+            <!-- පින්තූරයක් ලෙස Download වන කොටස අවසානය -->
 
-            <a href="index.html" class="back-btn">← මුල් පිටුවට යන්න</a>
+            <!-- පාලන බොත්තම් (Download වීමට හසු නොවේ) -->
+            <div class="action-bar">
+                <a href="index.html" class="back-btn">← මුල් පිටුවට යන්න</a>
+                <button id="downloadBtn" class="download-btn" onclick="downloadSchedule()">
+                    📥 කාලසටහන Download කරන්න
+                </button>
+            </div>
         </div>
     </main>
 
     <footer>
-        <p>&copy; 2026 <strong>ගණිත ගෙදර (Ganitha Gedara)</strong> - රොෂාන් මාරඹගේ.</p>
+        <p>&copy; 2026 <strong>ගණිතගෙදර (Ganitha Gedara)</strong> - රොෂාන් මාරඹගේ.</p>
     </footer>
+
+    <script>
+        function downloadSchedule() {
+            const btn = document.getElementById('downloadBtn');
+            const captureArea = document.getElementById('capture-area');
+            const tableContainer = document.getElementById('table-container');
+
+            const originalText = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '⏳ පින්තූරය සකසමින් පවතී...';
+
+            // ජංගම දුරකථන තිරවලදී වගුව කැපී නොයා සම්පූර්ණයෙන්ම පින්තූරයට ගැනීමට
+            const originalOverflow = tableContainer.style.overflowX;
+            tableContainer.style.overflowX = 'visible';
+
+            html2canvas(captureArea, {
+                scale: 2.5, // ඉහළ ගුණාත්මකභාවය (High Resolution)
+                backgroundColor: '#ffffff',
+                useCORS: true,
+                windowWidth: 900
+            }).then(canvas => {
+                // තාවකාලික වෙනස නැවත පෙර තත්ත්වයට පත් කිරීම
+                tableContainer.style.overflowX = originalOverflow;
+
+                const link = document.createElement('a');
+                link.download = 'අමතර-පන්ති-කාලසටහන-ගණිතගෙදර.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+
+                btn.disabled = false;
+                btn.innerHTML = originalText;
+            }).catch(err => {
+                tableContainer.style.overflowX = originalOverflow;
+                alert('බාගත කිරීමේදී දෝෂයක් ඇති විය. කරුණාකර නැවත උත්සාහ කරන්න.');
+                btn.disabled = false;
+                btn.innerHTML = originalText;
+            });
+        }
+    </script>
 </body>
 </html>
