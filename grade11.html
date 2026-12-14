@@ -70,7 +70,10 @@
     </header>
 
     <div class="container">
-        <!-- 1. පෙළපොත් (Textbooks) -->
+
+        <!-- ========================================================== -->
+        <!-- 1. පෙළපොත් (Textbooks)                                     -->
+        <!-- ========================================================== -->
         <div class="cat-box">
             <div class="cat-title">📘 පෙළපොත් (Textbooks)</div>
 
@@ -86,7 +89,48 @@
             </div>
         </div>
 
-        <!-- 2. පාඩම් 25 අනුව වෙන් වූ PDF සම්පත් Cards -->
+
+        <!-- ========================================================== -->
+        <!-- 2. පසුගිය සා.පෙළ විභාග ප්‍රශ්න පත්‍ර (O/L Past Papers)      -->
+        <!-- ========================================================== -->
+        <div class="cat-box">
+            <div class="cat-title">📝 පසුගිය සා.පෙළ විභාග ප්‍රශ්න පත්‍ර (O/L Past Papers)</div>
+
+            <!-- ප්‍රශ්න පත්‍ර පේළිය 01 -->
+            <div class="pdf-row b-red">
+                <div>
+                    <div class="pdf-name">11 ශ්‍රේණිය 2026 සා/පෙළ ප්‍රශ්න පත්‍රය</div>
+                    <div class="pdf-info">අ.පො.ස. (සා.පෙළ) ගණිතය | PDF ගොනුව</div>
+                </div>
+                <a href="https://drive.google.com/file/d/1zU8BbVpC3yok4wVRAdbBM6mw8lGIEt7S/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="dl-btn">📥 PDF බාගත කරන්න</a>
+            </div>
+            <!-- අලුත් ප්‍රශ්න පත්‍රයක් එක් කිරීමට ඉහත div.pdf-row කොටස Copy කර මෙතැනට Paste කරන්න -->
+
+        </div>
+
+
+        <!-- ========================================================== -->
+        <!-- 3. වැඩපොත් (Workbooks)                                    -->
+        <!-- ========================================================== -->
+        <div class="cat-box">
+            <div class="cat-title">📙 වැඩපොත් (Workbooks)</div>
+
+            <!-- වැඩපොත් පේළිය 01 -->
+            <div class="pdf-row b-green">
+                <div>
+                    <div class="pdf-name">11 ශ්‍රේණිය ගණිතය අභ්‍යාස වැඩපොත - 01</div>
+                    <div class="pdf-info">PDF ගොනුව | ගණිතගෙදර ප්‍රකාශන</div>
+                </div>
+                <a href="GOOGLE_DRIVE_LINK_HERE" target="_blank" rel="noopener noreferrer" class="dl-btn">📥 PDF බාගත කරන්න</a>
+            </div>
+            <!-- අලුත් වැඩපොතක් එක් කිරීමට ඉහත div.pdf-row කොටස Copy කර මෙතැනට Paste කරන්න -->
+
+        </div>
+
+
+        <!-- ========================================================== -->
+        <!-- 4. වෙන්කළ පාඩම් 25 (Lessons PDF Cards)                     -->
+        <!-- ========================================================== -->
         <div class="cat-box">
             <div class="cat-title">
                 <span>🗂️ පාඩම් අනුව PDF සම්පත් හා නිබන්ධන (පාඩම් 25)</span>
@@ -102,29 +146,6 @@
             <div class="lesson-cards-grid" id="g11LessonCardsGrid"></div>
         </div>
 
-        <!-- 3. වැඩපොත් (Workbooks) -->
-        <div class="cat-box">
-            <div class="cat-title">📙 වැඩපොත් (Workbooks)</div>
-            <div class="pdf-row b-green">
-                <div>
-                    <div class="pdf-name">11 ශ්‍රේණිය ගණිතය අභ්‍යාස වැඩපොත - 01</div>
-                    <div class="pdf-info">PDF ගොනුව | ගණිතගෙදර ප්‍රකාශන</div>
-                </div>
-                <a href="GOOGLE_DRIVE_LINK_HERE" target="_blank" rel="noopener noreferrer" class="dl-btn">📥 PDF බාගත කරන්න</a>
-            </div>
-        </div>
-
-        <!-- 4. පසුගිය විභාග ප්‍රශ්න පත්‍ර (Past Papers) -->
-        <div class="cat-box">
-            <div class="cat-title">📝 පසුගිය සා.පෙළ විභාග ප්‍රශ්න පත්‍ර (O/L Past Papers)</div>
-            <div class="pdf-row b-red">
-                <div>
-                    <div class="pdf-name">11 ශ්‍රේණිය 2026 සා/පෙළ ප්‍රශ්න පත්‍රය</div>
-                    <div class="pdf-info">අ.පො.ස. (සා.පෙළ) ගණිතය | PDF ගොනුව</div>
-                </div>
-                <a href="https://drive.google.com/file/d/1zU8BbVpC3yok4wVRAdbBM6mw8lGIEt7S/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="dl-btn">📥 PDF බාගත කරන්න</a>
-            </div>
-        </div>
     </div>
 
     <footer>
@@ -132,6 +153,11 @@
     </footer>
 
     <script>
+        /* =====================================================================
+           වෙන්කළ පාඩම්වලට PDF Links ඇතුළත් කරන ස්ථානය:
+           පහත එක් එක් පේළියේ ඇති "GOOGLE_DRIVE_LINK_HERE" වෙනුවට ඔබගේ
+           සිංහල (siPdf) සහ ඉංග්‍රීසි (enPdf) Google Drive Links Paste කරන්න.
+           ===================================================================== */
         const G11_PDF_LESSONS = [
             // 1 වන වාරය (01 - 08)
             { num: "01", term: 1, si: "තාත්වික සංඛ්‍යා", en: "Real Numbers", siPdf: "GOOGLE_DRIVE_LINK_HERE", enPdf: "GOOGLE_DRIVE_LINK_HERE" },
