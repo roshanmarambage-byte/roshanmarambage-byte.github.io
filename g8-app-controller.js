@@ -19,6 +19,7 @@ let gqActiveIdx = 0;
 let gqLang = 'si';
 let gqQuestions = [];
 let gqStarted = false;
+let gqQuizSubmitted = false;
 let gqAnsweredCount = 0;
 let gqCorrectCount = 0;
 let gqTotalSeconds = 0;
@@ -389,14 +390,15 @@ function loadGeneralLevel(idx) {
 
     stopQuizTimer();
     gqStarted = false;
+    gqQuizSubmitted = false;
     gqAnsweredCount = 0;
     gqCorrectCount = 0;
     gqTotalSeconds = 0;
     gqActiveQSeconds = 0;
+    for (const k in selectedMcqMap) delete selectedMcqMap[k];
 
     document.getElementById('gqTotalTimer').textContent = '00:00';
     document.getElementById('gqActiveQTimer').textContent = '00:00';
-    document.getElementById('gqProgressPill').textContent = '0 / 10';
     document.getElementById('gqStageTitle').textContent = si ? sub.si : sub.en;
     document.getElementById('gqStartGate').style.display = 'block';
     document.getElementById('gqQuestionsWrap').style.display = 'none';
@@ -404,6 +406,7 @@ function loadGeneralLevel(idx) {
 
     const generator = G8_QUIZZES[sub.key];
     gqQuestions = generator ? generator(gqLang) : [];
+    document.getElementById('gqProgressPill').textContent = `0 / ${gqQuestions.length || 10}`;
     renderGeneralQuizHeaderAndTabs();
     renderQuestions();
 }
@@ -414,22 +417,50 @@ function regenerateGeneralLevel() {
     showToast(si ? '🎲 නව අගයන් සමඟ ප්‍රශ්න 10 සකසන ලදී!' : '🎲 Generated 10 questions with new values!');
 }
 
+function updateAnsweredProgress() {
+    if (gqQuizSubmitted) return;
+    let filled = 0;
+    gqQuestions.forEach((q, idx) => {
+        if (q.type === 'num') {
+            const inp = document.getElementById(`qInput_${idx}`);
+            if (inp && inp.value.trim() !== '') filled++;
+        } else {
+            if (selectedMcqMap[idx] !== undefined) filled++;
+        }
+    });
+    gqAnsweredCount = filled;
+    const pill = document.getElementById('gqProgressPill');
+    if (pill) pill.textContent = `${filled} / ${gqQuestions.length}`;
+}
+
+function handleNumKeydown(e, idx) {
+    if (e.key === 'Enter') {
+        e.preventDefault();
+        const nextInp = document.getElementById(`qInput_${idx + 1}`);
+        if (nextInp) {
+            nextInp.focus();
+        } else {
+            const btn = document.getElementById('btnCheckAllAnswers');
+            if (btn) btn.focus();
+        }
+    }
+}
+
 function renderQuestions() {
     const wrap = document.getElementById('gqQuestionsWrap');
     const si = gqLang === 'si';
     const placeholder = si ? 'පිළිතුර ටයිප් කරන්න' : 'Type your answer';
-    const checkLabel = si ? 'පරීක්ෂා කරන්න' : 'Check';
     const hintLabel = si ? '💡 ඉඟිය' : '💡 Hint';
+    const checkAllLabel = si ? '✅ සියලුම පිළිතුරු පරීක්ෂා කරන්න' : '✅ Check All Answers';
 
-    wrap.innerHTML = gqQuestions.map((q, idx) => {
+    const questionsHtml = gqQuestions.map((q, idx) => {
         delete selectedMcqMap[idx];
         const svgHtml = q.svg ? `<div class="q-svg-wrap">${q.svg}</div>` : '';
         let inputHtml = '';
         if (q.type === 'num') {
             inputHtml = `
                 <div class="q-input-row">
-                    <input type="number" step="any" class="q-text-input" id="qInput_${idx}" placeholder="${placeholder}" onkeydown="if(event.key==='Enter') checkQuestion(${idx})">
-                    <button type="button" class="btn-check" id="qCheckBtn_${idx}" onclick="checkQuestion(${idx})">${checkLabel}</button>
+                    <input type="number" step="any" class="q-text-input" id="qInput_${idx}" placeholder="${placeholder}" oninput="updateAnsweredProgress()" onkeydown="handleNumKeydown(event, ${idx})">
                     <button type="button" class="btn-hint" onclick="toggleHint(${idx})">${hintLabel}</button>
                 </div>
             `;
@@ -443,7 +474,6 @@ function renderQuestions() {
             inputHtml = `
                 <div class="mcq-options">${optsHtml}</div>
                 <div class="q-input-row">
-                    <button type="button" class="btn-check" id="qCheckBtn_${idx}" onclick="checkQuestion(${idx})">${checkLabel}</button>
                     <button type="button" class="btn-hint" onclick="toggleHint(${idx})">${hintLabel}</button>
                 </div>
             `;
@@ -461,16 +491,26 @@ function renderQuestions() {
             </div>
         `;
     }).join('');
+
+    const submitAllHtml = gqQuestions.length ? `
+        <div style="text-align:center; margin:1.75rem 0 0.75rem;">
+            <button type="button" class="btn-start-quiz" id="btnCheckAllAnswers" onclick="checkAllQuestions()">
+                ${checkAllLabel}
+            </button>
+        </div>
+    ` : '';
+
+    wrap.innerHTML = questionsHtml + submitAllHtml;
 }
 
 function selectMcqOpt(qIdx, oIdx) {
-    const checkBtn = document.getElementById(`qCheckBtn_${qIdx}`);
-    if (checkBtn && checkBtn.disabled) return;
+    if (gqQuizSubmitted) return;
     selectedMcqMap[qIdx] = oIdx;
     for (let i = 0; i < 4; i++) {
         const btn = document.getElementById(`qOpt_${qIdx}_${i}`);
         if (btn) btn.classList.toggle('selected', i === oIdx);
     }
+    updateAnsweredProgress();
 }
 
 function toggleHint(qIdx) {
@@ -478,66 +518,78 @@ function toggleHint(qIdx) {
     if (box) box.classList.toggle('show');
 }
 
-function checkQuestion(qIdx) {
-    const q = gqQuestions[qIdx];
+function checkAllQuestions() {
+    if (gqQuizSubmitted || !gqQuestions.length) return;
     const si = gqLang === 'si';
-    const checkBtn = document.getElementById(`qCheckBtn_${qIdx}`);
-    if (!q || !checkBtn || checkBtn.disabled) return;
 
-    let isCorrect = false;
-    if (q.type === 'num') {
-        const inp = document.getElementById(`qInput_${qIdx}`);
-        const raw = inp ? inp.value.trim() : '';
-        if (raw === '' || Number.isNaN(Number(raw))) {
-            showToast(si ? 'කරුණාකර වලංගු සංඛ්‍යාත්මක පිළිතුරක් ඇතුළත් කරන්න.' : 'Please enter a valid numeric answer.');
-            return;
+    let anyAnswered = false;
+    gqQuestions.forEach((q, idx) => {
+        if (q.type === 'num') {
+            const inp = document.getElementById(`qInput_${idx}`);
+            if (inp && inp.value.trim() !== '') anyAnswered = true;
+        } else if (selectedMcqMap[idx] !== undefined) {
+            anyAnswered = true;
         }
-        const val = Number(raw);
-        isCorrect = Math.abs(val - q.correctValue) <= (q.tol ?? 0.01);
-        inp.disabled = true;
-    } else {
-        const chosen = selectedMcqMap[qIdx];
-        if (chosen === undefined) {
-            showToast(si ? 'කරුණාකර විකල්පයක් තෝරන්න.' : 'Please select an option.');
-            return;
-        }
-        isCorrect = chosen === q.correctIdx;
-        for (let i = 0; i < 4; i++) {
-            const btn = document.getElementById(`qOpt_${qIdx}_${i}`);
-            if (!btn) continue;
-            btn.disabled = true;
-            if (i === q.correctIdx) btn.classList.add('correct-opt');
-            else if (i === chosen && !isCorrect) btn.classList.add('wrong-opt');
-        }
+    });
+
+    if (!anyAnswered) {
+        showToast(si ? 'කරුණාකර ප්‍රශ්නවලට පිළිතුරු සපයා පරීක්ෂා කරන්න.' : 'Please answer the questions before checking.');
+        return;
     }
 
-    checkBtn.disabled = true;
-    gqAnsweredCount++;
-    if (isCorrect) gqCorrectCount++;
-    gqActiveQSeconds = 0;
-    document.getElementById('gqProgressPill').textContent = `${gqAnsweredCount} / ${gqQuestions.length}`;
+    gqQuizSubmitted = true;
+    gqCorrectCount = 0;
 
-    const card = document.getElementById(`qCard_${qIdx}`);
-    const fb = document.getElementById(`qFb_${qIdx}`);
-    const exp = document.getElementById(`qExp_${qIdx}`);
-    const hint = document.getElementById(`qHint_${qIdx}`);
+    gqQuestions.forEach((q, qIdx) => {
+        let isCorrect = false;
 
-    if (isCorrect) {
-        card.classList.add('correct-card');
-        fb.className = 'q-feedback show fb-ok';
-        fb.textContent = si ? '✅ නිවැරදියි!' : '✅ Correct!';
-    } else {
-        card.classList.add('wrong-card');
-        fb.className = 'q-feedback show fb-err';
-        const ansText = q.type === 'num' ? q.correctValue : q.options[q.correctIdx];
-        fb.textContent = si ? `❌ වැරදියි. නිවැරදි පිළිතුර: ${ansText}` : `❌ Incorrect. Correct answer: ${ansText}`;
-        if (hint) hint.classList.add('show');
-    }
-    if (exp) exp.classList.add('show');
+        if (q.type === 'num') {
+            const inp = document.getElementById(`qInput_${qIdx}`);
+            const raw = inp ? inp.value.trim() : '';
+            if (raw !== '' && !Number.isNaN(Number(raw))) {
+                const val = Number(raw);
+                isCorrect = Math.abs(val - q.correctValue) <= (q.tol ?? 0.01);
+            }
+            if (inp) inp.disabled = true;
+        } else {
+            const chosen = selectedMcqMap[qIdx];
+            isCorrect = chosen !== undefined && chosen === q.correctIdx;
+            for (let i = 0; i < 4; i++) {
+                const btn = document.getElementById(`qOpt_${qIdx}_${i}`);
+                if (!btn) continue;
+                btn.disabled = true;
+                if (i === q.correctIdx) btn.classList.add('correct-opt');
+                else if (i === chosen && !isCorrect) btn.classList.add('wrong-opt');
+            }
+        }
 
-    if (gqAnsweredCount === gqQuestions.length) {
-        finishQuiz();
-    }
+        if (isCorrect) gqCorrectCount++;
+
+        const card = document.getElementById(`qCard_${qIdx}`);
+        const fb = document.getElementById(`qFb_${qIdx}`);
+        const exp = document.getElementById(`qExp_${qIdx}`);
+        const hint = document.getElementById(`qHint_${qIdx}`);
+
+        if (isCorrect) {
+            card.classList.add('correct-card');
+            fb.className = 'q-feedback show fb-ok';
+            fb.textContent = si ? '✅ නිවැරදියි!' : '✅ Correct!';
+        } else {
+            card.classList.add('wrong-card');
+            fb.className = 'q-feedback show fb-err';
+            const ansText = q.type === 'num' ? q.correctValue : q.options[q.correctIdx];
+            fb.textContent = si ? `❌ වැරදියි. නිවැරදි පිළිතුර: ${ansText}` : `❌ Incorrect. Correct answer: ${ansText}`;
+            if (hint) hint.classList.add('show');
+        }
+        if (exp) exp.classList.add('show');
+    });
+
+    const checkAllBtn = document.getElementById('btnCheckAllAnswers');
+    if (checkAllBtn) checkAllBtn.disabled = true;
+
+    gqAnsweredCount = gqQuestions.length;
+    document.getElementById('gqProgressPill').textContent = `${gqQuestions.length} / ${gqQuestions.length}`;
+    finishQuiz();
 }
 
 function finishQuiz() {
@@ -708,4 +760,3 @@ function renderComments() {
     setGlobalMedium(savedMed === 'en' ? 'en' : 'si');
     renderComments();
 })();
-
