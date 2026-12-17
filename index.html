@@ -1096,7 +1096,7 @@
                 <div class="hub-text">
                     <span class="hub-badge">TEACHER TOOLKIT HUB</span>
                     <h3>ගණිත ගුරුවරුන් සහ සිසුන් සඳහා මෙවලම් පද්ධතිය</h3>
-                    <p>PDF Studio, Marks Analyzer, Geometry Maker සහ Question Paper Builder එකම තැනකින්.</p>
+                    <p>PDF Studio, චක්කරය &amp; වර්ග සංඛ්‍යා App, Marks Analyzer සහ Question Paper Builder එකම තැනකින්.</p>
                 </div>
             </div>
             <button type="button" class="hub-btn">මෙවලම් බලන්න <i class="fa-solid fa-arrow-right"></i></button>
@@ -1141,6 +1141,13 @@
                         <h3>Online Quizzes and Exams (පුහුණුවීම් සහ විභාග)</h3>
                     </div>
                     <a href="quizzes.html" class="btn btn-gold">පිවිසෙන්න <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <div class="card">
+                    <div>
+                        <div class="card-icon"><i class="fa-solid fa-bolt"></i></div>
+                        <h3>චක්කරය (2-12) සහ වර්ග සංඛ්‍යා (Voice &amp; Touch App)</h3>
+                    </div>
+                    <a href="tables_squares.html" class="btn btn-gold">පුහුණු වන්න <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
                 <div class="card">
                     <div>
@@ -1238,104 +1245,14 @@
                     <a href="pdf_editor.html" class="tool-launch-btn">විවෘත කරන්න <i class="fa-solid fa-up-right-from-square"></i></a>
                 </div>
 
-                <div class="tool-item">
-                    <span class="tool-tag-soon">ළඟදීම</span>
-                    <h4><i class="fa-solid fa-chart-column"></i> Marks &amp; Grade Analyzer</h4>
-                    <p>ලකුණු වලට අනුව A, B, C, S, W, Average සහ Rank ස්වයංක්‍රීයව ගණනය කිරීම.</p>
+                <div class="tool-item-live">
+                    <div>
+                        <h4><i class="fa-solid fa-bolt"></i> චක්කරය සහ වර්ග සංඛ්‍යා වේග පුහුණුව <span class="tool-tag-live">LIVE</span></h4>
+                        <p>සිංහල/English Voice සහ Touch මගින් 2-12 චක්කරය සහ වර්ග සංඛ්‍යා (1²-25²) පුහුණු වීම.</p>
+                    </div>
+                    <a href="tables_squares.html" class="tool-launch-btn">විවෘත කරන්න <i class="fa-solid fa-up-right-from-square"></i></a>
                 </div>
 
                 <div class="tool-item">
                     <span class="tool-tag-soon">ළඟදීම</span>
-                    <h4><i class="fa-solid fa-shapes"></i> Geometry &amp; Graph Maker</h4>
-                    <p>කෝණ, ත්‍රිකෝණ, වෘත්ත සහ ප්‍රස්තාර ඇඳ PNG/SVG ලෙස download කරගැනීම.</p>
-                </div>
-
-                <div class="tool-item" style="grid-column: 1 / -1;">
-                    <span class="tool-tag-soon">ළඟදීම</span>
-                    <h4><i class="fa-solid fa-list-check"></i> Question Paper Builder</h4>
-                    <p>MCQ සහ ව්‍යුහගත ප්‍රශ්න පත්‍ර ඉක්මනින්ම A4 PDF එකක් ලෙස සකස් කිරීම.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <footer>
-        <p>&copy; 2026 <strong>ගණිත ගෙදර (Ganitha Gedara)</strong> — වල්ගම, මාතර | රොෂාන් මාරඹගේ • <a href="tel:0773389479" class="footer-phone">077 33 89 479</a></p>
-    </footer>
-
-    <!-- Floating WhatsApp Contact Button -->
-    <a href="https://wa.me/94773389479?text=%E0%B6%86%E0%B6%BA%E0%B7%94%E0%B6%B6%E0%B7%9D%E0%B7%80%E0%B6%B1%E0%B7%8A%20%E0%B7%83%E0%B6%BB%E0%B7%8A%2C%20%E0%B6%9C%E0%B6%AB%E0%B7%92%E0%B6%AD%20%E0%B6%9C%E0%B7%99%E0%B6%AF%E0%B6%BB%20%E0%B6%B4%E0%B6%B1%E0%B7%8A%E0%B6%AD%E0%B7%92%20%E0%B6%B4%E0%B7%92%E0%B7%85%E0%B7%92%E0%B6%B6%E0%B6%B3%E0%B7%80%20%E0%B7%80%E0%B7%92%E0%B6%B8%E0%B7%83%E0%B7%93%E0%B6%B8%E0%B6%9A%E0%B7%8A%20%E0%B6%AD%E0%B7%92%E0%B6%B6%E0%B7%99%E0%B6%B1%E0%B7%80%E0%B7%8F." target="_blank" rel="noopener" class="whatsapp-float" aria-label="WhatsApp රොෂාන් මාරඹගේ">
-        <span class="whatsapp-float-icon"><i class="fa-brands fa-whatsapp"></i></span>
-        <span class="whatsapp-float-text">WhatsApp විමසීම්</span>
-    </a>
-
-    <!-- O/L Exam Countdown & Toolkit Modal Scripts -->
-    <script>
-        const examDate = new Date("December 07, 2027 08:30:00").getTime();
-        let timerInterval;
-
-        function updateCountdown() {
-            const now = new Date().getTime();
-            const distance = examDate - now;
-
-            if (distance < 0) {
-                if (timerInterval) {
-                    clearInterval(timerInterval);
-                }
-                document.getElementById("countdown-timer").innerHTML =
-                    "<div style='color:#7f1d1d; font-size:1.2rem; font-weight:700;'>විභාගයට සුභ පැතුම්!</div>";
-                return;
-            }
-
-            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-            document.getElementById("days").innerText = days < 10 ? "0" + days : days;
-            document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
-            document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
-            document.getElementById("seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
-        }
-
-        updateCountdown();
-        timerInterval = setInterval(updateCountdown, 1000);
-
-        function openToolkitModal() {
-            document.getElementById('toolkitModal').classList.add('open');
-        }
-
-        function closeToolkitModal() {
-            document.getElementById('toolkitModal').classList.remove('open');
-        }
-
-        // Dynamic Hero Text Cycler
-        const heroPhrases = [
-            "ප්‍රශ්නාවලි (Quizzes) ඇසුරින් පුහුණුව",
-            "පෙළපොත් (ඉංග්‍රීසි/සිංහල මාධ්‍ය)",
-            "සියළුම ශ්‍රේණි ප්‍රශ්නපත්‍ර",
-            "වීඩියෝ පාඩම්",
-            "ගුරු උපකාරක මෘදුකාංග",
-            "ජ්‍යාමිතික රූප උත්පාදක",
-            "ප්‍රශ්නපත්‍ර සැකසීම ඔබේ නමින් ම"
-        ];
-        let heroIndex = 0;
-        const heroTextEl = document.getElementById("dynamicHeroText");
-
-        setInterval(() => {
-            heroTextEl.classList.add("fade-out");
-            setTimeout(() => {
-                heroIndex = (heroIndex + 1) % heroPhrases.length;
-                heroTextEl.textContent = heroPhrases[heroIndex];
-                heroTextEl.classList.remove("fade-out");
-                heroTextEl.classList.add("fade-in");
-                void heroTextEl.offsetWidth;
-                heroTextEl.classList.remove("fade-in");
-            }, 450);
-        }, 2800);
-    </script>
-
-    <!-- පොදු Newsline ගොනුව සම්බන්ධ කිරීම -->
-    <script src="news.js"></script>
-</body>
-</html>
+                    <h4><i class="fa-solid fa-chart
