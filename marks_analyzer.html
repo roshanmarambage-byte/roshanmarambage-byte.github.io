@@ -91,7 +91,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row items-start sm:items-center gap-3">
             <div class="text-xs sm:text-sm text-blue-900 font-medium flex items-center gap-1.5">
                 <i data-lucide="shield-check" class="w-4 h-4 text-blue-700"></i>
-                <span>Gemini API Key (බාහිරව භාවිතා කරන්නේ නම් පමණක් යොදන්න):</span>
+                <span>Gemini API Key (අත්‍යවශ්‍ය නොවේ - වෙනම Key එකක් භාවිතා කරන්නේ නම් පමණක් යොදන්න):</span>
             </div>
             <input type="password" id="api-key-input" placeholder="AIzaSy..." class="flex-1 w-full sm:w-auto px-3 py-1.5 text-sm rounded-lg border border-blue-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#1e40af]">
             <button type="button" id="save-api-btn" class="bg-[#1e40af] hover:bg-[#1e3a8a] text-white text-xs font-semibold px-4 py-2 rounded-lg transition-colors">සුරකින්න</button>
@@ -131,17 +131,17 @@
                     <div id="preview-grid" class="hidden w-full grid grid-cols-3 sm:grid-cols-4 gap-2.5 mt-2"></div>
                 </div>
 
-                <!-- Append / Replace Mode -->
+                <!-- Append / Replace Mode (Default: replace) -->
                 <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200">
                     <span class="font-semibold text-slate-700">නව දත්ත එක් කිරීමේ ක්‍රමය:</span>
                     <div class="flex items-center gap-4">
                         <label class="inline-flex items-center gap-1.5 cursor-pointer">
-                            <input type="radio" name="import-mode" value="append" checked class="accent-[#1e40af]">
-                            <span>පවතින ලැයිස්තුවට එකතු කරන්න</span>
+                            <input type="radio" name="import-mode" value="replace" checked class="accent-[#1e40af]">
+                            <span>පැරණි දත්ත වෙනස් කරන්න</span>
                         </label>
                         <label class="inline-flex items-center gap-1.5 cursor-pointer">
-                            <input type="radio" name="import-mode" value="replace" class="accent-[#1e40af]">
-                            <span>පැරණි දත්ත වෙනස් කරන්න</span>
+                            <input type="radio" name="import-mode" value="append" class="accent-[#1e40af]">
+                            <span>පවතින ලැයිස්තුවට එකතු කරන්න</span>
                         </label>
                     </div>
                 </div>
@@ -320,6 +320,7 @@
         let uploadedImages = []; // Array of { id, dataUrl, mimeType, base64, name }
         let nextStudentId = 1;
         let isShowingSampleData = false;
+
         // DOM Elements
         const dropZone = document.getElementById('drop-zone');
         const imageInput = document.getElementById('image-input');
@@ -375,7 +376,7 @@
             toastBox.classList.remove('hidden');
             toastTimer = setTimeout(() => {
                 toastBox.classList.add('hidden');
-            }, 3800);
+            }, 4000);
         }
 
         // API Settings
@@ -390,7 +391,7 @@
                     showToast('API Key සුරකින ලදී.', 'success');
                 } else {
                     localStorage.removeItem('ganithagedara_gemini_key');
-                    showToast('API Key ඉවත් කරන ලදී.', 'info');
+                    showToast('API Key ඉවත් කරන ලදී. දැන් Cloudflare Worker භාවිතා වේ.', 'info');
                 }
             } catch (e) {
                 showToast('API Key සුරැකීමේදී දෝෂයක් ඇති විය.', 'warning');
@@ -527,14 +528,14 @@
                 return;
             }
 
-            // ඔබේ Cloudflare Worker URL එක
+            // ඔබේ ආරක්ෂිත Cloudflare Worker URL එක
             const WORKER_URL = "https://ancient-voice-c722ganithagedara-ocr.roshanmarambage.workers.dev";
             const apiKey = apiKeyInput.value.trim();
-            // පරිශීලකයා වෙනම API Key එකක් දී ඇත්නම් එය භාවිතා කරයි; නැතිනම් ඔබේ ආරක්ෂිත Worker එක භාවිතා කරයි
+            // පරිශීලකයා වෙනම API Key එකක් දී ඇත්නම් එය භාවිතා කරයි; නැතිනම් Cloudflare Worker භාවිතා කරයි
             const apiUrl = apiKey
                 ? `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`
                 : WORKER_URL;
-            const mode = document.querySelector('input[name="import-mode"]:checked')?.value || 'append';
+            const mode = document.querySelector('input[name="import-mode"]:checked')?.value || 'replace';
 
             const promptText = `Extract all student names and their corresponding numeric marks from this image.
 The names may be handwritten in Sinhala (සිංහල අත් අකුරු) or English. Carefully read Sinhala handwritten letters, vowel signs (පිල්ලම්), and initials accurately.
@@ -644,7 +645,7 @@ If a mark is missing or unreadable, use 0.`;
                 renderTable();
                 showToast(`සිසුන් ${extractedAll.length} දෙනෙකුගේ දත්ත සාර්ථකව ලබාගන්නා ලදී!`, 'success');
             } else if (failedCount > 0) {
-                showToast(`දෝෂය: ${lastErrorMessage || 'API Key පරීක්ෂා කර නැවත උත්සාහ කරන්න.'}`, 'error');
+                showToast(`දෝෂය: ${lastErrorMessage || 'පින්තූර කියවීම අසාර්ථක විය.'}`, 'error');
             } else {
                 showToast('පින්තූරවලින් නම් සහ ලකුණු හඳුනාගත නොහැකි විය.', 'warning');
             }
@@ -867,7 +868,7 @@ If a mark is missing or unreadable, use 0.`;
             showToast('Rank අනුව පෙළගස්වන ලදී.', 'success');
         });
 
-        // Add Row
+        // Add Row (Automatically clears sample data)
         addRowBtn.addEventListener('click', () => {
             if (isShowingSampleData) {
                 students = [];
@@ -1023,8 +1024,8 @@ If a mark is missing or unreadable, use 0.`;
             window.print();
         });
 
-        // Initial load
-        loadSampleData();
+        // Initial load: Clean empty table (Sample data loads only when user clicks "නියැදි දත්ත")
+        renderTable();
     </script>
 </body>
 </html>
