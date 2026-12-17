@@ -533,7 +533,7 @@
             const apiKey = apiKeyInput.value.trim();
             // පරිශීලකයා වෙනම API Key එකක් දී ඇත්නම් එය භාවිතා කරයි; නැතිනම් Cloudflare Worker භාවිතා කරයි
             const apiUrl = apiKey
-                ? `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`
+                ? `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${apiKey}`
                 : WORKER_URL;
             const mode = document.querySelector('input[name="import-mode"]:checked')?.value || 'replace';
 
