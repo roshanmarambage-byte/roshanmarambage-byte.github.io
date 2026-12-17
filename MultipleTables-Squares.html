@@ -1,0 +1,1689 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0a2463" />
+  <title>ගණිතගෙදර - රොෂාන් මාරඹගේ | චක්කරය (2-12) සහ වර්ග සංඛ්‍යා</title>
+  <style>
+    :root {
+      --royal-blue: #0a2463;
+      --deep-blue: #040f2d;
+      --royal-light: #1e3a8a;
+      --gold: #f4b400;
+      --gold-dark: #d97706;
+      --gold-light: #fef3c7;
+      --dark-red: #b71c1c;
+      --red-light: #fff1f2;
+      --green: #15803d;
+      --green-light: #ecfdf5;
+      --white: #ffffff;
+      --bg-card: #f8fafc;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', 'Iskoola Pota', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #173a8a 0%, var(--deep-blue) 75%);
+      color: var(--text);
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 12px;
+      overflow-x: hidden;
+    }
+
+    /* Confetti Canvas */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    .app-container {
+      background: var(--white);
+      width: 100%;
+      max-width: 920px;
+      border-radius: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+      border: 4px solid var(--gold);
+      margin: auto 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, var(--royal-blue), #123482);
+      color: var(--white);
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 5px solid var(--gold);
+    }
+
+    .brand-title {
+      font-size: clamp(1.22rem, 3.2vw, 2.15rem);
+      font-weight: 900;
+      color: var(--gold);
+      letter-spacing: 0.3px;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: clamp(0.78rem, 1.8vw, 1.1rem);
+      color: rgba(255, 255, 255, 0.92);
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--white);
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.18s;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.92);
+    }
+
+    .lang-btn {
+      background: var(--gold);
+      color: var(--text);
+      border: none;
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-weight: 900;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: 0.18s;
+      box-shadow: 0 3px 0 #b45309;
+    }
+
+    .lang-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #b45309;
+    }
+
+    .content {
+      padding: 16px;
+    }
+
+    /* Top Stats Strip */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .stat-pill {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+      font-weight: 900;
+      font-size: clamp(0.88rem, 2vw, 1.18rem);
+      color: var(--royal-blue);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .stat-pill .stat-val {
+      font-size: clamp(1.1rem, 2.5vw, 1.45rem);
+      color: var(--text);
+    }
+
+    .stat-pill.stars-pill {
+      background: var(--gold-light);
+      border-color: var(--gold);
+      color: #92400e;
+    }
+
+    .stat-pill.stars-pill .stat-val {
+      color: #b45309;
+    }
+
+    .stat-pill.streak-pill {
+      background: #fff7ed;
+      border-color: #fb923c;
+      color: #9a3412;
+    }
+
+    .stat-pill.streak-pill .stat-val {
+      color: #c2410c;
+    }
+
+    /* Setup Screen */
+    .setup-group {
+      margin-bottom: 16px;
+    }
+
+    .setup-group label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 900;
+      margin-bottom: 8px;
+      color: var(--royal-blue);
+      font-size: clamp(0.95rem, 2vw, 1.18rem);
+    }
+
+    .best-badge {
+      font-size: 0.78rem;
+      background: #e0e7ff;
+      color: var(--royal-blue);
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-weight: 800;
+    }
+
+    .name-input {
+      width: 100%;
+      padding: 13px 15px;
+      border: 2.5px solid var(--border);
+      border-radius: 14px;
+      font-size: 1rem;
+      font-weight: 700;
+      outline: none;
+      transition: 0.2s;
+      background: #f8fafc;
+    }
+
+    .name-input:focus {
+      border-color: var(--royal-blue);
+      background: var(--white);
+      box-shadow: 0 0 0 3px rgba(10, 36, 99, 0.12);
+    }
+
+    /* Category Tabs */
+    .category-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .cat-tab-btn {
+      padding: 13px 10px;
+      border: 3px solid var(--royal-blue);
+      background: #f8fafc;
+      color: var(--royal-blue);
+      border-radius: 16px;
+      font-weight: 900;
+      font-size: clamp(0.95rem, 2.2vw, 1.25rem);
+      cursor: pointer;
+      transition: 0.18s;
+      box-shadow: 0 4px 0 #cbd5e1;
+    }
+
+    .cat-tab-btn.active {
+      background: var(--royal-blue);
+      color: var(--gold);
+      box-shadow: 0 4px 0 var(--deep-blue);
+    }
+
+    .cat-tab-btn:active {
+      transform: translateY(2px);
+    }
+
+    /* Level Grids */
+    .tables-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .grid-buttons {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+    }
+
+    .time-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .select-btn {
+      padding: 12px 6px;
+      border: 2.5px solid var(--royal-blue);
+      background: var(--white);
+      color: var(--royal-blue);
+      border-radius: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.15s;
+      font-size: clamp(0.9rem, 2vw, 1.12rem);
+      user-select: none;
+      box-shadow: 0 3px 0 #cbd5e1;
+    }
+
+    .select-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #cbd5e1;
+    }
+
+    .select-btn.active {
+      background: var(--royal-blue);
+      color: var(--gold);
+      box-shadow: 0 3px 0 var(--deep-blue);
+    }
+
+    .special-btn {
+      grid-column: span 2;
+      background: #fffbeb;
+      border-color: var(--gold-dark);
+      color: #92400e;
+      box-shadow: 0 3px 0 #fde68a;
+    }
+
+    .tables-grid .special-btn {
+      grid-column: span 3;
+    }
+
+    .special-btn.active {
+      background: var(--gold-dark);
+      color: var(--white);
+      border-color: #92400e;
+      box-shadow: 0 3px 0 #78350f;
+    }
+
+    /* Voice Toggle Card */
+    .voice-toggle-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(135deg, #eff6ff, #dbeafe);
+      border: 2.5px solid #93c5fd;
+      padding: 12px 14px;
+      border-radius: 16px;
+      margin-bottom: 16px;
+      gap: 10px;
+    }
+
+    .voice-info {
+      font-weight: 900;
+      color: var(--royal-blue);
+      font-size: clamp(0.95rem, 2vw, 1.15rem);
+    }
+
+    .voice-sub {
+      font-size: 0.8rem;
+      color: #334155;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .voice-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    .voice-lang-select {
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 2px solid var(--royal-blue);
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: var(--royal-blue);
+      background: var(--white);
+      cursor: pointer;
+    }
+
+    .toggle-btn {
+      padding: 8px 18px;
+      border-radius: 24px;
+      border: none;
+      font-weight: 900;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: 0.2s;
+      min-width: 68px;
+    }
+
+    .toggle-btn.off {
+      background: #cbd5e1;
+      color: #334155;
+    }
+
+    .toggle-btn.on {
+      background: var(--green);
+      color: var(--white);
+      box-shadow: 0 0 12px rgba(21, 128, 61, 0.45);
+    }
+
+    /* Main CTA Button */
+    .start-btn {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, #c62828, #991b1b);
+      color: var(--white);
+      border: none;
+      border-radius: 16px;
+      font-size: clamp(1.12rem, 2.5vw, 1.45rem);
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #7f1d1d, 0 10px 20px rgba(183, 28, 28, 0.28);
+      transition: 0.15s;
+      letter-spacing: 0.3px;
+    }
+
+    .start-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #7f1d1d;
+    }
+
+    /* Quiz Screen */
+    .quiz-screen, .result-screen {
+      display: none;
+      text-align: center;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .quiz-nav-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .nav-action-btn {
+      padding: 10px 10px;
+      border-radius: 12px;
+      font-weight: 900;
+      font-size: clamp(0.84rem, 2vw, 1.05rem);
+      cursor: pointer;
+      border: 2.5px solid;
+      transition: 0.15s;
+    }
+
+    .home-nav-btn {
+      background: #f8fafc;
+      border-color: #94a3b8;
+      color: #334155;
+    }
+
+    .stop-nav-btn {
+      background: var(--red-light);
+      border-color: #fda4af;
+      color: var(--dark-red);
+    }
+
+    .timer-wrapper {
+      margin-bottom: 14px;
+    }
+
+    .timer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 900;
+      font-size: clamp(1rem, 2.2vw, 1.35rem);
+      margin-bottom: 8px;
+    }
+
+    .timer-text {
+      color: var(--dark-red);
+      font-size: clamp(1.08rem, 2.4vw, 1.5rem);
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 16px;
+      background: #e2e8f0;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid #cbd5e1;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--gold), #f59e0b);
+      transition: width 0.1s linear;
+    }
+
+    .question-box {
+      background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%);
+      border: 3.5px solid var(--royal-blue);
+      border-radius: 22px;
+      padding: clamp(22px, 4vw, 38px) 14px;
+      margin: 12px 0;
+      box-shadow: inset 0 -4px 0 rgba(10, 36, 99, 0.08);
+    }
+
+    .mode-badge {
+      display: inline-block;
+      background: var(--royal-blue);
+      color: var(--gold);
+      font-size: clamp(0.84rem, 1.8vw, 1.1rem);
+      font-weight: 900;
+      padding: 5px 16px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+
+    .question-text {
+      font-size: clamp(3.1rem, 11vw, 5.8rem);
+      font-weight: 900;
+      color: var(--royal-blue);
+      line-height: 1.1;
+      letter-spacing: 1px;
+    }
+
+    /* Voice Live Bar */
+    .voice-status-bar {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--red-light);
+      border: 2.5px solid #fca5a5;
+      color: var(--dark-red);
+      padding: 10px 14px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      font-weight: 900;
+      font-size: clamp(0.88rem, 2vw, 1.15rem);
+    }
+
+    .voice-status-bar.listening {
+      background: var(--green-light);
+      border-color: #6ee7b7;
+      color: var(--green);
+    }
+
+    .mic-pulse {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--green);
+      animation: pulse 1s infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.9); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.45; }
+      100% { transform: scale(0.9); opacity: 1; }
+    }
+
+    .mic-retry-btn {
+      background: var(--royal-blue);
+      color: var(--white);
+      border: none;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Answer Options */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: clamp(10px, 2vw, 18px);
+      margin-top: 12px;
+    }
+
+    .option-btn {
+      padding: clamp(18px, 3vw, 28px) 10px;
+      font-size: clamp(2rem, 6vw, 3.1rem);
+      font-weight: 900;
+      background: var(--white);
+      color: var(--text);
+      border: 3.5px solid var(--royal-blue);
+      border-radius: 18px;
+      cursor: pointer;
+      transition: 0.14s;
+      box-shadow: 0 5px 0 var(--royal-blue);
+      position: relative;
+    }
+
+    .option-btn:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 var(--royal-blue);
+    }
+
+    .option-btn.correct {
+      background: var(--green) !important;
+      color: var(--white) !important;
+      border-color: var(--green) !important;
+      box-shadow: 0 5px 0 #064e3b !important;
+    }
+
+    .option-btn.wrong {
+      background: var(--dark-red) !important;
+      color: var(--white) !important;
+      border-color: var(--dark-red) !important;
+      box-shadow: 0 5px 0 #7f1d1d !important;
+    }
+
+    .feedback-msg {
+      margin-top: 14px;
+      font-size: clamp(1.2rem, 3vw, 1.65rem);
+      font-weight: 900;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .pop-emoji {
+      display: inline-block;
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      animation: popBounce 0.4s ease;
+    }
+
+    @keyframes popBounce {
+      0% { transform: scale(0.3); }
+      60% { transform: scale(1.28); }
+      100% { transform: scale(1); }
+    }
+
+    /* Result Screen */
+    .result-box {
+      background: linear-gradient(180deg, #fffbeb 0%, #f8fafc 100%);
+      padding: 24px 18px;
+      border-radius: 22px;
+      border: 3.5px solid var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .result-score {
+      font-size: clamp(3rem, 9vw, 4.4rem);
+      font-weight: 900;
+      color: var(--royal-blue);
+      margin: 8px 0;
+    }
+
+    .result-meta {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .meta-chip {
+      background: var(--white);
+      border: 2px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .mistakes-box {
+      text-align: left;
+      background: var(--red-light);
+      border: 2.5px solid #fecdd3;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      max-height: 200px;
+      overflow-y: auto;
+      font-size: 1rem;
+    }
+
+    .mistakes-box h4 {
+      color: var(--dark-red);
+      margin-bottom: 8px;
+      font-size: 1.08rem;
+    }
+
+    .mistakes-box ul {
+      padding-left: 20px;
+      color: #881337;
+      font-weight: 800;
+      line-height: 1.65;
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .wa-btn {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: var(--white);
+      border: none;
+      border-radius: 16px;
+      font-size: clamp(1rem, 2.2vw, 1.35rem);
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #14532d;
+      transition: 0.15s;
+    }
+
+    .wa-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #14532d;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 14px 16px;
+      background: #f8fafc;
+      font-size: clamp(0.86rem, 2vw, 1.05rem);
+      color: #1e293b;
+      font-weight: 800;
+      border-top: 2px solid #e2e8f0;
+      line-height: 1.5;
+    }
+
+    .footer-sub {
+      font-size: clamp(0.78rem, 1.8vw, 0.92rem);
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    /* Desktop Enhancement */
+    @media (min-width: 720px) {
+      body { padding: 24px; align-items: center; }
+      .content { padding: 26px 34px; }
+      .tables-grid { grid-template-columns: repeat(6, 1fr); gap: 11px; }
+      .tables-grid .special-btn { grid-column: span 6; }
+      .option-btn:hover:not(:disabled) { background: #e0e7ff; }
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="confettiCanvas"></canvas>
+
+<div class="app-container">
+  <div class="header">
+    <div>
+      <div class="brand-title" id="brandTitle">ගණිතගෙදර - රොෂාන් මාරඹගේ</div>
+      <div class="brand-sub" id="subTitle">චක්කරය (2-12) සහ වර්ග සංඛ්‍යා වේග පුහුණුව</div>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="icon-btn" id="soundToggleBtn" onclick="toggleSound()" title="ශබ්දය ON/OFF">🔊</button>
+      <button type="button" class="lang-btn" onclick="toggleLang()" id="langBtn">EN</button>
+    </div>
+  </div>
+
+  <div class="content">
+    <!-- Live Stats Bar -->
+    <div class="stats-bar">
+      <div class="stat-pill">
+        <span id="scoreTextLabel">ලකුණු</span>
+        <span class="stat-val" id="currentScore">0</span>
+      </div>
+      <div class="stat-pill streak-pill">
+        <span id="streakTextLabel">🔥 Streak</span>
+        <span class="stat-val" id="currentStreak">0</span>
+      </div>
+      <div class="stat-pill stars-pill">
+        <span id="starsTextLabel">⭐ මුළු තරු</span>
+        <span class="stat-val" id="totalStars">0</span>
+      </div>
+    </div>
+
+    <!-- Setup Screen -->
+    <div class="setup-screen" id="setupScreen">
+      <div class="setup-group">
+        <label for="studentName">
+          <span id="nameLabel">ශිෂ්‍යයාගේ නම (විකල්ප):</span>
+        </label>
+        <input type="text" id="studentName" class="name-input" placeholder="ඔබේ නම මෙහි ලියන්න..." />
+      </div>
+
+      <div class="category-tabs">
+        <button type="button" class="cat-tab-btn active" id="tabTables" onclick="switchCategory('tables')">🔢 චක්කරය (2-12)</button>
+        <button type="button" class="cat-tab-btn" id="tabSquares" onclick="switchCategory('squares')">🟦 වර්ග සංඛ්‍යා</button>
+      </div>
+
+      <!-- Tables Section -->
+      <div class="setup-group" id="tablesSection">
+        <label>
+          <span id="tableModeLabel">චක්කරය තෝරන්න:</span>
+          <span class="best-badge" id="bestScoreBadgeTable">🏆 උපරිම: -</span>
+        </label>
+        <div class="tables-grid" id="tableButtons">
+          <button type="button" class="select-btn active" data-mode="t-2" onclick="selectLevel(this)">2</button>
+          <button type="button" class="select-btn" data-mode="t-3" onclick="selectLevel(this)">3</button>
+          <button type="button" class="select-btn" data-mode="t-4" onclick="selectLevel(this)">4</button>
+          <button type="button" class="select-btn" data-mode="t-5" onclick="selectLevel(this)">5</button>
+          <button type="button" class="select-btn" data-mode="t-6" onclick="selectLevel(this)">6</button>
+          <button type="button" class="select-btn" data-mode="t-7" onclick="selectLevel(this)">7</button>
+          <button type="button" class="select-btn" data-mode="t-8" onclick="selectLevel(this)">8</button>
+          <button type="button" class="select-btn" data-mode="t-9" onclick="selectLevel(this)">9</button>
+          <button type="button" class="select-btn" data-mode="t-10" onclick="selectLevel(this)">10</button>
+          <button type="button" class="select-btn" data-mode="t-11" onclick="selectLevel(this)">11</button>
+          <button type="button" class="select-btn" data-mode="t-12" onclick="selectLevel(this)">12</button>
+          <button type="button" class="select-btn special-btn" data-mode="t-mix" id="btnTableMix" onclick="selectLevel(this)">මිශ්‍ර චක්කරය (2 - 12)</button>
+        </div>
+      </div>
+
+      <!-- Squares Section -->
+      <div class="setup-group" id="squaresSection" style="display: none;">
+        <label>
+          <span id="sqModeLabel">වර්ග සංඛ්‍යා මට්ටම තෝරන්න:</span>
+          <span class="best-badge" id="bestScoreBadgeSq">🏆 උපරිම: -</span>
+        </label>
+        <div class="grid-buttons" id="squareButtons">
+          <button type="button" class="select-btn" data-mode="s-1-10" id="btn1_10" onclick="selectLevel(this)">පහසු (1² - 10²)</button>
+          <button type="button" class="select-btn" data-mode="s-11-20" id="btn11_20" onclick="selectLevel(this)">මධ්‍යම (11² - 20²)</button>
+          <button type="button" class="select-btn" data-mode="s-1-20" id="btn1_20" onclick="selectLevel(this)">සියල්ල (1² - 20²)</button>
+          <button type="button" class="select-btn" data-mode="s-21-25" id="btn21_25" onclick="selectLevel(this)">අභියෝග (21² - 25²)</button>
+          <button type="button" class="select-btn special-btn" data-mode="s-1-25" id="btn1_25" onclick="selectLevel(this)">සම්පූර්ණ වර්ග සංඛ්‍යා (1² - 25²)</button>
+        </div>
+      </div>
+
+      <div class="setup-group">
+        <label id="timeLabel">එක් ගැටළුවකට කාලය (තත්පර):</label>
+        <div class="time-grid" id="timeButtons">
+          <button type="button" class="select-btn active" data-time="5" onclick="selectTime(this)">තත්පර 5</button>
+          <button type="button" class="select-btn" data-time="8" onclick="selectTime(this)">තත්පර 8</button>
+          <button type="button" class="select-btn" data-time="12" onclick="selectTime(this)">තත්පර 12</button>
+        </div>
+      </div>
+
+      <!-- Voice Input Card -->
+      <div class="voice-toggle-box" id="voiceSetupBox">
+        <div>
+          <div class="voice-info" id="voiceTitle">🎙️ කටහඬින් පිළිතුරු (Voice)</div>
+          <div class="voice-sub" id="voiceDesc">උදා: "විසි හතර" හෝ "හැට හතර" කියන්න</div>
+        </div>
+        <div class="voice-controls">
+          <select id="voiceLangSelect" class="voice-lang-select" onchange="changeVoiceLang()">
+            <option value="si-LK" selected>සිංහල</option>
+            <option value="en-US">English</option>
+          </select>
+          <button type="button" class="toggle-btn off" id="voiceToggleBtn" onclick="toggleVoiceMode()">OFF</button>
+        </div>
+      </div>
+
+      <button type="button" class="start-btn" onclick="startQuiz()" id="startBtn">අභියෝගය අරඹන්න (ගැටළු 20) ▶</button>
+    </div>
+
+    <!-- Quiz Screen -->
+    <div class="quiz-screen" id="quizScreen">
+      <div class="quiz-nav-bar">
+        <button type="button" class="nav-action-btn home-nav-btn" onclick="abortToHome()" id="homeNavBtn">🏠 මුල් පිටුව</button>
+        <button type="button" class="nav-action-btn stop-nav-btn" onclick="stopAndShowResults()" id="stopNavBtn">🛑 නතර කර ලකුණු</button>
+      </div>
+
+      <div class="timer-wrapper">
+        <div class="timer-header">
+          <span id="qCounter">ප්‍රශ්නය 1 / 20</span>
+          <span class="timer-text" id="timerText">⏱️ 5.0s</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progressBar"></div>
+        </div>
+      </div>
+
+      <div class="question-box">
+        <div class="mode-badge" id="modeBadge">2 චක්කරය</div>
+        <div class="question-text" id="questionText">2 × 6 = ?</div>
+      </div>
+
+      <div class="voice-status-bar" id="voiceStatusBar">
+        <span class="mic-pulse" id="micPulse"></span>
+        <span id="voiceStatusText">සවන් දෙමින්... පිළිතුර කියන්න</span>
+        <button type="button" class="mic-retry-btn" id="micRetryBtn" onclick="startContinuousListening()" style="display:none;">🎙️ නැවත</button>
+      </div>
+
+      <div class="options-grid" id="optionsGrid"></div>
+      <div class="feedback-msg" id="feedbackMsg"></div>
+    </div>
+
+    <!-- Result Screen -->
+    <div class="result-screen" id="resultScreen">
+      <div class="result-box">
+        <h2 id="resultTitle" style="color: var(--royal-blue); font-size: clamp(1.35rem, 3vw, 1.9rem);">අභියෝගය අවසන්!</h2>
+        <p id="studentResultName" style="font-weight: 800; color: #334155; margin-top: 6px; font-size: 1.05rem;"></p>
+        <div class="result-score" id="finalScoreText">18 / 20</div>
+        <p id="earnedStarsText" style="font-weight: 900; color: #b45309; font-size: 1.3rem;"></p>
+        <div class="result-meta">
+          <span class="meta-chip" id="resultStreakChip">🔥 උපරිම Streak: 0</span>
+          <span class="meta-chip" id="resultBestChip">🏆 වාර්තාව: 0</span>
+        </div>
+      </div>
+
+      <div class="mistakes-box" id="mistakesBox" style="display: none;">
+        <h4 id="mistakesTitle">වැරදුණු / කාලය අවසන් වූ ගැටළු:</h4>
+        <ul id="mistakesList"></ul>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="start-btn" onclick="resetToHome()" id="playAgainBtn">මුල් පිටුව 🏠</button>
+        <button type="button" class="wa-btn" onclick="shareWhatsApp()" id="waBtn">WhatsApp 📲</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div id="footerCredit">සංකල්පය සහ මෘදුකාංග නිර්මාණය: රොෂාන් මාරඹගේ (B.Sc)</div>
+    <div class="footer-sub" id="footerSub">ගණිතගෙදර - වල්ගම, මාතර | 077 33 89 479</div>
+  </div>
+</div>
+
+<script>
+  // Safe Storage Helpers
+  function safeGet(key, fallback) {
+    try {
+      const val = localStorage.getItem(key);
+      return val !== null ? val : fallback;
+    } catch (e) { return fallback; }
+  }
+  function safeSet(key, val) {
+    try { localStorage.setItem(key, String(val)); } catch (e) {}
+  }
+
+  let lang = 'si';
+  let voiceLang = 'si-LK';
+  let soundEnabled = safeGet('gg_sound', '1') === '1';
+  let activeCategory = 'tables';
+  let selectedMode = 't-2';
+  let timeLimit = 5;
+  let totalQuestions = 20;
+  let currentQ = 0;
+  let answeredCount = 0;
+  let score = 0;
+  let streak = 0;
+  let maxStreak = 0;
+  let totalStars = parseInt(safeGet('ganithagedara_sq_stars', '0'), 10) || 0;
+  let bestScores = {};
+  try { bestScores = JSON.parse(safeGet('gg_best_scores', '{}')) || {}; } catch (e) { bestScores = {}; }
+
+  let timerInterval = null;
+  let nextQuestionTimeout = null;
+  let timeLeft = 5;
+  let currentAnswer = 0;
+  let currentQuestionStr = '';
+  let isAnswered = false;
+  let isQuizActive = false;
+  let mistakes = [];
+  let questionPool = [];
+  let ignoreSpeechBeforeIndex = 0;
+  let latestSpeechResultIndex = 0;
+
+  document.getElementById('totalStars').textContent = totalStars;
+  document.getElementById('soundToggleBtn').textContent = soundEnabled ? '🔊' : '🔇';
+  const savedName = safeGet('gg_student_name', '');
+  if (savedName) document.getElementById('studentName').value = savedName;
+
+  function updateBestScoreBadges() {
+    const best = bestScores[selectedMode];
+    const txt = lang === 'si'
+      ? `🏆 උපරිම: ${best !== undefined ? best + '/20' : '-'}`
+      : `🏆 Best: ${best !== undefined ? best + '/20' : '-'}`;
+    document.getElementById('bestScoreBadgeTable').textContent = txt;
+    document.getElementById('bestScoreBadgeSq').textContent = txt;
+  }
+  updateBestScoreBadges();
+
+  function toggleSound() {
+    soundEnabled = !soundEnabled;
+    safeSet('gg_sound', soundEnabled ? '1' : '0');
+    document.getElementById('soundToggleBtn').textContent = soundEnabled ? '🔊' : '🔇';
+    if (soundEnabled) playTone(520, 'sine', 0.12);
+  }
+
+  function switchCategory(cat) {
+    activeCategory = cat;
+    document.getElementById('tabTables').classList.toggle('active', cat === 'tables');
+    document.getElementById('tabSquares').classList.toggle('active', cat === 'squares');
+    document.getElementById('tablesSection').style.display = cat === 'tables' ? 'block' : 'none';
+    document.getElementById('squaresSection').style.display = cat === 'squares' ? 'block' : 'none';
+
+    if (cat === 'tables') {
+      const firstTableBtn = document.querySelector('#tableButtons .select-btn');
+      if (firstTableBtn) selectLevel(firstTableBtn);
+    } else {
+      const firstSqBtn = document.querySelector('#squareButtons .select-btn');
+      if (firstSqBtn) selectLevel(firstSqBtn);
+    }
+  }
+
+  function selectLevel(btn) {
+    document.querySelectorAll('#tableButtons .select-btn, #squareButtons .select-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    selectedMode = btn.getAttribute('data-mode');
+    updateBestScoreBadges();
+  }
+
+  function selectTime(btn) {
+    document.querySelectorAll('#timeButtons .select-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    timeLimit = parseInt(btn.getAttribute('data-time'), 10);
+  }
+
+  let audioCtx = null;
+  function playTone(freq, type, duration) {
+    if (!soundEnabled) return;
+    try {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (!audioCtx) return;
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.13, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    } catch (e) {}
+  }
+
+  // Confetti Celebration
+  function launchConfetti() {
+    const canvas = document.getElementById('confettiCanvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const colors = ['#f4b400', '#0a2463', '#15803d', '#e11d48', '#3b82f6'];
+    const particles = Array.from({ length: 80 }, () => ({
+      x: Math.random() * canvas.width,
+      y: -20 - Math.random() * canvas.height * 0.4,
+      r: 5 + Math.random() * 6,
+      c: colors[Math.floor(Math.random() * colors.length)],
+      vx: (Math.random() - 0.5) * 4,
+      vy: 3 + Math.random() * 4,
+      rot: Math.random() * Math.PI
+    }));
+    let frames = 0;
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += 0.08;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.c;
+        ctx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r);
+        ctx.restore();
+      });
+      frames++;
+      if (frames < 130) requestAnimationFrame(draw);
+      else ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+    draw();
+  }
+
+  // Sinhala & English Speech Number Parser
+  function extractNumberFromSpeech(text) {
+    const clean = text.toLowerCase().replace(/[,.\-]/g, ' ').replace(/\s+/g, ' ').trim();
+    const digitMatches = clean.match(/\d+/g);
+    if (digitMatches && digitMatches.length > 0) {
+      return parseInt(digitMatches[digitMatches.length - 1], 10);
+    }
+    const siResult = parseSinhalaNumberWords(clean);
+    if (siResult !== null) return siResult;
+
+    const enWordMap = {
+      'one': 1, 'two': 2, 'three': 3, 'four': 4, 'for': 4, 'five': 5,
+      'six': 6, 'seven': 7, 'eight': 8, 'nine': 9, 'ten': 10,
+      'eleven': 11, 'twelve': 12, 'fourteen': 14, 'fifteen': 15,
+      'sixteen': 16, 'eighteen': 18, 'twenty': 20, 'hundred': 100, 'one hundred': 100
+    };
+    for (const [key, val] of Object.entries(enWordMap)) {
+      if (clean === key || clean.endsWith(' ' + key)) return val;
+    }
+    return null;
+  }
+
+  function parseSinhalaNumberWords(text) {
+    const directMap = {
+      'එක': 1, 'එකයි': 1, 'දෙක': 2, 'දෙකයි': 2, 'තුන': 3, 'තුනයි': 3,
+      'හතර': 4, 'හතරයි': 4, 'සතර': 4, 'පහ': 5, 'පහයි': 5, 'හය': 6, 'හයයි': 6, 'සය': 6,
+      'හත': 7, 'හතයි': 7, 'අට': 8, 'අටයි': 8, 'නවය': 9, 'නවයයි': 9, 'නමය': 9,
+      'දහය': 10, 'දහයයි': 10, 'එකොළහ': 11, 'දොළහ': 12, 'දහතුන': 13,
+      'දහහතර': 14, 'දාහතර': 14, 'පහළොව': 15, 'දහසය': 16, 'දාසය': 16, 'දහහය': 16,
+      'දහහත': 17, 'දාහත': 17, 'දහඅට': 18, 'දාඅට': 18, 'දහනවය': 19, 'දහනමය': 19,
+      'විස්ස': 20, 'තිහ': 30, 'හතළිහ': 40, 'පනහ': 50, 'හැට': 60,
+      'හැත්තෑව': 70, 'අසූව': 80, 'අනූව': 90, 'සියය': 100, 'සීය': 100, 'එකසිය': 100
+    };
+    for (const [phrase, val] of Object.entries(directMap)) {
+      if (text === phrase || text === phrase + 'යි') return val;
+    }
+
+    const hundredPrefixes = [
+      { words: ['එකසිය', 'එක සිය', 'එකසීය'], base: 100 },
+      { words: ['දෙසිය', 'දෙසීය', 'දෙ සිය'], base: 200 },
+      { words: ['තුන්සිය', 'තුන්සීය', 'තුන් සිය'], base: 300 },
+      { words: ['හාරසිය', 'හාරසීය', 'සාරසිය'], base: 400 },
+      { words: ['පන්සිය', 'පන්සීය', 'පන් සිය'], base: 500 },
+      { words: ['හයසිය', 'හයසීය', 'සයසිය'], base: 600 }
+    ];
+    for (const h of hundredPrefixes) {
+      for (const hw of h.words) {
+        const idx = text.lastIndexOf(hw);
+        if (idx !== -1) {
+          const rest = text.slice(idx + hw.length).trim();
+          if (!rest || rest === 'යි') return h.base;
+          const subVal = parseSinhalaTwoDigit(rest);
+          if (subVal !== null) return h.base + subVal;
+        }
+      }
+    }
+    return parseSinhalaTwoDigit(text);
+  }
+
+  function parseSinhalaTwoDigit(str) {
+    const clean = str.replace(/යි$/, '').trim();
+    const exact = {
+      'එක': 1, 'දෙක': 2, 'තුන': 3, 'හතර': 4, 'සතර': 4, 'පහ': 5, 'හය': 6, 'සය': 6, 'හත': 7, 'අට': 8, 'නවය': 9, 'නමය': 9,
+      'දහය': 10, 'එකොළහ': 11, 'දොළහ': 12, 'දහතුන': 13, 'දහහතර': 14, 'දාහතර': 14,
+      'පහළොව': 15, 'දහසය': 16, 'දාසය': 16, 'දහහත': 17, 'දහඅට': 18, 'දහනවය': 19, 'දහනමය': 19,
+      'විස්ස': 20, 'තිහ': 30, 'හතළිහ': 40, 'පනහ': 50, 'හැට': 60, 'හැත්තෑව': 70, 'අසූව': 80, 'අනූව': 90
+    };
+    if (exact[clean] !== undefined) return exact[clean];
+
+    const tens = [
+      { p: 'විසි', v: 20 }, { p: 'තිස්', v: 30 }, { p: 'හතළිස්', v: 40 },
+      { p: 'පනස්', v: 50 }, { p: 'හැට', v: 60 }, { p: 'හැත්තෑ', v: 70 },
+      { p: 'අසූ', v: 80 }, { p: 'අනූ', v: 90 }
+    ];
+    const units = { 'එක': 1, 'දෙක': 2, 'තුන': 3, 'හතර': 4, 'සතර': 4, 'පහ': 5, 'හය': 6, 'සය': 6, 'හත': 7, 'අට': 8, 'නවය': 9, 'නමය': 9 };
+    for (const t of tens) {
+      if (clean.startsWith(t.p)) {
+        const u = clean.slice(t.p.length).trim();
+        if (units[u] !== undefined) return t.v + units[u];
+      }
+    }
+    return null;
+  }
+
+  // Speech Recognition Setup
+  let voiceEnabled = false;
+  let isListening = false;
+  let recognition = null;
+  let speechSupported = false;
+
+  try {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SpeechRecognition) {
+      recognition = new SpeechRecognition();
+      recognition.lang = voiceLang;
+      recognition.continuous = true;
+      recognition.interimResults = true;
+      recognition.maxAlternatives = 3;
+      speechSupported = true;
+    }
+  } catch (e) { speechSupported = false; }
+
+  function changeVoiceLang() {
+    voiceLang = document.getElementById('voiceLangSelect').value;
+    if (recognition) recognition.lang = voiceLang;
+    const desc = document.getElementById('voiceDesc');
+    if (voiceLang === 'si-LK') {
+      desc.textContent = lang === 'si' ? 'උදා: "විසි හතර" හෝ "හැට හතර" කියන්න' : 'Say in Sinhala (e.g., "විසි හතර")';
+    } else {
+      desc.textContent = lang === 'si' ? 'පිළිතුර ඉංග්‍රීසියෙන් කියන්න (උදා: "Twenty four")' : 'Speak in English (e.g., "Twenty four")';
+    }
+  }
+
+  if (!speechSupported) {
+    document.getElementById('voiceDesc').textContent = 'Voice සඳහා Google Chrome (HTTPS) භාවිතා කරන්න';
+    document.getElementById('voiceToggleBtn').style.opacity = '0.5';
+  } else {
+    recognition.onstart = () => {
+      isListening = true;
+      ignoreSpeechBeforeIndex = 0;
+      latestSpeechResultIndex = 0;
+      updateMicUI(true);
+    };
+    recognition.onresult = (event) => {
+      latestSpeechResultIndex = event.results.length;
+      if (!isQuizActive || isAnswered) return;
+      const latestIndex = event.results.length - 1;
+      if (latestIndex < ignoreSpeechBeforeIndex) return;
+      const latestResult = event.results[latestIndex];
+      const transcript = latestResult[0].transcript.trim();
+      if (!transcript) return;
+      document.getElementById('voiceStatusText').textContent = `🗣️ "${transcript}"`;
+
+      let spokenNum = null;
+      for (let alt = 0; alt < latestResult.length; alt++) {
+        const parsed = extractNumberFromSpeech(latestResult[alt].transcript);
+        if (parsed !== null) {
+          spokenNum = parsed;
+          const buttons = Array.from(document.querySelectorAll('.option-btn'));
+          if (buttons.some(b => parseInt(b.textContent, 10) === parsed)) break;
+        }
+      }
+      if (spokenNum !== null) {
+        const buttons = Array.from(document.querySelectorAll('.option-btn'));
+        const matchedBtn = buttons.find(b => parseInt(b.textContent, 10) === spokenNum);
+        if (matchedBtn && (spokenNum === currentAnswer || latestResult.isFinal)) {
+          ignoreSpeechBeforeIndex = event.results.length;
+          checkAnswer(spokenNum, matchedBtn);
+        } else if (latestResult.isFinal) {
+          ignoreSpeechBeforeIndex = event.results.length;
+          checkAnswer(spokenNum, null);
+        }
+      }
+    };
+    recognition.onerror = (event) => {
+      isListening = false;
+      if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+        voiceEnabled = false;
+        const btn = document.getElementById('voiceToggleBtn');
+        btn.textContent = 'OFF';
+        btn.classList.remove('on');
+        btn.classList.add('off');
+        alert(lang === 'si' ? 'මයික්‍රොෆෝනය සඳහා අවසර ලබා දී නොමැත.' : 'Microphone permission denied.');
+        return;
+      }
+      if (isQuizActive) updateMicUI(false);
+    };
+    recognition.onend = () => {
+      isListening = false;
+      if (isQuizActive && voiceEnabled) {
+        setTimeout(() => {
+          if (isQuizActive && voiceEnabled && !isListening) {
+            try { recognition.start(); } catch (e) {}
+          }
+        }, 150);
+      }
+    };
+  }
+
+  function updateMicUI(listening) {
+    const bar = document.getElementById('voiceStatusBar');
+    if (listening) {
+      bar.classList.add('listening');
+      document.getElementById('micPulse').style.display = 'inline-block';
+      document.getElementById('micRetryBtn').style.display = 'none';
+      document.getElementById('voiceStatusText').textContent = lang === 'si'
+        ? `සවන් දෙමින් (${voiceLang === 'si-LK' ? 'සිංහල' : 'EN'})... පිළිතුර කියන්න 🎙️`
+        : 'Listening... Speak answer 🎙️';
+    } else {
+      bar.classList.remove('listening');
+      document.getElementById('micPulse').style.display = 'none';
+      document.getElementById('micRetryBtn').style.display = 'inline-block';
+      document.getElementById('voiceStatusText').textContent = lang === 'si' ? 'මයික්‍රොෆෝනය නතර විය.' : 'Mic paused.';
+    }
+  }
+
+  async function toggleVoiceMode() {
+    if (!speechSupported) {
+      alert(lang === 'si' ? 'Voice Input සඳහා Google Chrome (HTTPS) භාවිතා කරන්න.' : 'Please use Google Chrome (HTTPS) for Voice Input.');
+      return;
+    }
+    voiceEnabled = !voiceEnabled;
+    const btn = document.getElementById('voiceToggleBtn');
+    if (voiceEnabled) {
+      try {
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          stream.getTracks().forEach(t => t.stop());
+        }
+      } catch (err) {
+        voiceEnabled = false;
+        alert(lang === 'si' ? 'මයික්‍රොෆෝන අවසරය ලබා දීමට නොහැකි විය.' : 'Could not get microphone permission.');
+        return;
+      }
+      btn.textContent = 'ON';
+      btn.classList.remove('off');
+      btn.classList.add('on');
+      if (timeLimit === 5) {
+        const btn8 = document.querySelector('#timeButtons .select-btn[data-time="8"]');
+        if (btn8) selectTime(btn8);
+      }
+    } else {
+      btn.textContent = 'OFF';
+      btn.classList.remove('on');
+      btn.classList.add('off');
+      stopContinuousListening();
+    }
+  }
+
+  function startContinuousListening() {
+    if (!voiceEnabled || !recognition || isListening) return;
+    try { recognition.lang = voiceLang; recognition.start(); } catch (e) {}
+  }
+  function stopContinuousListening() {
+    if (!recognition) return;
+    try { recognition.stop(); } catch (e) {}
+    isListening = false;
+  }
+
+  function toggleLang() {
+    lang = lang === 'si' ? 'en' : 'si';
+    updateTexts();
+  }
+
+  function updateTexts() {
+    const isSi = lang === 'si';
+    document.getElementById('langBtn').textContent = isSi ? 'EN' : 'සිං';
+    document.getElementById('brandTitle').textContent = isSi ? 'ගණිතගෙදර - රොෂාන් මාරඹගේ' : 'Ganithagedara - Roshan Marambage';
+    document.getElementById('subTitle').textContent = isSi ? 'චක්කරය (2-12) සහ වර්ග සංඛ්‍යා වේග පුහුණුව' : 'Tables (2-12) & Squares Speed Drill';
+    document.getElementById('scoreTextLabel').textContent = isSi ? 'ලකුණු' : 'Score';
+    document.getElementById('starsTextLabel').textContent = isSi ? '⭐ මුළු තරු' : '⭐ Stars';
+    document.getElementById('nameLabel').textContent = isSi ? 'ශිෂ්‍යයාගේ නම (විකල්ප):' : 'Student Name (Optional):';
+    document.getElementById('studentName').placeholder = isSi ? 'ඔබේ නම මෙහි ලියන්න...' : 'Enter your name...';
+    document.getElementById('tabTables').textContent = isSi ? '🔢 චක්කරය (2-12)' : '🔢 Tables (2-12)';
+    document.getElementById('tabSquares').textContent = isSi ? '🟦 වර්ග සංඛ්‍යා' : '🟦 Squares';
+    document.getElementById('tableModeLabel').textContent = isSi ? 'චක්කරය තෝරන්න:' : 'Select Table:';
+    document.getElementById('btnTableMix').textContent = isSi ? 'මිශ්‍ර චක්කරය (2 - 12)' : 'Mixed Tables (2 - 12)';
+    document.getElementById('sqModeLabel').textContent = isSi ? 'වර්ග සංඛ්‍යා මට්ටම:' : 'Square Level:';
+    document.getElementById('btn1_10').textContent = isSi ? 'පහසු (1² - 10²)' : 'Easy (1² - 10²)';
+    document.getElementById('btn11_20').textContent = isSi ? 'මධ්‍යම (11² - 20²)' : 'Medium (11² - 20²)';
+    document.getElementById('btn1_20').textContent = isSi ? 'සියල්ල (1² - 20²)' : 'All (1² - 20²)';
+    document.getElementById('btn21_25').textContent = isSi ? 'අභියෝග (21² - 25²)' : 'Challenge (21² - 25²)';
+    document.getElementById('btn1_25').textContent = isSi ? 'සම්පූර්ණ වර්ග සංඛ්‍යා (1² - 25²)' : 'Complete Squares (1² - 25²)';
+    document.getElementById('timeLabel').textContent = isSi ? 'එක් ගැටළුවකට කාලය (තත්පර):' : 'Time per Question:';
+    document.querySelectorAll('#timeButtons .select-btn').forEach(b => {
+      const t = b.getAttribute('data-time');
+      b.textContent = isSi ? `තත්පර ${t}` : `${t}s`;
+    });
+    document.getElementById('voiceTitle').textContent = isSi ? '🎙️ කටහඬින් පිළිතුරු (Voice)' : '🎙️ Voice Answer';
+    if (speechSupported) changeVoiceLang();
+    document.getElementById('startBtn').textContent = isSi ? 'අභියෝගය අරඹන්න (ගැටළු 20) ▶' : 'Start Challenge (20 Qs) ▶';
+    document.getElementById('homeNavBtn').textContent = isSi ? '🏠 මුල් පිටුව' : '🏠 Home';
+    document.getElementById('stopNavBtn').textContent = isSi ? '🛑 නතර කර ලකුණු' : '🛑 Finish';
+    document.getElementById('mistakesTitle').textContent = isSi ? 'වැරදුණු / කාලය අවසන් වූ ගැටළු:' : 'Missed / Timed-out Questions:';
+    document.getElementById('playAgainBtn').textContent = isSi ? 'මුල් පිටුව 🏠' : 'Home 🏠';
+    document.getElementById('waBtn').textContent = isSi ? 'WhatsApp 📲' : 'Share 📲';
+    document.getElementById('footerCredit').textContent = isSi
+      ? 'සංකල්පය සහ මෘදුකාංග නිර්මාණය: රොෂාන් මාරඹගේ (B.Sc)'
+      : 'Concept & Software Design: Roshan Marambage (B.Sc)';
+    document.getElementById('footerSub').textContent = isSi
+      ? 'ගණිතගෙදර - වල්ගම, මාතර | 077 33 89 479'
+      : 'Ganithagedara - Walgama, Matara | 077 33 89 479';
+    updateBestScoreBadges();
+  }
+
+  function getModeDisplayName() {
+    const isSi = lang === 'si';
+    if (selectedMode.startsWith('t-')) {
+      if (selectedMode === 't-mix') return isSi ? 'මිශ්‍ර චක්කරය (2-12)' : 'Mixed Tables (2-12)';
+      const num = selectedMode.replace('t-', '');
+      return isSi ? `${num} චක්කරය` : `${num}× Table`;
+    }
+    const map = {
+      's-1-10': isSi ? 'වර්ග (1²-10²)' : 'Squares (1²-10²)',
+      's-11-20': isSi ? 'වර්ග (11²-20²)' : 'Squares (11²-20²)',
+      's-1-20': isSi ? 'වර්ග (1²-20²)' : 'Squares (1²-20²)',
+      's-21-25': isSi ? 'වර්ග (21²-25²)' : 'Squares (21²-25²)',
+      's-1-25': isSi ? 'වර්ග (1²-25²)' : 'Squares (1²-25²)'
+    };
+    return map[selectedMode] || selectedMode;
+  }
+
+  function buildQuestionPool() {
+    totalQuestions = 20;
+    let pool = [];
+    if (selectedMode.startsWith('t-')) {
+      if (selectedMode === 't-mix') {
+        let all = [];
+        for (let a = 2; a <= 12; a++) for (let b = 1; b <= 12; b++) all.push({ type: 'table', a, b });
+        all.sort(() => Math.random() - 0.5);
+        pool = all.slice(0, 20);
+      } else {
+        const tableNum = parseInt(selectedMode.replace('t-', ''), 10);
+        let mults = [];
+        for (let b = 1; b <= 12; b++) mults.push({ type: 'table', a: tableNum, b });
+        mults.sort(() => Math.random() - 0.5);
+        let extra = [...mults].sort(() => Math.random() - 0.5);
+        if (extra[0].b === mults[mults.length - 1].b) extra.push(extra.shift());
+        pool = mults.concat(extra).slice(0, 20);
+      }
+    } else {
+      const [min, max] = selectedMode.replace('s-', '').split('-').map(Number);
+      let nums = [];
+      for (let i = min; i <= max; i++) nums.push({ type: 'square', base: i });
+      nums.sort(() => Math.random() - 0.5);
+      while (nums.length < 20) {
+        let extra = [];
+        for (let i = min; i <= max; i++) extra.push({ type: 'square', base: i });
+        extra.sort(() => Math.random() - 0.5);
+        if (extra[0].base === nums[nums.length - 1].base) extra.push(extra.shift());
+        nums = nums.concat(extra);
+      }
+      pool = nums.slice(0, 20);
+    }
+    questionPool = pool;
+  }
+
+  function startQuiz() {
+    const nm = document.getElementById('studentName').value.trim();
+    if (nm) safeSet('gg_student_name', nm);
+
+    clearInterval(timerInterval);
+    clearTimeout(nextQuestionTimeout);
+    currentQ = 0;
+    answeredCount = 0;
+    score = 0;
+    streak = 0;
+    maxStreak = 0;
+    mistakes = [];
+    isQuizActive = true;
+    ignoreSpeechBeforeIndex = latestSpeechResultIndex;
+    buildQuestionPool();
+
+    document.getElementById('currentScore').textContent = '0';
+    document.getElementById('currentStreak').textContent = '0';
+    document.getElementById('setupScreen').style.display = 'none';
+    document.getElementById('resultScreen').style.display = 'none';
+    document.getElementById('quizScreen').style.display = 'block';
+    document.getElementById('modeBadge').textContent = getModeDisplayName();
+    document.getElementById('voiceStatusBar').style.display = voiceEnabled ? 'flex' : 'none';
+
+    if (voiceEnabled) startContinuousListening();
+    nextQuestion();
+  }
+
+  function generateQuestion() {
+    const item = questionPool[currentQ - 1];
+    let qText = '', ans = 0, smart = [];
+    if (item.type === 'table') {
+      qText = `${item.a} × ${item.b}`;
+      ans = item.a * item.b;
+      smart = [item.a * (item.b + 1), item.b > 1 ? item.a * (item.b - 1) : ans + item.a * 2, (item.a + 1) * item.b, item.a > 2 ? (item.a - 1) * item.b : ans + 4, ans + 2, ans - 2, ans + 10];
+    } else {
+      const b = item.base;
+      qText = `${b}²`;
+      ans = b * b;
+      smart = [(b + 1) * (b + 1), b > 1 ? (b - 1) * (b - 1) : ans + 5, ans + 10, ans - 10, b * 2, ans + 4, ans - 4];
+    }
+
+    currentQuestionStr = qText;
+    currentAnswer = ans;
+    document.getElementById('questionText').textContent = `${qText} = ?`;
+
+    const options = new Set([ans]);
+    smart.sort(() => Math.random() - 0.5);
+    for (let c of smart) {
+      if (options.size < 4 && Number.isInteger(c) && c > 0 && c !== ans) options.add(c);
+    }
+    while (options.size < 4) {
+      const c = ans + Math.floor(Math.random() * 12) + 1;
+      if (c !== ans) options.add(c);
+    }
+
+    const shuffled = Array.from(options).sort(() => Math.random() - 0.5);
+    const grid = document.getElementById('optionsGrid');
+    grid.innerHTML = '';
+    shuffled.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'option-btn';
+      btn.textContent = opt;
+      btn.onclick = () => checkAnswer(opt, btn);
+      grid.appendChild(btn);
+    });
+  }
+
+  function nextQuestion() {
+    if (!isQuizActive) return;
+    if (currentQ >= totalQuestions) { endQuiz(false); return; }
+    currentQ++;
+    isAnswered = false;
+    ignoreSpeechBeforeIndex = latestSpeechResultIndex;
+    document.getElementById('feedbackMsg').innerHTML = '';
+    if (voiceEnabled && isListening) {
+      document.getElementById('voiceStatusText').textContent = lang === 'si'
+        ? `සවන් දෙමින් (${voiceLang === 'si-LK' ? 'සිංහල' : 'EN'})... පිළිතුර කියන්න 🎙️`
+        : 'Listening... Speak answer 🎙️';
+    }
+    document.getElementById('qCounter').textContent = lang === 'si'
+      ? `ප්‍රශ්නය ${currentQ} / ${totalQuestions}`
+      : `Question ${currentQ} / ${totalQuestions}`;
+    generateQuestion();
+    startTimer();
+  }
+
+  function startTimer() {
+    clearInterval(timerInterval);
+    timeLeft = timeLimit;
+    const bar = document.getElementById('progressBar');
+    const txt = document.getElementById('timerText');
+    bar.style.width = '100%';
+    bar.style.background = 'linear-gradient(90deg, var(--gold), #f59e0b)';
+
+    timerInterval = setInterval(() => {
+      if (!isQuizActive) { clearInterval(timerInterval); return; }
+      timeLeft -= 0.1;
+      if (timeLeft <= 0) {
+        timeLeft = 0;
+        clearInterval(timerInterval);
+        handleTimeout();
+      }
+      const pct = (timeLeft / timeLimit) * 100;
+      bar.style.width = pct + '%';
+      if (pct < 35) bar.style.background = 'var(--dark-red)';
+      txt.textContent = `⏱️ ${timeLeft.toFixed(1)}s`;
+    }, 100);
+  }
+
+  function checkAnswer(selected, btnElement) {
+    if (isAnswered || !isQuizActive) return;
+    isAnswered = true;
+    answeredCount++;
+    ignoreSpeechBeforeIndex = latestSpeechResultIndex;
+    clearInterval(timerInterval);
+
+    document.querySelectorAll('.option-btn').forEach(b => {
+      b.disabled = true;
+      if (parseInt(b.textContent, 10) === currentAnswer) b.classList.add('correct');
+    });
+
+    const fb = document.getElementById('feedbackMsg');
+    if (selected === currentAnswer) {
+      score++;
+      streak++;
+      if (streak > maxStreak) maxStreak = streak;
+      document.getElementById('currentScore').textContent = score;
+      document.getElementById('currentStreak').textContent = streak;
+      fb.style.color = 'var(--green)';
+      const bonus = streak >= 3 ? ` 🔥${streak}` : '';
+      fb.innerHTML = lang === 'si'
+        ? `<span>නිවැරදියි!${bonus}</span> <span class="pop-emoji">👍 😊</span>`
+        : `<span>Correct!${bonus}</span> <span class="pop-emoji">👍 😊</span>`;
+      playTone(680 + Math.min(streak * 35, 220), 'sine', 0.2);
+    } else {
+      streak = 0;
+      document.getElementById('currentStreak').textContent = '0';
+      if (btnElement) btnElement.classList.add('wrong');
+      mistakes.push(`${currentQuestionStr} = ${currentAnswer} (${lang === 'si' ? 'ඔබේ' : 'Yours'}: ${selected})`);
+      fb.style.color = 'var(--dark-red)';
+      fb.textContent = lang === 'si' ? `වැරදියි! පිළිතුර: ${currentAnswer}` : `Wrong! Answer: ${currentAnswer}`;
+      playTone(210, 'sawtooth', 0.28);
+    }
+
+    nextQuestionTimeout = setTimeout(nextQuestion, 1050);
+  }
+
+  function handleTimeout() {
+    if (isAnswered || !isQuizActive) return;
+    isAnswered = true;
+    answeredCount++;
+    streak = 0;
+    document.getElementById('currentStreak').textContent = '0';
+    ignoreSpeechBeforeIndex = latestSpeechResultIndex;
+
+    document.querySelectorAll('.option-btn').forEach(b => {
+      b.disabled = true;
+      if (parseInt(b.textContent, 10) === currentAnswer) b.classList.add('correct');
+    });
+
+    mistakes.push(`${currentQuestionStr} = ${currentAnswer} (${lang === 'si' ? 'කාලය අවසන්' : 'Time out'})`);
+    const fb = document.getElementById('feedbackMsg');
+    fb.style.color = 'var(--dark-red)';
+    fb.textContent = lang === 'si' ? `කාලය අවසන්! පිළිතුර: ${currentAnswer}` : `Time's Up! Answer: ${currentAnswer}`;
+    playTone(170, 'sawtooth', 0.32);
+
+    nextQuestionTimeout = setTimeout(nextQuestion, 1100);
+  }
+
+  function abortToHome() {
+    isQuizActive = false;
+    clearInterval(timerInterval);
+    clearTimeout(nextQuestionTimeout);
+    stopContinuousListening();
+    score = 0;
+    streak = 0;
+    document.getElementById('currentScore').textContent = '0';
+    document.getElementById('currentStreak').textContent = '0';
+    document.getElementById('quizScreen').style.display = 'none';
+    document.getElementById('resultScreen').style.display = 'none';
+    document.getElementById('setupScreen').style.display = 'block';
+    updateBestScoreBadges();
+  }
+
+  function stopAndShowResults() {
+    if (!isQuizActive) return;
+    clearInterval(timerInterval);
+    clearTimeout(nextQuestionTimeout);
+    endQuiz(true);
+  }
+
+  function endQuiz(stoppedEarly = false) {
+    isQuizActive = false;
+    stopContinuousListening();
+    document.getElementById('quizScreen').style.display = 'none';
+    document.getElementById('resultScreen').style.display = 'block';
+
+    const displayDenom = stoppedEarly ? answeredCount : totalQuestions;
+    const attemptedTotal = stoppedEarly ? Math.max(answeredCount, 1) : totalQuestions;
+
+    document.getElementById('resultTitle').textContent = stoppedEarly
+      ? (lang === 'si' ? 'අභියෝගය නතර කරන ලදී!' : 'Challenge Stopped!')
+      : (lang === 'si' ? 'අභියෝගය අවසන්! 🎉' : 'Challenge Completed! 🎉');
+
+    const studentName = document.getElementById('studentName').value.trim();
+    const modeInfo = `${getModeDisplayName()}${voiceEnabled ? ' 🎙️' : ''}`;
+    document.getElementById('studentResultName').textContent = studentName ? `👤 ${studentName} • ${modeInfo}` : modeInfo;
+    document.getElementById('finalScoreText').textContent = `${score} / ${displayDenom}`;
+
+    if (!stoppedEarly) {
+      const prevBest = bestScores[selectedMode] || 0;
+      if (score >= prevBest) {
+        bestScores[selectedMode] = score;
+        safeSet('gg_best_scores', JSON.stringify(bestScores));
+      }
+      if (score >= 16) launchConfetti();
+    }
+
+    let earnedStars = 0;
+    if (displayDenom > 0) {
+      const ratio = score / attemptedTotal;
+      if (ratio >= 0.85 && score >= 3) earnedStars = 3;
+      else if (ratio >= 0.60 && score >= 2) earnedStars = 2;
+      else if (ratio >= 0.30 && score >= 1) earnedStars = 1;
+    }
+
+    totalStars += earnedStars;
+    safeSet('ganithagedara_sq_stars', totalStars);
+    document.getElementById('totalStars').textContent = totalStars;
+
+    document.getElementById('earnedStarsText').textContent = lang === 'si'
+      ? `දිනාගත් තරු: ${earnedStars > 0 ? '⭐'.repeat(earnedStars) : '0'} (+${earnedStars})`
+      : `Stars Earned: ${earnedStars > 0 ? '⭐'.repeat(earnedStars) : '0'} (+${earnedStars})`;
+
+    document.getElementById('resultStreakChip').textContent = lang === 'si'
+      ? `🔥 උපරිම Streak: ${maxStreak}`
+      : `🔥 Best Streak: ${maxStreak}`;
+    document.getElementById('resultBestChip').textContent = lang === 'si'
+      ? `🏆 වාර්තාව: ${bestScores[selectedMode] || score}/20`
+      : `🏆 High Score: ${bestScores[selectedMode] || score}/20`;
+
+    const mistakesBox = document.getElementById('mistakesBox');
+    const mistakesList = document.getElementById('mistakesList');
+    mistakesList.innerHTML = '';
+    if (mistakes.length > 0) {
+      mistakesBox.style.display = 'block';
+      mistakes.forEach(m => {
+        const li = document.createElement('li');
+        li.textContent = m;
+        mistakesList.appendChild(li);
+      });
+    } else {
+      mistakesBox.style.display = 'none';
+    }
+  }
+
+  function shareWhatsApp() {
+    const studentName = document.getElementById('studentName').value.trim() || (lang === 'si' ? 'ශිෂ්‍යයා' : 'Student');
+    const finalScoreStr = document.getElementById('finalScoreText').textContent;
+    const msg = lang === 'si'
+      ? `*ගණිතගෙදර - රොෂාන් මාරඹගේ*\n👤 නම: ${studentName}\n📘 මට්ටම: ${getModeDisplayName()}\n🎙️ ක්‍රමය: ${voiceEnabled ? 'Voice (' + (voiceLang === 'si-LK' ? 'සිංහල' : 'EN') + ') + Touch' : 'Touch'}\n⏱️ කාලය: තත්පර ${timeLimit}\n🏆 ලකුණු: ${finalScoreStr}\n🔥 උපරිම Streak: ${maxStreak}\n⭐ මුළු තරු: ${totalStars}`
+      : `*Ganithagedara - Roshan Marambage*\n👤 Name: ${studentName}\n📘 Level: ${getModeDisplayName()}\n🎙️ Input: ${voiceEnabled ? 'Voice + Touch' : 'Touch'}\n⏱️ Speed: ${timeLimit}s\n🏆 Score: ${finalScoreStr}\n🔥 Best Streak: ${maxStreak}\n⭐ Total Stars: ${totalStars}`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+  }
+
+  function resetToHome() { abortToHome(); }
+
+  // Desktop Keyboard Shortcuts (1-4 keys to answer)
+  document.addEventListener('keydown', (e) => {
+    if (!isQuizActive || isAnswered) return;
+    if (['1', '2', '3', '4'].includes(e.key)) {
+      const idx = parseInt(e.key, 10) - 1;
+      const btns = document.querySelectorAll('.option-btn');
+      if (btns[idx]) btns[idx].click();
+    }
+  });
+</script>
+
+</body>
+</html>
