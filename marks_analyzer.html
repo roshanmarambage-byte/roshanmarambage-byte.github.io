@@ -57,6 +57,13 @@
             background: #cbd5e1;
             border-radius: 9999px;
         }
+        @keyframes progress-pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.55; }
+        }
+        .progress-animating {
+            animation: progress-pulse 1.2s ease-in-out infinite;
+        }
     </style>
 </head>
 <body class="text-slate-800 min-h-screen flex flex-col">
@@ -152,9 +159,15 @@
                         <span id="ocr-progress-text">පින්තූර විශ්ලේෂණය කරමින්...</span>
                         <span id="ocr-progress-pct">0%</span>
                     </div>
-                    <div class="w-full h-2 bg-blue-100 rounded-full overflow-hidden">
-                        <div id="ocr-progress-bar" class="h-full bg-[#1e40af] rounded-full transition-all duration-300" style="width: 0%"></div>
+                    <div class="w-full h-2.5 bg-blue-100 rounded-full overflow-hidden">
+                        <div id="ocr-progress-bar" class="h-full bg-[#1e40af] rounded-full transition-all duration-300 progress-animating" style="width: 15%"></div>
                     </div>
+                </div>
+
+                <!-- Persistent Error Box (stays visible so you can read exact errors) -->
+                <div id="ocr-error-box" class="hidden mt-3 bg-red-50 border border-red-300 text-red-900 rounded-xl px-3.5 py-2.5 text-xs flex items-start justify-between gap-2">
+                    <div id="ocr-error-text" class="break-words whitespace-pre-wrap leading-relaxed font-medium"></div>
+                    <button type="button" id="close-error-btn" class="text-red-500 hover:text-red-800 font-bold text-sm leading-none shrink-0" title="වසන්න">×</button>
                 </div>
 
                 <!-- Action Buttons -->
@@ -310,7 +323,6 @@
 
     <!-- Application Script -->
     <script>
-        // Initialize Lucide icons safely
         if (window.lucide && typeof window.lucide.createIcons === 'function') {
             window.lucide.createIcons();
         }
@@ -335,6 +347,9 @@
         const ocrProgressText = document.getElementById('ocr-progress-text');
         const ocrProgressPct = document.getElementById('ocr-progress-pct');
         const ocrProgressBar = document.getElementById('ocr-progress-bar');
+        const ocrErrorBox = document.getElementById('ocr-error-box');
+        const ocrErrorText = document.getElementById('ocr-error-text');
+        const closeErrorBtn = document.getElementById('close-error-btn');
 
         const threshA = document.getElementById('thresh-a');
         const threshB = document.getElementById('thresh-b');
@@ -361,7 +376,18 @@
         const saveApiBtn = document.getElementById('save-api-btn');
         const toastBox = document.getElementById('toast-box');
 
-        // Toast Helper (Never use alert/confirm)
+        // Persistent error helper
+        function showErrorBox(msg) {
+            ocrErrorText.textContent = msg;
+            ocrErrorBox.classList.remove('hidden');
+        }
+        function hideErrorBox() {
+            ocrErrorBox.classList.add('hidden');
+            ocrErrorText.textContent = '';
+        }
+        closeErrorBtn.addEventListener('click', hideErrorBox);
+
+        // Toast Helper
         let toastTimer = null;
         function showToast(message, type = 'info') {
             clearTimeout(toastTimer);
@@ -376,7 +402,7 @@
             toastBox.classList.remove('hidden');
             toastTimer = setTimeout(() => {
                 toastBox.classList.add('hidden');
-            }, 4000);
+            }, 5000);
         }
 
         // API Settings
@@ -403,12 +429,15 @@
             if (savedKey) apiKeyInput.value = savedKey;
         } catch (e) {}
 
-        // Fetch with exponential backoff retry
-        async function fetchWithRetry(url, options, maxRetries = 3) {
-            let delay = 1000;
+        // Fetch with timeout (45s) and smart retry
+        async function fetchWithTimeoutAndRetry(url, options, timeoutMs = 45000, maxRetries = 2) {
+            let delay = 1500;
             for (let attempt = 0; attempt <= maxRetries; attempt++) {
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), timeoutMs);
                 try {
-                    const response = await fetch(url, options);
+                    const response = await fetch(url, { ...options, signal: controller.signal });
+                    clearTimeout(timer);
                     if (response.ok) return response;
                     if (response.status === 429 && attempt < maxRetries) {
                         await new Promise(r => setTimeout(r, delay));
@@ -417,11 +446,61 @@
                     }
                     return response;
                 } catch (err) {
-                    if (attempt === maxRetries) throw err;
+                    clearTimeout(timer);
+                    if (err.name === 'AbortError') {
+                        if (attempt === maxRetries) {
+                            throw new Error('ඉල්ලීමේ කාලය ඉකුත් විය (Timeout - 45s). අන්තර්ජාල සබඳතාව හෝ Worker/API සැකසුම් පරීක්ෂා කරන්න.');
+                        }
+                    } else if (attempt === maxRetries) {
+                        throw err;
+                    }
                     await new Promise(r => setTimeout(r, delay));
                     delay *= 2;
                 }
             }
+        }
+
+        // Compress & resize image so mobile photos don't timeout or exceed limits
+        function compressImageFile(file, maxDim = 1600, quality = 0.85) {
+            return new Promise((resolve) => {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const originalDataUrl = ev.target.result;
+                    const img = new Image();
+                    img.onload = () => {
+                        let { width, height } = img;
+                        if (width > maxDim || height > maxDim) {
+                            if (width > height) {
+                                height = Math.round((height * maxDim) / width);
+                                width = maxDim;
+                            } else {
+                                width = Math.round((width * maxDim) / height);
+                                height = maxDim;
+                            }
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+                        const compressedUrl = canvas.toDataURL('image/jpeg', quality);
+                        resolve({
+                            dataUrl: compressedUrl,
+                            mimeType: 'image/jpeg',
+                            base64: compressedUrl.split(',')[1]
+                        });
+                    };
+                    img.onerror = () => {
+                        resolve({
+                            dataUrl: originalDataUrl,
+                            mimeType: file.type || 'image/jpeg',
+                            base64: originalDataUrl.split(',')[1]
+                        });
+                    };
+                    img.src = originalDataUrl;
+                };
+                reader.readAsDataURL(file);
+            });
         }
 
         // Image Handling
@@ -450,7 +529,6 @@
             }
         });
 
-        // Mobile Camera Capture Handler
         cameraBtn.addEventListener('click', () => {
             cameraInput.click();
         });
@@ -461,28 +539,23 @@
             }
         });
 
-        function handleImageFiles(files) {
+        async function handleImageFiles(files) {
             const validFiles = files.filter(f => f.type.startsWith('image/'));
             if (validFiles.length === 0) {
                 showToast('කරුණාකර වලංගු පින්තූර ගොනු පමණක් තෝරන්න.', 'warning');
                 return;
             }
-            validFiles.forEach(file => {
-                const reader = new FileReader();
-                reader.onload = (ev) => {
-                    const dataUrl = ev.target.result;
-                    const base64 = dataUrl.split(',')[1];
-                    uploadedImages.push({
-                        id: 'img_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
-                        dataUrl,
-                        mimeType: file.type || 'image/jpeg',
-                        base64,
-                        name: file.name
-                    });
-                    renderImagePreviews();
-                };
-                reader.readAsDataURL(file);
-            });
+            for (const file of validFiles) {
+                const compressed = await compressImageFile(file);
+                uploadedImages.push({
+                    id: 'img_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+                    dataUrl: compressed.dataUrl,
+                    mimeType: compressed.mimeType,
+                    base64: compressed.base64,
+                    name: file.name
+                });
+                renderImagePreviews();
+            }
         }
 
         function renderImagePreviews() {
@@ -521,6 +594,40 @@
             });
         }
 
+        // Safely extract JSON array from Gemini response (skipping thought parts & markdown fences)
+        function parseStudentsFromResponse(result) {
+            // Direct array from custom Worker
+            if (Array.isArray(result)) return result;
+
+            const parts = result?.candidates?.[0]?.content?.parts || [];
+            const textPart = parts.find(p => !p.thought && typeof p.text === 'string' && p.text.trim())
+                          || parts.find(p => typeof p.text === 'string' && p.text.trim());
+
+            if (!textPart) {
+                const finishReason = result?.candidates?.[0]?.finishReason;
+                if (finishReason) {
+                    throw new Error(`ප්‍රතිචාරයේ දත්ත නොමැත (finishReason: ${finishReason}).`);
+                }
+                return [];
+            }
+
+            let raw = textPart.text.trim();
+            raw = raw.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+
+            try {
+                const parsed = JSON.parse(raw);
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (e) {
+                // Fallback: extract first JSON array substring
+                const match = raw.match(/\[[\s\S]*\]/);
+                if (match) {
+                    const parsed = JSON.parse(match[0]);
+                    return Array.isArray(parsed) ? parsed : [];
+                }
+                throw new Error('AI ප්‍රතිචාරය JSON ලෙස කියවීමට නොහැකි විය.');
+            }
+        }
+
         // Analyze Images with Gemini API (via secure Cloudflare Worker proxy)
         analyzeBtn.addEventListener('click', async () => {
             if (uploadedImages.length === 0) {
@@ -528,10 +635,10 @@
                 return;
             }
 
-            // ඔබේ ආරක්ෂිත Cloudflare Worker URL එක
+            hideErrorBox();
+
             const WORKER_URL = "https://ancient-voice-c722ganithagedara-ocr.roshanmarambage.workers.dev";
             const apiKey = apiKeyInput.value.trim();
-            // පරිශීලකයා වෙනම API Key එකක් දී ඇත්නම් එය භාවිතා කරයි; නැතිනම් Cloudflare Worker භාවිතා කරයි
             const apiUrl = apiKey
                 ? `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${apiKey}`
                 : WORKER_URL;
@@ -545,14 +652,25 @@ If a mark is missing or unreadable, use 0.`;
 
             analyzeBtn.disabled = true;
             ocrProgressWrap.classList.remove('hidden');
+            ocrProgressBar.classList.add('progress-animating');
+            ocrProgressBar.style.width = '20%';
+
             let extractedAll = [];
             let failedCount = 0;
-            let lastErrorMessage = '';
+            let errorDetails = [];
+            let secondsElapsed = 0;
+            let currentIdx = 0;
+
+            const elapsedTimer = setInterval(() => {
+                secondsElapsed++;
+                ocrProgressText.textContent = `පින්තූර ${currentIdx + 1}/${uploadedImages.length} විශ්ලේෂණය කරමින්... (${secondsElapsed}s)`;
+            }, 1000);
 
             for (let i = 0; i < uploadedImages.length; i++) {
+                currentIdx = i;
                 const img = uploadedImages[i];
-                const pct = Math.round(((i) / uploadedImages.length) * 100);
-                ocrProgressText.textContent = `පින්තූර ${i + 1}/${uploadedImages.length} විශ්ලේෂණය කරමින්...`;
+                const pct = Math.max(15, Math.round((i / uploadedImages.length) * 100));
+                ocrProgressText.textContent = `පින්තූර ${i + 1}/${uploadedImages.length} විශ්ලේෂණය කරමින්... (${secondsElapsed}s)`;
                 ocrProgressPct.textContent = `${pct}%`;
                 ocrProgressBar.style.width = `${pct}%`;
 
@@ -572,6 +690,9 @@ If a mark is missing or unreadable, use 0.`;
                         }],
                         generationConfig: {
                             responseMimeType: 'application/json',
+                            thinkingConfig: {
+                                thinkingLevel: 'LOW'
+                            },
                             responseSchema: {
                                 type: 'ARRAY',
                                 items: {
@@ -586,52 +707,55 @@ If a mark is missing or unreadable, use 0.`;
                         }
                     };
 
-                    const res = await fetchWithRetry(apiUrl, {
+                    const res = await fetchWithTimeoutAndRetry(apiUrl, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify(payload)
-                    });
+                    }, 45000, 2);
 
                     if (!res.ok) {
                         failedCount++;
+                        let msg = `HTTP ${res.status}`;
                         try {
-                            const errJson = await res.json();
-                            lastErrorMessage = errJson?.error?.message || `HTTP ${res.status}`;
-                        } catch (e) {
-                            lastErrorMessage = `HTTP ${res.status}`;
-                        }
+                            const errText = await res.text();
+                            try {
+                                const errJson = JSON.parse(errText);
+                                msg = errJson?.error?.message || errJson?.message || msg;
+                            } catch (_) {
+                                if (errText) msg += `: ${errText.slice(0, 180)}`;
+                            }
+                        } catch (_) {}
+                        errorDetails.push(`පින්තූර ${i + 1}: ${msg}`);
                         continue;
                     }
 
                     const result = await res.json();
-                    const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
-                    if (text) {
-                        const parsed = JSON.parse(text);
-                        if (Array.isArray(parsed)) {
-                            parsed.forEach(item => {
-                                const name = String(item.name || '').trim();
-                                const mark = Number(item.mark);
-                                if (name) {
-                                    extractedAll.push({
-                                        id: nextStudentId++,
-                                        name,
-                                        mark: Number.isFinite(mark) ? Math.max(0, Math.min(100, mark)) : 0
-                                    });
-                                }
+                    const parsed = parseStudentsFromResponse(result);
+                    parsed.forEach(item => {
+                        const name = String(item?.name || '').trim();
+                        const mark = Number(item?.mark);
+                        if (name) {
+                            extractedAll.push({
+                                id: nextStudentId++,
+                                name,
+                                mark: Number.isFinite(mark) ? Math.max(0, Math.min(100, mark)) : 0
                             });
                         }
-                    }
+                    });
                 } catch (err) {
                     failedCount++;
-                    lastErrorMessage = err.message || 'Network error';
+                    const errMsg = err?.message || 'Network error';
+                    errorDetails.push(`පින්තූර ${i + 1}: ${errMsg}`);
                 }
             }
 
+            clearInterval(elapsedTimer);
+            ocrProgressBar.classList.remove('progress-animating');
             ocrProgressPct.textContent = '100%';
             ocrProgressBar.style.width = '100%';
             setTimeout(() => {
                 ocrProgressWrap.classList.add('hidden');
-                ocrProgressBar.style.width = '0%';
+                ocrProgressBar.style.width = '15%';
             }, 600);
             analyzeBtn.disabled = false;
 
@@ -644,9 +768,15 @@ If a mark is missing or unreadable, use 0.`;
                 }
                 renderTable();
                 showToast(`සිසුන් ${extractedAll.length} දෙනෙකුගේ දත්ත සාර්ථකව ලබාගන්නා ලදී!`, 'success');
+                if (failedCount > 0) {
+                    showErrorBox(`සමහර පින්තූර කියවීම අසාර්ථක විය:\n${errorDetails.join('\n')}`);
+                }
             } else if (failedCount > 0) {
-                showToast(`දෝෂය: ${lastErrorMessage || 'පින්තූර කියවීම අසාර්ථක විය.'}`, 'error');
+                const fullErr = errorDetails.join('\n');
+                showErrorBox(`දෝෂය:\n${fullErr}\n\n(API Key එකක් දමා උත්සාහ කරන්න හෝ Worker URL / Quota පරීක්ෂා කරන්න.)`);
+                showToast('පින්තූර කියවීම අසාර්ථක විය. ඉහත රතු පැහැති දෝෂ පණිවිඩය බලන්න.', 'error');
             } else {
+                showErrorBox('පින්තූරවලින් නම් සහ ලකුණු හඳුනාගත නොහැකි විය. පින්තූරය තවත් පැහැදිලිව හා කෙළින් ගෙන උත්සාහ කරන්න.');
                 showToast('පින්තූරවලින් නම් සහ ලකුණු හඳුනාගත නොහැකි විය.', 'warning');
             }
         });
@@ -751,7 +881,7 @@ If a mark is missing or unreadable, use 0.`;
                 });
                 tdName.appendChild(nameInput);
 
-                // Mark Cell (Hide mark as "-" when below rankMin)
+                // Mark Cell
                 const tdMark = document.createElement('td');
                 tdMark.className = 'py-2.5 px-3 text-center';
                 const markInput = document.createElement('input');
@@ -772,7 +902,7 @@ If a mark is missing or unreadable, use 0.`;
                 });
                 tdMark.appendChild(markInput);
 
-                // Grade Cell (Hide grade as "-" when below rankMin)
+                // Grade Cell
                 const tdGrade = document.createElement('td');
                 tdGrade.className = 'py-2.5 px-3 text-center';
                 const gradeSpan = document.createElement('span');
@@ -786,7 +916,7 @@ If a mark is missing or unreadable, use 0.`;
                 }
                 tdGrade.appendChild(gradeSpan);
 
-                // Rank Cell (html2canvas-safe inline-block badge)
+                // Rank Cell
                 const tdRank = document.createElement('td');
                 tdRank.className = 'py-2.5 px-3 text-center';
                 const rankSpan = document.createElement('span');
@@ -856,19 +986,16 @@ If a mark is missing or unreadable, use 0.`;
             }
         }
 
-        // Recalculate when thresholds change
         [threshA, threshB, threshC, threshS, rankMinInput].forEach(el => {
             el.addEventListener('input', () => renderTable());
         });
 
-        // Sort by Rank (Descending marks)
         sortRankBtn.addEventListener('click', () => {
             students.sort((a, b) => Number(b.mark) - Number(a.mark));
             renderTable();
             showToast('Rank අනුව පෙළගස්වන ලදී.', 'success');
         });
 
-        // Add Row (Automatically clears sample data)
         addRowBtn.addEventListener('click', () => {
             if (isShowingSampleData) {
                 students = [];
@@ -878,17 +1005,16 @@ If a mark is missing or unreadable, use 0.`;
             renderTable();
         });
 
-        // Clear All ("නව ලකුණු විශ්ලේෂණය")
         clearAllBtn.addEventListener('click', () => {
             students = [];
             uploadedImages = [];
             isShowingSampleData = false;
+            hideErrorBox();
             renderImagePreviews();
             renderTable();
             showToast('සියලු දත්ත මකා දමන ලදී. නව ලැයිස්තුවක් ආරම්භ කළ හැක.', 'info');
         });
 
-        // Sample Data demonstrating Dense Ranking 1, 2, 2, 3, 4, 5 + below 50
         function loadSampleData() {
             students = [
                 { id: nextStudentId++, name: 'කවිඳු පෙරේරා', mark: 92 },
@@ -923,7 +1049,6 @@ If a mark is missing or unreadable, use 0.`;
             const prevWidth = captureArea.style.width;
             scrollWrapper.style.overflow = 'visible';
 
-            // Guaranteed visible header specifically for PNG export
             const pngTitleDiv = document.createElement('div');
             pngTitleDiv.id = 'temp-png-header';
             pngTitleDiv.style.textAlign = 'center';
@@ -939,7 +1064,6 @@ If a mark is missing or unreadable, use 0.`;
             if (reportHeader) reportHeader.style.display = 'none';
             hideElements.forEach(el => el.classList.add('export-hide'));
 
-            // Replace inputs with plain spans for crisp html2canvas rendering
             const tempSpans = [];
             captureArea.querySelectorAll('input').forEach(input => {
                 const span = document.createElement('span');
@@ -951,7 +1075,6 @@ If a mark is missing or unreadable, use 0.`;
                 tempSpans.push({ input, span });
             });
 
-            // Guarantee Rank 1 is rendered as pure solid text for html2canvas
             const rankOneBackup = [];
             captureArea.querySelectorAll('[data-rank-one="true"]').forEach(el => {
                 rankOneBackup.push({ el, html: el.innerHTML });
@@ -1019,12 +1142,10 @@ If a mark is missing or unreadable, use 0.`;
             showToast('CSV ගොනුව සාර්ථකව බාගත කරන ලදී.', 'success');
         });
 
-        // Print
         printBtn.addEventListener('click', () => {
             window.print();
         });
 
-        // Initial load: Clean empty table (Sample data loads only when user clicks "නියැදි දත්ත")
         renderTable();
     </script>
 </body>
