@@ -319,7 +319,7 @@
         let students = [];
         let uploadedImages = []; // Array of { id, dataUrl, mimeType, base64, name }
         let nextStudentId = 1;
-
+        let isShowingSampleData = false;
         // DOM Elements
         const dropZone = document.getElementById('drop-zone');
         const imageInput = document.getElementById('image-input');
@@ -520,15 +520,20 @@
             });
         }
 
-        // Analyze Images with Gemini API
+        // Analyze Images with Gemini API (via secure Cloudflare Worker proxy)
         analyzeBtn.addEventListener('click', async () => {
             if (uploadedImages.length === 0) {
                 showToast('කරුණාකර පළමුව පින්තූරයක් හෝ කිහිපයක් උඩුගත කරන්න.', 'warning');
                 return;
             }
 
-            const apiKey = apiKeyInput.value.trim() || "";
-            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+            // ඔබේ Cloudflare Worker URL එක
+            const WORKER_URL = "https://ancient-voice-c722ganithagedara-ocr.roshanmarambage.workers.dev";
+            const apiKey = apiKeyInput.value.trim();
+            // පරිශීලකයා වෙනම API Key එකක් දී ඇත්නම් එය භාවිතා කරයි; නැතිනම් ඔබේ ආරක්ෂිත Worker එක භාවිතා කරයි
+            const apiUrl = apiKey
+                ? `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`
+                : WORKER_URL;
             const mode = document.querySelector('input[name="import-mode"]:checked')?.value || 'append';
 
             const promptText = `Extract all student names and their corresponding numeric marks from this image.
@@ -541,6 +546,7 @@ If a mark is missing or unreadable, use 0.`;
             ocrProgressWrap.classList.remove('hidden');
             let extractedAll = [];
             let failedCount = 0;
+            let lastErrorMessage = '';
 
             for (let i = 0; i < uploadedImages.length; i++) {
                 const img = uploadedImages[i];
@@ -587,6 +593,12 @@ If a mark is missing or unreadable, use 0.`;
 
                     if (!res.ok) {
                         failedCount++;
+                        try {
+                            const errJson = await res.json();
+                            lastErrorMessage = errJson?.error?.message || `HTTP ${res.status}`;
+                        } catch (e) {
+                            lastErrorMessage = `HTTP ${res.status}`;
+                        }
                         continue;
                     }
 
@@ -610,6 +622,7 @@ If a mark is missing or unreadable, use 0.`;
                     }
                 } catch (err) {
                     failedCount++;
+                    lastErrorMessage = err.message || 'Network error';
                 }
             }
 
@@ -622,15 +635,16 @@ If a mark is missing or unreadable, use 0.`;
             analyzeBtn.disabled = false;
 
             if (extractedAll.length > 0) {
-                if (mode === 'replace') {
+                if (mode === 'replace' || isShowingSampleData) {
                     students = extractedAll;
+                    isShowingSampleData = false;
                 } else {
                     students = students.concat(extractedAll);
                 }
                 renderTable();
                 showToast(`සිසුන් ${extractedAll.length} දෙනෙකුගේ දත්ත සාර්ථකව ලබාගන්නා ලදී!`, 'success');
             } else if (failedCount > 0) {
-                showToast('පින්තූර කියවීමේ දෝෂයක් ඇති විය. API Key පරීක්ෂා කර නැවත උත්සාහ කරන්න.', 'error');
+                showToast(`දෝෂය: ${lastErrorMessage || 'API Key පරීක්ෂා කර නැවත උත්සාහ කරන්න.'}`, 'error');
             } else {
                 showToast('පින්තූරවලින් නම් සහ ලකුණු හඳුනාගත නොහැකි විය.', 'warning');
             }
@@ -855,6 +869,10 @@ If a mark is missing or unreadable, use 0.`;
 
         // Add Row
         addRowBtn.addEventListener('click', () => {
+            if (isShowingSampleData) {
+                students = [];
+                isShowingSampleData = false;
+            }
             students.push({ id: nextStudentId++, name: 'නව සිසුවා', mark: 0 });
             renderTable();
         });
@@ -863,6 +881,7 @@ If a mark is missing or unreadable, use 0.`;
         clearAllBtn.addEventListener('click', () => {
             students = [];
             uploadedImages = [];
+            isShowingSampleData = false;
             renderImagePreviews();
             renderTable();
             showToast('සියලු දත්ත මකා දමන ලදී. නව ලැයිස්තුවක් ආරම්භ කළ හැක.', 'info');
@@ -880,6 +899,7 @@ If a mark is missing or unreadable, use 0.`;
                 { id: nextStudentId++, name: 'පසිඳු බණ්ඩාර', mark: 46 },
                 { id: nextStudentId++, name: 'හෂිනි මධුශිකා', mark: 32 }
             ];
+            isShowingSampleData = true;
             renderTable();
         }
         loadSampleBtn.addEventListener('click', () => {
