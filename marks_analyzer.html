@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ගණිතගෙදර - ප්‍රතිඵල විශ්ලේෂණ පද්ධතිය</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans Sinhala & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- html2canvas for PNG Export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        body {
+            font-family: 'Noto Sans Sinhala', 'Inter', sans-serif;
+            background-color: #f1f5f9;
+        }
+        .export-hide {
+            display: none !important;
+        }
+        /* Print Styles */
+        @media print {
+            body {
+                background-color: #ffffff !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            .print-shadow-none {
+                box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+            }
+            input.mark-input {
+                border: none !important;
+                background: transparent !important;
+                padding: 0 !important;
+            }
+        }
+        /* Smooth scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Top Navigation Header -->
+    <header class="bg-[#1e40af] text-white shadow-lg no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="bg-white/15 p-2.5 rounded-xl border border-white/20">
+                    <i data-lucide="award" class="w-7 h-7 text-amber-300"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-bold tracking-tight">ගණිතගෙදර - රොෂාන් මාරඹගේ</h1>
+                    <p class="text-blue-100 text-xs sm:text-sm">AI ලකුණු විශ්ලේෂණය, Dense Ranking සහ ප්‍රතිඵල සටහන් පද්ධතිය</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <a href="index.html" class="bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-medium px-3 py-2 rounded-xl border border-white/20 transition-colors flex items-center gap-1.5">
+                    <i data-lucide="home" class="w-4 h-4"></i>
+                    <span>මුල් පිටුව</span>
+                </a>
+                <button type="button" id="toggle-api-btn" class="bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-medium px-3 py-2 rounded-xl border border-white/20 transition-colors flex items-center gap-1.5">
+                    <i data-lucide="key-round" class="w-4 h-4"></i>
+                    <span>API සැකසුම්</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Collapsible API Key Panel -->
+    <div id="api-settings-panel" class="hidden bg-blue-50 border-b border-blue-200 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row items-start sm:items-center gap-3">
+            <div class="text-xs sm:text-sm text-blue-900 font-medium flex items-center gap-1.5">
+                <i data-lucide="shield-check" class="w-4 h-4 text-blue-700"></i>
+                <span>Gemini API Key (බාහිරව භාවිතා කරන්නේ නම් පමණක් යොදන්න):</span>
+            </div>
+            <input type="password" id="api-key-input" placeholder="AIzaSy..." class="flex-1 w-full sm:w-auto px-3 py-1.5 text-sm rounded-lg border border-blue-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#1e40af]">
+            <button type="button" id="save-api-btn" class="bg-[#1e40af] hover:bg-[#1e3a8a] text-white text-xs font-semibold px-4 py-2 rounded-lg transition-colors">සුරකින්න</button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 flex-1 space-y-6">
+
+        <!-- Toast / Notification Banner -->
+        <div id="toast-box" class="hidden fixed bottom-5 right-5 z-50 max-w-sm rounded-xl shadow-xl border px-4 py-3 text-sm font-medium flex items-center gap-2.5 transition-all"></div>
+
+        <!-- Top Grid: Image Upload & Settings -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 no-print">
+
+            <!-- Left Column: Multi-Image Upload & Mobile Camera -->
+            <div class="lg:col-span-6 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex flex-col">
+                <div class="flex items-center justify-between mb-3">
+                    <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
+                        <i data-lucide="image-plus" class="w-5 h-5 text-[#1e40af]"></i>
+                        <span>ලකුණු ලැයිස්තු පින්තූර උඩුගත කරන්න</span>
+                    </h2>
+                    <span id="image-count-badge" class="text-xs font-semibold bg-blue-50 text-[#1e40af] px-2.5 py-1 rounded-full border border-blue-200">පින්තූර 0</span>
+                </div>
+
+                <!-- Drop Zone -->
+                <div id="drop-zone" class="border-2 border-dashed border-slate-300 hover:border-[#1e40af] hover:bg-blue-50/40 rounded-xl p-5 text-center cursor-pointer transition-all flex-1 flex flex-col items-center justify-center min-h-[150px]">
+                    <input type="file" id="image-input" accept="image/*" multiple class="hidden">
+                    <div id="upload-placeholder" class="flex flex-col items-center gap-2">
+                        <div class="w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center text-[#1e40af]">
+                            <i data-lucide="upload-cloud" class="w-6 h-6"></i>
+                        </div>
+                        <p class="text-sm font-semibold text-slate-700">පින්තූර කිහිපයක් මෙතැනට ඇද දමන්න හෝ ක්ලික් කරන්න</p>
+                        <p class="text-xs text-slate-500">සිංහල අත් අකුරු හෝ මුද්‍රිත ලකුණු ලැයිස්තු (JPG, PNG, WEBP)</p>
+                    </div>
+                    <!-- Thumbnail Grid -->
+                    <div id="preview-grid" class="hidden w-full grid grid-cols-3 sm:grid-cols-4 gap-2.5 mt-2"></div>
+                </div>
+
+                <!-- Append / Replace Mode -->
+                <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200">
+                    <span class="font-semibold text-slate-700">නව දත්ත එක් කිරීමේ ක්‍රමය:</span>
+                    <div class="flex items-center gap-4">
+                        <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                            <input type="radio" name="import-mode" value="append" checked class="accent-[#1e40af]">
+                            <span>පවතින ලැයිස්තුවට එකතු කරන්න</span>
+                        </label>
+                        <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                            <input type="radio" name="import-mode" value="replace" class="accent-[#1e40af]">
+                            <span>පැරණි දත්ත වෙනස් කරන්න</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div id="ocr-progress-wrap" class="hidden mt-3">
+                    <div class="flex items-center justify-between text-xs font-medium text-[#1e40af] mb-1">
+                        <span id="ocr-progress-text">පින්තූර විශ්ලේෂණය කරමින්...</span>
+                        <span id="ocr-progress-pct">0%</span>
+                    </div>
+                    <div class="w-full h-2 bg-blue-100 rounded-full overflow-hidden">
+                        <div id="ocr-progress-bar" class="h-full bg-[#1e40af] rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="mt-4 flex flex-wrap items-center gap-2.5">
+                    <button type="button" id="camera-btn" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 px-3.5 rounded-xl shadow-sm transition-colors flex items-center gap-1.5 text-sm" title="දුරකථන කැමරාවෙන් ඡායාරූපයක් ගන්න">
+                        <i data-lucide="camera" class="w-4 h-4"></i>
+                        <span>කැමරාව</span>
+                    </button>
+                    <input type="file" id="camera-input" accept="image/*" capture="environment" class="hidden">
+                    <button type="button" id="analyze-btn" class="flex-1 bg-[#1e40af] hover:bg-[#1e3a8a] disabled:opacity-60 text-white font-semibold py-2.5 px-4 rounded-xl shadow-sm transition-colors flex items-center justify-center gap-2 text-sm">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        <span>ලකුණු විශ්ලේෂණය කරන්න</span>
+                    </button>
+                    <button type="button" id="load-sample-btn" class="bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 font-semibold py-2.5 px-3.5 rounded-xl transition-colors flex items-center gap-1.5 text-sm" title="නියැදි දත්ත">
+                        <i data-lucide="database" class="w-4 h-4"></i>
+                        <span>නියැදි දත්ත</span>
+                    </button>
+                    <button type="button" id="clear-all-btn" class="bg-red-600 hover:bg-red-700 text-white font-semibold py-2.5 px-4 rounded-xl shadow-sm transition-colors flex items-center gap-1.5 text-sm">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        <span>නව ලකුණු විශ්ලේෂණය</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Column: Grade Thresholds & Rank Settings -->
+            <div class="lg:col-span-6 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex flex-col justify-between">
+                <div>
+                    <h2 class="text-base font-bold text-slate-800 flex items-center gap-2 mb-4">
+                        <i data-lucide="sliders-horizontal" class="w-5 h-5 text-[#1e40af]"></i>
+                        <span>ශ්‍රේණි සීමාවන් සහ Rank සැකසුම්</span>
+                    </h2>
+
+                    <!-- Grade Inputs -->
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-center">
+                            <label class="block text-xs font-bold text-emerald-800 mb-1">A අවම ලකුණ</label>
+                            <input type="number" id="thresh-a" value="75" min="0" max="100" class="w-full text-center font-bold text-emerald-900 bg-white border border-emerald-300 rounded-lg py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        </div>
+                        <div class="bg-blue-50 border border-blue-200 rounded-xl p-3 text-center">
+                            <label class="block text-xs font-bold text-blue-800 mb-1">B අවම ලකුණ</label>
+                            <input type="number" id="thresh-b" value="65" min="0" max="100" class="w-full text-center font-bold text-blue-900 bg-white border border-blue-300 rounded-lg py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-3 text-center">
+                            <label class="block text-xs font-bold text-indigo-800 mb-1">C අවම ලකුණ</label>
+                            <input type="number" id="thresh-c" value="55" min="0" max="100" class="w-full text-center font-bold text-indigo-900 bg-white border border-indigo-300 rounded-lg py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-center">
+                            <label class="block text-xs font-bold text-amber-800 mb-1">S අවම ලකුණ</label>
+                            <input type="number" id="thresh-s" value="35" min="0" max="100" class="w-full text-center font-bold text-amber-900 bg-white border border-amber-300 rounded-lg py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        </div>
+                        <div class="bg-red-50 border border-red-200 rounded-xl p-3 text-center col-span-2 sm:col-span-1">
+                            <label class="block text-xs font-bold text-red-800 mb-1">W (ඊට අඩු)</label>
+                            <div class="w-full text-center font-bold text-red-700 bg-red-100/70 border border-red-200 rounded-lg py-1.5 text-sm">&lt; <span id="thresh-w-display">35</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Minimum Mark for Rank -->
+                    <div class="mt-4 bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <label for="rank-min-mark" class="block text-sm font-bold text-slate-800">Rank ප්‍රදානය කරන අවම ලකුණ</label>
+                            <p class="text-xs text-slate-500 mt-0.5">මෙයට වඩා අඩු ලකුණු ඇති අයගේ ලකුණු හා Grade සඟවා <strong>"තවත් උනන්දු වෙමු"</strong> ලෙස පෙන්වයි.</p>
+                        </div>
+                        <input type="number" id="rank-min-mark" value="50" min="0" max="100" class="w-full sm:w-28 text-center font-extrabold text-lg text-[#1e40af] bg-white border-2 border-[#1e40af]/40 rounded-xl py-2 px-3 focus:outline-none focus:ring-2 focus:ring-[#1e40af]">
+                    </div>
+                </div>
+
+                <!-- Summary Stats -->
+                <div class="mt-4 grid grid-cols-3 gap-3 text-center">
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+                        <p class="text-[11px] font-semibold text-slate-500">මුළු සිසුන්</p>
+                        <p id="stat-total" class="text-lg font-extrabold text-slate-800">0</p>
+                    </div>
+                    <div class="bg-blue-50 border border-blue-200 rounded-xl p-2.5">
+                        <p class="text-[11px] font-semibold text-blue-700">Rank හිමි අය</p>
+                        <p id="stat-ranked" class="text-lg font-extrabold text-[#1e40af]">0</p>
+                    </div>
+                    <div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5">
+                        <p class="text-[11px] font-semibold text-amber-700">තවත් උනන්දු වෙමු</p>
+                        <p id="stat-unranked" class="text-lg font-extrabold text-amber-700">0</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toolbar: Actions -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3 no-print">
+            <div class="flex flex-wrap items-center gap-2.5">
+                <button type="button" id="sort-rank-btn" class="bg-amber-500 hover:bg-amber-600 text-white font-bold py-2.5 px-4 rounded-xl shadow-md ring-2 ring-amber-300/60 transition-all flex items-center gap-2 text-sm">
+                    <i data-lucide="arrow-down-wide-narrow" class="w-4 h-4"></i>
+                    <span>Rank අනුව පෙළගස්වන්න</span>
+                </button>
+                <button type="button" id="add-row-btn" class="bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 font-semibold py-2.5 px-3.5 rounded-xl transition-colors flex items-center gap-1.5 text-sm">
+                    <i data-lucide="user-plus" class="w-4 h-4"></i>
+                    <span>සිසුවෙක් එක් කරන්න</span>
+                </button>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+                <button type="button" id="export-png-btn" class="bg-[#1e40af] hover:bg-[#1e3a8a] text-white font-semibold py-2.5 px-4 rounded-xl shadow-sm transition-colors flex items-center gap-1.5 text-sm">
+                    <i data-lucide="image-down" class="w-4 h-4"></i>
+                    <span>PNG බාගන්න</span>
+                </button>
+                <button type="button" id="export-csv-btn" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 px-4 rounded-xl shadow-sm transition-colors flex items-center gap-1.5 text-sm">
+                    <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+                    <span>CSV බාගන්න</span>
+                </button>
+                <button type="button" id="print-btn" class="bg-slate-700 hover:bg-slate-800 text-white font-semibold py-2.5 px-4 rounded-xl shadow-sm transition-colors flex items-center gap-1.5 text-sm">
+                    <i data-lucide="printer" class="w-4 h-4"></i>
+                    <span>මුද්‍රණය</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Results Table Card (Captured for PNG & Print) -->
+        <div id="capture-area" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6 print-shadow-none">
+            <!-- Header shown in Print and PNG -->
+            <div id="report-header" class="hidden print-only text-center pb-3 mb-3 border-b-2 border-slate-200">
+                <h2 class="text-base font-bold text-[#1e40af]">ගණිතගෙදර - ප්‍රතිඵල විශ්ලේෂණ</h2>
+            </div>
+
+            <div class="flex items-center justify-between mb-3 no-print">
+                <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+                    <i data-lucide="table" class="w-5 h-5 text-[#1e40af]"></i>
+                    <span>ප්‍රතිඵල වගුව</span>
+                    <span class="text-xs font-normal text-slate-500">(Dense Ranking: 1, 2, 2, 3, 4, 5...)</span>
+                </h3>
+                <p class="text-xs text-slate-500 hidden sm:block">නම හෝ ලකුණ මත ක්ලික් කර සංස්කරණය කළ හැක</p>
+            </div>
+
+            <div id="table-scroll-wrapper" class="overflow-x-auto">
+                <table class="w-full border-collapse text-sm">
+                    <thead>
+                        <tr class="bg-[#1e40af] text-white">
+                            <th class="py-3 px-3 text-center font-semibold rounded-tl-xl w-12">#</th>
+                            <th class="py-3 px-4 text-left font-semibold">ශිෂ්‍යයාගේ නම</th>
+                            <th class="py-3 px-3 text-center font-semibold w-28">ලකුණු</th>
+                            <th class="py-3 px-3 text-center font-semibold w-24">ශ්‍රේණිය</th>
+                            <th class="py-3 px-3 text-center font-semibold w-44">ස්ථානය (Rank)</th>
+                            <th class="py-3 px-3 text-center font-semibold rounded-tr-xl w-16 no-print export-target-hide">මකන්න</th>
+                        </tr>
+                    </thead>
+                    <tbody id="results-tbody" class="divide-y divide-slate-200">
+                        <!-- Rows populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500 no-print mt-8">
+        <p>© 2026 ගණිතගෙදර - රොෂාන් මාරඹගේ | සියලුම දත්ත ඔබගේ බ්‍රව්සරය තුළ පමණක් සකසනු ලැබේ.</p>
+    </footer>
+
+    <!-- Application Script -->
+    <script>
+        // Initialize Lucide icons safely
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+            window.lucide.createIcons();
+        }
+
+        // State
+        let students = [];
+        let uploadedImages = []; // Array of { id, dataUrl, mimeType, base64, name }
+        let nextStudentId = 1;
+
+        // DOM Elements
+        const dropZone = document.getElementById('drop-zone');
+        const imageInput = document.getElementById('image-input');
+        const cameraBtn = document.getElementById('camera-btn');
+        const cameraInput = document.getElementById('camera-input');
+        const uploadPlaceholder = document.getElementById('upload-placeholder');
+        const previewGrid = document.getElementById('preview-grid');
+        const imageCountBadge = document.getElementById('image-count-badge');
+        const analyzeBtn = document.getElementById('analyze-btn');
+        const loadSampleBtn = document.getElementById('load-sample-btn');
+        const ocrProgressWrap = document.getElementById('ocr-progress-wrap');
+        const ocrProgressText = document.getElementById('ocr-progress-text');
+        const ocrProgressPct = document.getElementById('ocr-progress-pct');
+        const ocrProgressBar = document.getElementById('ocr-progress-bar');
+
+        const threshA = document.getElementById('thresh-a');
+        const threshB = document.getElementById('thresh-b');
+        const threshC = document.getElementById('thresh-c');
+        const threshS = document.getElementById('thresh-s');
+        const threshWDisplay = document.getElementById('thresh-w-display');
+        const rankMinInput = document.getElementById('rank-min-mark');
+
+        const statTotal = document.getElementById('stat-total');
+        const statRanked = document.getElementById('stat-ranked');
+        const statUnranked = document.getElementById('stat-unranked');
+
+        const resultsTbody = document.getElementById('results-tbody');
+        const sortRankBtn = document.getElementById('sort-rank-btn');
+        const addRowBtn = document.getElementById('add-row-btn');
+        const clearAllBtn = document.getElementById('clear-all-btn');
+        const exportPngBtn = document.getElementById('export-png-btn');
+        const exportCsvBtn = document.getElementById('export-csv-btn');
+        const printBtn = document.getElementById('print-btn');
+
+        const toggleApiBtn = document.getElementById('toggle-api-btn');
+        const apiSettingsPanel = document.getElementById('api-settings-panel');
+        const apiKeyInput = document.getElementById('api-key-input');
+        const saveApiBtn = document.getElementById('save-api-btn');
+        const toastBox = document.getElementById('toast-box');
+
+        // Toast Helper (Never use alert/confirm)
+        let toastTimer = null;
+        function showToast(message, type = 'info') {
+            clearTimeout(toastTimer);
+            const styles = {
+                success: 'bg-emerald-50 border-emerald-300 text-emerald-900',
+                error: 'bg-red-50 border-red-300 text-red-900',
+                warning: 'bg-amber-50 border-amber-300 text-amber-900',
+                info: 'bg-blue-50 border-blue-300 text-blue-900'
+            };
+            toastBox.className = `fixed bottom-5 right-5 z-50 max-w-sm rounded-xl shadow-xl border px-4 py-3 text-sm font-medium flex items-center gap-2.5 ${styles[type] || styles.info}`;
+            toastBox.textContent = message;
+            toastBox.classList.remove('hidden');
+            toastTimer = setTimeout(() => {
+                toastBox.classList.add('hidden');
+            }, 3800);
+        }
+
+        // API Settings
+        toggleApiBtn.addEventListener('click', () => {
+            apiSettingsPanel.classList.toggle('hidden');
+        });
+        saveApiBtn.addEventListener('click', () => {
+            const key = apiKeyInput.value.trim();
+            try {
+                if (key) {
+                    localStorage.setItem('ganithagedara_gemini_key', key);
+                    showToast('API Key සුරකින ලදී.', 'success');
+                } else {
+                    localStorage.removeItem('ganithagedara_gemini_key');
+                    showToast('API Key ඉවත් කරන ලදී.', 'info');
+                }
+            } catch (e) {
+                showToast('API Key සුරැකීමේදී දෝෂයක් ඇති විය.', 'warning');
+            }
+            apiSettingsPanel.classList.add('hidden');
+        });
+        try {
+            const savedKey = localStorage.getItem('ganithagedara_gemini_key');
+            if (savedKey) apiKeyInput.value = savedKey;
+        } catch (e) {}
+
+        // Fetch with exponential backoff retry
+        async function fetchWithRetry(url, options, maxRetries = 3) {
+            let delay = 1000;
+            for (let attempt = 0; attempt <= maxRetries; attempt++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (response.ok) return response;
+                    if (response.status === 429 && attempt < maxRetries) {
+                        await new Promise(r => setTimeout(r, delay));
+                        delay *= 2;
+                        continue;
+                    }
+                    return response;
+                } catch (err) {
+                    if (attempt === maxRetries) throw err;
+                    await new Promise(r => setTimeout(r, delay));
+                    delay *= 2;
+                }
+            }
+        }
+
+        // Image Handling
+        dropZone.addEventListener('click', (e) => {
+            if (e.target.closest('.remove-img-btn')) return;
+            imageInput.click();
+        });
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('border-[#1e40af]', 'bg-blue-50/60');
+        });
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('border-[#1e40af]', 'bg-blue-50/60');
+        });
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('border-[#1e40af]', 'bg-blue-50/60');
+            if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+                handleImageFiles(Array.from(e.dataTransfer.files));
+            }
+        });
+        imageInput.addEventListener('change', (e) => {
+            if (e.target.files && e.target.files.length > 0) {
+                handleImageFiles(Array.from(e.target.files));
+                imageInput.value = '';
+            }
+        });
+
+        // Mobile Camera Capture Handler
+        cameraBtn.addEventListener('click', () => {
+            cameraInput.click();
+        });
+        cameraInput.addEventListener('change', (e) => {
+            if (e.target.files && e.target.files.length > 0) {
+                handleImageFiles(Array.from(e.target.files));
+                cameraInput.value = '';
+            }
+        });
+
+        function handleImageFiles(files) {
+            const validFiles = files.filter(f => f.type.startsWith('image/'));
+            if (validFiles.length === 0) {
+                showToast('කරුණාකර වලංගු පින්තූර ගොනු පමණක් තෝරන්න.', 'warning');
+                return;
+            }
+            validFiles.forEach(file => {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const dataUrl = ev.target.result;
+                    const base64 = dataUrl.split(',')[1];
+                    uploadedImages.push({
+                        id: 'img_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+                        dataUrl,
+                        mimeType: file.type || 'image/jpeg',
+                        base64,
+                        name: file.name
+                    });
+                    renderImagePreviews();
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function renderImagePreviews() {
+            imageCountBadge.textContent = `පින්තූර ${uploadedImages.length}`;
+            if (uploadedImages.length === 0) {
+                uploadPlaceholder.classList.remove('hidden');
+                previewGrid.classList.add('hidden');
+                previewGrid.innerHTML = '';
+                return;
+            }
+            uploadPlaceholder.classList.add('hidden');
+            previewGrid.classList.remove('hidden');
+            previewGrid.innerHTML = '';
+
+            uploadedImages.forEach(img => {
+                const wrap = document.createElement('div');
+                wrap.className = 'relative rounded-lg overflow-hidden border border-slate-200 bg-slate-100 aspect-square group';
+                const imgEl = document.createElement('img');
+                imgEl.src = img.dataUrl;
+                imgEl.alt = img.name;
+                imgEl.className = 'w-full h-full object-cover';
+
+                const removeBtn = document.createElement('button');
+                removeBtn.type = 'button';
+                removeBtn.className = 'remove-img-btn absolute top-1 right-1 bg-red-600 hover:bg-red-700 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold shadow';
+                removeBtn.textContent = '×';
+                removeBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    uploadedImages = uploadedImages.filter(i => i.id !== img.id);
+                    renderImagePreviews();
+                });
+
+                wrap.appendChild(imgEl);
+                wrap.appendChild(removeBtn);
+                previewGrid.appendChild(wrap);
+            });
+        }
+
+        // Analyze Images with Gemini API
+        analyzeBtn.addEventListener('click', async () => {
+            if (uploadedImages.length === 0) {
+                showToast('කරුණාකර පළමුව පින්තූරයක් හෝ කිහිපයක් උඩුගත කරන්න.', 'warning');
+                return;
+            }
+
+            const apiKey = apiKeyInput.value.trim() || "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+            const mode = document.querySelector('input[name="import-mode"]:checked')?.value || 'append';
+
+            const promptText = `Extract all student names and their corresponding numeric marks from this image.
+The names may be handwritten in Sinhala (සිංහල අත් අකුරු) or English. Carefully read Sinhala handwritten letters, vowel signs (පිල්ලම්), and initials accurately.
+Return the result strictly as a JSON array of objects, where each object has "name" (string) and "mark" (number).
+Keep names in their original language (Sinhala or English as written in the image).
+If a mark is missing or unreadable, use 0.`;
+
+            analyzeBtn.disabled = true;
+            ocrProgressWrap.classList.remove('hidden');
+            let extractedAll = [];
+            let failedCount = 0;
+
+            for (let i = 0; i < uploadedImages.length; i++) {
+                const img = uploadedImages[i];
+                const pct = Math.round(((i) / uploadedImages.length) * 100);
+                ocrProgressText.textContent = `පින්තූර ${i + 1}/${uploadedImages.length} විශ්ලේෂණය කරමින්...`;
+                ocrProgressPct.textContent = `${pct}%`;
+                ocrProgressBar.style.width = `${pct}%`;
+
+                try {
+                    const payload = {
+                        contents: [{
+                            role: 'user',
+                            parts: [
+                                { text: promptText },
+                                {
+                                    inlineData: {
+                                        mimeType: img.mimeType,
+                                        data: img.base64
+                                    }
+                                }
+                            ]
+                        }],
+                        generationConfig: {
+                            responseMimeType: 'application/json',
+                            responseSchema: {
+                                type: 'ARRAY',
+                                items: {
+                                    type: 'OBJECT',
+                                    properties: {
+                                        name: { type: 'STRING' },
+                                        mark: { type: 'NUMBER' }
+                                    },
+                                    required: ['name', 'mark']
+                                }
+                            }
+                        }
+                    };
+
+                    const res = await fetchWithRetry(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!res.ok) {
+                        failedCount++;
+                        continue;
+                    }
+
+                    const result = await res.json();
+                    const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (text) {
+                        const parsed = JSON.parse(text);
+                        if (Array.isArray(parsed)) {
+                            parsed.forEach(item => {
+                                const name = String(item.name || '').trim();
+                                const mark = Number(item.mark);
+                                if (name) {
+                                    extractedAll.push({
+                                        id: nextStudentId++,
+                                        name,
+                                        mark: Number.isFinite(mark) ? Math.max(0, Math.min(100, mark)) : 0
+                                    });
+                                }
+                            });
+                        }
+                    }
+                } catch (err) {
+                    failedCount++;
+                }
+            }
+
+            ocrProgressPct.textContent = '100%';
+            ocrProgressBar.style.width = '100%';
+            setTimeout(() => {
+                ocrProgressWrap.classList.add('hidden');
+                ocrProgressBar.style.width = '0%';
+            }, 600);
+            analyzeBtn.disabled = false;
+
+            if (extractedAll.length > 0) {
+                if (mode === 'replace') {
+                    students = extractedAll;
+                } else {
+                    students = students.concat(extractedAll);
+                }
+                renderTable();
+                showToast(`සිසුන් ${extractedAll.length} දෙනෙකුගේ දත්ත සාර්ථකව ලබාගන්නා ලදී!`, 'success');
+            } else if (failedCount > 0) {
+                showToast('පින්තූර කියවීමේ දෝෂයක් ඇති විය. API Key පරීක්ෂා කර නැවත උත්සාහ කරන්න.', 'error');
+            } else {
+                showToast('පින්තූරවලින් නම් සහ ලකුණු හඳුනාගත නොහැකි විය.', 'warning');
+            }
+        });
+
+        // Grading & Dense Ranking Logic
+        function getThresholds() {
+            const a = parseFloat(threshA.value) || 75;
+            const b = parseFloat(threshB.value) || 65;
+            const c = parseFloat(threshC.value) || 55;
+            const s = parseFloat(threshS.value) || 35;
+            threshWDisplay.textContent = s;
+            return { a, b, c, s };
+        }
+
+        function getGrade(mark) {
+            const { a, b, c, s } = getThresholds();
+            if (mark >= a) return 'A';
+            if (mark >= b) return 'B';
+            if (mark >= c) return 'C';
+            if (mark >= s) return 'S';
+            return 'W';
+        }
+
+        function getGradeBadgeClass(grade) {
+            switch (grade) {
+                case 'A': return 'bg-emerald-100 text-emerald-800 border-emerald-300';
+                case 'B': return 'bg-blue-100 text-blue-800 border-blue-300';
+                case 'C': return 'bg-indigo-100 text-indigo-800 border-indigo-300';
+                case 'S': return 'bg-amber-100 text-amber-800 border-amber-300';
+                default:  return 'bg-red-100 text-red-800 border-red-300';
+            }
+        }
+
+        // Dense Ranking (1, 2, 2, 3, 4, 5...)
+        function computeRanksMap() {
+            const rankMin = parseFloat(rankMinInput.value) || 0;
+            const eligible = students
+                .filter(st => Number(st.mark) >= rankMin)
+                .map(st => ({ id: st.id, mark: Number(st.mark) }))
+                .sort((x, y) => y.mark - x.mark);
+
+            const ranksMap = {};
+            let currentRank = 0;
+            let prevMark = null;
+
+            for (const item of eligible) {
+                if (prevMark === null || item.mark !== prevMark) {
+                    currentRank += 1;
+                    prevMark = item.mark;
+                }
+                ranksMap[item.id] = currentRank;
+            }
+            return ranksMap;
+        }
+
+        function updateStats(ranksMap) {
+            const rankMin = parseFloat(rankMinInput.value) || 0;
+            const total = students.length;
+            const ranked = students.filter(st => Number(st.mark) >= rankMin && ranksMap[st.id] !== undefined).length;
+            statTotal.textContent = total;
+            statRanked.textContent = ranked;
+            statUnranked.textContent = total - ranked;
+        }
+
+        function renderTable() {
+            const rankMin = parseFloat(rankMinInput.value) || 0;
+            const ranksMap = computeRanksMap();
+            updateStats(ranksMap);
+
+            resultsTbody.innerHTML = '';
+
+            if (students.length === 0) {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `<td colspan="6" class="py-10 text-center text-slate-400 text-sm">දත්ත නොමැත. පින්තූරයක් උඩුගත කරන්න හෝ "සිසුවෙක් එක් කරන්න" ක්ලික් කරන්න.</td>`;
+                resultsTbody.appendChild(tr);
+                return;
+            }
+
+            students.forEach((student, index) => {
+                const m = Number(student.mark);
+                const isEligible = m >= rankMin;
+                const grade = getGrade(m);
+                const rank = ranksMap[student.id];
+
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-slate-50 transition-colors';
+
+                // Index
+                const tdIdx = document.createElement('td');
+                tdIdx.className = 'py-2.5 px-3 text-center text-slate-500 font-medium';
+                tdIdx.textContent = index + 1;
+
+                // Name Cell
+                const tdName = document.createElement('td');
+                tdName.className = 'py-2.5 px-4';
+                const nameInput = document.createElement('input');
+                nameInput.type = 'text';
+                nameInput.value = student.name;
+                nameInput.className = 'w-full bg-transparent hover:bg-white focus:bg-white border border-transparent hover:border-slate-300 focus:border-[#1e40af] rounded-lg px-2 py-1 font-medium text-slate-800 focus:outline-none';
+                nameInput.addEventListener('change', (e) => {
+                    student.name = e.target.value.trim();
+                });
+                tdName.appendChild(nameInput);
+
+                // Mark Cell (Hide mark as "-" when below rankMin)
+                const tdMark = document.createElement('td');
+                tdMark.className = 'py-2.5 px-3 text-center';
+                const markInput = document.createElement('input');
+                markInput.type = 'number';
+                markInput.min = 0;
+                markInput.max = 100;
+                markInput.className = 'mark-input w-20 text-center bg-transparent hover:bg-white focus:bg-white border border-transparent hover:border-slate-300 focus:border-[#1e40af] rounded-lg px-2 py-1 font-bold text-slate-800 focus:outline-none';
+                markInput.value = isEligible ? m : '';
+                markInput.placeholder = '-';
+                markInput.title = isEligible ? 'ලකුණු සංස්කරණය කරන්න' : `සැබෑ ලකුණ: ${m} (වෙනස් කිරීමට ක්ලික් කරන්න)`;
+                markInput.addEventListener('focus', () => {
+                    markInput.value = student.mark;
+                });
+                markInput.addEventListener('blur', () => {
+                    const val = parseFloat(markInput.value);
+                    student.mark = Number.isFinite(val) ? Math.max(0, Math.min(100, val)) : 0;
+                    renderTable();
+                });
+                tdMark.appendChild(markInput);
+
+                // Grade Cell (Hide grade as "-" when below rankMin)
+                const tdGrade = document.createElement('td');
+                tdGrade.className = 'py-2.5 px-3 text-center';
+                const gradeSpan = document.createElement('span');
+                gradeSpan.id = `grade-badge-${student.id}`;
+                if (isEligible) {
+                    gradeSpan.textContent = grade;
+                    gradeSpan.className = `inline-flex items-center justify-center w-9 h-8 rounded-lg font-extrabold text-sm border ${getGradeBadgeClass(grade)}`;
+                } else {
+                    gradeSpan.textContent = '-';
+                    gradeSpan.className = 'inline-flex items-center justify-center w-9 h-8 rounded-lg font-bold text-sm text-slate-400';
+                }
+                tdGrade.appendChild(gradeSpan);
+
+                // Rank Cell (html2canvas-safe inline-block badge)
+                const tdRank = document.createElement('td');
+                tdRank.className = 'py-2.5 px-3 text-center';
+                const rankSpan = document.createElement('span');
+                rankSpan.id = `rank-badge-${student.id}`;
+                if (isEligible && rank !== undefined) {
+                    if (rank === 1) {
+                        rankSpan.textContent = '★ 1';
+                        rankSpan.setAttribute('data-rank-one', 'true');
+                        rankSpan.style.display = 'inline-block';
+                        rankSpan.style.lineHeight = '28px';
+                        rankSpan.style.height = '32px';
+                        rankSpan.style.minWidth = '56px';
+                        rankSpan.style.padding = '0 10px';
+                        rankSpan.style.borderRadius = '8px';
+                        rankSpan.style.fontWeight = '700';
+                        rankSpan.style.fontSize = '14px';
+                        rankSpan.style.backgroundColor = '#fef3c7';
+                        rankSpan.style.color = '#92400e';
+                        rankSpan.style.border = '2px solid #f59e0b';
+                        rankSpan.style.textAlign = 'center';
+                    } else {
+                        rankSpan.textContent = String(rank);
+                        rankSpan.style.display = 'inline-block';
+                        rankSpan.style.lineHeight = '30px';
+                        rankSpan.style.height = '32px';
+                        rankSpan.style.minWidth = '36px';
+                        rankSpan.style.padding = '0 10px';
+                        rankSpan.style.borderRadius = '8px';
+                        rankSpan.style.fontWeight = '700';
+                        rankSpan.style.fontSize = '14px';
+                        rankSpan.style.backgroundColor = '#eef2ff';
+                        rankSpan.style.color = '#1e40af';
+                        rankSpan.style.border = '1px solid #c7d2fe';
+                        rankSpan.style.textAlign = 'center';
+                    }
+                } else {
+                    rankSpan.textContent = 'තවත් උනන්දු වෙමු';
+                    rankSpan.className = 'inline-flex items-center justify-center px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-300';
+                }
+                tdRank.appendChild(rankSpan);
+
+                // Delete Cell
+                const tdDel = document.createElement('td');
+                tdDel.className = 'py-2.5 px-3 text-center no-print export-target-hide';
+                const delBtn = document.createElement('button');
+                delBtn.type = 'button';
+                delBtn.className = 'text-slate-400 hover:text-red-600 p-1.5 rounded-lg hover:bg-red-50 transition-colors';
+                delBtn.innerHTML = '<i data-lucide="x" class="w-4 h-4"></i>';
+                delBtn.title = 'මකන්න';
+                delBtn.addEventListener('click', () => {
+                    students = students.filter(s => s.id !== student.id);
+                    renderTable();
+                });
+                tdDel.appendChild(delBtn);
+
+                tr.appendChild(tdIdx);
+                tr.appendChild(tdName);
+                tr.appendChild(tdMark);
+                tr.appendChild(tdGrade);
+                tr.appendChild(tdRank);
+                tr.appendChild(tdDel);
+                resultsTbody.appendChild(tr);
+            });
+
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons();
+            }
+        }
+
+        // Recalculate when thresholds change
+        [threshA, threshB, threshC, threshS, rankMinInput].forEach(el => {
+            el.addEventListener('input', () => renderTable());
+        });
+
+        // Sort by Rank (Descending marks)
+        sortRankBtn.addEventListener('click', () => {
+            students.sort((a, b) => Number(b.mark) - Number(a.mark));
+            renderTable();
+            showToast('Rank අනුව පෙළගස්වන ලදී.', 'success');
+        });
+
+        // Add Row
+        addRowBtn.addEventListener('click', () => {
+            students.push({ id: nextStudentId++, name: 'නව සිසුවා', mark: 0 });
+            renderTable();
+        });
+
+        // Clear All ("නව ලකුණු විශ්ලේෂණය")
+        clearAllBtn.addEventListener('click', () => {
+            students = [];
+            uploadedImages = [];
+            renderImagePreviews();
+            renderTable();
+            showToast('සියලු දත්ත මකා දමන ලදී. නව ලැයිස්තුවක් ආරම්භ කළ හැක.', 'info');
+        });
+
+        // Sample Data demonstrating Dense Ranking 1, 2, 2, 3, 4, 5 + below 50
+        function loadSampleData() {
+            students = [
+                { id: nextStudentId++, name: 'කවිඳු පෙරේරා', mark: 92 },
+                { id: nextStudentId++, name: 'සඳුනි දිල්ශානි', mark: 85 },
+                { id: nextStudentId++, name: 'තරුෂ නවීන්', mark: 85 },
+                { id: nextStudentId++, name: 'නිමේෂා කුමාරි', mark: 78 },
+                { id: nextStudentId++, name: 'රවිඳු සංකල්ප', mark: 68 },
+                { id: nextStudentId++, name: 'දිල්මි සෙව්වන්දි', mark: 57 },
+                { id: nextStudentId++, name: 'පසිඳු බණ්ඩාර', mark: 46 },
+                { id: nextStudentId++, name: 'හෂිනි මධුශිකා', mark: 32 }
+            ];
+            renderTable();
+        }
+        loadSampleBtn.addEventListener('click', () => {
+            loadSampleData();
+            showToast('නියැදි දත්ත ඇතුළත් කරන ලදී.', 'info');
+        });
+
+        // Export PNG
+        exportPngBtn.addEventListener('click', async () => {
+            if (students.length === 0) {
+                showToast('බාගත කිරීමට දත්ත නොමැත.', 'warning');
+                return;
+            }
+            const captureArea = document.getElementById('capture-area');
+            const scrollWrapper = document.getElementById('table-scroll-wrapper');
+            const reportHeader = document.getElementById('report-header');
+            const hideElements = captureArea.querySelectorAll('.export-target-hide');
+
+            const prevOverflow = scrollWrapper.style.overflow;
+            const prevWidth = captureArea.style.width;
+            scrollWrapper.style.overflow = 'visible';
+
+            // Guaranteed visible header specifically for PNG export
+            const pngTitleDiv = document.createElement('div');
+            pngTitleDiv.id = 'temp-png-header';
+            pngTitleDiv.style.textAlign = 'center';
+            pngTitleDiv.style.padding = '12px 0 8px 0';
+            pngTitleDiv.style.fontSize = '16px';
+            pngTitleDiv.style.fontWeight = '700';
+            pngTitleDiv.style.color = '#1e40af';
+            pngTitleDiv.style.borderBottom = '2px solid #e2e8f0';
+            pngTitleDiv.style.marginBottom = '10px';
+            pngTitleDiv.textContent = 'ගණිතගෙදර - ප්‍රතිඵල විශ්ලේෂණ';
+            captureArea.insertBefore(pngTitleDiv, captureArea.firstChild);
+
+            if (reportHeader) reportHeader.style.display = 'none';
+            hideElements.forEach(el => el.classList.add('export-hide'));
+
+            // Replace inputs with plain spans for crisp html2canvas rendering
+            const tempSpans = [];
+            captureArea.querySelectorAll('input').forEach(input => {
+                const span = document.createElement('span');
+                span.textContent = input.value !== '' ? input.value : (input.placeholder || '-');
+                span.className = input.className;
+                span.style.display = 'inline-block';
+                input.style.display = 'none';
+                input.parentNode.insertBefore(span, input);
+                tempSpans.push({ input, span });
+            });
+
+            // Guarantee Rank 1 is rendered as pure solid text for html2canvas
+            const rankOneBackup = [];
+            captureArea.querySelectorAll('[data-rank-one="true"]').forEach(el => {
+                rankOneBackup.push({ el, html: el.innerHTML });
+                el.textContent = '★ 1';
+            });
+
+            try {
+                const canvas = await html2canvas(captureArea, {
+                    scale: 2,
+                    backgroundColor: '#ffffff',
+                    useCORS: true,
+                    logging: false
+                });
+                const link = document.createElement('a');
+                link.download = 'ganithagedara_results.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+                showToast('PNG පින්තූරය සාර්ථකව බාගත කරන ලදී.', 'success');
+            } catch (err) {
+                showToast('PNG බාගත කිරීමේ දෝෂයක් ඇති විය.', 'error');
+            } finally {
+                rankOneBackup.forEach(({ el, html }) => {
+                    el.innerHTML = html;
+                });
+                tempSpans.forEach(({ input, span }) => {
+                    input.style.display = '';
+                    span.remove();
+                });
+                const tempHeader = document.getElementById('temp-png-header');
+                if (tempHeader) tempHeader.remove();
+                if (reportHeader) reportHeader.style.display = '';
+                hideElements.forEach(el => el.classList.remove('export-hide'));
+                scrollWrapper.style.overflow = prevOverflow;
+                captureArea.style.width = prevWidth;
+            }
+        });
+
+        // Export CSV (UTF-8 BOM for Sinhala support in Excel)
+        exportCsvBtn.addEventListener('click', () => {
+            if (students.length === 0) {
+                showToast('බාගත කිරීමට දත්ත නොමැත.', 'warning');
+                return;
+            }
+            const rankMin = parseFloat(rankMinInput.value) || 0;
+            const ranksMap = computeRanksMap();
+            let csv = '\uFEFF#,නම,ලකුණු,ශ්‍රේණිය,ස්ථානය (Rank)\n';
+
+            students.forEach((st, idx) => {
+                const m = Number(st.mark);
+                const isEligible = m >= rankMin;
+                const safeName = `"${String(st.name).replace(/"/g, '""')}"`;
+                const markStr = isEligible ? m : '-';
+                const gradeStr = isEligible ? getGrade(m) : '-';
+                const rankStr = (isEligible && ranksMap[st.id] !== undefined) ? ranksMap[st.id] : 'තවත් උනන්දු වෙමු';
+                csv += `${idx + 1},${safeName},${markStr},${gradeStr},"${rankStr}"\n`;
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'ganithagedara_results.csv';
+            link.click();
+            URL.revokeObjectURL(url);
+            showToast('CSV ගොනුව සාර්ථකව බාගත කරන ලදී.', 'success');
+        });
+
+        // Print
+        printBtn.addEventListener('click', () => {
+            window.print();
+        });
+
+        // Initial load
+        loadSampleData();
+    </script>
+</body>
+</html>
