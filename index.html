@@ -5,34 +5,33 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ගණිත ගෙදර | Ganitha Gedara - Roshan Marambage</title>
 
-    <!-- 1. Google Fonts වේගවත් කිරීම සඳහා Preconnect -->
+    <!-- Google Fonts: Noto Sans Sinhala & Poppins -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;800&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome 6 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <style>
         :root {
-            --primary: #7f1d1d;
-            --secondary: #991b1b;
-            --dark: #0f172a;
-            --dark-2: #1e293b;
-            --accent: #f59e0b;
-            --accent-hover: #d97706;
-            --gold-text: #fcd34d;
-            --light: #f8fafc;
+            --maroon-dark: #5c1111;
+            --maroon: #7f1d1d;
+            --maroon-light: #991b1b;
+            --navy-dark: #090e1a;
+            --navy: #0f172a;
+            --navy-light: #1e293b;
+            --gold: #f59e0b;
+            --gold-hover: #d97706;
+            --gold-soft: #fcd34d;
+            --bg-page: #f8fafc;
             --white: #ffffff;
-            --text-dark: #1e293b;
+            --text-main: #0f172a;
             --text-muted: #64748b;
-            --border-soft: #e2e8f0;
-
-            /* වෙනස් වර්ණ තේමාව: අමතර පන්ති (Emerald & Coral) */
-            --extra-primary: #065f46;
-            --extra-secondary: #0f766e;
-            --extra-dark: #042f2e;
-            --extra-accent: #f97316;
-            --extra-accent-hover: #ea580c;
-            --extra-soft: #ecfdf5;
-            --extra-mint: #99f6e4;
+            --border: #e2e8f0;
+            --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.05);
+            --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.08);
+            --shadow-lg: 0 20px 40px rgba(15, 23, 42, 0.14);
         }
 
         * {
@@ -47,19 +46,133 @@
         }
 
         body {
-            background-color: var(--light);
-            color: var(--text-dark);
+            background-color: var(--bg-page);
+            color: var(--text-main);
             line-height: 1.65;
+            overflow-x: hidden;
         }
 
-        /* Cover Wrapper */
+        /* ================= STICKY GLASS NAVBAR ================= */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(9, 14, 26, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 2px solid var(--gold);
+            padding: 0.75rem 1.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--white);
+        }
+
+        .nav-logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--maroon) 0%, var(--maroon-dark) 100%);
+            border: 1.5px solid var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold-soft);
+            font-size: 1.15rem;
+            flex-shrink: 0;
+        }
+
+        .nav-brand-text strong {
+            display: block;
+            font-size: 1.05rem;
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: 0.2px;
+        }
+
+        .nav-brand-text span {
+            display: block;
+            font-size: 0.72rem;
+            color: var(--gold-soft);
+            font-weight: 500;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold-soft);
+        }
+
+        .nav-cta {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-hover) 100%);
+            color: var(--navy-dark) !important;
+            padding: 0.45rem 1.05rem;
+            border-radius: 8px;
+            font-weight: 700 !important;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--white);
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+
+        /* ================= HERO & COVER SECTION ================= */
+        .hero-section {
+            background: linear-gradient(160deg, var(--navy-dark) 0%, var(--navy) 55%, var(--maroon-dark) 100%);
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+            border-bottom: 4px solid var(--gold);
+        }
+
         .cover-wrapper {
             width: 100%;
-            background: linear-gradient(180deg, #0284c7 0%, #0369a1 100%);
             display: flex;
             justify-content: center;
-            border-bottom: 4px solid var(--accent);
-            overflow: hidden;
+            background: var(--navy-dark);
         }
 
         .cover-image {
@@ -70,31 +183,39 @@
             object-fit: cover;
         }
 
-        /* Sub Header */
-        .sub-header {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
-            color: var(--white);
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
             text-align: center;
-            padding: 2rem 1.5rem;
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+            padding: 2.5rem 1.5rem 3rem;
         }
 
-        .badge {
-            display: inline-block;
-            background-color: rgba(245, 158, 11, 0.18);
-            color: var(--gold-text);
-            border: 1px solid var(--accent);
-            padding: 0.35rem 1.1rem;
-            border-radius: 50px;
-            font-size: 0.95rem;
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(245, 158, 11, 0.14);
+            color: var(--gold-soft);
+            border: 1px solid rgba(245, 158, 11, 0.5);
+            padding: 0.4rem 1.15rem;
+            border-radius: 999px;
+            font-size: 0.88rem;
             font-weight: 700;
-            margin-bottom: 0.85rem;
+            margin-bottom: 1rem;
         }
 
-        .sub-header p {
-            max-width: 760px;
-            margin: 0 auto 1.35rem;
-            color: #e2e8f0;
+        .hero-content h1 {
+            font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+            font-weight: 800;
+            line-height: 1.3;
+            margin-bottom: 0.75rem;
+            color: var(--white);
+        }
+
+        .hero-content p {
+            max-width: 680px;
+            margin: 0 auto 1.75rem;
+            color: #cbd5e1;
             font-size: 1rem;
         }
 
@@ -106,208 +227,309 @@
         }
 
         .social-btn {
-            padding: 0.6rem 1.25rem;
-            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            padding: 0.65rem 1.35rem;
+            border-radius: 10px;
             text-decoration: none;
             color: var(--white);
-            font-weight: 700;
-            font-size: 0.92rem;
-            transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
         }
 
         .social-btn:hover {
-            opacity: 0.95;
             transform: translateY(-2px);
+            filter: brightness(1.08);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
         }
 
-        .yt { background-color: #dc2626; }
-        .fb { background-color: #2563eb; }
-        .wa { background-color: #16a34a; }
+        .yt { background: #dc2626; }
+        .fb { background: #1d4ed8; }
+        .wa { background: #15803d; }
 
+        /* ================= MAIN CONTAINER ================= */
         .container {
             max-width: 1180px;
             margin: 0 auto;
-            padding: 2.5rem 1.5rem;
+            padding: 3.5rem 1.5rem;
         }
 
-        /* Quick Highlights Strip */
-        .highlights-strip {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-            gap: 1rem;
-            margin-bottom: 2.25rem;
-        }
-
-        .highlight-pill {
-            background: var(--white);
-            border: 1px solid var(--border-soft);
-            border-bottom: 3px solid var(--accent);
-            border-radius: 12px;
-            padding: 1rem 1.15rem;
-            text-align: center;
-            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
-        }
-
-        .highlight-pill strong {
-            display: block;
-            font-size: 1.25rem;
-            color: var(--primary);
-            font-weight: 800;
-        }
-
-        .highlight-pill span {
-            font-size: 0.88rem;
-            color: var(--text-muted);
-            font-weight: 600;
-        }
-
-        /* Countdown Timer Styles */
-        .countdown-wrapper {
-            background: linear-gradient(135deg, var(--dark) 0%, var(--dark-2) 100%);
-            border: 2px solid var(--accent);
-            border-radius: 16px;
-            padding: 1.75rem 1.5rem;
+        /* ================= TEACHER TOOLKIT HUB CARD ================= */
+        .teacher-tools-hub {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+            border: 1.5px solid rgba(245, 158, 11, 0.55);
+            border-radius: 20px;
+            padding: 2rem 2.25rem;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+            cursor: pointer;
             margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .teacher-tools-hub::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--gold) 0%, var(--maroon) 100%);
+        }
+
+        .teacher-tools-hub:hover {
+            transform: translateY(-4px);
+            border-color: var(--gold);
+        }
+
+        .hub-left {
+            display: flex;
+            align-items: center;
+            gap: 1.4rem;
+            flex: 1;
+            min-width: 260px;
+        }
+
+        .hub-icon-box {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            background: rgba(245, 158, 11, 0.14);
+            border: 1.5px solid var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold-soft);
+            font-size: 1.7rem;
+            flex-shrink: 0;
+        }
+
+        .hub-badge {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--navy-dark);
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 0.2rem 0.65rem;
+            border-radius: 999px;
+            margin-bottom: 0.4rem;
+            letter-spacing: 0.5px;
+        }
+
+        .hub-text h3 {
+            color: var(--white);
+            font-size: 1.35rem;
+            font-weight: 800;
+            line-height: 1.3;
+        }
+
+        .hub-text p {
+            color: #cbd5e1;
+            font-size: 0.9rem;
+            margin-top: 0.25rem;
+        }
+
+        .hub-btn {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-hover) 100%);
+            color: var(--navy-dark);
+            border: none;
+            padding: 0.85rem 1.55rem;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 0.92rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            white-space: nowrap;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .teacher-tools-hub:hover .hub-btn {
+            transform: translateX(3px);
+            box-shadow: 0 6px 18px rgba(245, 158, 11, 0.35);
+        }
+
+        /* ================= COUNTDOWN TIMER ================= */
+        .countdown-wrapper {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-top: 4px solid var(--maroon);
+            border-radius: 20px;
+            padding: 2rem 1.5rem;
+            margin-bottom: 4rem;
             text-align: center;
-            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.16);
+            box-shadow: var(--shadow-md);
         }
 
         .countdown-title {
-            color: var(--gold-text);
-            font-size: 1.2rem;
+            color: var(--navy);
+            font-size: 1.15rem;
             font-weight: 700;
-            margin-bottom: 1.2rem;
-            letter-spacing: 0.3px;
+            margin-bottom: 1.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.55rem;
+        }
+
+        .countdown-title i {
+            color: var(--maroon);
         }
 
         .countdown-boxes {
             display: flex;
             justify-content: center;
-            gap: 0.9rem;
+            gap: 1rem;
             flex-wrap: wrap;
         }
 
         .time-box {
-            background: linear-gradient(180deg, var(--secondary) 0%, var(--primary) 100%);
-            border: 1px solid var(--accent);
-            border-radius: 12px;
-            padding: 0.85rem 1.15rem;
-            min-width: 92px;
-            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.25);
+            background: linear-gradient(160deg, var(--navy) 0%, var(--maroon-dark) 100%);
+            border: 1.5px solid rgba(245, 158, 11, 0.5);
+            border-radius: 14px;
+            padding: 1rem 1.35rem;
+            min-width: 100px;
+            box-shadow: 0 8px 18px rgba(15, 23, 42, 0.14);
         }
 
         .time-number {
             display: block;
-            font-size: 2rem;
+            font-size: 2.15rem;
             font-weight: 800;
-            color: var(--accent);
-            line-height: 1.15;
+            color: var(--gold-soft);
+            line-height: 1.1;
             font-family: 'Poppins', sans-serif;
         }
 
         .time-label {
-            font-size: 0.88rem;
-            color: var(--light);
+            font-size: 0.85rem;
+            color: #e2e8f0;
             font-weight: 600;
+            margin-top: 0.25rem;
+            display: block;
         }
 
-        /* Section Titles */
+        /* ================= SECTION HEADERS ================= */
+        .section-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
         .section-title {
-            text-align: center;
-            font-size: 1.85rem;
+            font-size: 1.9rem;
             font-weight: 800;
-            color: var(--dark);
-            margin-bottom: 0.45rem;
-            position: relative;
-        }
-
-        .section-subtitle {
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 0.96rem;
-            max-width: 680px;
-            margin: 0 auto 2.1rem;
+            color: var(--navy);
+            margin-bottom: 0.4rem;
         }
 
         .section-title::after {
             content: '';
             display: block;
-            width: 72px;
+            width: 64px;
             height: 4px;
-            background: var(--accent);
-            margin: 0.55rem auto 0;
-            border-radius: 3px;
+            background: linear-gradient(90deg, var(--maroon), var(--gold));
+            margin: 0.6rem auto 0;
+            border-radius: 4px;
         }
 
-        /* Minimal Study Resources Grid */
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: 0.96rem;
+            max-width: 620px;
+            margin: 0.75rem auto 0;
+        }
+
+        /* ================= STUDY RESOURCES GRID ================= */
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 1.4rem;
-            margin-bottom: 3.25rem;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 4.5rem;
         }
 
         .card {
             background: var(--white);
-            border-radius: 14px;
-            padding: 1.75rem 1.5rem;
-            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.06);
-            border-top: 4px solid var(--secondary);
-            transition: transform 0.22s ease, box-shadow 0.22s ease;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 2rem 1.65rem;
+            box-shadow: var(--shadow-sm);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             text-align: center;
             gap: 1.5rem;
-            min-height: 220px;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
         }
 
         .card:hover {
             transform: translateY(-6px);
-            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--gold);
         }
 
-        .card.gold-border {
-            border-top-color: var(--accent);
+        .card-icon {
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 1rem;
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(127, 29, 29, 0.08), rgba(245, 158, 11, 0.12));
+            color: var(--maroon);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            border: 1px solid rgba(127, 29, 29, 0.15);
         }
 
         .card h3 {
-            font-size: 1.25rem;
-            font-weight: 800;
-            color: var(--dark);
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--navy);
             line-height: 1.45;
         }
 
         .btn {
-            display: inline-block;
-            text-align: center;
-            background-color: var(--secondary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            background: var(--navy);
             color: var(--white);
             text-decoration: none;
-            padding: 0.75rem 1.2rem;
-            border-radius: 9px;
-            font-weight: 700;
-            font-size: 0.92rem;
-            transition: background-color 0.2s ease, transform 0.2s ease;
+            padding: 0.78rem 1.25rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: background 0.2s ease, transform 0.2s ease;
         }
 
         .btn:hover {
-            background-color: var(--primary);
+            background: var(--maroon);
             transform: translateY(-1px);
         }
 
         .btn-gold {
-            background-color: var(--accent);
-            color: var(--dark);
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-hover) 100%);
+            color: var(--navy-dark);
+            font-weight: 700;
         }
 
         .btn-gold:hover {
-            background-color: var(--accent-hover);
+            background: var(--maroon);
             color: var(--white);
         }
 
-        /* Large 2027 Timetable Showcase Cards */
+        /* ================= 2027 TIMETABLES GRID ================= */
         .timetable-showcase-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -316,192 +538,447 @@
         }
 
         .tt-large-card {
-            background: linear-gradient(180deg, var(--white) 0%, #fffbeb 100%);
-            border: 2px solid var(--accent);
-            border-top: 6px solid var(--primary);
-            border-radius: 18px;
-            padding: 2rem 1.75rem;
-            box-shadow: 0 10px 26px rgba(15, 23, 42, 0.09);
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-top: 5px solid var(--maroon);
+            border-radius: 20px;
+            padding: 2.25rem 1.75rem;
+            box-shadow: var(--shadow-md);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             text-align: center;
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
         }
 
         .tt-large-card:hover {
             transform: translateY(-7px);
-            box-shadow: 0 16px 34px rgba(127, 29, 29, 0.16);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--gold);
         }
 
         .tt-year-badge {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
             align-self: center;
-            background: var(--dark);
-            color: var(--gold-text);
-            border: 1px solid var(--accent);
+            background: rgba(127, 29, 29, 0.08);
+            color: var(--maroon);
+            border: 1px solid rgba(127, 29, 29, 0.2);
             font-family: 'Poppins', sans-serif;
-            font-size: 0.9rem;
-            font-weight: 800;
-            padding: 0.35rem 0.95rem;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 0.3rem 0.9rem;
             border-radius: 999px;
-            margin-bottom: 1rem;
+            margin-bottom: 1.1rem;
             letter-spacing: 0.5px;
         }
 
         .tt-large-card h3 {
-            font-size: 1.55rem;
+            font-size: 1.45rem;
             font-weight: 800;
-            color: var(--dark);
+            color: var(--navy);
             margin-bottom: 0.45rem;
-            line-height: 1.35;
         }
 
         .tt-place {
-            font-size: 1.08rem;
-            font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 1.5rem;
+            font-size: 0.98rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 1.65rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+        }
+
+        .tt-place i {
+            color: var(--maroon);
         }
 
         .tt-large-btn {
-            display: block;
-            text-align: center;
-            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-            color: var(--gold-text);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            width: 100%;
+            background: linear-gradient(135deg, var(--maroon) 0%, var(--maroon-dark) 100%);
+            color: var(--gold-soft);
             text-decoration: none;
-            padding: 0.95rem 1.35rem;
-            border-radius: 11px;
-            font-size: 1.08rem;
-            font-weight: 800;
-            border: 2px solid var(--accent);
+            padding: 0.9rem 1.35rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            border: 1px solid var(--gold);
             transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
         }
 
         .tt-large-btn:hover {
-            background: var(--accent);
-            color: var(--dark);
+            background: var(--gold);
+            color: var(--navy-dark);
             transform: translateY(-2px);
         }
 
-        /* Distinct Color Card Only: අමතර පන්ති කාලසටහන් (Emerald & Coral) */
+        /* ================= EXTRA CLASSES BANNER ================= */
         .extra-card-link {
             display: block;
             text-decoration: none;
-            margin-bottom: 2.5rem;
+            margin-bottom: 1rem;
         }
 
         .extra-class-card {
-            background: linear-gradient(135deg, var(--extra-primary) 0%, var(--extra-secondary) 60%, var(--extra-dark) 100%);
-            border: 2px solid var(--extra-accent);
-            border-top: 6px solid var(--extra-accent);
-            border-radius: 18px;
-            padding: 2rem 1.85rem;
-            box-shadow: 0 10px 26px rgba(6, 95, 70, 0.18);
+            background: linear-gradient(135deg, var(--maroon-dark) 0%, var(--navy) 100%);
+            border: 1.5px solid var(--gold);
+            border-radius: 20px;
+            padding: 2.25rem 2rem;
+            box-shadow: var(--shadow-lg);
             transition: transform 0.25s ease, box-shadow 0.25s ease;
             display: flex;
-            flex-direction: column;
             flex-wrap: wrap;
-            justify-content: center;
+            justify-content: space-between;
             align-items: center;
-            text-align: center;
-            gap: 1.25rem;
+            gap: 1.5rem;
         }
 
         .extra-class-card:hover {
-            transform: translateY(-7px);
-            box-shadow: 0 16px 34px rgba(6, 95, 70, 0.28);
+            transform: translateY(-5px);
         }
 
         .extra-card-badge {
-            display: inline-block;
-            background: rgba(249, 115, 22, 0.22);
-            color: #fed7aa;
-            border: 1px solid var(--extra-accent);
-            padding: 0.3rem 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: rgba(245, 158, 11, 0.16);
+            color: var(--gold-soft);
+            border: 1px solid var(--gold);
+            padding: 0.25rem 0.85rem;
             border-radius: 999px;
-            font-size: 0.86rem;
+            font-size: 0.8rem;
             font-weight: 700;
-            margin-bottom: 0.65rem;
+            margin-bottom: 0.6rem;
         }
 
         .extra-class-card h3 {
-            font-size: 1.6rem;
+            font-size: 1.5rem;
             font-weight: 800;
             color: var(--white);
-            line-height: 1.35;
+            line-height: 1.3;
         }
 
         .btn-extra {
-            display: inline-block;
-            background: linear-gradient(135deg, var(--extra-accent) 0%, var(--extra-accent-hover) 100%);
-            color: var(--white);
-            padding: 0.9rem 1.6rem;
-            border-radius: 11px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-hover) 100%);
+            color: var(--navy-dark);
+            padding: 0.85rem 1.6rem;
+            border-radius: 12px;
             font-weight: 800;
-            font-size: 1rem;
-            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
+            font-size: 0.95rem;
             transition: transform 0.2s ease;
         }
 
         .extra-class-card:hover .btn-extra {
-            transform: translateX(3px);
+            transform: translateX(4px);
         }
 
+        /* ================= TOOLKIT POPUP MODAL ================= */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(9, 14, 26, 0.78);
+            backdrop-filter: blur(6px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            z-index: 999;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background: var(--bg-page);
+            border: 1.5px solid var(--gold);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 780px;
+            max-height: 90vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.45);
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 100%);
+            color: var(--white);
+            padding: 1.25rem 1.6rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .modal-header h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .modal-header h3 i {
+            color: var(--gold-soft);
+        }
+
+        .modal-header p {
+            font-size: 0.78rem;
+            color: #cbd5e1;
+            margin-top: 0.15rem;
+        }
+
+        .modal-close {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .modal-close:hover {
+            background: var(--maroon);
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+            overflow-y: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1rem;
+        }
+
+        .tool-item-live {
+            grid-column: 1 / -1;
+            background: var(--white);
+            border: 2px solid var(--navy);
+            border-radius: 16px;
+            padding: 1.35rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .tool-item {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.25rem;
+        }
+
+        .tool-tag-live {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--navy-dark);
+            font-size: 0.68rem;
+            font-weight: 800;
+            padding: 0.15rem 0.6rem;
+            border-radius: 999px;
+            margin-left: 0.4rem;
+            vertical-align: middle;
+        }
+
+        .tool-tag-soon {
+            display: inline-block;
+            background: #e2e8f0;
+            color: #475569;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.18rem 0.6rem;
+            border-radius: 999px;
+            margin-bottom: 0.5rem;
+        }
+
+        .tool-item h4, .tool-item-live h4 {
+            color: var(--navy);
+            font-size: 1.05rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .tool-item h4 i, .tool-item-live h4 i {
+            color: var(--maroon);
+        }
+
+        .tool-item p, .tool-item-live p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 0.3rem;
+        }
+
+        .tool-launch-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--navy);
+            color: var(--gold-soft);
+            text-decoration: none;
+            padding: 0.75rem 1.3rem;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            border: 1px solid var(--gold);
+            white-space: nowrap;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .tool-launch-btn:hover {
+            background: var(--gold);
+            color: var(--navy-dark);
+        }
+
+        /* ================= FOOTER ================= */
         footer {
-            background-color: var(--dark);
+            background: var(--navy-dark);
             color: #94a3b8;
             text-align: center;
-            padding: 2rem 1rem;
-            font-size: 0.92rem;
+            padding: 2.25rem 1.5rem;
+            font-size: 0.9rem;
+            border-top: 2px solid var(--maroon);
         }
 
         footer strong {
             color: var(--white);
         }
+
+        footer .footer-phone {
+            color: var(--gold-soft);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        /* ================= RESPONSIVE ================= */
+        @media (max-width: 820px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--navy-dark);
+                flex-direction: column;
+                padding: 1.25rem;
+                gap: 1rem;
+                border-bottom: 2px solid var(--gold);
+            }
+            .nav-links.open {
+                display: flex;
+            }
+            .mobile-menu-btn {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .teacher-tools-hub,
+            .extra-class-card {
+                padding: 1.5rem;
+                text-align: center;
+                justify-content: center;
+            }
+            .hub-left {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
     </style>
 </head>
 <body>
-    <!-- Cover Image Section -->
-    <div class="cover-wrapper">
-        <img src="cover-blue.jpg" alt="ගණිත ගෙදර - රොෂාන් මාරඹගේ" class="cover-image" fetchpriority="high">
-    </div>
 
-    <!-- Sub Header -->
-    <div class="sub-header">
-        <div class="badge">3 – 11 ශ්‍රේණි | සිංහල හා ඉංග්‍රීසි</div>
-        <p>ප්‍රශ්නාවලි, පෙළපොත්, ප්‍රශ්න පත්‍ර සහ වීඩියෝ පාඩම් එකම තැනකින්.</p>
-        <div class="social-bar">
-            <a href="https://www.youtube.com/@kalabaraganithaya2249" target="_blank" rel="noopener" class="social-btn yt">▶ YouTube</a>
-            <a href="https://www.facebook.com/roshan.marambage.2025/" target="_blank" rel="noopener" class="social-btn fb">f Facebook</a>
-            <a href="https://whatsapp.com/channel/0029VbE5jpN3GJOpRldP6Q2U" target="_blank" rel="noopener" class="social-btn wa">💬 WhatsApp</a>
+    <!-- Sticky Glass Navbar -->
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="#" class="nav-brand">
+                <div class="nav-logo"><i class="fa-solid fa-square-root-variable"></i></div>
+                <div class="nav-brand-text">
+                    <strong>ගණිත ගෙදර</strong>
+                    <span>රොෂාන් මාරඹගේ • වල්ගම</span>
+                </div>
+            </a>
+
+            <button class="mobile-menu-btn" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="Menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#resources">අධ්‍යයන සම්පත්</a></li>
+                <li><a href="#timetables">2027 කාලසටහන්</a></li>
+                <li><a href="#extra-classes">අමතර පන්ති</a></li>
+                <li><a href="javascript:void(0)" onclick="openToolkitModal()" class="nav-cta"><i class="fa-solid fa-toolbox"></i> ගුරු මෙවලම්</a></li>
+            </ul>
         </div>
-    </div>
+    </nav>
+
+    <!-- Hero & Cover Section -->
+    <section class="hero-section">
+        <div class="cover-wrapper">
+            <img src="cover-blue.jpg" alt="ගණිත ගෙදර - රොෂාන් මාරඹගේ" class="cover-image" fetchpriority="high" onerror="this.style.display='none'">
+        </div>
+
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span>3 – 11 ශ්‍රේණි | සිංහල හා ඉංග්‍රීසි මාධ්‍ය</span>
+            </div>
+            <h1>ප්‍රශ්නාවලි, පෙළපොත්, ප්‍රශ්න පත්‍ර සහ වීඩියෝ පාඩම් එකම තැනකින්</h1>
+            <p>වල්ගම ගණිතගෙදර — රොෂාන් මාරඹගේ ගුරුතුමාගේ නිල ඩිජිටල් අධ්‍යාපනික වෙබ් අඩවිය.</p>
+            <div class="social-bar">
+                <a href="https://www.youtube.com/@kalabaraganithaya2249" target="_blank" rel="noopener" class="social-btn yt">
+                    <i class="fa-brands fa-youtube"></i> YouTube
+                </a>
+                <a href="https://www.facebook.com/roshan.marambage.2025/" target="_blank" rel="noopener" class="social-btn fb">
+                    <i class="fa-brands fa-facebook-f"></i> Facebook
+                </a>
+                <a href="https://whatsapp.com/channel/0029VbE5jpN3GJOpRldP6Q2U" target="_blank" rel="noopener" class="social-btn wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp Channel
+                </a>
+            </div>
+        </div>
+    </section>
 
     <div class="container">
-        <!-- Quick Highlights Strip -->
-        <div class="highlights-strip">
-            <div class="highlight-pill">
-                <strong>3 – 11 ශ්‍රේණි</strong>
-                <span>ප්‍රාථමික සිට සා/පෙළ</span>
+        <!-- Teacher Toolkit Hub Card -->
+        <div class="teacher-tools-hub" onclick="openToolkitModal()">
+            <div class="hub-left">
+                <div class="hub-icon-box"><i class="fa-solid fa-toolbox"></i></div>
+                <div class="hub-text">
+                    <span class="hub-badge">TEACHER TOOLKIT HUB</span>
+                    <h3>ගණිත ගුරුවරුන් සහ සිසුන් සඳහා මෙවලම් පද්ධතිය</h3>
+                    <p>PDF Studio, Marks Analyzer, Geometry Maker සහ Question Paper Builder එකම තැනකින්.</p>
+                </div>
             </div>
-            <div class="highlight-pill">
-                <strong>සිංහල &amp; English</strong>
-                <span>මාධ්‍ය දෙකම</span>
-            </div>
-            <div class="highlight-pill">
-                <strong>ආයතන 03ක්</strong>
-                <span>මාතර</span>
-            </div>
-            <div class="highlight-pill">
-                <strong>2027 Timetables</strong>
-                <span>කාලසටහන්</span>
-            </div>
+            <button type="button" class="hub-btn">මෙවලම් බලන්න <i class="fa-solid fa-arrow-right"></i></button>
         </div>
 
         <!-- O/L Exam Countdown Timer -->
         <div class="countdown-wrapper">
-            <div class="countdown-title">⏳ 2027 සා/පෙළ ප්‍රථම ප්‍රශ්න පත්‍රය ඔබ අතට පත්වීමට ඇති කාලය</div>
+            <div class="countdown-title">
+                <i class="fa-solid fa-hourglass-half"></i>
+                <span>2027 සා/පෙළ ප්‍රථම ප්‍රශ්න පත්‍රය ඔබ අතට පත්වීමට ඇති කාලය</span>
+            </div>
             <div class="countdown-boxes" id="countdown-timer">
                 <div class="time-box">
                     <span class="time-number" id="days">--</span>
@@ -522,78 +999,142 @@
             </div>
         </div>
 
-        <!-- Minimal Study Resources -->
-        <h2 class="section-title">අධ්‍යයන සම්පත් (Study Resources)</h2>
-        <p class="section-subtitle">සියලු සම්පත් එකම තැනකින්.</p>
-        <div class="grid">
-            <div class="card gold-border">
-                <h3>📝 Online Quizzes and Exams (පුහුණුවීම් සහ විභාග) </h3>
-                <a href="quizzes.html" class="btn btn-gold">පිවිසෙන්න</a>
+        <!-- Study Resources -->
+        <section id="resources">
+            <div class="section-header">
+                <h2 class="section-title">අධ්‍යයන සම්පත් (Study Resources)</h2>
+                <p class="section-subtitle">විශිෂ්ට ප්‍රතිඵලයක් සඳහා අවශ්‍ය සියලුම සම්පත් එකම තැනකින්.</p>
             </div>
-            <div class="card">
-                <h3>📚 පාසල් පෙළ පොත් සහ ප්‍රශ්න පත්‍ර (PDF Downloads) </h3>
-                <a href="papers.html" class="btn">බාගත කරන්න</a>
+            <div class="grid">
+                <div class="card">
+                    <div>
+                        <div class="card-icon"><i class="fa-solid fa-pen-to-square"></i></div>
+                        <h3>Online Quizzes and Exams (පුහුණුවීම් සහ විභාග)</h3>
+                    </div>
+                    <a href="quizzes.html" class="btn btn-gold">පිවිසෙන්න <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <div class="card">
+                    <div>
+                        <div class="card-icon"><i class="fa-solid fa-book-open"></i></div>
+                        <h3>පාසල් පෙළ පොත් සහ ප්‍රශ්න පත්‍ර (PDF Downloads)</h3>
+                    </div>
+                    <a href="papers.html" class="btn">බාගත කරන්න <i class="fa-solid fa-download"></i></a>
+                </div>
+                <div class="card">
+                    <div>
+                        <div class="card-icon"><i class="fa-solid fa-circle-play"></i></div>
+                        <h3>වීඩියෝ පාඩම් (Video Lessons)</h3>
+                    </div>
+                    <a href="videos.html" class="btn">නරඹන්න <i class="fa-solid fa-play"></i></a>
+                </div>
+                <div class="card">
+                    <div>
+                        <div class="card-icon"><i class="fa-solid fa-bullhorn"></i></div>
+                        <h3>දැනුවත් කිරීම් (Notices &amp; Updates)</h3>
+                    </div>
+                    <a href="notices.html" class="btn btn-gold">බලන්න <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
             </div>
-            <div class="card">
-                <h3>▶️ වීඩියෝ පාඩම්</h3>
-                <a href="videos.html" class="btn">නරඹන්න</a>
+        </section>
+
+        <!-- 2027 Timetables Showcase -->
+        <section id="timetables">
+            <div class="section-header">
+                <h2 class="section-title">2027 පන්ති කාලසටහන් (මාතර)</h2>
+                <p class="section-subtitle">ආයතන 3හි 2027 වසර සඳහා නව පන්ති කාලසටහන්.</p>
             </div>
-            <div class="card gold-border">
-                <h3>📢 දැනුවත් කිරීම්</h3>
-                <a href="notices.html" class="btn btn-gold">බලන්න</a>
+
+            <div class="timetable-showcase-grid">
+                <div class="tt-large-card">
+                    <div>
+                        <span class="tt-year-badge"><i class="fa-regular fa-calendar-check"></i> 2027 TIMETABLE</span>
+                        <h3>ගණිත ගෙදර</h3>
+                        <div class="tt-place"><i class="fa-solid fa-location-dot"></i> වල්ගම, මාතර</div>
+                    </div>
+                    <a href="timetable-ganithagedara.html" class="tt-large-btn"><i class="fa-regular fa-calendar-days"></i> 2027 Timetable</a>
+                </div>
+
+                <div class="tt-large-card">
+                    <div>
+                        <span class="tt-year-badge"><i class="fa-regular fa-calendar-check"></i> 2027 TIMETABLE</span>
+                        <h3>රෝයල් ඇකඩමි</h3>
+                        <div class="tt-place"><i class="fa-solid fa-location-dot"></i> රාහුල හන්දිය, මාතර</div>
+                    </div>
+                    <a href="timetable-royal.html" class="tt-large-btn"><i class="fa-regular fa-calendar-days"></i> 2027 Timetable</a>
+                </div>
+
+                <div class="tt-large-card">
+                    <div>
+                        <span class="tt-year-badge"><i class="fa-regular fa-calendar-check"></i> 2027 TIMETABLE</span>
+                        <h3>APEX ආයතනය</h3>
+                        <div class="tt-place"><i class="fa-solid fa-location-dot"></i> මාතර</div>
+                    </div>
+                    <a href="timetable-apex.html" class="tt-large-btn"><i class="fa-regular fa-calendar-days"></i> 2027 Timetable</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Extra Classes Card -->
+        <section id="extra-classes">
+            <a href="extra-classes.html" class="extra-card-link">
+                <div class="extra-class-card">
+                    <div>
+                        <span class="extra-card-badge"><i class="fa-solid fa-clock"></i> නිවාඩු කාලය</span>
+                        <h3>අමතර පන්ති කාලසටහන් (Extra Classes)</h3>
+                    </div>
+                    <span class="btn-extra">කාලසටහන බලන්න <i class="fa-solid fa-arrow-right"></i></span>
+                </div>
+            </a>
+        </section>
+    </div>
+
+    <!-- Teacher Toolkit Popup Modal -->
+    <div id="toolkitModal" class="modal-overlay" onclick="if(event.target === this) closeToolkitModal()">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div>
+                    <h3><i class="fa-solid fa-toolbox"></i> ගණිත ගුරුවරුන් සඳහා මෙවලම් පද්ධතිය</h3>
+                    <p>ගණිතගෙදර - වල්ගම • රොෂාන් මාරඹගේ (077 33 89 479)</p>
+                </div>
+                <button type="button" class="modal-close" onclick="closeToolkitModal()" aria-label="Close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="tool-item-live">
+                    <div>
+                        <h4><i class="fa-solid fa-file-pdf"></i> ගණිතගෙදර PDF Studio <span class="tool-tag-live">LIVE</span></h4>
+                        <p>සිංහල/English අකුරු ලිවීම, White-out, Merge/Split, Organize Pages සහ Signature පහසුකම් සහිත PDF Editor එක.</p>
+                    </div>
+                    <a href="tools/pdf-studio.html" class="tool-launch-btn">විවෘත කරන්න <i class="fa-solid fa-up-right-from-square"></i></a>
+                </div>
+
+                <div class="tool-item">
+                    <span class="tool-tag-soon">ළඟදීම</span>
+                    <h4><i class="fa-solid fa-chart-column"></i> Marks &amp; Grade Analyzer</h4>
+                    <p>ලකුණු වලට අනුව A, B, C, S, W, Average සහ Rank ස්වයංක්‍රීයව ගණනය කිරීම.</p>
+                </div>
+
+                <div class="tool-item">
+                    <span class="tool-tag-soon">ළඟදීම</span>
+                    <h4><i class="fa-solid fa-shapes"></i> Geometry &amp; Graph Maker</h4>
+                    <p>කෝණ, ත්‍රිකෝණ, වෘත්ත සහ ප්‍රස්තාර ඇඳ PNG/SVG ලෙස download කරගැනීම.</p>
+                </div>
+
+                <div class="tool-item" style="grid-column: 1 / -1;">
+                    <span class="tool-tag-soon">ළඟදීම</span>
+                    <h4><i class="fa-solid fa-list-check"></i> Question Paper Builder</h4>
+                    <p>MCQ සහ ව්‍යුහගත ප්‍රශ්න පත්‍ර ඉක්මනින්ම A4 PDF එකක් ලෙස සකස් කිරීම.</p>
+                </div>
             </div>
         </div>
-
-        <!-- Large 2027 Timetables Showcase -->
-        <h2 class="section-title">📅 2027 පන්ති කාලසටහන් (මාතර)</h2>
-        <p class="section-subtitle">ආයතන 3හි 2027 කාලසටහන්.</p>
-
-        <div class="timetable-showcase-grid">
-            <div class="tt-large-card">
-                <div>
-                    <span class="tt-year-badge">2027 TIMETABLE</span>
-                    <h3>🏠 ගණිත ගෙදර</h3>
-                    <div class="tt-place">📍 වල්ගම, මාතර</div>
-                </div>
-                <a href="timetable-ganithagedara.html" class="tt-large-btn">📅 2027 Timetable</a>
-            </div>
-
-            <div class="tt-large-card">
-                <div>
-                    <span class="tt-year-badge">2027 TIMETABLE</span>
-                    <h3>🏫 රෝයල් ඇකඩමි</h3>
-                    <div class="tt-place">📍 රාහුල හන්දිය, මාතර</div>
-                </div>
-                <a href="timetable-royal.html" class="tt-large-btn">📅 2027 Timetable</a>
-            </div>
-
-            <div class="tt-large-card">
-                <div>
-                    <span class="tt-year-badge">2027 TIMETABLE</span>
-                    <h3>🎓 APEX ආයතනය</h3>
-                    <div class="tt-place">📍 මාතර</div>
-                </div>
-                <a href="timetable-apex.html" class="tt-large-btn">📅 2027 Timetable</a>
-            </div>
-        </div>
-
-        <!-- Distinct Color Card Only: අමතර පන්ති කාලසටහන් -->
-        <a href="extra-classes.html" class="extra-card-link">
-            <div class="extra-class-card">
-                <div>
-                    <span class="extra-card-badge">නිවාඩු කාලය</span>
-                    <h3>🗓️ අමතර පන්ති කාලසටහන්</h3>
-                </div>
-                <span class="btn-extra">කාලසටහන බලන්න →</span>
-            </div>
-        </a>
     </div>
 
     <footer>
-        <p>&copy; 2026 <strong>ගණිත ගෙදර (Ganitha Gedara)</strong> - රොෂාන් මාරඹගේ.</p>
+        <p>&copy; 2026 <strong>ගණිත ගෙදර (Ganitha Gedara)</strong> — වල්ගම, මාතර | රොෂාන් මාරඹගේ • <a href="tel:0773389479" class="footer-phone">077 33 89 479</a></p>
     </footer>
 
-    <!-- O/L Exam Countdown Script -->
+    <!-- O/L Exam Countdown & Toolkit Modal Scripts -->
     <script>
         const examDate = new Date("December 07, 2027 08:30:00").getTime();
         let timerInterval;
@@ -607,7 +1148,7 @@
                     clearInterval(timerInterval);
                 }
                 document.getElementById("countdown-timer").innerHTML =
-                    "<div style='color:#fcd34d; font-size:1.2rem; font-weight:700;'>විභාගයට සුභ පැතුම්!</div>";
+                    "<div style='color:#7f1d1d; font-size:1.2rem; font-weight:700;'>විභාගයට සුභ පැතුම්!</div>";
                 return;
             }
 
@@ -624,6 +1165,14 @@
 
         updateCountdown();
         timerInterval = setInterval(updateCountdown, 1000);
+
+        function openToolkitModal() {
+            document.getElementById('toolkitModal').classList.add('open');
+        }
+
+        function closeToolkitModal() {
+            document.getElementById('toolkitModal').classList.remove('open');
+        }
     </script>
 
     <!-- පොදු Newsline ගොනුව සම්බන්ධ කිරීම -->
