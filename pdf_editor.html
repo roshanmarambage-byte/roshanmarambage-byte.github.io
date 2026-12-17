@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ගණිතගෙදර PDF Studio | Ganithagedara PDF Studio — Roshan Marambage</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Noto Sans Sinhala & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- PDF.js (Rendering) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <!-- PDF-Lib (Manipulation, Merge, Split, Export) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+  <!-- Fabric.js (Interactive Object-Level Canvas) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
+
+  <style>
+    * {
+      font-family: 'Noto Sans Sinhala', 'Inter', sans-serif;
+    }
+    .workspace-bg {
+      background-color: #E2E8F0;
+      background-image: radial-gradient(rgba(15, 23, 42, 0.06) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+    .header-gradient {
+      background: linear-gradient(90deg, #0B193C 0%, #162E66 100%);
+    }
+    .tool-btn {
+      transition: all 0.15s ease;
+      border: 1px solid transparent;
+      color: #475569;
+      background-color: transparent;
+    }
+    .tool-btn:hover {
+      background-color: #F1F5F9;
+      color: #0F2557;
+    }
+    .tool-btn.active {
+      background-color: #1E3A8A !important;
+      color: #FFFFFF !important;
+      border-color: #0F2557 !important;
+      box-shadow: 0 2px 6px rgba(15, 37, 87, 0.25);
+    }
+    .tool-btn.active i {
+      color: #FFFFFF !important;
+    }
+    .canvas-container {
+      margin: 0 auto !important;
+      box-shadow: 0 12px 32px -4px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(15, 23, 42, 0.06);
+      border-radius: 4px;
+      background: #FFFFFF;
+    }
+    .thumb-card.active {
+      border-color: #1E3A8A !important;
+      box-shadow: 0 0 0 2px rgba(30, 58, 138, 0.2);
+      background: #EFF6FF !important;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 h-screen flex flex-col overflow-hidden select-none">
+
+  <!-- Hidden File Inputs (Required for Open, Merge, Image & Signature Upload) -->
+  <input type="file" id="pdfInput" accept="application/pdf" class="hidden" />
+  <input type="file" id="mergePdfInput" accept="application/pdf" class="hidden" />
+  <input type="file" id="imageInput" accept="image/*" class="hidden" />
+  <input type="file" id="sigImageInput" accept="image/*" class="hidden" />
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-10 right-5 z-[100] flex items-center gap-2.5 px-4 py-2.5 rounded-xl shadow-2xl border-2 text-sm font-bold">
+    <i id="toastIcon" class="fa-solid fa-circle-check text-yellow-300"></i>
+    <span id="toastMsg"></span>
+  </div>
+
+  <!-- Top Header: Refined Deep Royal Navy with Crisp 2px Gold Accent -->
+  <header class="header-gradient border-b-2 border-amber-500 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 z-30 shrink-0 shadow-md">
+    <!-- Brand Identity -->
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-lg bg-amber-500/15 border border-amber-400/50 flex items-center justify-center shrink-0">
+        <i class="fa-solid fa-file-pdf text-amber-400 text-lg"></i>
+      </div>
+      <div class="leading-tight">
+        <h1 class="text-sm sm:text-base font-bold text-white tracking-tight">
+          ගණිතගෙදර PDF Studio <span class="text-slate-300 font-medium hidden sm:inline">| Ganithagedara</span>
+        </h1>
+        <p class="text-[11px] text-slate-300 font-medium flex flex-wrap items-center gap-1.5">
+          <span class="text-white/90">ගණිතගෙදර - වල්ගම</span>
+          <span class="text-amber-400/60">•</span>
+          <span>රොෂාන් මාරඹගේ (Roshan Marambage)</span>
+          <span class="text-amber-400 font-semibold ml-1">
+            <i class="fa-solid fa-phone text-[9px] mr-1"></i>077 33 89 479
+          </span>
+        </p>
+      </div>
+    </div>
+
+    <!-- Primary File Actions (Restrained Premium Buttons) -->
+    <div class="flex flex-wrap items-center gap-1.5">
+      <button onclick="document.getElementById('pdfInput').click()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-medium flex items-center gap-1.5 border border-white/15 transition" title="Open PDF File">
+        <i class="fa-solid fa-folder-open text-amber-400"></i>
+        <span>විවෘත | Open</span>
+      </button>
+
+      <button onclick="triggerMergePdf()" id="btnMerge" disabled class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 disabled:opacity-35 disabled:cursor-not-allowed text-white text-xs font-medium flex items-center gap-1.5 border border-white/15 transition" title="Merge Another PDF">
+        <i class="fa-solid fa-object-group text-slate-300"></i>
+        <span class="hidden sm:inline">එකතු | Merge</span>
+      </button>
+
+      <button onclick="openSplitModal()" id="btnSplit" disabled class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 disabled:opacity-35 disabled:cursor-not-allowed text-white text-xs font-medium flex items-center gap-1.5 border border-white/15 transition" title="Split / Extract Pages">
+        <i class="fa-solid fa-scissors text-slate-300"></i>
+        <span class="hidden sm:inline">වෙන් | Split</span>
+      </button>
+
+      <button onclick="toggleGridView()" id="btnGridView" disabled class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 disabled:opacity-35 disabled:cursor-not-allowed text-white text-xs font-medium flex items-center gap-1.5 border border-white/15 transition" title="Organize All Pages in Grid View">
+        <i class="fa-solid fa-grip text-amber-400"></i>
+        <span class="hidden sm:inline">පිටු සැකසීම | Organize</span>
+      </button>
+
+      <div class="h-5 w-px bg-white/20 mx-1 hidden md:block"></div>
+
+      <!-- Undo / Redo -->
+      <div class="flex items-center gap-1">
+        <button onclick="undo()" id="btnUndo" disabled class="p-1.5 px-2 rounded-lg bg-white/10 hover:bg-white/20 disabled:opacity-35 text-slate-200 text-xs border border-white/10 transition" title="Undo (Ctrl+Z)">
+          <i class="fa-solid fa-rotate-left"></i>
+        </button>
+        <button onclick="redo()" id="btnRedo" disabled class="p-1.5 px-2 rounded-lg bg-white/10 hover:bg-white/20 disabled:opacity-35 text-slate-200 text-xs border border-white/10 transition" title="Redo (Ctrl+Y)">
+          <i class="fa-solid fa-rotate-right"></i>
+        </button>
+      </div>
+
+      <!-- Download PDF Primary Gold CTA -->
+      <button onclick="exportPDF()" id="btnExport" disabled class="ml-1 px-4 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 disabled:opacity-35 disabled:cursor-not-allowed text-slate-950 text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
+        <i class="fa-solid fa-download"></i>
+        <span>බාගන්න | Download PDF</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Minimalist White Toolbar -->
+  <div id="toolsBar" class="bg-white border-b border-slate-200 px-3 py-1.5 flex items-center justify-between gap-2 overflow-x-auto shrink-0 z-20">
+    <div class="flex items-center gap-1">
+      <button data-tool="select" onclick="setTool('select')" class="tool-btn active px-2.5 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 shrink-0" title="Select / Move Objects">
+        <i class="fa-solid fa-arrow-pointer"></i>
+        <span>තෝරන්න | Select</span>
+      </button>
+
+      <button data-tool="text" onclick="setTool('text')" class="tool-btn px-2.5 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 shrink-0" title="Add Sinhala / English Text">
+        <i class="fa-solid fa-font"></i>
+        <span>අකුරු | Text</span>
+      </button>
+
+      <button data-tool="whiteout" onclick="setTool('whiteout')" class="tool-btn px-2.5 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 shrink-0" title="White-out / Erase Existing PDF Content">
+        <i class="fa-solid fa-eraser"></i>
+        <span>මකන්න | White-out</span>
+      </button>
+
+      <button data-tool="highlight" onclick="setTool('highlight')" class="tool-btn px-2.5 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 shrink-0" title="Highlight Area">
+        <i class="fa-solid fa-highlighter"></i>
+        <span>හයිලයිට් | Highlight</span>
+      </button>
+
+      <button data-tool="draw" onclick="setTool('draw')" class="tool-btn px-2.5 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 shrink-0" title="Freehand Pen Drawing">
+        <i class="fa-solid fa-pen"></i>
+        <span>අඳින්න | Draw</span>
+      </button>
+
+      <div class="h-5 w-px bg-slate-200 mx-1"></div>
+
+      <button data-tool="rect" onclick="setTool('rect')" class="tool-btn px-2 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1 shrink-0" title="Rectangle">
+        <i class="fa-regular fa-square"></i>
+      </button>
+      <button data-tool="circle" onclick="setTool('circle')" class="tool-btn px-2 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1 shrink-0" title="Circle / Ellipse">
+        <i class="fa-regular fa-circle"></i>
+      </button>
+      <button data-tool="line" onclick="setTool('line')" class="tool-btn px-2 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1 shrink-0" title="Line">
+        <i class="fa-solid fa-minus -rotate-45"></i>
+      </button>
+      <button data-tool="arrow" onclick="setTool('arrow')" class="tool-btn px-2 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1 shrink-0" title="Arrow">
+        <i class="fa-solid fa-arrow-right"></i>
+      </button>
+
+      <div class="h-5 w-px bg-slate-200 mx-1"></div>
+
+      <button onclick="document.getElementById('imageInput').click()" class="tool-btn px-2.5 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 shrink-0" title="Insert Image / Logo">
+        <i class="fa-regular fa-image"></i>
+        <span>පින්තූර | Image</span>
+      </button>
+
+      <button onclick="openSignatureModal()" class="tool-btn px-2.5 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 shrink-0" title="Add Signature">
+        <i class="fa-solid fa-signature"></i>
+        <span>අත්සන | Signature</span>
+      </button>
+
+      <div class="h-5 w-px bg-slate-200 mx-1"></div>
+
+      <button id="btnToggleGuides" onclick="toggleObjectGuides()" class="tool-btn px-2.5 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 shrink-0" title="Show/Hide Light Object Margins & Guides">
+        <i class="fa-solid fa-border-all"></i>
+        <span>මායිම් | Guides</span>
+      </button>
+    </div>
+
+    <!-- Zoom Controls -->
+    <div class="flex items-center gap-1 shrink-0 pl-2">
+      <button onclick="changeZoom(-0.15)" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-600 text-xs transition" title="Zoom Out">
+        <i class="fa-solid fa-magnifying-glass-minus"></i>
+      </button>
+      <span id="zoomLabel" class="text-xs font-semibold text-slate-700 w-11 text-center">100%</span>
+      <button onclick="changeZoom(0.15)" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-600 text-xs transition" title="Zoom In">
+        <i class="fa-solid fa-magnifying-glass-plus"></i>
+      </button>
+      <button onclick="fitToWidth()" class="px-2 py-1 rounded-md border border-slate-200 hover:bg-slate-100 text-slate-700 font-semibold text-[11px] ml-1 transition" title="Fit to Width">
+        Fit
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Workspace Area -->
+  <div class="flex-1 flex overflow-hidden relative">
+
+    <!-- Left Sidebar: Clean Slate Thumbnails -->
+    <aside id="leftSidebar" class="w-52 sm:w-56 bg-white border-r border-slate-200 flex flex-col shrink-0 z-10 hidden lg:flex">
+      <div class="px-3 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+        <span class="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
+          <i class="fa-regular fa-copy text-slate-500"></i>
+          පිටු | Pages
+          <span id="pageCountBadge" class="ml-1 px-1.5 py-0.5 bg-slate-200 text-slate-700 rounded text-[10px] font-bold">0</span>
+        </span>
+        <button onclick="addBlankPage()" id="btnAddBlank" disabled class="px-2 py-1 rounded-md border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 disabled:opacity-40 text-[10px] font-semibold flex items-center gap-1 transition" title="Add Blank Page">
+          <i class="fa-solid fa-plus text-[9px]"></i> නව පිටුව
+        </button>
+      </div>
+      <div id="thumbnailsList" class="flex-1 overflow-y-auto p-2.5 space-y-2.5 bg-slate-50/60">
+        <div class="text-center text-slate-400 text-xs py-12 px-2">
+          <i class="fa-regular fa-file-pdf text-2xl mb-2 block text-slate-300"></i>
+          PDF ගොනුවක් විවෘත කරන්න<br/>Open a PDF to view pages
+        </div>
+      </div>
+    </aside>
+
+    <!-- Center Canvas Workspace -->
+    <main id="canvasWorkspace" class="flex-1 workspace-bg overflow-auto relative flex flex-col items-center p-4 sm:p-8">
+
+      <!-- Clean Premium Welcome / Drop-Zone Card -->
+      <div id="welcomeScreen" class="max-w-xl w-full my-auto bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xl">
+        <div class="header-gradient px-6 py-6 text-center border-b-2 border-amber-500">
+          <div class="w-12 h-12 mx-auto mb-3 rounded-xl bg-amber-500/15 border border-amber-400/50 flex items-center justify-center">
+            <i class="fa-solid fa-file-pdf text-amber-400 text-2xl"></i>
+          </div>
+          <h2 class="text-xl font-bold text-white tracking-tight">
+            ගණිතගෙදර PDF Studio
+          </h2>
+          <p class="text-xs font-medium text-slate-300 mt-0.5">Ganithagedara PDF Studio — Bilingual Professional Editor</p>
+          <div class="mt-3 inline-flex flex-wrap justify-center items-center gap-2 text-[11px] text-slate-200 font-medium">
+            <span>ගණිතගෙදර - වල්ගම</span>
+            <span class="text-amber-400">•</span>
+            <span>රොෂාන් මාරඹගේ (Roshan Marambage)</span>
+            <span class="text-amber-400">•</span>
+            <span class="text-amber-400 font-semibold">077 33 89 479</span>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8 text-center">
+          <div id="dropZone" class="border-2 border-dashed border-slate-300 hover:border-[#1E3A8A] rounded-xl p-8 mb-5 cursor-pointer transition bg-slate-50/70" onclick="document.getElementById('pdfInput').click()">
+            <i class="fa-solid fa-cloud-arrow-up text-3xl text-[#1E3A8A] mb-2.5"></i>
+            <p class="text-sm font-semibold text-slate-800">PDF ගොනුව මෙතැනට ඇද දමන්න (Drag & Drop PDF here)</p>
+            <p class="text-xs text-slate-500 mt-1">හෝ මෙහි ක්ලික් කර පරිගණකයෙන් තෝරන්න (or click to browse)</p>
+          </div>
+
+          <div class="flex flex-wrap justify-center gap-2.5 mb-5">
+            <button onclick="document.getElementById('pdfInput').click()" class="px-5 py-2.5 rounded-lg bg-[#0F2557] hover:bg-[#1E3A8A] text-white text-xs font-semibold shadow-sm transition flex items-center gap-2">
+              <i class="fa-solid fa-folder-open text-amber-400"></i> PDF විවෘත කරන්න | Open PDF
+            </button>
+            <button onclick="createNewBlankDocument()" class="px-5 py-2.5 rounded-lg bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 text-xs font-semibold transition flex items-center gap-2">
+              <i class="fa-solid fa-file-circle-plus text-slate-600"></i> හිස් PDF එකක් | Blank PDF
+            </button>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 text-left text-[11px] text-slate-600 leading-relaxed">
+            <i class="fa-solid fa-shield-halved text-[#1E3A8A] mr-1"></i>
+            <strong>100% ආරක්ෂිතයි (Client-Side):</strong> ඔබගේ PDF ගොනු කිසිදු server එකකට upload නොවේ. සිංහල/English අකුරු, White-out, Draw, Shapes, Images සහ Signatures භාවිත කර 2x උසස් ගුණාත්මකභාවයෙන් බාගත කරගන්න.
+          </div>
+        </div>
+      </div>
+
+      <!-- Active PDF Page Canvas Container -->
+      <div id="editorContainer" class="hidden flex-col items-center">
+        <div class="mb-3 bg-[#0F2557] text-white px-4 py-1.5 rounded-full shadow-md flex items-center gap-3 text-xs font-medium border border-white/10">
+          <button onclick="goToPage(currentPageIndex - 1)" class="hover:text-amber-400 px-1 transition" title="Previous Page">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+          <span id="pageIndicator" class="font-semibold">පිටුව / Page 1 / 1</span>
+          <button onclick="goToPage(currentPageIndex + 1)" class="hover:text-amber-400 px-1 transition" title="Next Page">
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+          <div class="h-3.5 w-px bg-white/25"></div>
+          <button onclick="rotateCurrentPage(-90)" class="hover:text-amber-400 transition" title="Rotate Left">
+            <i class="fa-solid fa-rotate-left"></i>
+          </button>
+          <button onclick="rotateCurrentPage(90)" class="hover:text-amber-400 transition" title="Rotate Right">
+            <i class="fa-solid fa-rotate-right"></i>
+          </button>
+        </div>
+
+        <div id="canvasWrapper" class="relative">
+          <canvas id="pdfCanvas"></canvas>
+          <div id="guidesOverlay" class="pointer-events-none absolute inset-0 overflow-hidden z-10 hidden"></div>
+        </div>
+      </div>
+
+      <!-- Full Grid View for Organizing & Merging All Pages -->
+      <div id="gridViewContainer" class="hidden w-full max-w-6xl mx-auto pb-8">
+        <div class="bg-white border border-slate-200 rounded-xl p-4 mb-5 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+          <div>
+            <h3 class="text-sm font-bold text-[#0F2557] flex items-center gap-2">
+              <i class="fa-solid fa-grip text-amber-500"></i>
+              සියලුම පිටු සැකසීම | Organize All Pages
+            </h3>
+            <p class="text-[11px] text-slate-500">පිටු අනුපිළිවෙල වෙනස් කිරීමට, Rotate කිරීමට, මැකීමට හෝ Merge කිරීමට මෙතැනින් පහසුවෙන් කළ හැක.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="triggerMergePdf()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold flex items-center gap-1.5 border border-slate-300 transition">
+              <i class="fa-solid fa-object-group text-[#1E3A8A]"></i> Merge PDF
+            </button>
+            <button onclick="addBlankPage()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold flex items-center gap-1.5 border border-slate-300 transition">
+              <i class="fa-solid fa-plus text-[#1E3A8A]"></i> නව පිටුව
+            </button>
+            <button onclick="toggleGridView()" class="px-4 py-1.5 rounded-lg bg-[#0F2557] hover:bg-[#1E3A8A] text-white text-xs font-semibold flex items-center gap-1.5 transition">
+              <i class="fa-solid fa-pen-to-square text-amber-400"></i> Editor එකට | Back to Edit
+            </button>
+          </div>
+        </div>
+        <div id="pagesGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-4"></div>
+      </div>
+    </main>
+
+    <!-- Right Sidebar: Clean Minimalist Properties Panel -->
+    <aside id="rightSidebar" class="w-64 bg-white border-l border-slate-200 flex flex-col overflow-y-auto shrink-0 z-10 hidden md:flex">
+      <div class="px-3 py-2.5 bg-slate-50 border-b border-slate-200 text-slate-800 font-semibold text-xs flex items-center gap-2">
+        <i class="fa-solid fa-sliders text-slate-500"></i>
+        සැකසුම් | Properties
+      </div>
+
+      <div class="p-3.5 space-y-4 flex-1">
+        <!-- Refined Quick-Swatch Palette -->
+        <div>
+          <label class="text-[11px] font-semibold text-slate-600 block mb-1.5">වර්ණ | Color Palette</label>
+          <div class="grid grid-cols-5 gap-1.5 mb-2">
+            <button onclick="setQuickColor('#0F2557')" class="h-6 rounded-md bg-[#0F2557] border border-slate-300 hover:scale-105 transition" title="Navy Blue"></button>
+            <button onclick="setQuickColor('#1E3A8A')" class="h-6 rounded-md bg-[#1E3A8A] border border-slate-300 hover:scale-105 transition" title="Royal Blue"></button>
+            <button onclick="setQuickColor('#0F172A')" class="h-6 rounded-md bg-[#0F172A] border border-slate-300 hover:scale-105 transition" title="Charcoal"></button>
+            <button onclick="setQuickColor('#475569')" class="h-6 rounded-md bg-[#475569] border border-slate-300 hover:scale-105 transition" title="Slate"></button>
+            <button onclick="setQuickColor('#FFFFFF')" class="h-6 rounded-md bg-white border border-slate-300 hover:scale-105 transition" title="White"></button>
+            <button onclick="setQuickColor('#D97706')" class="h-6 rounded-md bg-[#D97706] border border-slate-300 hover:scale-105 transition" title="Gold"></button>
+            <button onclick="setQuickColor('#991B1B')" class="h-6 rounded-md bg-[#991B1B] border border-slate-300 hover:scale-105 transition" title="Deep Red"></button>
+            <button onclick="setQuickColor('#065F46')" class="h-6 rounded-md bg-[#065F46] border border-slate-300 hover:scale-105 transition" title="Forest Green"></button>
+            <button onclick="setQuickColor('#6B21A8')" class="h-6 rounded-md bg-[#6B21A8] border border-slate-300 hover:scale-105 transition" title="Royal Purple"></button>
+            <button onclick="setQuickColor('#000000')" class="h-6 rounded-md bg-black border border-slate-300 hover:scale-105 transition" title="Black"></button>
+          </div>
+          <div class="flex items-center gap-2 bg-slate-50 px-2 py-1.5 rounded-lg border border-slate-200">
+            <input type="color" id="propStrokeColor" value="#0F2557" class="w-7 h-6 rounded cursor-pointer border-0 bg-transparent" onchange="updateActiveObjectProps()" />
+            <span class="text-[11px] font-medium text-slate-600">Stroke / Text Color</span>
+          </div>
+        </div>
+
+        <!-- Fill Color -->
+        <div>
+          <label class="text-[11px] font-semibold text-slate-600 block mb-1">ඇතුළත වර්ණය | Fill Color</label>
+          <div class="flex items-center gap-2 bg-slate-50 px-2 py-1.5 rounded-lg border border-slate-200">
+            <input type="color" id="propFillColor" value="#FFFFFF" class="w-7 h-6 rounded cursor-pointer border-0 bg-transparent" onchange="updateActiveObjectProps()" />
+            <label class="text-[11px] font-medium text-slate-700 flex items-center gap-1.5 cursor-pointer">
+              <input type="checkbox" id="propTransparentFill" checked onchange="updateActiveObjectProps()" class="rounded accent-[#0F2557]" />
+              Transparent
+            </label>
+          </div>
+        </div>
+
+        <!-- Stroke Width & Opacity -->
+        <div class="space-y-2.5">
+          <div>
+            <div class="flex justify-between text-[11px] font-semibold text-slate-600 mb-1">
+              <span>ඝනකම | Stroke Width</span>
+              <span id="strokeWidthVal" class="text-[#0F2557]">3px</span>
+            </div>
+            <input type="range" id="propStrokeWidth" min="1" max="30" value="3" class="w-full accent-[#0F2557]" oninput="document.getElementById('strokeWidthVal').textContent=this.value+'px'; updateActiveObjectProps()" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-[11px] font-semibold text-slate-600 mb-1">
+              <span>පැහැදිලි බව | Opacity</span>
+              <span id="opacityVal" class="text-[#0F2557]">100%</span>
+            </div>
+            <input type="range" id="propOpacity" min="10" max="100" value="100" class="w-full accent-[#0F2557]" oninput="document.getElementById('opacityVal').textContent=this.value+'%'; updateActiveObjectProps()" />
+          </div>
+        </div>
+
+        <!-- Typography -->
+        <div class="border-t border-slate-200 pt-3.5 space-y-2.5">
+          <h4 class="text-[11px] font-semibold text-slate-700 flex items-center gap-1.5">
+            <i class="fa-solid fa-font text-slate-500"></i> අකුරු | Typography
+          </h4>
+          <div>
+            <select id="propFontFamily" onchange="updateActiveObjectProps()" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 text-xs font-medium text-slate-800 focus:outline-none focus:border-[#1E3A8A]">
+              <option value="Noto Sans Sinhala">Noto Sans Sinhala (සිංහල & EN)</option>
+              <option value="Inter">Inter (English)</option>
+              <option value="Arial">Arial</option>
+              <option value="Georgia">Georgia</option>
+              <option value="Courier New">Courier New</option>
+            </select>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="flex-1">
+              <label class="text-[10px] font-medium text-slate-500 block mb-0.5">ප්‍රමාණය | Size</label>
+              <input type="number" id="propFontSize" value="22" min="8" max="120" onchange="updateActiveObjectProps()" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 text-xs font-semibold text-slate-800" />
+            </div>
+            <div class="pt-4">
+              <button id="btnBold" onclick="toggleBold()" class="px-3.5 py-1.5 rounded-lg bg-slate-100 border border-slate-300 text-slate-800 text-xs font-bold hover:bg-slate-200 transition" title="Bold">
+                B
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Layer Controls -->
+        <div class="border-t border-slate-200 pt-3.5 space-y-2">
+          <h4 class="text-[11px] font-semibold text-slate-700 flex items-center gap-1.5">
+            <i class="fa-solid fa-layer-group text-slate-500"></i> ස්ථර | Layers
+          </h4>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button onclick="bringSelectedForward()" class="py-1.5 px-2 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 text-[11px] font-medium flex items-center justify-center gap-1 transition">
+              <i class="fa-solid fa-arrow-up text-[10px]"></i> ඉදිරියට
+            </button>
+            <button onclick="sendSelectedBackward()" class="py-1.5 px-2 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 text-[11px] font-medium flex items-center justify-center gap-1 transition">
+              <i class="fa-solid fa-arrow-down text-[10px]"></i> පසුපසට
+            </button>
+          </div>
+        </div>
+
+        <!-- Destructive Action: Subtle Deep Red -->
+        <div class="border-t border-slate-200 pt-3.5">
+          <button onclick="deleteSelectedObject()" class="w-full py-2 rounded-lg bg-white hover:bg-red-50 border border-red-200 text-[#991B1B] text-xs font-semibold flex items-center justify-center gap-2 transition">
+            <i class="fa-regular fa-trash-can"></i> මකන්න | Delete Object
+          </button>
+        </div>
+      </div>
+
+      <!-- Footer Brand Badge inside Sidebar -->
+      <div class="bg-[#0B193C] text-center p-2.5 border-t border-amber-500/50">
+        <p class="text-[11px] font-semibold text-white">ගණිතගෙදර - වල්ගම</p>
+        <p class="text-[10px] text-amber-400 font-medium">රොෂාන් මාරඹගේ • 077 33 89 479</p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Signature Pad Modal -->
+  <div id="signatureModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white border border-slate-200 rounded-xl w-full max-w-md shadow-2xl overflow-hidden">
+      <div class="header-gradient px-5 py-3 flex items-center justify-between border-b-2 border-amber-500">
+        <h3 class="text-sm font-semibold text-white flex items-center gap-2">
+          <i class="fa-solid fa-signature text-amber-400"></i> අත්සන එක් කරන්න | Add Signature
+        </h3>
+        <button onclick="closeSignatureModal()" class="text-slate-300 hover:text-white"><i class="fa-solid fa-xmark text-base"></i></button>
+      </div>
+      <div class="p-4">
+        <p class="text-xs text-slate-600 mb-2">පහතින් ඔබේ අත්සන අඳින්න හෝ පින්තූරයක් upload කරන්න:</p>
+        <div class="border border-dashed border-slate-300 rounded-lg overflow-hidden bg-slate-50">
+          <canvas id="signatureCanvas" width="400" height="180" class="w-full h-44"></canvas>
+        </div>
+        <div class="flex items-center justify-between mt-3">
+          <div class="flex items-center gap-2">
+            <button onclick="clearSignature()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium transition">මකන්න | Clear</button>
+            <button onclick="document.getElementById('sigImageInput').click()" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-medium transition">Upload</button>
+          </div>
+          <button onclick="insertSignatureToPage()" class="px-4 py-1.5 rounded-lg bg-[#0F2557] hover:bg-[#1E3A8A] text-white text-xs font-semibold transition">PDF එකට දමන්න | Insert</button>
+        </div>
+        <div class="mt-3 pt-2 border-t border-slate-100 text-center text-[10px] font-medium text-slate-400">
+          ගණිතගෙදර - වල්ගම | රොෂාන් මාරඹගේ (077 33 89 479)
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Split / Extract Pages Modal -->
+  <div id="splitModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white border border-slate-200 rounded-xl w-full max-w-sm shadow-2xl overflow-hidden">
+      <div class="header-gradient px-5 py-3 flex items-center justify-between border-b-2 border-amber-500">
+        <h3 class="text-sm font-semibold text-white flex items-center gap-2">
+          <i class="fa-solid fa-scissors text-amber-400"></i> පිටු වෙන් කරන්න | Split PDF
+        </h3>
+        <button onclick="closeSplitModal()" class="text-slate-300 hover:text-white"><i class="fa-solid fa-xmark text-base"></i></button>
+      </div>
+      <div class="p-4 space-y-3">
+        <p class="text-xs text-slate-600">වෙන් කරගැනීමට අවශ්‍ය පිටු අංක ඇතුළත් කරන්න (උදා: 1-3, 5):</p>
+        <input type="text" id="splitRangeInput" placeholder="e.g., 1-2, 4" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-sm font-semibold text-slate-900 focus:outline-none focus:border-[#1E3A8A]" />
+        <p class="text-[11px] font-medium text-slate-500">මුළු පිටු ගණන / Total Pages: <span id="splitTotalPages" class="font-bold text-slate-800">0</span></p>
+        <div class="flex justify-end gap-2 pt-2">
+          <button onclick="closeSplitModal()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium">අවලංගු | Cancel</button>
+          <button onclick="executeSplitPDF()" class="px-4 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold">වෙන් කර බාගන්න | Extract</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Footer -->
+  <footer class="bg-[#0B193C] text-slate-300 border-t border-white/10 px-4 py-1.5 text-[10px] sm:text-[11px] flex flex-wrap justify-between items-center gap-2 shrink-0">
+    <span class="font-medium text-white">ගණිතගෙදර - වල්ගම | Ganithagedara - Walgama</span>
+    <span>රොෂාන් මාරඹගේ (Roshan Marambage) • <strong class="text-amber-400">077 33 89 479</strong></span>
+  </footer>
+
+  <script>
+    // Configure PDF.js worker
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+    // Global State
+    let masterPdfBytes = null;
+    let pdfJsDoc = null;
+    let pagesState = []; // { origPageIndex, rotation, canvasJSON, history:[], historyIdx:-1 }
+    let currentPageIndex = 0;
+    let fabricCanvas = null;
+    let activeTool = 'select';
+    let currentZoom = 1.0;
+    let isDrawingShape = false;
+    let shapeStart = null;
+    let tempShape = null;
+    let isBoldActive = false;
+    let isRestoringHistory = false;
+    let isGridViewActive = false;
+    let showGuides = false;
+    let pdfFileName = 'ganithagedara-edited.pdf';
+
+    // Signature Pad State
+    let sigCanvas, sigCtx, isSigDrawing = false;
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initFileInputs();
+      initDragAndDrop();
+      initSignaturePad();
+      initKeyboardShortcuts();
+    });
+
+    // Toast Helper
+    let toastTimer = null;
+    function showToast(msg, type = 'success') {
+      const toast = document.getElementById('toast');
+      const icon = document.getElementById('toastIcon');
+      const text = document.getElementById('toastMsg');
+      text.textContent = msg;
+      toast.className = 'fixed bottom-10 right-5 z-[100] flex items-center gap-2.5 px-4 py-2.5 rounded-xl shadow-2xl border-2 text-sm font-bold';
+      if (type === 'success') {
+        toast.classList.add('bg-emerald-600', 'border-yellow-300', 'text-white');
+        icon.className = 'fa-solid fa-circle-check text-yellow-300';
+      } else if (type === 'error') {
+        toast.classList.add('bg-red-700', 'border-yellow-300', 'text-white');
+        icon.className = 'fa-solid fa-triangle-exclamation text-yellow-300';
+      } else {
+        toast.classList.add('bg-blue-800', 'border-yellow-300', 'text-white');
+        icon.className = 'fa-solid fa-spinner fa-spin text-yellow-300';
+      }
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      if (type !== 'loading') {
+        toastTimer = setTimeout(() => toast.classList.add('hidden'), 3200);
+      }
+    }
+
+    function initFileInputs() {
+      document.getElementById('pdfInput').addEventListener('change', e => {
+        if (e.target.files[0]) loadPdfFile(e.target.files[0]);
+        e.target.value = '';
+      });
+      document.getElementById('mergePdfInput').addEventListener('change', e => {
+        if (e.target.files[0]) mergePdfFile(e.target.files[0]);
+        e.target.value = '';
+      });
+      document.getElementById('imageInput').addEventListener('change', e => {
+        if (e.target.files[0]) insertImageToCanvas(e.target.files[0]);
+        e.target.value = '';
+      });
+      document.getElementById('sigImageInput').addEventListener('change', e => {
+        if (e.target.files[0]) {
+          const reader = new FileReader();
+          reader.onload = ev => {
+            fabric.Image.fromURL(ev.target.result, img => {
+              img.scaleToWidth(180);
+              img.set({ left: 100, top: 100 });
+              fabricCanvas.add(img).setActiveObject(img).renderAll();
+              savePageStateHistory();
+              closeSignatureModal();
+              showToast('අත්සන එක් කරන ලදී! | Signature added.');
+            });
+          };
+          reader.readAsDataURL(e.target.files[0]);
+        }
+        e.target.value = '';
+      });
+    }
+
+    function initDragAndDrop() {
+      const dz = document.getElementById('dropZone');
+      ['dragenter', 'dragover'].forEach(evt => {
+        dz.addEventListener(evt, e => {
+          e.preventDefault();
+          dz.classList.add('border-red-500', 'bg-yellow-50');
+        });
+      });
+      ['dragleave', 'drop'].forEach(evt => {
+        dz.addEventListener(evt, e => {
+          e.preventDefault();
+          dz.classList.remove('border-red-500', 'bg-yellow-50');
+        });
+      });
+      dz.addEventListener('drop', e => {
+        const file = e.dataTransfer.files[0];
+        if (file && file.type === 'application/pdf') {
+          loadPdfFile(file);
+        } else {
+          showToast('කරුණාකර වලංගු PDF ගොනුවක් තෝරන්න | Select a valid PDF.', 'error');
+        }
+      });
+    }
+
+    function initKeyboardShortcuts() {
+      window.addEventListener('keydown', e => {
+        if (!fabricCanvas) return;
+        const activeObj = fabricCanvas.getActiveObject();
+        if (activeObj && activeObj.isEditing) return;
+
+        if (e.key === 'Delete' || e.key === 'Backspace') {
+          if (activeObj) {
+            e.preventDefault();
+            deleteSelectedObject();
+          }
+        }
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+          e.preventDefault();
+          undo();
+        }
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') {
+          e.preventDefault();
+          redo();
+        }
+      });
+    }
+
+    // --- Load PDF Document ---
+    async function loadPdfFile(file) {
+      try {
+        showToast('PDF ගොනුව විවෘත කරමින්... | Opening PDF...', 'loading');
+        pdfFileName = file.name.replace(/\.pdf$/i, '') + '-ganithagedara.pdf';
+        const arrayBuffer = await file.arrayBuffer();
+        masterPdfBytes = new Uint8Array(arrayBuffer);
+
+        pdfJsDoc = await pdfjsLib.getDocument({ data: masterPdfBytes.slice() }).promise;
+        pagesState = [];
+        for (let i = 0; i < pdfJsDoc.numPages; i++) {
+          pagesState.push({
+            origPageIndex: i,
+            rotation: 0,
+            canvasJSON: null,
+            history: [],
+            historyIdx: -1
+          });
+        }
+        currentPageIndex = 0;
+        currentZoom = 1.0;
+        enableEditorUI();
+        await renderCurrentPage();
+        await renderThumbnails();
+        showToast(`පිටු ${pdfJsDoc.numPages}ක් සාර්ථකව විවෘත විය!`);
+      } catch (err) {
+        console.error(err);
+        showToast('PDF ගොනුව විවෘත කළ නොහැක | Failed to open PDF.', 'error');
+      }
+    }
+
+    async function createNewBlankDocument() {
+      try {
+        showToast('හිස් PDF ගොනුවක් සාදමින්... | Creating Blank PDF...', 'loading');
+        const newDoc = await PDFLib.PDFDocument.create();
+        newDoc.addPage([595.28, 841.89]); // A4
+        masterPdfBytes = await newDoc.save();
+        pdfFileName = 'ganithagedara-blank.pdf';
+
+        pdfJsDoc = await pdfjsLib.getDocument({ data: masterPdfBytes.slice() }).promise;
+        pagesState = [{
+          origPageIndex: 0,
+          rotation: 0,
+          canvasJSON: null,
+          history: [],
+          historyIdx: -1
+        }];
+        currentPageIndex = 0;
+        currentZoom = 1.0;
+        enableEditorUI();
+        await renderCurrentPage();
+        await renderThumbnails();
+        showToast('නව A4 හිස් PDF ගොනුව සූදානම්! | Blank PDF ready.');
+      } catch (err) {
+        showToast('දෝෂයක් ඇතිවිය | Error creating PDF.', 'error');
+      }
+    }
+
+    function enableEditorUI() {
+      document.getElementById('welcomeScreen').classList.add('hidden');
+      document.getElementById('editorContainer').classList.remove('hidden');
+      document.getElementById('editorContainer').classList.add('flex');
+      ['btnMerge', 'btnSplit', 'btnGridView', 'btnExport', 'btnAddBlank'].forEach(id => {
+        document.getElementById(id).disabled = false;
+      });
+    }
+
+    // --- Toggle All-Pages Grid View (Organize Mode) ---
+    async function toggleGridView() {
+      const editor = document.getElementById('editorContainer');
+      const grid = document.getElementById('gridViewContainer');
+      const btn = document.getElementById('btnGridView');
+
+      isGridViewActive = !isGridViewActive;
+
+      if (isGridViewActive) {
+        saveCurrentCanvasJSON();
+        editor.classList.add('hidden');
+        editor.classList.remove('flex');
+        grid.classList.remove('hidden');
+        btn.classList.add('bg-amber-500', 'text-slate-950', 'border-amber-400');
+        btn.classList.remove('bg-white/10', 'text-white');
+        await renderPagesGrid();
+      } else {
+        grid.classList.add('hidden');
+        editor.classList.remove('hidden');
+        editor.classList.add('flex');
+        btn.classList.remove('bg-amber-500', 'text-slate-950', 'border-amber-400');
+        btn.classList.add('bg-white/10', 'text-white');
+        await renderCurrentPage();
+      }
+    }
+
+    async function renderPagesGrid() {
+      const container = document.getElementById('pagesGrid');
+      container.innerHTML = '';
+      for (let i = 0; i < pagesState.length; i++) {
+        const st = pagesState[i];
+        const page = await pdfJsDoc.getPage(st.origPageIndex + 1);
+        const vp = page.getViewport({ scale: 0.45, rotation: st.rotation });
+        const canvas = document.createElement('canvas');
+        canvas.width = vp.width;
+        canvas.height = vp.height;
+        canvas.className = 'w-full h-auto rounded border border-slate-200 bg-white shadow-sm';
+        await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+
+        const card = document.createElement('div');
+        card.className = `bg-white rounded-xl p-2.5 border-2 transition flex flex-col gap-2 shadow-sm hover:shadow-md ${i === currentPageIndex ? 'border-[#1E3A8A] ring-2 ring-blue-100' : 'border-slate-200'}`;
+        card.innerHTML = `
+          <div class="cursor-pointer overflow-hidden rounded-lg bg-slate-100 flex items-center justify-center min-h-[160px]" onclick="openPageFromGrid(${i})" title="Click to Edit Page ${i + 1}"></div>
+          <div class="flex items-center justify-between pt-1 border-t border-slate-100">
+            <span class="text-xs font-bold text-[#0F2557]">පිටුව ${i + 1}</span>
+            <div class="flex items-center gap-1">
+              <button onclick="movePage(${i}, -1)" class="w-6 h-6 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] flex items-center justify-center" title="Move Left"><i class="fa-solid fa-arrow-left"></i></button>
+              <button onclick="movePage(${i}, 1)" class="w-6 h-6 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] flex items-center justify-center" title="Move Right"><i class="fa-solid fa-arrow-right"></i></button>
+              <button onclick="rotatePage(${i}, 90)" class="w-6 h-6 rounded bg-slate-100 hover:bg-slate-200 text-[#1E3A8A] text-[10px] flex items-center justify-center" title="Rotate"><i class="fa-solid fa-rotate-right"></i></button>
+              <button onclick="deletePage(${i})" class="w-6 h-6 rounded bg-red-50 hover:bg-red-100 text-[#991B1B] text-[10px] flex items-center justify-center" title="Delete"><i class="fa-solid fa-trash"></i></button>
+            </div>
+          </div>
+        `;
+        card.querySelector('div').appendChild(canvas);
+        container.appendChild(card);
+      }
+    }
+
+    async function openPageFromGrid(idx) {
+      currentPageIndex = idx;
+      if (isGridViewActive) {
+        await toggleGridView();
+      }
+    }
+
+    // --- Merge PDF ---
+    function triggerMergePdf() {
+      document.getElementById('mergePdfInput').click();
+    }
+
+    async function mergePdfFile(file) {
+      try {
+        showToast('PDF ගොනු එකතු කරමින්... | Merging PDF...', 'loading');
+        saveCurrentCanvasJSON();
+        const mergeBuf = await file.arrayBuffer();
+        const baseDoc = await PDFLib.PDFDocument.load(masterPdfBytes);
+        const addDoc = await PDFLib.PDFDocument.load(new Uint8Array(mergeBuf));
+        const copiedPages = await baseDoc.copyPages(addDoc, addDoc.getPageIndices());
+        const startIdx = baseDoc.getPageCount();
+        copiedPages.forEach((p, idx) => {
+          baseDoc.addPage(p);
+          pagesState.push({
+            origPageIndex: startIdx + idx,
+            rotation: 0,
+            canvasJSON: null,
+            history: [],
+            historyIdx: -1
+          });
+        });
+        masterPdfBytes = await baseDoc.save();
+        pdfJsDoc = await pdfjsLib.getDocument({ data: masterPdfBytes.slice() }).promise;
+        await renderThumbnails();
+        if (isGridViewActive) await renderPagesGrid();
+        updatePageIndicator();
+        showToast(`පිටු ${copiedPages.length}ක් සාර්ථකව එකතු කරන ලදී! | Merged ${copiedPages.length} pages.`);
+      } catch (err) {
+        console.error(err);
+        showToast('Merge කිරීමේදී දෝෂයක් ඇතිවිය | Merge error.', 'error');
+      }
+    }
+
+    // --- Add Blank Page ---
+    async function addBlankPage() {
+      try {
+        saveCurrentCanvasJSON();
+        const baseDoc = await PDFLib.PDFDocument.load(masterPdfBytes);
+        const newIdx = baseDoc.getPageCount();
+        baseDoc.addPage([595.28, 841.89]);
+        masterPdfBytes = await baseDoc.save();
+        pdfJsDoc = await pdfjsLib.getDocument({ data: masterPdfBytes.slice() }).promise;
+        pagesState.push({
+          origPageIndex: newIdx,
+          rotation: 0,
+          canvasJSON: null,
+          history: [],
+          historyIdx: -1
+        });
+        currentPageIndex = pagesState.length - 1;
+        await renderCurrentPage();
+        await renderThumbnails();
+        if (isGridViewActive) await renderPagesGrid();
+        showToast('හිස් පිටුවක් එක් කරන ලදී | Blank page added.');
+      } catch (err) {
+        console.error(err);
+        showToast('දෝෂයක් ඇතිවිය | Error adding page.', 'error');
+      }
+    }
+
+    // --- Render Current Page ---
+    async function renderCurrentPage() {
+      const state = pagesState[currentPageIndex];
+      const page = await pdfJsDoc.getPage(state.origPageIndex + 1);
+      const viewport = page.getViewport({ scale: 1.4 * currentZoom, rotation: state.rotation });
+
+      const bgCanvas = document.createElement('canvas');
+      bgCanvas.width = viewport.width;
+      bgCanvas.height = viewport.height;
+      const bgCtx = bgCanvas.getContext('2d');
+      await page.render({ canvasContext: bgCtx, viewport }).promise;
+
+      if (!fabricCanvas) {
+        fabricCanvas = new fabric.Canvas('pdfCanvas', {
+          preserveObjectStacking: true,
+          selection: true
+        });
+        bindFabricEvents();
+      }
+
+      fabricCanvas.setWidth(viewport.width);
+      fabricCanvas.setHeight(viewport.height);
+      fabricCanvas.clear();
+
+      const bgImg = new fabric.Image(bgCanvas, {
+        selectable: false,
+        evented: false,
+        left: 0,
+        top: 0
+      });
+      fabricCanvas.setBackgroundImage(bgImg, fabricCanvas.renderAll.bind(fabricCanvas));
+
+      if (state.canvasJSON) {
+        isRestoringHistory = true;
+        fabricCanvas.loadFromJSON(state.canvasJSON, () => {
+          fabricCanvas.setBackgroundImage(bgImg, () => {
+            fabricCanvas.renderAll();
+            isRestoringHistory = false;
+          });
+        });
+      }
+
+      updatePageIndicator();
+      updateUndoRedoButtons();
+      document.getElementById('zoomLabel').textContent = Math.round(currentZoom * 100) + '%';
+      await renderGuidesOverlay(page, viewport);
+    }
+
+    // --- Toggle & Render Light Object Margins / Guides ---
+    async function toggleObjectGuides() {
+      showGuides = !showGuides;
+      const btn = document.getElementById('btnToggleGuides');
+      const overlay = document.getElementById('guidesOverlay');
+      if (btn) btn.classList.toggle('active', showGuides);
+      if (overlay) overlay.classList.toggle('hidden', !showGuides);
+
+      if (showGuides && pdfJsDoc && pagesState[currentPageIndex]) {
+        const state = pagesState[currentPageIndex];
+        const page = await pdfJsDoc.getPage(state.origPageIndex + 1);
+        const viewport = page.getViewport({ scale: 1.4 * currentZoom, rotation: state.rotation });
+        await renderGuidesOverlay(page, viewport);
+        showToast('අකුරු සහ කොටස්වල මායිම් (Guides) පෙන්වයි.');
+      }
+    }
+
+    async function renderGuidesOverlay(page, viewport) {
+      const overlay = document.getElementById('guidesOverlay');
+      if (!overlay) return;
+      overlay.innerHTML = '';
+      if (!showGuides) {
+        overlay.classList.add('hidden');
+        return;
+      }
+      overlay.classList.remove('hidden');
+      overlay.style.width = viewport.width + 'px';
+      overlay.style.height = viewport.height + 'px';
+
+      try {
+        const textContent = await page.getTextContent();
+        textContent.items.forEach(item => {
+          if (!item.str || !item.str.trim()) return;
+          const tx = pdfjsLib.Util.transform(viewport.transform, item.transform);
+          const fontHeight = Math.hypot(tx[2], tx[3]);
+          const width = item.width * (viewport.scale);
+          const height = fontHeight || 12;
+          const left = tx[4];
+          const top = tx[5] - height;
+
+          const box = document.createElement('div');
+          box.className = 'absolute border border-dashed border-sky-500/70 bg-sky-400/5';
+          box.style.left = `${left - 1}px`;
+          box.style.top = `${top - 1}px`;
+          box.style.width = `${Math.max(width + 2, 6)}px`;
+          box.style.height = `${Math.max(height + 2, 8)}px`;
+          overlay.appendChild(box);
+        });
+      } catch (err) {
+        console.error('Guides render error:', err);
+      }
+    }
+
+    function updatePageIndicator() {
+      document.getElementById('pageIndicator').textContent = `පිටුව / Page ${currentPageIndex + 1} / ${pagesState.length}`;
+      document.getElementById('pageCountBadge').textContent = pagesState.length;
+    }
+
+    function saveCurrentCanvasJSON() {
+      if (!fabricCanvas || !pagesState[currentPageIndex]) return;
+      pagesState[currentPageIndex].canvasJSON = fabricCanvas.toJSON();
+    }
+
+    // --- History (Undo / Redo) ---
+    function savePageStateHistory() {
+      if (isRestoringHistory || !fabricCanvas) return;
+      const state = pagesState[currentPageIndex];
+      const json = JSON.stringify(fabricCanvas.toJSON());
+      if (state.historyIdx < state.history.length - 1) {
+        state.history = state.history.slice(0, state.historyIdx + 1);
+      }
+      state.history.push(json);
+      if (state.history.length > 30) state.history.shift();
+      else state.historyIdx++;
+      state.canvasJSON = JSON.parse(json);
+      updateUndoRedoButtons();
+    }
+
+    function undo() {
+      const state = pagesState[currentPageIndex];
+      if (!state || state.historyIdx <= 0) return;
+      state.historyIdx--;
+      restoreHistorySnapshot(state.history[state.historyIdx]);
+    }
+
+    function redo() {
+      const state = pagesState[currentPageIndex];
+      if (!state || state.historyIdx >= state.history.length - 1) return;
+      state.historyIdx++;
+      restoreHistorySnapshot(state.history[state.historyIdx]);
+    }
+
+    function restoreHistorySnapshot(jsonStr) {
+      isRestoringHistory = true;
+      const bg = fabricCanvas.backgroundImage;
+      fabricCanvas.loadFromJSON(JSON.parse(jsonStr), () => {
+        fabricCanvas.setBackgroundImage(bg, () => {
+          fabricCanvas.renderAll();
+          pagesState[currentPageIndex].canvasJSON = JSON.parse(jsonStr);
+          isRestoringHistory = false;
+          updateUndoRedoButtons();
+        });
+      });
+    }
+
+    function updateUndoRedoButtons() {
+      const state = pagesState[currentPageIndex];
+      document.getElementById('btnUndo').disabled = !state || state.historyIdx <= 0;
+      document.getElementById('btnRedo').disabled = !state || state.historyIdx >= state.history.length - 1;
+    }
+
+    // --- Thumbnails ---
+    async function renderThumbnails() {
+      const container = document.getElementById('thumbnailsList');
+      container.innerHTML = '';
+      for (let i = 0; i < pagesState.length; i++) {
+        const st = pagesState[i];
+        const page = await pdfJsDoc.getPage(st.origPageIndex + 1);
+        const vp = page.getViewport({ scale: 0.25, rotation: st.rotation });
+        const thumbCanvas = document.createElement('canvas');
+        thumbCanvas.width = vp.width;
+        thumbCanvas.height = vp.height;
+        thumbCanvas.className = 'w-full h-auto rounded border border-slate-300 bg-white';
+        await page.render({ canvasContext: thumbCanvas.getContext('2d'), viewport: vp }).promise;
+
+        const card = document.createElement('div');
+        card.className = `thumb-card p-2 rounded-xl border-2 border-slate-200 bg-white cursor-pointer transition group ${i === currentPageIndex ? 'active' : ''}`;
+        card.innerHTML = `
+          <div class="relative overflow-hidden rounded mb-1.5" onclick="goToPage(${i})"></div>
+          <div class="flex items-center justify-between text-[10px] font-bold text-slate-700 px-0.5">
+            <span>පිටුව ${i + 1}</span>
+            <div class="flex items-center gap-1">
+              <button onclick="rotatePage(${i}, 90)" class="hover:text-blue-600 p-0.5" title="Rotate"><i class="fa-solid fa-rotate-right"></i></button>
+              <button onclick="movePage(${i}, -1)" class="hover:text-emerald-600 p-0.5" title="Move Up"><i class="fa-solid fa-arrow-up"></i></button>
+              <button onclick="movePage(${i}, 1)" class="hover:text-orange-600 p-0.5" title="Move Down"><i class="fa-solid fa-arrow-down"></i></button>
+              <button onclick="deletePage(${i})" class="hover:text-red-600 p-0.5" title="Delete"><i class="fa-solid fa-trash"></i></button>
+            </div>
+          </div>
+        `;
+        card.querySelector('div').appendChild(thumbCanvas);
+        container.appendChild(card);
+      }
+    }
+
+    async function goToPage(idx) {
+      if (idx < 0 || idx >= pagesState.length) return;
+      saveCurrentCanvasJSON();
+      currentPageIndex = idx;
+      await renderCurrentPage();
+      await renderThumbnails();
+    }
+
+    async function rotateCurrentPage(deg) {
+      await rotatePage(currentPageIndex, deg);
+    }
+
+    async function rotatePage(idx, deg) {
+      pagesState[idx].rotation = (pagesState[idx].rotation + deg + 360) % 360;
+      if (idx === currentPageIndex) await renderCurrentPage();
+      await renderThumbnails();
+      if (isGridViewActive) await renderPagesGrid();
+    }
+
+    async function movePage(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= pagesState.length) return;
+      saveCurrentCanvasJSON();
+      const temp = pagesState[idx];
+      pagesState[idx] = pagesState[target];
+      pagesState[target] = temp;
+      currentPageIndex = target;
+      await renderCurrentPage();
+      await renderThumbnails();
+      if (isGridViewActive) await renderPagesGrid();
+    }
+
+    async function deletePage(idx) {
+      if (pagesState.length <= 1) {
+        showToast('අවම වශයෙන් එක් පිටුවක්වත් තිබිය යුතුය | At least 1 page required.', 'error');
+        return;
+      }
+      pagesState.splice(idx, 1);
+      if (currentPageIndex >= pagesState.length) currentPageIndex = pagesState.length - 1;
+      await renderCurrentPage();
+      await renderThumbnails();
+      if (isGridViewActive) await renderPagesGrid();
+      showToast('පිටුව මකා දමන ලදී | Page deleted.');
+    }
+
+    // --- Zoom ---
+    async function changeZoom(delta) {
+      saveCurrentCanvasJSON();
+      currentZoom = Math.min(2.2, Math.max(0.5, +(currentZoom + delta).toFixed(2)));
+      await renderCurrentPage();
+    }
+
+    async function fitToWidth() {
+      saveCurrentCanvasJSON();
+      currentZoom = 1.0;
+      await renderCurrentPage();
+    }
+
+    // --- Tool Selection & Fabric Events ---
+    function setTool(tool) {
+      activeTool = tool;
+      document.querySelectorAll('.tool-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tool === tool);
+      });
+      if (!fabricCanvas) return;
+
+      fabricCanvas.isDrawingMode = (tool === 'draw');
+      fabricCanvas.selection = (tool === 'select');
+
+      if (tool === 'draw') {
+        fabricCanvas.freeDrawingBrush.color = document.getElementById('propStrokeColor').value;
+        fabricCanvas.freeDrawingBrush.width = parseInt(document.getElementById('propStrokeWidth').value, 10) || 3;
+      }
+
+      fabricCanvas.getObjects().forEach(obj => {
+        obj.selectable = (tool === 'select');
+        obj.evented = (tool === 'select');
+      });
+      fabricCanvas.discardActiveObject().renderAll();
+    }
+
+    function bindFabricEvents() {
+      fabricCanvas.on('path:created', () => savePageStateHistory());
+      fabricCanvas.on('object:modified', () => savePageStateHistory());
+      fabricCanvas.on('selection:created', syncPropsFromActive);
+      fabricCanvas.on('selection:updated', syncPropsFromActive);
+
+      fabricCanvas.on('mouse:down', o => {
+        if (activeTool === 'select' || activeTool === 'draw') return;
+        const pointer = fabricCanvas.getPointer(o.e);
+        const strokeColor = document.getElementById('propStrokeColor').value;
+        const strokeWidth = parseInt(document.getElementById('propStrokeWidth').value, 10) || 3;
+        const isTransparent = document.getElementById('propTransparentFill').checked;
+        const fillColor = isTransparent ? 'transparent' : document.getElementById('propFillColor').value;
+        const opacity = (parseInt(document.getElementById('propOpacity').value, 10) || 100) / 100;
+
+        if (activeTool === 'text') {
+          const textObj = new fabric.IText('මෙහි ලියන්න / Type here', {
+            left: pointer.x,
+            top: pointer.y,
+            fontFamily: document.getElementById('propFontFamily').value,
+            fontSize: parseInt(document.getElementById('propFontSize').value, 10) || 22,
+            fill: strokeColor,
+            fontWeight: isBoldActive ? 'bold' : 'normal',
+            opacity
+          });
+          fabricCanvas.add(textObj).setActiveObject(textObj);
+          textObj.enterEditing();
+          textObj.selectAll();
+          savePageStateHistory();
+          setTool('select');
+          return;
+        }
+
+        isDrawingShape = true;
+        shapeStart = pointer;
+
+        if (activeTool === 'whiteout') {
+          tempShape = new fabric.Rect({
+            left: pointer.x, top: pointer.y, width: 1, height: 1,
+            fill: '#ffffff', stroke: '#94a3b8', strokeDashArray: [4, 4], strokeWidth: 1
+          });
+        } else if (activeTool === 'highlight') {
+          tempShape = new fabric.Rect({
+            left: pointer.x, top: pointer.y, width: 1, height: 1,
+            fill: '#FACC15', opacity: 0.4, strokeWidth: 0
+          });
+        } else if (activeTool === 'rect') {
+          tempShape = new fabric.Rect({
+            left: pointer.x, top: pointer.y, width: 1, height: 1,
+            fill: fillColor, stroke: strokeColor, strokeWidth, opacity
+          });
+        } else if (activeTool === 'circle') {
+          tempShape = new fabric.Ellipse({
+            left: pointer.x, top: pointer.y, rx: 1, ry: 1,
+            fill: fillColor, stroke: strokeColor, strokeWidth, opacity
+          });
+        } else if (activeTool === 'line' || activeTool === 'arrow') {
+          tempShape = new fabric.Line([pointer.x, pointer.y, pointer.x, pointer.y], {
+            stroke: strokeColor, strokeWidth, opacity
+          });
+        }
+        if (tempShape) fabricCanvas.add(tempShape);
+      });
+
+      fabricCanvas.on('mouse:move', o => {
+        if (!isDrawingShape || !tempShape) return;
+        const p = fabricCanvas.getPointer(o.e);
+        if (activeTool === 'whiteout' || activeTool === 'highlight' || activeTool === 'rect') {
+          tempShape.set({
+            left: Math.min(p.x, shapeStart.x),
+            top: Math.min(p.y, shapeStart.y),
+            width: Math.abs(p.x - shapeStart.x),
+            height: Math.abs(p.y - shapeStart.y)
+          });
+        } else if (activeTool === 'circle') {
+          tempShape.set({
+            left: Math.min(p.x, shapeStart.x),
+            top: Math.min(p.y, shapeStart.y),
+            rx: Math.abs(p.x - shapeStart.x) / 2,
+            ry: Math.abs(p.y - shapeStart.y) / 2
+          });
+        } else if (activeTool === 'line' || activeTool === 'arrow') {
+          tempShape.set({ x2: p.x, y2: p.y });
+        }
+        fabricCanvas.renderAll();
+      });
+
+      fabricCanvas.on('mouse:up', o => {
+        if (!isDrawingShape || !tempShape) return;
+        isDrawingShape = false;
+        if (activeTool === 'whiteout') {
+          tempShape.set({ stroke: null, strokeDashArray: null });
+        } else if (activeTool === 'arrow') {
+          const p = fabricCanvas.getPointer(o.e);
+          const angle = Math.atan2(p.y - shapeStart.y, p.x - shapeStart.x) * (180 / Math.PI);
+          const head = new fabric.Triangle({
+            left: p.x, top: p.y, originX: 'center', originY: 'center',
+            angle: angle + 90, width: 14, height: 16,
+            fill: document.getElementById('propStrokeColor').value
+          });
+          const group = new fabric.Group([tempShape, head]);
+          fabricCanvas.remove(tempShape);
+          fabricCanvas.add(group);
+        }
+        tempShape = null;
+        savePageStateHistory();
+      });
+    }
+
+    // --- Properties & Layer Actions ---
+    function setQuickColor(hex) {
+      document.getElementById('propStrokeColor').value = hex;
+      if (fabricCanvas && fabricCanvas.isDrawingMode) {
+        fabricCanvas.freeDrawingBrush.color = hex;
+      }
+      updateActiveObjectProps();
+    }
+
+    function toggleBold() {
+      isBoldActive = !isBoldActive;
+      document.getElementById('btnBold').classList.toggle('bg-yellow-400', isBoldActive);
+      updateActiveObjectProps();
+    }
+
+    function updateActiveObjectProps() {
+      if (!fabricCanvas) return;
+      const stroke = document.getElementById('propStrokeColor').value;
+      const strokeWidth = parseInt(document.getElementById('propStrokeWidth').value, 10) || 3;
+      const opacity = (parseInt(document.getElementById('propOpacity').value, 10) || 100) / 100;
+      const isTransparent = document.getElementById('propTransparentFill').checked;
+      const fill = isTransparent ? 'transparent' : document.getElementById('propFillColor').value;
+
+      if (fabricCanvas.isDrawingMode) {
+        fabricCanvas.freeDrawingBrush.color = stroke;
+        fabricCanvas.freeDrawingBrush.width = strokeWidth;
+      }
+
+      const obj = fabricCanvas.getActiveObject();
+      if (!obj) return;
+      if (obj.type === 'i-text' || obj.type === 'text') {
+        obj.set({
+          fill: stroke,
+          fontFamily: document.getElementById('propFontFamily').value,
+          fontSize: parseInt(document.getElementById('propFontSize').value, 10) || 22,
+          fontWeight: isBoldActive ? 'bold' : 'normal',
+          opacity
+        });
+      } else {
+        obj.set({ stroke, strokeWidth, fill, opacity });
+      }
+      fabricCanvas.renderAll();
+      savePageStateHistory();
+    }
+
+    function syncPropsFromActive() {
+      const obj = fabricCanvas.getActiveObject();
+      if (!obj) return;
+      if (obj.stroke) document.getElementById('propStrokeColor').value = obj.stroke;
+      if (obj.type === 'i-text' && obj.fontSize) {
+        document.getElementById('propFontSize').value = obj.fontSize;
+      }
+    }
+
+    function deleteSelectedObject() {
+      if (!fabricCanvas) return;
+      const activeObjects = fabricCanvas.getActiveObjects();
+      if (activeObjects.length) {
+        activeObjects.forEach(obj => fabricCanvas.remove(obj));
+        fabricCanvas.discardActiveObject().renderAll();
+        savePageStateHistory();
+        showToast('මකා දමන ලදී | Object deleted.');
+      }
+    }
+
+    function bringSelectedForward() {
+      if (!fabricCanvas) return;
+      const obj = fabricCanvas.getActiveObject();
+      if (obj) {
+        fabricCanvas.bringForward(obj);
+        fabricCanvas.renderAll();
+        savePageStateHistory();
+      }
+    }
+
+    function sendSelectedBackward() {
+      if (!fabricCanvas) return;
+      const obj = fabricCanvas.getActiveObject();
+      if (obj) {
+        fabricCanvas.sendBackwards(obj);
+        fabricCanvas.renderAll();
+        savePageStateHistory();
+      }
+    }
+
+    // --- Insert Image ---
+    function insertImageToCanvas(file) {
+      if (!fabricCanvas) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        fabric.Image.fromURL(ev.target.result, img => {
+          img.scaleToWidth(Math.min(250, fabricCanvas.width * 0.4));
+          img.set({ left: 60, top: 60 });
+          fabricCanvas.add(img).setActiveObject(img).renderAll();
+          savePageStateHistory();
+          setTool('select');
+          showToast('පින්තූරය එක් කරන ලදී | Image inserted.');
+        });
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // --- Signature Pad ---
+    function initSignaturePad() {
+      sigCanvas = document.getElementById('signatureCanvas');
+      sigCtx = sigCanvas.getContext('2d');
+      sigCtx.lineWidth = 2.5;
+      sigCtx.lineCap = 'round';
+      sigCtx.strokeStyle = '#1E3A8A';
+
+      const getPos = e => {
+        const rect = sigCanvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: (clientX - rect.left) * (sigCanvas.width / rect.width),
+          y: (clientY - rect.top) * (sigCanvas.height / rect.height)
+        };
+      };
+
+      const start = e => { e.preventDefault(); isSigDrawing = true; const p = getPos(e); sigCtx.beginPath(); sigCtx.moveTo(p.x, p.y); };
+      const move = e => { if (!isSigDrawing) return; e.preventDefault(); const p = getPos(e); sigCtx.lineTo(p.x, p.y); sigCtx.stroke(); };
+      const end = () => { isSigDrawing = false; };
+
+      sigCanvas.addEventListener('mousedown', start);
+      sigCanvas.addEventListener('mousemove', move);
+      window.addEventListener('mouseup', end);
+      sigCanvas.addEventListener('touchstart', start, { passive: false });
+      sigCanvas.addEventListener('touchmove', move, { passive: false });
+      window.addEventListener('touchend', end);
+    }
+
+    function openSignatureModal() {
+      document.getElementById('signatureModal').classList.remove('hidden');
+      document.getElementById('signatureModal').classList.add('flex');
+    }
+    function closeSignatureModal() {
+      document.getElementById('signatureModal').classList.add('hidden');
+      document.getElementById('signatureModal').classList.remove('flex');
+    }
+    function clearSignature() {
+      sigCtx.clearRect(0, 0, sigCanvas.width, sigCanvas.height);
+    }
+    function insertSignatureToPage() {
+      if (!fabricCanvas) return;
+      const dataUrl = sigCanvas.toDataURL('image/png');
+      fabric.Image.fromURL(dataUrl, img => {
+        img.scaleToWidth(180);
+        img.set({ left: 100, top: 100 });
+        fabricCanvas.add(img).setActiveObject(img).renderAll();
+        savePageStateHistory();
+        closeSignatureModal();
+        setTool('select');
+        showToast('අත්සන PDF එකට එක් කරන ලදී! | Signature inserted.');
+      });
+    }
+
+    // --- Split Modal ---
+    function openSplitModal() {
+      document.getElementById('splitTotalPages').textContent = pagesState.length;
+      document.getElementById('splitModal').classList.remove('hidden');
+      document.getElementById('splitModal').classList.add('flex');
+    }
+    function closeSplitModal() {
+      document.getElementById('splitModal').classList.add('hidden');
+      document.getElementById('splitModal').classList.remove('flex');
+    }
+    async function executeSplitPDF() {
+      const rangeStr = document.getElementById('splitRangeInput').value.trim();
+      if (!rangeStr) return showToast('පිටු අංක ඇතුළත් කරන්න | Enter page range.', 'error');
+
+      const indices = new Set();
+      rangeStr.split(',').forEach(part => {
+        const bounds = part.trim().split('-').map(n => parseInt(n, 10));
+        if (bounds.length === 1 && !isNaN(bounds[0])) {
+          if (bounds[0] >= 1 && bounds[0] <= pagesState.length) indices.add(bounds[0] - 1);
+        } else if (bounds.length === 2 && !isNaN(bounds[0]) && !isNaN(bounds[1])) {
+          for (let i = bounds[0]; i <= bounds[1]; i++) {
+            if (i >= 1 && i <= pagesState.length) indices.add(i - 1);
+          }
+        }
+      });
+
+      if (indices.size === 0) return showToast('වලංගු පිටු අංක ඇතුළත් කරන්න | Invalid pages.', 'error');
+
+      try {
+        showToast('පිටු වෙන් කරමින්... | Extracting pages...', 'loading');
+        const srcDoc = await PDFLib.PDFDocument.load(masterPdfBytes);
+        const outDoc = await PDFLib.PDFDocument.create();
+        const origIndices = Array.from(indices).map(i => pagesState[i].origPageIndex);
+        const copied = await outDoc.copyPages(srcDoc, origIndices);
+        copied.forEach(p => outDoc.addPage(p));
+        downloadBytes(await outDoc.save(), 'ganithagedara-split.pdf');
+        closeSplitModal();
+        showToast('තෝරාගත් පිටු සාර්ථකව බාගත විය!');
+      } catch (err) {
+        showToast('Split කිරීමේදී දෝෂයක් ඇතිවිය | Split error.', 'error');
+      }
+    }
+
+    // --- Export Final Edited PDF at 2x Resolution ---
+    async function exportPDF() {
+      try {
+        showToast('PDF ගොනුව සකසමින් (2x HD)... | Exporting...', 'loading');
+        saveCurrentCanvasJSON();
+        const srcDoc = await PDFLib.PDFDocument.load(masterPdfBytes);
+        const outDoc = await PDFLib.PDFDocument.create();
+
+        for (let i = 0; i < pagesState.length; i++) {
+          const st = pagesState[i];
+          const [copiedPage] = await outDoc.copyPages(srcDoc, [st.origPageIndex]);
+          copiedPage.setRotation(PDFLib.degrees(st.rotation));
+          outDoc.addPage(copiedPage);
+
+          if (st.canvasJSON && st.canvasJSON.objects && st.canvasJSON.objects.length > 0) {
+            const page = await pdfJsDoc.getPage(st.origPageIndex + 1);
+            const vp = page.getViewport({ scale: 1.4, rotation: st.rotation });
+            const tempEl = document.createElement('canvas');
+            tempEl.width = vp.width;
+            tempEl.height = vp.height;
+            const tempFabric = new fabric.StaticCanvas(tempEl);
+            await new Promise(resolve => {
+              tempFabric.loadFromJSON(st.canvasJSON, () => {
+                tempFabric.setBackgroundImage(null);
+                tempFabric.renderAll();
+                resolve();
+              });
+            });
+            const overlayDataUrl = tempFabric.toDataURL({ format: 'png', multiplier: 2 });
+            const pngImage = await outDoc.embedPng(overlayDataUrl);
+            const { width, height } = copiedPage.getSize();
+            copiedPage.drawImage(pngImage, { x: 0, y: 0, width, height });
+          }
+        }
+
+        downloadBytes(await outDoc.save(), pdfFileName);
+        showToast('සංස්කරණය කළ PDF ගොනුව බාගත විය! | PDF Downloaded!');
+      } catch (err) {
+        console.error(err);
+        showToast('PDF බාගත කිරීමේදී දෝෂයක් ඇතිවිය | Export error.', 'error');
+      }
+    }
+
+    function downloadBytes(bytes, filename) {
+      const blob = new Blob([bytes], { type: 'application/pdf' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+  </script>
+</body>
+</html>
