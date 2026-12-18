@@ -22,7 +22,6 @@
         .export-hide {
             display: none !important;
         }
-        /* Print Styles */
         @media print {
             body {
                 background-color: #ffffff !important;
@@ -45,7 +44,6 @@
                 padding: 0 !important;
             }
         }
-        /* Smooth scrollbar */
         ::-webkit-scrollbar {
             width: 6px;
             height: 6px;
@@ -138,7 +136,7 @@
                     <div id="preview-grid" class="hidden w-full grid grid-cols-3 sm:grid-cols-4 gap-2.5 mt-2"></div>
                 </div>
 
-                <!-- Append / Replace Mode (Default: replace) -->
+                <!-- Append / Replace Mode -->
                 <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200">
                     <span class="font-semibold text-slate-700">නව දත්ත එක් කිරීමේ ක්‍රමය:</span>
                     <div class="flex items-center gap-4">
@@ -164,7 +162,7 @@
                     </div>
                 </div>
 
-                <!-- Persistent Error Box (stays visible so you can read exact errors) -->
+                <!-- Persistent Error Box -->
                 <div id="ocr-error-box" class="hidden mt-3 bg-red-50 border border-red-300 text-red-900 rounded-xl px-3.5 py-2.5 text-xs flex items-start justify-between gap-2">
                     <div id="ocr-error-text" class="break-words whitespace-pre-wrap leading-relaxed font-medium"></div>
                     <button type="button" id="close-error-btn" class="text-red-500 hover:text-red-800 font-bold text-sm leading-none shrink-0" title="වසන්න">×</button>
@@ -280,9 +278,8 @@
             </div>
         </div>
 
-        <!-- Results Table Card (Captured for PNG & Print) -->
+        <!-- Results Table Card -->
         <div id="capture-area" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6 print-shadow-none">
-            <!-- Header shown in Print and PNG -->
             <div id="report-header" class="hidden print-only text-center pb-3 mb-3 border-b-2 border-slate-200">
                 <h2 class="text-base font-bold text-[#1e40af]">ගණිතගෙදර - ප්‍රතිඵල විශ්ලේෂණ</h2>
             </div>
@@ -308,9 +305,7 @@
                             <th class="py-3 px-3 text-center font-semibold rounded-tr-xl w-16 no-print export-target-hide">මකන්න</th>
                         </tr>
                     </thead>
-                    <tbody id="results-tbody" class="divide-y divide-slate-200">
-                        <!-- Rows populated by JS -->
-                    </tbody>
+                    <tbody id="results-tbody" class="divide-y divide-slate-200"></tbody>
                 </table>
             </div>
         </div>
@@ -327,13 +322,11 @@
             window.lucide.createIcons();
         }
 
-        // State
         let students = [];
-        let uploadedImages = []; // Array of { id, dataUrl, mimeType, base64, name }
+        let uploadedImages = [];
         let nextStudentId = 1;
         let isShowingSampleData = false;
 
-        // DOM Elements
         const dropZone = document.getElementById('drop-zone');
         const imageInput = document.getElementById('image-input');
         const cameraBtn = document.getElementById('camera-btn');
@@ -376,7 +369,6 @@
         const saveApiBtn = document.getElementById('save-api-btn');
         const toastBox = document.getElementById('toast-box');
 
-        // Persistent error helper
         function showErrorBox(msg) {
             ocrErrorText.textContent = msg;
             ocrErrorBox.classList.remove('hidden');
@@ -387,7 +379,6 @@
         }
         closeErrorBtn.addEventListener('click', hideErrorBox);
 
-        // Toast Helper
         let toastTimer = null;
         function showToast(message, type = 'info') {
             clearTimeout(toastTimer);
@@ -405,7 +396,6 @@
             }, 5000);
         }
 
-        // API Settings
         toggleApiBtn.addEventListener('click', () => {
             apiSettingsPanel.classList.toggle('hidden');
         });
@@ -429,9 +419,8 @@
             if (savedKey) apiKeyInput.value = savedKey;
         } catch (e) {}
 
-        // Fetch with timeout (45s) and smart retry
-        async function fetchWithTimeoutAndRetry(url, options, timeoutMs = 45000, maxRetries = 2) {
-            let delay = 1500;
+        async function fetchWithTimeoutAndRetry(url, options, timeoutMs = 45000, maxRetries = 3) {
+            let delay = 2000;
             for (let attempt = 0; attempt <= maxRetries; attempt++) {
                 const controller = new AbortController();
                 const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -439,9 +428,11 @@
                     const response = await fetch(url, { ...options, signal: controller.signal });
                     clearTimeout(timer);
                     if (response.ok) return response;
-                    if (response.status === 429 && attempt < maxRetries) {
+
+                    const retryableStatuses = [429, 500, 502, 503, 504];
+                    if (retryableStatuses.includes(response.status) && attempt < maxRetries) {
                         await new Promise(r => setTimeout(r, delay));
-                        delay *= 2;
+                        delay = Math.min(delay * 2, 10000);
                         continue;
                     }
                     return response;
@@ -455,12 +446,11 @@
                         throw err;
                     }
                     await new Promise(r => setTimeout(r, delay));
-                    delay *= 2;
+                    delay = Math.min(delay * 2, 10000);
                 }
             }
         }
 
-        // Compress & resize image so mobile photos don't timeout or exceed limits
         function compressImageFile(file, maxDim = 1600, quality = 0.85) {
             return new Promise((resolve) => {
                 const reader = new FileReader();
@@ -503,7 +493,6 @@
             });
         }
 
-        // Image Handling
         dropZone.addEventListener('click', (e) => {
             if (e.target.closest('.remove-img-btn')) return;
             imageInput.click();
@@ -594,9 +583,7 @@
             });
         }
 
-        // Safely extract JSON array from Gemini response (skipping thought parts & markdown fences)
         function parseStudentsFromResponse(result) {
-            // Direct array from custom Worker
             if (Array.isArray(result)) return result;
 
             const parts = result?.candidates?.[0]?.content?.parts || [];
@@ -618,7 +605,6 @@
                 const parsed = JSON.parse(raw);
                 return Array.isArray(parsed) ? parsed : [];
             } catch (e) {
-                // Fallback: extract first JSON array substring
                 const match = raw.match(/\[[\s\S]*\]/);
                 if (match) {
                     const parsed = JSON.parse(match[0]);
@@ -628,7 +614,6 @@
             }
         }
 
-        // Analyze Images with Gemini API (via secure Cloudflare Worker proxy)
         analyzeBtn.addEventListener('click', async () => {
             if (uploadedImages.length === 0) {
                 showToast('කරුණාකර පළමුව පින්තූරයක් හෝ කිහිපයක් උඩුගත කරන්න.', 'warning');
@@ -639,9 +624,12 @@
 
             const WORKER_URL = "https://ancient-voice-c722ganithagedara-ocr.roshanmarambage.workers.dev";
             const apiKey = apiKeyInput.value.trim();
-            const apiUrl = apiKey
-                ? `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${apiKey}`
-                : WORKER_URL;
+            const candidateUrls = apiKey
+                ? [
+                    `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,
+                    `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent?key=${apiKey}`
+                  ]
+                : [WORKER_URL];
             const mode = document.querySelector('input[name="import-mode"]:checked')?.value || 'replace';
 
             const promptText = `Extract all student names and their corresponding numeric marks from this image.
@@ -674,78 +662,84 @@ If a mark is missing or unreadable, use 0.`;
                 ocrProgressPct.textContent = `${pct}%`;
                 ocrProgressBar.style.width = `${pct}%`;
 
-                try {
-                    const payload = {
-                        contents: [{
-                            role: 'user',
-                            parts: [
-                                { text: promptText },
-                                {
-                                    inlineData: {
-                                        mimeType: img.mimeType,
-                                        data: img.base64
-                                    }
+                const payload = {
+                    contents: [{
+                        role: 'user',
+                        parts: [
+                            { text: promptText },
+                            {
+                                inlineData: {
+                                    mimeType: img.mimeType,
+                                    data: img.base64
                                 }
-                            ]
-                        }],
-                        generationConfig: {
-                            responseMimeType: 'application/json',
-                            thinkingConfig: {
-                                thinkingLevel: 'LOW'
-                            },
-                            responseSchema: {
-                                type: 'ARRAY',
-                                items: {
-                                    type: 'OBJECT',
-                                    properties: {
-                                        name: { type: 'STRING' },
-                                        mark: { type: 'NUMBER' }
-                                    },
-                                    required: ['name', 'mark']
-                                }
+                            }
+                        ]
+                    }],
+                    generationConfig: {
+                        responseMimeType: 'application/json',
+                        responseSchema: {
+                            type: 'ARRAY',
+                            items: {
+                                type: 'OBJECT',
+                                properties: {
+                                    name: { type: 'STRING' },
+                                    mark: { type: 'NUMBER' }
+                                },
+                                required: ['name', 'mark']
                             }
                         }
-                    };
-
-                    const res = await fetchWithTimeoutAndRetry(apiUrl, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(payload)
-                    }, 45000, 2);
-
-                    if (!res.ok) {
-                        failedCount++;
-                        let msg = `HTTP ${res.status}`;
-                        try {
-                            const errText = await res.text();
-                            try {
-                                const errJson = JSON.parse(errText);
-                                msg = errJson?.error?.message || errJson?.message || msg;
-                            } catch (_) {
-                                if (errText) msg += `: ${errText.slice(0, 180)}`;
-                            }
-                        } catch (_) {}
-                        errorDetails.push(`පින්තූර ${i + 1}: ${msg}`);
-                        continue;
                     }
+                };
 
-                    const result = await res.json();
-                    const parsed = parseStudentsFromResponse(result);
-                    parsed.forEach(item => {
-                        const name = String(item?.name || '').trim();
-                        const mark = Number(item?.mark);
-                        if (name) {
-                            extractedAll.push({
-                                id: nextStudentId++,
-                                name,
-                                mark: Number.isFinite(mark) ? Math.max(0, Math.min(100, mark)) : 0
-                            });
+                let imgSucceeded = false;
+                let lastErrMsg = 'Unknown error';
+
+                for (const url of candidateUrls) {
+                    try {
+                        const res = await fetchWithTimeoutAndRetry(url, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        }, 45000, 3);
+
+                        if (!res.ok) {
+                            let msg = `HTTP ${res.status}`;
+                            try {
+                                const errText = await res.text();
+                                try {
+                                    const errJson = JSON.parse(errText);
+                                    msg = errJson?.error?.message || errJson?.message || msg;
+                                } catch (_) {
+                                    if (errText) msg += `: ${errText.slice(0, 180)}`;
+                                }
+                            } catch (_) {}
+                            lastErrMsg = msg;
+                            continue;
                         }
-                    });
-                } catch (err) {
+
+                        const result = await res.json();
+                        const parsed = parseStudentsFromResponse(result);
+                        parsed.forEach(item => {
+                            const name = String(item?.name || '').trim();
+                            const mark = Number(item?.mark);
+                            if (name) {
+                                extractedAll.push({
+                                    id: nextStudentId++,
+                                    name,
+                                    mark: Number.isFinite(mark) ? Math.max(0, Math.min(100, mark)) : 0
+                                });
+                            }
+                        });
+                        imgSucceeded = true;
+                        break;
+                    } catch (err) {
+                        lastErrMsg = err?.message || 'Network error';
+                    }
+                }
+
+                if (!imgSucceeded) {
                     failedCount++;
-                    const errMsg = err?.message || 'Network error';
-                    errorDetails.push(`පින්තූර ${i + 1}: ${errMsg}`);
+                    errorDetails.push(`පින්තූර ${i + 1}: ${lastErrMsg}`);
                 }
             }
 
@@ -781,7 +775,6 @@ If a mark is missing or unreadable, use 0.`;
             }
         });
 
-        // Grading & Dense Ranking Logic
         function getThresholds() {
             const a = parseFloat(threshA.value) || 75;
             const b = parseFloat(threshB.value) || 65;
@@ -810,7 +803,6 @@ If a mark is missing or unreadable, use 0.`;
             }
         }
 
-        // Dense Ranking (1, 2, 2, 3, 4, 5...)
         function computeRanksMap() {
             const rankMin = parseFloat(rankMinInput.value) || 0;
             const eligible = students
@@ -864,12 +856,10 @@ If a mark is missing or unreadable, use 0.`;
                 const tr = document.createElement('tr');
                 tr.className = 'hover:bg-slate-50 transition-colors';
 
-                // Index
                 const tdIdx = document.createElement('td');
                 tdIdx.className = 'py-2.5 px-3 text-center text-slate-500 font-medium';
                 tdIdx.textContent = index + 1;
 
-                // Name Cell
                 const tdName = document.createElement('td');
                 tdName.className = 'py-2.5 px-4';
                 const nameInput = document.createElement('input');
@@ -881,7 +871,6 @@ If a mark is missing or unreadable, use 0.`;
                 });
                 tdName.appendChild(nameInput);
 
-                // Mark Cell
                 const tdMark = document.createElement('td');
                 tdMark.className = 'py-2.5 px-3 text-center';
                 const markInput = document.createElement('input');
@@ -902,7 +891,6 @@ If a mark is missing or unreadable, use 0.`;
                 });
                 tdMark.appendChild(markInput);
 
-                // Grade Cell
                 const tdGrade = document.createElement('td');
                 tdGrade.className = 'py-2.5 px-3 text-center';
                 const gradeSpan = document.createElement('span');
@@ -916,7 +904,6 @@ If a mark is missing or unreadable, use 0.`;
                 }
                 tdGrade.appendChild(gradeSpan);
 
-                // Rank Cell
                 const tdRank = document.createElement('td');
                 tdRank.className = 'py-2.5 px-3 text-center';
                 const rankSpan = document.createElement('span');
@@ -958,7 +945,6 @@ If a mark is missing or unreadable, use 0.`;
                 }
                 tdRank.appendChild(rankSpan);
 
-                // Delete Cell
                 const tdDel = document.createElement('td');
                 tdDel.className = 'py-2.5 px-3 text-center no-print export-target-hide';
                 const delBtn = document.createElement('button');
@@ -1034,7 +1020,6 @@ If a mark is missing or unreadable, use 0.`;
             showToast('නියැදි දත්ත ඇතුළත් කරන ලදී.', 'info');
         });
 
-        // Export PNG
         exportPngBtn.addEventListener('click', async () => {
             if (students.length === 0) {
                 showToast('බාගත කිරීමට දත්ත නොමැත.', 'warning');
@@ -1112,7 +1097,6 @@ If a mark is missing or unreadable, use 0.`;
             }
         });
 
-        // Export CSV (UTF-8 BOM for Sinhala support in Excel)
         exportCsvBtn.addEventListener('click', () => {
             if (students.length === 0) {
                 showToast('බාගත කිරීමට දත්ත නොමැත.', 'warning');
