@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ගණිතගෙදර - විභාග / ප්‍රශ්නාවලිය</title>
+  <title>ගණිතගෙදර - විභාග Timer</title>
   <style>
     :root {
       --royal: #0b2c6b;
@@ -24,9 +24,8 @@
       color: var(--text);
     }
     .topbar {
-      position: sticky; top: 0; z-index: 50;
       background: linear-gradient(90deg, var(--royal-dark), var(--royal));
-      color: #fff; padding: 12px 18px;
+      color: #fff; padding: 14px 18px;
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
       border-bottom: 3px solid var(--yellow);
     }
@@ -39,39 +38,30 @@
     .timer-label { font-size: 0.8rem; color: #e6ecff; }
     #countdown {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 1.45rem; font-weight: 800; color: var(--yellow); min-width: 82px;
+      font-size: 1.5rem; font-weight: 800; color: var(--yellow); min-width: 82px;
     }
-    #countdown.danger { color: #ff6b7a; animation: pulse 1s infinite; }
-    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.45; } }
-    .container { max-width: 980px; margin: 22px auto 48px; padding: 0 16px; }
+    #countdown.danger { color: #ff6b7a; }
+    .container { max-width: 720px; margin: 26px auto 48px; padding: 0 16px; }
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 22px; box-shadow: 0 8px 24px rgba(11,44,107,0.06);
+      padding: 24px; box-shadow: 0 8px 24px rgba(11,44,107,0.06);
     }
     .banner {
       padding: 12px 16px; border-radius: 10px; margin-bottom: 16px;
       font-size: 0.94rem; line-height: 1.5; border-left: 5px solid var(--royal); background: #eef3fc;
     }
     .banner.closed { border-left-color: var(--red); background: #fff0f2; color: #8b111e; }
-    .start-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 16px 0 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 16px 0 20px; }
     label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; color: var(--royal-dark); }
     input { width: 100%; padding: 11px 12px; border-radius: 9px; border: 1px solid var(--border); font-size: 1rem; }
-    .btn { appearance: none; border: none; border-radius: 10px; padding: 12px 20px; font-size: 1rem; font-weight: 700; cursor: pointer; }
+    .btn {
+      appearance: none; border: none; border-radius: 10px; padding: 12px 20px;
+      font-size: 1rem; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+    }
     .btn-primary { background: var(--royal); color: #fff; }
     .btn-primary:disabled { background: #9aa7bf; cursor: not-allowed; }
-    .btn-muted { background: #e6ebf5; color: var(--royal-dark); }
-    .exam-meta {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
-      margin-bottom: 14px; padding: 12px 16px; background: #eef3fc; border-radius: 10px; font-size: 0.92rem;
-    }
-    .frame-wrap { width: 100%; min-height: 820px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #fff; }
-    iframe { width: 100%; height: 1150px; border: 0; display: block; }
-    .locked-overlay {
-      display: none; position: fixed; inset: 0; z-index: 100;
-      background: rgba(7,27,69,0.86); backdrop-filter: blur(4px); align-items: center; justify-content: center; padding: 20px;
-    }
-    .locked-overlay.show { display: flex; }
-    .locked-box { max-width: 480px; width: 100%; background: #fff; border-radius: 16px; padding: 28px; text-align: center; border-top: 6px solid var(--red); }
+    .btn-open { background: #15803d; color: #fff; }
+    .active-box { margin-top: 18px; padding: 18px; border-radius: 12px; background: #f8fafc; border: 1px solid var(--border); }
     .hidden { display: none !important; }
   </style>
 </head>
@@ -79,7 +69,7 @@
   <header class="topbar">
     <div>
       <div class="brand-title">ගණිතගෙදර - රොෂාන් මාරඹගේ</div>
-      <div id="quizSubtitle" class="brand-sub">විභාගය / ප්‍රශ්නාවලිය • කාලය: පැය 1 (60:00)</div>
+      <div id="quizSubtitle" class="brand-sub">විභාග Timer • 60:00</div>
     </div>
     <div class="timer-box">
       <div class="timer-label">ඉතිරි කාලය</div>
@@ -88,43 +78,37 @@
   </header>
 
   <main class="container">
-    <section id="startScreen" class="card">
-      <h1 id="quizHeading" style="margin:0 0 8px; color:var(--royal-dark);">ප්‍රශ්නාවලිය ආරම්භ කිරීම</h1>
+    <section class="card">
+      <h1 id="quizHeading" style="margin:0 0 8px; color:var(--royal-dark);">ප්‍රශ්නාවලිය</h1>
       <div id="windowBanner" class="banner"></div>
 
-      <div class="start-grid">
-        <div>
-          <label for="studentName">ශිෂ්‍යයාගේ නම</label>
-          <input id="studentName" type="text" placeholder="උදා: කවිඳු පෙරේරා" />
+      <div id="startForm">
+        <div class="grid">
+          <div>
+            <label for="studentName">ශිෂ්‍යයාගේ නම</label>
+            <input id="studentName" type="text" placeholder="උදා: කවිඳු පෙරේරා" />
+          </div>
+          <div>
+            <label for="indexNo">අංකය / Index No.</label>
+            <input id="indexNo" type="text" placeholder="උදා: GG-2026-014" />
+          </div>
         </div>
-        <div>
-          <label for="indexNo">අංකය / Index No.</label>
-          <input id="indexNo" type="text" placeholder="උදා: GG-2026-014" />
-        </div>
+        <button id="startBtn" class="btn btn-primary" type="button">▶️ Timer අරඹා Form විවෘත කරන්න</button>
       </div>
 
-      <button id="startBtn" class="btn btn-primary" type="button">විභාගය අරඹන්න</button>
-    </section>
-
-    <section id="examScreen" class="card hidden">
-      <div class="exam-meta">
-        <div id="studentSummary"></div>
-        <button id="openNewTabBtn" class="btn btn-muted" type="button">වෙනම Tab එකක විවෘත කරන්න</button>
+      <div id="activePanel" class="active-box hidden">
+        <div id="studentMeta" style="font-weight:700; margin-bottom:10px;"></div>
+        <p style="margin:0 0 14px; color:var(--muted); line-height:1.5;">
+          Form එක වෙනම Tab එකක විවෘත වී ඇත. එය වැසී ගියොත් පහත බොත්තමෙන් නැවත විවෘත කර, <strong>60:00</strong> අවසන් වීමට පෙර Submit කරන්න.
+        </p>
+        <a id="reopenFormBtn" class="btn btn-open" href="#" target="_blank" rel="noopener noreferrer">↗ Google Form විවෘත කරන්න</a>
       </div>
-      <div class="frame-wrap">
-        <iframe id="formFrame" src="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+      <div id="expiredPanel" class="banner closed hidden" style="margin-top:18px;">
+        <strong>කාලය අවසන් විය!</strong> ඔබේ පැයක කාලය හෝ සති අන්ත කාලසීමාව (ඉරිදා 24:00) අවසන් වී ඇත.
       </div>
     </section>
   </main>
-
-  <div id="lockedModal" class="locked-overlay" role="dialog" aria-modal="true">
-    <div class="locked-box">
-      <h2 id="lockTitle" style="margin:0 0 10px; color:var(--red);">කාලය අවසන් විය!</h2>
-      <p id="lockMessage" style="color:var(--muted); line-height:1.6;"></p>
-      <div id="lockedInfo" style="margin:14px 0; font-size:0.9rem; color:var(--royal-dark);"></div>
-      <button id="closeModalBtn" class="btn btn-primary" type="button">හරි</button>
-    </div>
-  </div>
 
   <script>
     const DURATION_SECONDS = 60 * 60;
@@ -133,23 +117,8 @@
     const params = new URLSearchParams(location.search);
     const QUIZ_ID = (params.get("quiz") || "default_quiz").trim();
     const QUIZ_TITLE = params.get("title") || "ප්‍රශ්නාවලිය";
-    const MODE = (params.get("mode") || "weekend").toLowerCase(); // "weekend" | "anytime"
-    const RAW_FORM = params.get("form") || "";
-
-    function toEmbedUrl(url) {
-      if (!url) return "";
-      try {
-        const u = new URL(url);
-        if (u.hostname.includes("docs.google.com") && u.pathname.includes("/viewform")) {
-          u.searchParams.set("embedded", "true");
-        }
-        return u.toString();
-      } catch (_) {
-        return url;
-      }
-    }
-
-    const FORM_EMBED_URL = toEmbedUrl(RAW_FORM);
+    const MODE = (params.get("mode") || "weekend").toLowerCase();
+    const FORM_URL = params.get("form") || "";
 
     document.title = `ගණිතගෙදර - ${QUIZ_TITLE}`;
     document.getElementById("quizHeading").textContent = QUIZ_TITLE;
@@ -158,21 +127,20 @@
         ? `${QUIZ_TITLE} • සෙනසුරාදා 00:00 – ඉරිදා 24:00 • 60:00`
         : `${QUIZ_TITLE} • පුහුණුවීම් • 60:00`;
 
-    const startScreen = document.getElementById("startScreen");
-    const examScreen = document.getElementById("examScreen");
-    const formFrame = document.getElementById("formFrame");
     const countdownEl = document.getElementById("countdown");
-    const studentSummary = document.getElementById("studentSummary");
     const windowBanner = document.getElementById("windowBanner");
     const startBtn = document.getElementById("startBtn");
-    const lockedModal = document.getElementById("lockedModal");
+    const startForm = document.getElementById("startForm");
+    const activePanel = document.getElementById("activePanel");
+    const expiredPanel = document.getElementById("expiredPanel");
+    const reopenFormBtn = document.getElementById("reopenFormBtn");
 
-    let timerInterval = null;
+    let intervalId = null;
 
     function getWeekendWindow(nowMs = Date.now()) {
       const offsetMs = TIMEZONE_OFFSET_MINUTES * 60 * 1000;
       const shifted = new Date(nowMs + offsetMs);
-      const day = shifted.getUTCDay(); // 0=Sun, 6=Sat
+      const day = shifted.getUTCDay();
       const daysSinceSaturday = (day + 1) % 7;
       const satMidnightShiftedMs = Date.UTC(
         shifted.getUTCFullYear(),
@@ -187,7 +155,7 @@
     }
 
     function checkAccess() {
-      if (!FORM_EMBED_URL) {
+      if (!FORM_URL) {
         windowBanner.classList.add("closed");
         windowBanner.innerHTML = "<strong>දෝෂය:</strong> Form සබැඳිය හමු නොවීය.";
         startBtn.disabled = true;
@@ -195,7 +163,7 @@
       }
       if (MODE === "anytime") {
         windowBanner.classList.remove("closed");
-        windowBanner.innerHTML = "<strong>පුහුණුවීම් මාදිලිය:</strong> ඕනෑම වේලාවක ආරම්භ කර මිනිත්තු 60ක් ඇතුළත අවසන් කරන්න.";
+        windowBanner.innerHTML = "<strong>පුහුණුවීම් මාදිලිය:</strong> ඕනෑම වේලාවක ආරම්භ කර මිනිත්තු 60ක් ඇතුළත Submit කරන්න.";
         startBtn.disabled = false;
         return { allowed: true, windowEndMs: Infinity, scopeKey: "anytime" };
       }
@@ -218,39 +186,38 @@
       return `${String(Math.floor(c / 60)).padStart(2, "0")}:${String(c % 60).padStart(2, "0")}`;
     }
 
-    function showLock(title, message, info = "") {
-      clearInterval(timerInterval);
-      countdownEl.textContent = "00:00";
-      countdownEl.classList.add("danger");
-      formFrame.src = "about:blank";
-      document.getElementById("lockTitle").textContent = title;
-      document.getElementById("lockMessage").textContent = message;
-      document.getElementById("lockedInfo").textContent = info;
-      lockedModal.classList.add("show");
-    }
+    function runCountdown(session, windowEndMs, openTabNow) {
+      startForm.classList.add("hidden");
+      activePanel.classList.remove("hidden");
+      document.getElementById("studentMeta").textContent = `${session.name} (${session.indexNo})`;
+      reopenFormBtn.href = FORM_URL;
 
-    function startSession(session, windowEndMs) {
-      startScreen.classList.add("hidden");
-      examScreen.classList.remove("hidden");
-      studentSummary.innerHTML = `<strong>${session.name}</strong> (${session.indexNo})`;
-      formFrame.src = FORM_EMBED_URL;
+      if (openTabNow) {
+        window.open(FORM_URL, "_blank", "noopener,noreferrer");
+      }
 
       const effectiveEndMs = Math.min(session.startTime + DURATION_SECONDS * 1000, windowEndMs);
-      const tick = () => {
+
+      function tick() {
         const rem = (effectiveEndMs - Date.now()) / 1000;
         if (rem <= 0) {
-          showLock("කාලය අවසන් විය!", "ඔබේ පැයක කාලය හෝ සති අන්ත කාලසීමාව අවසන් වී ඇත.", `${session.name} (${session.indexNo})`);
+          clearInterval(intervalId);
+          countdownEl.textContent = "00:00";
+          countdownEl.classList.add("danger");
+          activePanel.classList.add("hidden");
+          expiredPanel.classList.remove("hidden");
           return;
         }
         countdownEl.textContent = formatTime(rem);
         countdownEl.classList.toggle("danger", rem <= 300);
-      };
+      }
+
       tick();
-      clearInterval(timerInterval);
-      timerInterval = setInterval(tick, 1000);
+      clearInterval(intervalId);
+      intervalId = setInterval(tick, 1000);
     }
 
-    const initialAccess = checkAccess();
+    const initial = checkAccess();
 
     startBtn.addEventListener("click", () => {
       const access = checkAccess();
@@ -273,20 +240,14 @@
 
       const effectiveEndMs = Math.min(session.startTime + DURATION_SECONDS * 1000, access.windowEndMs);
       if (Date.now() >= effectiveEndMs) {
-        startScreen.classList.add("hidden");
-        examScreen.classList.remove("hidden");
-        studentSummary.innerHTML = `<strong>${session.name}</strong> (${session.indexNo})`;
-        showLock("කාලය අවසන් විය!", "ඔබේ පැයක කාලය අවසන් වී ඇත.", `${session.name} (${session.indexNo})`);
+        countdownEl.textContent = "00:00";
+        countdownEl.classList.add("danger");
+        startForm.classList.add("hidden");
+        expiredPanel.classList.remove("hidden");
         return;
       }
-      startSession(session, access.windowEndMs);
-    });
 
-    document.getElementById("openNewTabBtn").addEventListener("click", () => {
-      window.open(FORM_EMBED_URL.replace("?embedded=true", ""), "_blank", "noopener,noreferrer");
-    });
-    document.getElementById("closeModalBtn").addEventListener("click", () => {
-      lockedModal.classList.remove("show");
+      runCountdown(session, access.windowEndMs, true);
     });
   </script>
 </body>
