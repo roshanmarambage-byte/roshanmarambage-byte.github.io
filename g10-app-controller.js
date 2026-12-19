@@ -18,6 +18,28 @@ let gqTimerInterval = null;
 let gqQuestionTimers = [];
 let gqActiveQIdx = 0;
 
+const G10_DEFAULT_FORM_URLS = {
+    '01': 'https://docs.google.com/forms/d/1VM3bpO6Epy_p0WLcxeGzhqv8uM-qTMS-3RM5P70aGho/viewform'
+};
+
+function getG10FormUrl(item) {
+    if (item && item.gformUrl) return item.gformUrl;
+    const numStr = String(item && item.num ? item.num : '').padStart(2, '0');
+    return G10_DEFAULT_FORM_URLS[numStr] || '';
+}
+
+function buildG10ExamTimerUrl(item, formUrl, mode = 'weekend') {
+    const numStr = String(item && item.num ? item.num : '01').padStart(2, '0');
+    const title = `10 ශ්‍රේණිය - ${numStr}. ${item.si} (${item.en})`;
+    const params = new URLSearchParams({
+        quiz: `g10_l${numStr}_t1`,
+        title,
+        mode,
+        form: formUrl
+    });
+    return `exam-timer.html?${params.toString()}`;
+}
+
 function getStarsStore() {
     try { return JSON.parse(safeStorageGet(STARS_STORAGE_KEY, '{}')) || {}; } catch (e) { return {}; }
 }
@@ -158,8 +180,10 @@ function renderLessonsList() {
             `).join('');
             actionHtml = `<div class="sub-items-list">${rows}</div>`;
         } else {
-            actionHtml = item.gformUrl
-                ? `<div class="sub-items-list"><div class="sub-item-row"><div><div class="quiz-name">Google Form Quiz</div><div class="quiz-info">${item.si}</div></div><a class="btn-card btn-purple" href="${item.gformUrl}" target="_blank" rel="noopener">Open Form ↗</a></div></div>`
+            const formUrl = getG10FormUrl(item);
+            const timerHref = formUrl ? buildG10ExamTimerUrl(item, formUrl, item.formMode || 'weekend') : '';
+            actionHtml = timerHref
+                ? `<div class="sub-items-list"><div class="sub-item-row"><div><div class="quiz-name">Google Form Quiz (60:00 Timer)</div><div class="quiz-info">${item.si}</div></div><a class="btn-card btn-purple" href="${timerHref}">Open Form ↗</a></div></div>`
                 : `<p class="empty-note">${si ? 'මෙම පාඩම සඳහා Google Form සබැඳිය ළඟදීම එක් කෙරේ. Interactive HTML Quiz භාවිතා කරන්න.' : 'Google Form link coming soon. Please use the Interactive HTML Quiz.'}</p>`;
         }
         return `
