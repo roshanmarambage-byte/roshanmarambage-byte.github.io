@@ -160,3 +160,30 @@ function svgBearing(deg) {
 }
 
 const G9_QUIZZES = {};
+
+// ==================== 3. GRADE 9 WEEKEND EXAM TIMER BRIDGE ====================
+const G9_EXAM_FORM_ID = '1Ig_afAWdY5Ui8QS5kkrCHCb7JjYWbUmyxhjbJ2FoO4g';
+const G9_EXAM_FORM_URL = `https://docs.google.com/forms/d/${G9_EXAM_FORM_ID}/viewform`;
+
+function buildG9ExamTimerUrl(options = {}) {
+    const params = new URLSearchParams({
+        quiz: options.quiz || 'g9_weekend_1',
+        title: options.title || '9 ශ්‍රේණිය - සති අන්ත විභාගය (60:00)',
+        mode: options.mode || 'weekend',
+        form: options.form || G9_EXAM_FORM_URL
+    });
+    return `exam-timer.html?${params.toString()}`;
+}
+
+function bindG9ExamLinks(selector = '[data-g9-exam-link]', options = {}) {
+    const href = buildG9ExamTimerUrl(options);
+    document.querySelectorAll(selector).forEach(el => {
+        if (el.tagName === 'A') {
+            el.href = href;
+        } else {
+            el.addEventListener('click', () => {
+                window.location.href = href;
+            });
+        }
+    });
+}
