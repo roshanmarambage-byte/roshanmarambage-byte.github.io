@@ -1,254 +1,176 @@
-<!DOCTYPE html>
-<html lang="si">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ගණිතගෙදර - විභාග Timer</title>
-  <style>
-    :root {
-      --royal: #0b2c6b;
-      --royal-dark: #071b45;
-      --yellow: #ffd400;
-      --red: #d92638;
-      --bg: #f3f6fb;
-      --card: #ffffff;
-      --text: #141b2d;
-      --muted: #5a657d;
-      --border: #d9e1ee;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: "Iskolapotha", "Noto Sans Sinhala", system-ui, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-    }
-    .topbar {
-      background: linear-gradient(90deg, var(--royal-dark), var(--royal));
-      color: #fff; padding: 14px 18px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
-      border-bottom: 3px solid var(--yellow);
-    }
-    .brand-title { font-weight: 700; font-size: 1.05rem; }
-    .brand-sub { font-size: 0.85rem; color: #d6e2ff; }
-    .timer-box {
-      background: rgba(0,0,0,0.28); padding: 8px 14px; border-radius: 10px;
-      border: 1px solid rgba(255,255,255,0.18); text-align: center;
-    }
-    .timer-label { font-size: 0.8rem; color: #e6ecff; }
-    #countdown {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 1.5rem; font-weight: 800; color: var(--yellow); min-width: 82px;
-    }
-    #countdown.danger { color: #ff6b7a; }
-    .container { max-width: 720px; margin: 26px auto 48px; padding: 0 16px; }
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 24px; box-shadow: 0 8px 24px rgba(11,44,107,0.06);
-    }
-    .banner {
-      padding: 12px 16px; border-radius: 10px; margin-bottom: 16px;
-      font-size: 0.94rem; line-height: 1.5; border-left: 5px solid var(--royal); background: #eef3fc;
-    }
-    .banner.closed { border-left-color: var(--red); background: #fff0f2; color: #8b111e; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 16px 0 20px; }
-    label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; color: var(--royal-dark); }
-    input { width: 100%; padding: 11px 12px; border-radius: 9px; border: 1px solid var(--border); font-size: 1rem; }
-    .btn {
-      appearance: none; border: none; border-radius: 10px; padding: 12px 20px;
-      font-size: 1rem; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
-    }
-    .btn-primary { background: var(--royal); color: #fff; }
-    .btn-primary:disabled { background: #9aa7bf; cursor: not-allowed; }
-    .btn-open { background: #15803d; color: #fff; }
-    .active-box { margin-top: 18px; padding: 18px; border-radius: 12px; background: #f8fafc; border: 1px solid var(--border); }
-    .hidden { display: none !important; }
-  </style>
-</head>
-<body>
-  <header class="topbar">
-    <div>
-      <div class="brand-title">ගණිතගෙදර - රොෂාන් මාරඹගේ</div>
-      <div id="quizSubtitle" class="brand-sub">විභාග Timer • 60:00</div>
-    </div>
-    <div class="timer-box">
-      <div class="timer-label">ඉතිරි කාලය</div>
-      <div id="countdown">60:00</div>
-    </div>
-  </header>
+/* =====================================================================
+   9 ශ්‍රේණිය — පිටු පාලනය, තරු ප්‍රගතිය සහ අදහස් පද්ධතිය
+   ගොනු නාමය: g9-app-controller.js
+   සැකසුම: රොෂාන් මාරඹගේ | වල්ගම - ගණිතගෙදර
+   ===================================================================== */
 
-  <main class="container">
-    <section class="card">
-      <h1 id="quizHeading" style="margin:0 0 8px; color:var(--royal-dark);">ප්‍රශ්නාවලිය</h1>
-      <div id="windowBanner" class="banner"></div>
+// ==================== 6. APPLICATION STATE & ENGINE ====================
+const STARS_STORAGE_KEY = 'ganithagedara_g9_stars_v1';
+const COMMENTS_DEMO_KEY = 'ganithagedara_g9_comments_demo_v1';
+const COMMENT_IDENTITY_KEY = 'ganithagedara_g9_comment_identity_v1';
 
-      <div id="startForm">
-        <div class="grid">
-          <div>
-            <label for="studentName">ශිෂ්‍යයාගේ නම</label>
-            <input id="studentName" type="text" placeholder="උදා: කවිඳු පෙරේරා" />
-          </div>
-          <div>
-            <label for="indexNo">අංකය / Index No.</label>
-            <input id="indexNo" type="text" placeholder="උදා: GG-2026-014" />
-          </div>
-        </div>
-        <button id="startBtn" class="btn btn-primary" type="button">▶️ Timer අරඹා Form විවෘත කරන්න</button>
-      </div>
+const G9_DEFAULT_FORM_URLS = {
+    '01': 'https://docs.google.com/forms/d/1Ig_afAWdY5Ui8QS5kkrCHCb7JjYWbUmyxhjbJ2FoO4g/viewform'
+};
 
-      <div id="activePanel" class="active-box hidden">
-        <div id="studentMeta" style="font-weight:700; margin-bottom:10px;"></div>
-        <p style="margin:0 0 14px; color:var(--muted); line-height:1.5;">
-          Form එක වෙනම Tab එකක විවෘත වී ඇත. එය වැසී ගියොත් පහත බොත්තමෙන් නැවත විවෘත කර, <strong>60:00</strong> අවසන් වීමට පෙර Submit කරන්න.
-        </p>
-        <a id="reopenFormBtn" class="btn btn-open" href="#" target="_blank" rel="noopener noreferrer">↗ Google Form විවෘත කරන්න</a>
-      </div>
+function normalizeG9FormUrl(rawUrl) {
+    if (!rawUrl) return '';
+    return String(rawUrl).trim().replace(/\/edit(\?.*)?$/i, '/viewform$1');
+}
 
-      <div id="expiredPanel" class="banner closed hidden" style="margin-top:18px;">
-        <strong>කාලය අවසන් විය!</strong> ඔබේ පැයක කාලය හෝ සති අන්ත කාලසීමාව (ඉරිදා 24:00) අවසන් වී ඇත.
-      </div>
-    </section>
-  </main>
-
-  <script>
-    const DURATION_SECONDS = 60 * 60;
-    const TIMEZONE_OFFSET_MINUTES = 330; // Asia/Colombo (+05:30)
-
-    const params = new URLSearchParams(location.search);
-    const QUIZ_ID = (params.get("quiz") || "default_quiz").trim();
-    const QUIZ_TITLE = params.get("title") || "ප්‍රශ්නාවලිය";
-    const MODE = (params.get("mode") || "weekend").toLowerCase();
-    const FORM_URL = params.get("form") || "";
-
-    document.title = `ගණිතගෙදර - ${QUIZ_TITLE}`;
-    document.getElementById("quizHeading").textContent = QUIZ_TITLE;
-    document.getElementById("quizSubtitle").textContent =
-      MODE === "weekend"
-        ? `${QUIZ_TITLE} • සෙනසුරාදා 00:00 – ඉරිදා 24:00 • 60:00`
-        : `${QUIZ_TITLE} • පුහුණුවීම් • 60:00`;
-
-    const countdownEl = document.getElementById("countdown");
-    const windowBanner = document.getElementById("windowBanner");
-    const startBtn = document.getElementById("startBtn");
-    const startForm = document.getElementById("startForm");
-    const activePanel = document.getElementById("activePanel");
-    const expiredPanel = document.getElementById("expiredPanel");
-    const reopenFormBtn = document.getElementById("reopenFormBtn");
-
-    let intervalId = null;
-
-    function getWeekendWindow(nowMs = Date.now()) {
-      const offsetMs = TIMEZONE_OFFSET_MINUTES * 60 * 1000;
-      const shifted = new Date(nowMs + offsetMs);
-      const day = shifted.getUTCDay();
-      const daysSinceSaturday = (day + 1) % 7;
-      const satMidnightShiftedMs = Date.UTC(
-        shifted.getUTCFullYear(),
-        shifted.getUTCMonth(),
-        shifted.getUTCDate() - daysSinceSaturday,
-        0, 0, 0, 0
-      );
-      const windowStartMs = satMidnightShiftedMs - offsetMs;
-      const windowEndMs = windowStartMs + 48 * 60 * 60 * 1000;
-      const weekendKey = new Date(satMidnightShiftedMs).toISOString().slice(0, 10);
-      return { isOpen: nowMs >= windowStartMs && nowMs < windowEndMs, windowEndMs, weekendKey };
-    }
-
-    function checkAccess() {
-      if (!FORM_URL) {
-        windowBanner.classList.add("closed");
-        windowBanner.innerHTML = "<strong>දෝෂය:</strong> Form සබැඳිය හමු නොවීය.";
-        startBtn.disabled = true;
-        return { allowed: false, windowEndMs: Infinity, scopeKey: QUIZ_ID };
-      }
-      if (MODE === "anytime") {
-        windowBanner.classList.remove("closed");
-        windowBanner.innerHTML = "<strong>පුහුණුවීම් මාදිලිය:</strong> ඕනෑම වේලාවක ආරම්භ කර මිනිත්තු 60ක් ඇතුළත Submit කරන්න.";
-        startBtn.disabled = false;
-        return { allowed: true, windowEndMs: Infinity, scopeKey: "anytime" };
-      }
-      const win = getWeekendWindow();
-      if (win.isOpen) {
-        const endStr = new Date(win.windowEndMs).toLocaleString("si-LK", { timeZone: "Asia/Colombo" });
-        windowBanner.classList.remove("closed");
-        windowBanner.innerHTML = `<strong>දැන් විවෘතයි:</strong> අවසන් වේලාව <strong>${endStr}</strong>. ආරම්භ කළ මොහොතේ සිට පැය 1ක් හිමිය.`;
-        startBtn.disabled = false;
-        return { allowed: true, windowEndMs: win.windowEndMs, scopeKey: win.weekendKey };
-      }
-      windowBanner.classList.add("closed");
-      windowBanner.innerHTML = "<strong>දැන් වසා ඇත:</strong> සෙනසුරාදා 00:00 සිට ඉරිදා 24:00 දක්වා පමණක් ලියිය හැක.";
-      startBtn.disabled = true;
-      return { allowed: false, windowEndMs: win.windowEndMs, scopeKey: win.weekendKey };
-    }
-
-    function formatTime(sec) {
-      const c = Math.max(0, Math.floor(sec));
-      return `${String(Math.floor(c / 60)).padStart(2, "0")}:${String(c % 60).padStart(2, "0")}`;
-    }
-
-    function runCountdown(session, windowEndMs, openTabNow) {
-      startForm.classList.add("hidden");
-      activePanel.classList.remove("hidden");
-      document.getElementById("studentMeta").textContent = `${session.name} (${session.indexNo})`;
-      reopenFormBtn.href = FORM_URL;
-
-      if (openTabNow) {
-        window.open(FORM_URL, "_blank", "noopener,noreferrer");
-      }
-
-      const effectiveEndMs = Math.min(session.startTime + DURATION_SECONDS * 1000, windowEndMs);
-
-      function tick() {
-        const rem = (effectiveEndMs - Date.now()) / 1000;
-        if (rem <= 0) {
-          clearInterval(intervalId);
-          countdownEl.textContent = "00:00";
-          countdownEl.classList.add("danger");
-          activePanel.classList.add("hidden");
-          expiredPanel.classList.remove("hidden");
-          return;
-        }
-        countdownEl.textContent = formatTime(rem);
-        countdownEl.classList.toggle("danger", rem <= 300);
-      }
-
-      tick();
-      clearInterval(intervalId);
-      intervalId = setInterval(tick, 1000);
-    }
-
-    const initial = checkAccess();
-
-    startBtn.addEventListener("click", () => {
-      const access = checkAccess();
-      if (!access.allowed) return;
-
-      const name = document.getElementById("studentName").value.trim();
-      const indexNo = document.getElementById("indexNo").value.trim();
-      if (!name || !indexNo) {
-        alert("කරුණාකර නම සහ අංකය ඇතුළත් කරන්න.");
-        return;
-      }
-
-      const key = `gg_${QUIZ_ID}_${access.scopeKey}_${indexNo.toUpperCase()}`;
-      let session = null;
-      try { session = JSON.parse(localStorage.getItem(key) || "null"); } catch (_) {}
-      if (!session) {
-        session = { name, indexNo, startTime: Date.now() };
-        localStorage.setItem(key, JSON.stringify(session));
-      }
-
-      const effectiveEndMs = Math.min(session.startTime + DURATION_SECONDS * 1000, access.windowEndMs);
-      if (Date.now() >= effectiveEndMs) {
-        countdownEl.textContent = "00:00";
-        countdownEl.classList.add("danger");
-        startForm.classList.add("hidden");
-        expiredPanel.classList.remove("hidden");
-        return;
-      }
-
-      runCountdown(session, access.windowEndMs, true);
+function buildG9ExamTimerUrl(lesson, formUrl, mode = 'weekend') {
+    const numStr = String(lesson && lesson.num ? lesson.num : '01').padStart(2, '0');
+    const title = `9 ශ්‍රේණිය - ${numStr}. ${lesson.si} (${lesson.en})`;
+    const params = new URLSearchParams({
+        quiz: `g9_l${numStr}_t1`,
+        title,
+        mode,
+        form: normalizeG9FormUrl(formUrl)
     });
-  </script>
-</body>
-</html>
+    return `exam-timer.html?${params.toString()}`;
+}
+
+function openG9WeekendExamHub() {
+    const lesson01 = (typeof LESSONS_DATA !== 'undefined' && Array.isArray(LESSONS_DATA))
+        ? LESSONS_DATA.find(l => String(l.num).padStart(2, '0') === '01' || l.id === 'l01')
+        : null;
+    const baseLesson = lesson01 || { num: '01', si: 'සංඛ්‍යා රටා', en: 'Number Patterns' };
+    const formUrl = getLessonFormUrl(baseLesson) || G9_DEFAULT_FORM_URLS['01'];
+    window.location.href = buildG9ExamTimerUrl(baseLesson, formUrl, 'weekend');
+}
+
+let globalMedium = 'si';
+let activeCategory = 'interactive';
+let activeTermFilter = 'all';
+let starProgress = {};
+
+let gqLesson = null;
+let gqLevels = [];
+let gqActiveIdx = 0;
+let gqLang = 'si';
+let gqQuestions = [];
+let gqStarted = false;
+let gqQuizSubmitted = false;
+let gqAnsweredCount = 0;
+let gqCorrectCount = 0;
+let gqTotalSeconds = 0;
+let gqActiveQSeconds = 0;
+let gqCurrentQIdx = 0;
+let gqTimerInterval = null;
+const selectedMcqMap = {};
+
+function safeGetStorage(key, fallback) {
+    try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+    } catch (e) {
+        return fallback;
+    }
+}
+function safeSetStorage(key, val) {
+    try {
+        localStorage.setItem(key, JSON.stringify(val));
+    } catch (e) {}
+}
+
+function getTotalExercisesCount() {
+    return LESSONS_DATA.reduce((acc, l) => acc + l.subs.length, 0);
+}
+
+function loadStars() {
+    starProgress = safeGetStorage(STARS_STORAGE_KEY, {});
+}
+function saveStars() {
+    safeSetStorage(STARS_STORAGE_KEY, starProgress);
+}
+
+function isExerciseStarred(lessonId, subKey) {
+    return Boolean(starProgress[lessonId] && starProgress[lessonId][subKey]);
+}
+
+function awardExerciseStar(lessonId, subKey) {
+    if (!starProgress[lessonId]) starProgress[lessonId] = {};
+    const already = Boolean(starProgress[lessonId][subKey]);
+    starProgress[lessonId][subKey] = true;
+    saveStars();
+    updateGlobalStarBanner();
+    return !already;
+}
+
+function countEarnedStars() {
+    let total = 0;
+    for (const l of LESSONS_DATA) {
+        for (const s of l.subs) {
+            if (isExerciseStarred(l.id, s.key)) total++;
+        }
+    }
+    return total;
+}
+
+function countLessonStars(lesson) {
+    let c = 0;
+    for (const s of lesson.subs) {
+        if (isExerciseStarred(lesson.id, s.key)) c++;
+    }
+    return c;
+}
+
+function updateGlobalStarBanner() {
+    const earned = countEarnedStars();
+    const total = getTotalExercisesCount();
+    const el = document.getElementById('globalStarCount');
+    if (el) el.textContent = `${earned} / ${total}`;
+}
+
+function showToast(msg) {
+    const box = document.getElementById('toastNotification');
+    if (!box) return;
+    box.textContent = msg;
+    box.classList.add('show');
+    setTimeout(() => box.classList.remove('show'), 3200);
+}
+
+function setGlobalMedium(med) {
+    globalMedium = med === 'en' ? 'en' : 'si';
+    gqLang = globalMedium;
+    const si = globalMedium === 'si';
+
+    safeSetStorage('ganithagedara_g9_medium_v1', globalMedium);
+    const hdrSw = document.getElementById('hdrSmartSwitch');
+    if (hdrSw) hdrSw.setAttribute('data-medium', globalMedium);
+    document.getElementById('hdrMedSi').classList.toggle('active', si);
+    document.getElementById('hdrMedEn').classList.toggle('active', !si);
+    document.getElementById('gqLangSi').classList.toggle('active', si);
+    document.getElementById('gqLangEn').classList.toggle('active', !si);
+
+    document.getElementById('hdrTitle').textContent = si
+        ? '9 ශ්‍රේණිය - Interactive Quizzes & Google Forms'
+        : 'Grade 9 - Interactive Quizzes & Google Forms';
+    document.getElementById('hdrSub').textContent = si
+        ? 'ගණිතගෙදර • විෂය නිර්දේශයට අනුකූලව (1 - 28 පාඩම්)'
+        : 'Ganitha Gedara • Aligned with National Syllabus (Lessons 1 - 28)';
+    document.getElementById('navGradesBtn').textContent = si ? '← ශ්‍රේණි ලැයිස්තුවට' : '← Grades List';
+    document.getElementById('navHomeBtn').textContent = si ? '🏠 මුල් පිටුවට' : '🏠 Home';
+    document.getElementById('navMenuBtn').textContent = si ? '📂 ප්‍රධාන මෙනුව' : '📂 Main Menu';
+    document.getElementById('navResetBtn').textContent = si ? '🏆 ප්‍රගතිය Reset කරන්න' : '🏆 Reset Progress';
+    document.getElementById('globalStarLabel').textContent = si ? '⭐ මුළු තරු:' : '⭐ Total Stars:';
+    document.getElementById('hdrMedLabel').textContent = si ? 'මාධ්‍යය:' : 'Medium:';
+
+    document.getElementById('hubGoldTag').textContent = si ? 'අන්තර්ක්‍රියාකාරී ප්‍රශ්නාවලි' : 'Interactive Quizzes';
+    document.getElementById('hubGoldTitle').textContent = si
+        ? 'පාඩම් 28 සඳහාම Interactive HTML Quizzes'
+        : 'Interactive HTML Quizzes for All 28 Lessons';
+    document.getElementById('hubGoldDesc').textContent = si
+        ? 'පෙළපොතේ සෑම අභ්‍යාසයකටම වෙනම ප්‍රශ්න 10 බැගින්! අහඹු ලෙස වෙනස් වන අගයන්, ඉඟි, පියවරෙන් පියවර පිළිතුරු සහ තරු (⭐) ප්‍රගතිය සමඟ පුහුණු වන්න.'
+        : '10 randomized questions for every single textbook exercise! Practice with hints, step-by-step solutions, timers, and star (⭐) progression.';
+    document.getElementById('hubGoldAction').textContent = si ? 'පාඩම් ලැයිස්තුවට පිවිසෙන්න ➔' : 'Open Lessons List ➔';
+
+    document.getElementById('hubPurpleTag').textContent = 'Google Forms';
+    document.getElementById('hubPurpleTitle').textContent = si ? 'Google Forms හරහා ඇගයීම්' : 'Assessments via Google Forms';
+    document.getElementById('hubPurpleDesc').textContent = si
+        ? '9 ශ්‍රේණියේ පාඩම් ආවරණය වන පරිදි සකසන ලද Google Forms ඇගයීම් වෙත පිවිස ඔබේ දැනුම පරීක්ෂා කරන්න.'
+        : 'Access Google Forms assessments covering Grade 9 lessons to test your knowledge.';
+    document.getElementById('hubPurpleAction').textContent = si ? 'Google Forms බලන්න ➔' : 'View Google Forms ➔';
+
+    document.getElementById('btnBackToHub').textContent = si ? '⬅ ප්‍රධාන මෙනුවට' : '⬅ Main Menu';
+    document.getElementById('btnBackToLessons').textContent = si ? '⬅ පාඩම් ලැයිස්තුවට' :
