@@ -974,6 +974,19 @@
 
             window.toggleView = toggleView;
 
+            function buildExamTimerUrl(item, testObj, testIdx) {
+                const quizId = `g11_l${item.num}_t${testIdx + 1}`;
+                const title = `${item.num}. ${item.si} - ${testObj.label}`;
+                const mode = (testObj.mode || 'weekend').toLowerCase();
+                const params = new URLSearchParams({
+                    quiz: quizId,
+                    title: title,
+                    mode: mode,
+                    form: testObj.url
+                });
+                return `exam-timer.html?${params.toString()}`;
+            }
+
             function renderExamSlotHtml(item) {
                 const validTests = Array.isArray(item.tests) ? item.tests.filter(t => t && t.url) : [];
                 if (!validTests.length) {
@@ -981,10 +994,10 @@
                 }
                 return `
                     <div class="gg-exam-slots">
-                        ${validTests.map(t => `
+                        ${validTests.map((t, idx) => `
                             <div class="gg-exam-slot-box">
                                 <div class="gg-exam-slot-label">${t.label}</div>
-                                <a href="${t.url}" target="_blank" rel="noopener noreferrer" class="gg-action-btn">✍️ විභාගය අරඹන්න ↗</a>
+                                <a href="${buildExamTimerUrl(item, t, idx)}" class="gg-action-btn">✍️ විභාගය අරඹන්න ↗</a>
                             </div>
                         `).join('')}
                     </div>
