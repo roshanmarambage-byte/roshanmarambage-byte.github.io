@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ගණිතගෙදර - රොෂාන් මාරඹගේ | සතිපතා විභාග (3–11 ශ්‍රේණි)</title>
+  <style>
+    :root { --royal:#0b1d51; --maroon:#5c162e; --gold:#ffd166; --red:#dc2626; --card:#13234a; }
+    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:linear-gradient(180deg,var(--royal),#070f26); color:#f8fafc; min-height:100vh; }
+    header { background:#050b1c; border-bottom:3px solid var(--maroon); padding:16px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+    .brand { font-size:1.15rem; font-weight:800; color:#fff; }
+    .week-badge { background:var(--maroon); color:var(--gold); padding:6px 12px; border-radius:999px; font-weight:700; font-size:.9rem; }
+    .wrap { max-width:1040px; margin:28px auto; padding:0 16px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:16px; }
+    .card { background:var(--card); border:1px solid rgba(255,209,102,.25); border-radius:14px; padding:18px; display:flex; flex-direction:column; justify-content:space-between; gap:14px; }
+    .grade { font-size:1.2rem; font-weight:800; color:var(--gold); }
+    .desc { font-size:.92rem; color:#cbd5e1; margin:4px 0 0; }
+    .actions { display:flex; gap:8px; flex-wrap:wrap; }
+    .btn-open { flex:1; text-align:center; background:var(--red); color:#fff; text-decoration:none; padding:10px 12px; border-radius:8px; font-weight:700; }
+    .btn-test { background:#1e293b; color:var(--gold); border:1px solid var(--gold); padding:10px 12px; border-radius:8px; font-weight:700; cursor:pointer; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">ගණිතගෙදර - රොෂාන් මාරඹගේ</div>
+    <div id="weekLabel" class="week-badge">සති අන්ත Google Forms (3–11 ශ්‍රේණි)</div>
+  </header>
+
+  <div class="wrap">
+    <h1 style="margin:0 0 8px;">සතිපතා ගණිත ඇගයීම් (Google Forms)</h1>
+    <p style="margin:0 0 22px;color:#cbd5e1;">කැමති වේලාවක පිවිසෙන්න. අවසාන මිනිත්තු 5දී තත්පර 5ක full-screen අවවාදයක් සහ රතු blinking "submit කරන්න" ඇඟවීමක් දිස්වේ.</p>
+    <div id="gradesGrid" class="grid"></div>
+  </div>
+
+  <script>
+    const WEEK_TITLE = '2026 දෙසැම්බර් සති අන්ත ඇගයීම';
+
+    // සෑම සතියකම මෙම URL 9 පමණක් යාවත්කාලීන කරන්න
+    const WEEKLY_FORMS = [
+      { grade: 3,  label: '3 ශ්‍රේණිය',  mins: 45, url: '' },
+      { grade: 4,  label: '4 ශ්‍රේණිය',  mins: 45, url: '' },
+      { grade: 5,  label: '5 ශ්‍රේණිය',  mins: 45, url: '' },
+      { grade: 6,  label: '6 ශ්‍රේණිය',  mins: 60, url: '' },
+      { grade: 7,  label: '7 ශ්‍රේණිය',  mins: 60, url: '' },
+      { grade: 8,  label: '8 ශ්‍රේණිය',  mins: 60, url: '' },
+      { grade: 9,  label: '9 ශ්‍රේණිය',  mins: 60, url: 'https://docs.google.com/forms/d/1Ig_afAWdY5Ui8QS5kkrCHCb7JjYWbUmyxhjbJ2FoO4g/viewform' },
+      { grade: 10, label: '10 ශ්‍රේණිය', mins: 60, url: '' },
+      { grade: 11, label: '11 ශ්‍රේණිය', mins: 60, url: '' }
+    ];
+
+    document.getElementById('weekLabel').textContent = WEEK_TITLE;
+    const grid = document.getElementById('gradesGrid');
+
+    WEEKLY_FORMS.forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      const hasUrl = Boolean(item.url && item.url.trim());
+      const href = hasUrl
+        ? `exam-timer.html?grade=${item.grade}&mins=${item.mins}&title=${encodeURIComponent(item.label + ' - ' + WEEK_TITLE)}&form=${encodeURIComponent(item.url.trim())}`
+        : '#';
+
+      card.innerHTML = `
+        <div>
+          <div class="grade">${item.label}</div>
+          <p class="desc">${hasUrl ? `කාලය: මිනිත්තු ${item.mins} • Google Form` : 'මෙම සතියේ Link එක තවම එක් කර නැත.'}</p>
+        </div>
+        <div class="actions">
+          <a class="btn-open" href="${href}" ${hasUrl ? '' : 'onclick="event.preventDefault();alert(\'Link එක යාවත්කාලීන කරන්න.\')"'}>විභාගය විවෘත කරන්න</a>
+          ${hasUrl ? `<button class="btn-test" onclick="location.href='exam-timer.html?grade=${item.grade}&mins=5&title=${encodeURIComponent(item.label + ' (5m Alert Test)')}&form=${encodeURIComponent(item.url.trim())}'">5m Test</button>` : ''}
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  </script>
+</body>
+</html>
