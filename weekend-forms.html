@@ -143,25 +143,27 @@
     .exam-viewer-frame-wrap { position: relative; flex: 1; width: 100%; background: #ffffff; }
     #examFormIframe { width: 100%; height: 100%; border: none; display: block; }
 
+    /* Full-Screen Blinking Submit Warning Overlay (Last 5 Minutes) */
     @keyframes submitBlinkAlert {
       0%, 100% { background: rgba(127, 29, 29, 0.97); }
-      50% { background: rgba(220, 38, 38, 0.98); }
+      50% { background: rgba(220, 38, 38, 0.99); }
     }
     #examReminderOverlay {
       position: fixed; inset: 0; z-index: 20000; display: none;
       align-items: center; justify-content: center; text-align: center; padding: 24px;
-      animation: submitBlinkAlert 0.65s infinite;
+      animation: submitBlinkAlert 0.55s infinite;
     }
     #examReminderOverlay.show { display: flex; }
     #examReminderBox {
-      max-width: 600px; border: 3px solid #fef08a; border-radius: 20px;
-      padding: 28px 24px; box-shadow: 0 0 40px rgba(254, 240, 138, 0.55);
+      max-width: 640px; border: 4px solid #fef08a; border-radius: 22px;
+      padding: 32px 26px; box-shadow: 0 0 48px rgba(254, 240, 138, 0.7);
+      background: rgba(15, 23, 42, 0.72);
     }
-    #examReminderBox h2 { font-size: clamp(1.7rem, 4vw, 2.6rem); color: #fef08a; margin-bottom: 12px; }
-    #examReminderBox p { font-size: 1.12rem; margin-bottom: 20px; line-height: 1.6; }
+    #examReminderBox h2 { font-size: clamp(1.9rem, 4.5vw, 3rem); color: #fef08a; margin-bottom: 14px; }
+    #examReminderBox p { font-size: 1.2rem; margin-bottom: 22px; line-height: 1.65; color: #ffffff; font-weight: 700; }
     #examReminderBox button {
       background: #ffd166; color: #071336; border: none; border-radius: 10px;
-      padding: 12px 24px; font-weight: 800; font-size: 1rem; cursor: pointer;
+      padding: 13px 26px; font-weight: 800; font-size: 1.05rem; cursor: pointer;
     }
 
     .comments-section {
@@ -270,7 +272,7 @@
       <div id="examViewerTitle" class="exam-viewer-title">9 ශ්‍රේණිය - 5m Test</div>
       <div id="examViewerCountdown" class="exam-viewer-countdown">05:00</div>
       <div class="exam-viewer-actions">
-        <button type="button" id="previewWarningBtn" class="btn-viewer">Warning Test (5s)</button>
+        <button type="button" id="previewWarningBtn" class="btn-viewer">5m Test Warning</button>
         <a id="fallbackExternalLink" class="btn-viewer" href="#" target="_blank" rel="noopener noreferrer">Form Load නැත්නම් මෙතැනින්</a>
         <button type="button" id="closeExamViewerBtn" class="btn-viewer btn-viewer-close">වසන්න</button>
       </div>
@@ -280,11 +282,12 @@
     </div>
   </div>
 
+  <!-- Full-Screen Blinking Warning Overlay -->
   <div id="examReminderOverlay" role="alertdialog" aria-live="assertive">
     <div id="examReminderBox">
       <h2>⚠️ SUBMIT කරන්න!</h2>
-      <p id="examReminderMsg">විභාග කාලය අවසන් වීමට ආසන්නයි. පහත Form එක Submit කරන්න.</p>
-      <button type="button" id="dismissExamReminder">Form එකට යන්න (Submit)</button>
+      <p id="examReminderMsg">අවසන් මිනිත්තු 5! විභාග කාලය අවසන් වීමට පෙර Google Form එක Submit කරන්න.</p>
+      <button type="button" id="dismissExamReminder">තේරුණා — Form එකට යන්න</button>
     </div>
   </div>
 
@@ -295,7 +298,6 @@
 
   <!-- =====================================================================
        ශ්‍රේණිවල GOOGLE FORM LINKS මෙතැන දමන්න (පේළි 2 බැගින් හිස් ඉඩ තබා ඇත)
-       "" ඇතුළේ ඔබේ Google Form link එක paste කරන්න.
        ===================================================================== -->
   <script>
     (function () {
@@ -356,15 +358,17 @@
         return `${trimmed}${sep}embedded=true`;
       }
 
-      function triggerFiveSecWarning(text) {
+      function triggerFullScreenWarning(text, autoHideMs) {
         if (!overlay) return;
         if (msgEl && text) msgEl.textContent = text;
         overlay.classList.add("show");
         clearTimeout(hideOverlayTimer);
-        hideOverlayTimer = setTimeout(() => overlay.classList.remove("show"), 5000);
+        if (autoHideMs) {
+          hideOverlayTimer = setTimeout(() => overlay.classList.remove("show"), autoHideMs);
+        }
       }
 
-      function openInSiteExam(url, label, totalSeconds) {
+      function openInSiteExam(url, label, totalSeconds, warnImmediately) {
         if (!modal || !iframe) return;
         titleEl.textContent = label;
         fallbackLink.href = url;
@@ -375,20 +379,24 @@
         clearInterval(countdownInterval);
         warningShown = false;
         let rem = totalSeconds;
-        const warnAt = totalSeconds > 300 ? 300 : 5;
+
+        if (warnImmediately) {
+          warningShown = true;
+          triggerFullScreenWarning(`${label} — අවසන් මිනිත්තු 5! දැන්ම Form එක Submit කරන්න.`, 5000);
+        }
 
         function tick() {
           const m = String(Math.floor(rem / 60)).padStart(2, "0");
           const s = String(rem % 60).padStart(2, "0");
           cdEl.textContent = `${m}:${s}`;
 
-          if (!warningShown && rem === warnAt) {
+          if (!warningShown && rem <= 300) {
             warningShown = true;
-            triggerFiveSecWarning(`${label} — අවසාන කාලය! දැන්ම Submit කරන්න.`);
+            triggerFullScreenWarning(`${label} — අවසන් මිනිත්තු 5! දැන්ම Form එක Submit කරන්න.`, 5000);
           }
           if (rem <= 0) {
             clearInterval(countdownInterval);
-            triggerFiveSecWarning(`${label} කාලය අවසන්! වහාම Submit කරන්න.`);
+            triggerFullScreenWarning(`${label} කාලය අවසන්! වහාම Submit කරන්න.`, 0);
             return;
           }
           rem -= 1;
@@ -407,8 +415,13 @@
       }
 
       if (closeBtn) closeBtn.addEventListener("click", closeInSiteExam);
-      if (dismissBtn) dismissBtn.addEventListener("click", () => overlay.classList.remove("show"));
-      if (previewBtn) previewBtn.addEventListener("click", () => triggerFiveSecWarning("අවසාන මිනිත්තු 5 / Submit අනතුරු ඇඟවීම (Test)!"));
+      if (dismissBtn) dismissBtn.addEventListener("click", () => {
+        clearTimeout(hideOverlayTimer);
+        overlay.classList.remove("show");
+      });
+      if (previewBtn) previewBtn.addEventListener("click", () => {
+        triggerFullScreenWarning("9 ශ්‍රේණිය 5m Test — අවසන් මිනිත්තු 5! දැන්ම Form එක Submit කරන්න.", 5000);
+      });
 
       document.querySelectorAll(".grade-card").forEach(function (card) {
         const grade = Number(card.getAttribute("data-grade"));
@@ -419,7 +432,7 @@
 
         if (examBtn) {
           if (examUrl) {
-            examBtn.addEventListener("click", () => openInSiteExam(examUrl, `${grade} ශ්‍රේණිය විභාගය`, 3600));
+            examBtn.addEventListener("click", () => openInSiteExam(examUrl, `${grade} ශ්‍රේණිය විභාගය`, 3600, false));
           } else {
             examBtn.classList.add("btn-disabled");
             examBtn.addEventListener("click", () => alert(`${grade} ශ්‍රේණියේ මෙම සතියේ විභාග Link එක තවම එක් කර නැත.`));
@@ -428,7 +441,7 @@
 
         if (testBtn) {
           if (testUrl) {
-            testBtn.addEventListener("click", () => openInSiteExam(testUrl, `${grade} ශ්‍රේණිය 5m Test`, 300));
+            testBtn.addEventListener("click", () => openInSiteExam(testUrl, `${grade} ශ්‍රේණිය 5m Test`, 300, true));
           } else {
             testBtn.classList.add("btn-disabled");
           }
