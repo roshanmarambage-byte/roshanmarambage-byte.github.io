@@ -41,8 +41,24 @@
       flex-wrap: wrap;
     }
 
+    .topbar-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
     .brand { font-size: 1.05rem; font-weight: 800; color: #ffffff; text-decoration: none; }
     .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .btn-home {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1.5px solid var(--gold);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-home:hover { background: var(--gold); color: var(--navy-dark); }
 
     .week-pill {
       background: rgba(220, 38, 38, 0.22);
@@ -143,12 +159,6 @@
       font-size: 0.9rem; padding: 9px 16px; border-radius: 8px; border: none; cursor: pointer;
     }
     .btn-open:hover { background: #b91c1c; }
-
-    .btn-test {
-      background: #1d4ed8; color: #ffffff; font-weight: 700;
-      font-size: 0.85rem; padding: 9px 14px; border-radius: 8px; border: none; cursor: pointer;
-    }
-    .btn-test:hover { background: #1e40af; }
     .btn-disabled { opacity: 0.55; cursor: not-allowed; }
 
     /* Embedded Google Form Modal */
@@ -245,6 +255,8 @@
     .comment-delete { background: transparent; border: 1px solid rgba(248, 113, 113, 0.45); color: #fca5a5; border-radius: 6px; padding: 2px 8px; font-size: 0.76rem; cursor: pointer; }
     .comments-empty { color: var(--muted); font-size: 0.9rem; text-align: center; padding: 14px 0; }
 
+    .bottom-home-wrap { margin-top: 24px; text-align: center; }
+
     .weekend-footer-notice {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 950;
       background: linear-gradient(90deg, #450a0a, #7f1d1d, #0b1d51);
@@ -260,7 +272,10 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="index.html">ගණිතගෙදර - රොෂාන් මාරඹගේ</a>
+    <div class="topbar-left">
+      <a class="btn-home" href="index.html">← මුල් පිටුවට</a>
+      <a class="brand" href="index.html">ගණිතගෙදර - රොෂාන් මාරඹගේ</a>
+    </div>
     <div class="topbar-right">
       <div id="headerWeekendBadge" class="week-pill">සති අන්ත ඇගයීම</div>
       <button type="button" id="openTeacherUnlockBtn" class="btn-mini">🔓 Sir Unlock</button>
@@ -307,7 +322,7 @@
       <article class="grade-card" data-grade="6"><div><h2>6 ශ්‍රේණිය</h2><p>මෙම සතියේ Link එක තවම එක් කර නැත.</p></div><div class="card-actions"><button type="button" class="btn-open" data-role="exam">විභාගය විවෘත කරන්න</button></div></article>
       <article class="grade-card" data-grade="7"><div><h2>7 ශ්‍රේණිය</h2><p>මෙම සතියේ Link එක තවම එක් කර නැත.</p></div><div class="card-actions"><button type="button" class="btn-open" data-role="exam">විභාගය විවෘත කරන්න</button></div></article>
       <article class="grade-card" data-grade="8"><div><h2>8 ශ්‍රේණිය</h2><p>මෙම සතියේ Link එක තවම එක් කර නැත.</p></div><div class="card-actions"><button type="button" class="btn-open" data-role="exam">විභාගය විවෘත කරන්න</button></div></article>
-      <article class="grade-card" data-grade="9"><div><h2>9 ශ්‍රේණිය</h2><p>කාලය: මිනිත්තු 60 • Google Form</p></div><div class="card-actions"><button type="button" class="btn-open" data-role="exam">විභාගය විවෘත කරන්න</button><button type="button" class="btn-test" data-role="test">5m Test</button></div></article>
+      <article class="grade-card" data-grade="9"><div><h2>9 ශ්‍රේණිය</h2><p>කාලය: මිනිත්තු 60 • Google Form</p></div><div class="card-actions"><button type="button" class="btn-open" data-role="exam">විභාගය විවෘත කරන්න</button></div></article>
       <article class="grade-card" data-grade="10"><div><h2>10 ශ්‍රේණිය</h2><p>මෙම සතියේ Link එක තවම එක් කර නැත.</p></div><div class="card-actions"><button type="button" class="btn-open" data-role="exam">විභාගය විවෘත කරන්න</button></div></article>
       <article class="grade-card" data-grade="11"><div><h2>11 ශ්‍රේණිය</h2><p>මෙම සතියේ Link එක තවම එක් කර නැත.</p></div><div class="card-actions"><button type="button" class="btn-open" data-role="exam">විභාගය විවෘත කරන්න</button></div></article>
     </section>
@@ -331,6 +346,10 @@
       </form>
       <div class="comments-list" id="commentsList"></div>
     </section>
+
+    <div class="bottom-home-wrap">
+      <a class="btn-home" href="index.html">← මුල් පිටුවට යන්න</a>
+    </div>
   </main>
 
   <!-- Embedded Form Modal -->
@@ -357,7 +376,7 @@
   <!-- Full-Screen Lock Overlay -->
   <div id="timeUpLockOverlay" role="dialog" aria-modal="true" aria-live="assertive">
     <div id="timeUpLockBox">
-      <h2>කාලය අවසන්. ගැටළු ඇත්නම් 077 33 89 479 අංකයට රොෂාන් sir ට Whatsapp පණිවිඩයක් යොමුකරන්න. </h2>
+      <h2>කාලය අවසන්. Sir දැණුවත් කර නැවත පිළිතුරු සපයන්න.</h2>
       <p id="timeUpLockDetails">මෙම උපාංගයේ (Device) විභාග කාලය අවසන් වී Lock කර ඇත.</p>
       <button type="button" id="openUnlockFromLockBtn" class="btn-mini">Sir Unlock</button>
     </div>
@@ -385,7 +404,6 @@
     (function () {
       const TEACHER_UNLOCK_PIN = "522026";
       const EXAM_LINKS = { 3: "", 4: "", 5: "", 6: "", 7: "", 8: "", 9: "", 10: "", 11: "" };
-      const TEST_EXAM_LINKS = { 9: "https://forms.gle/Hvi6qipWGZrwMAxg9" };
 
       const SESSION_KEY = "gg_open_exam_session_v2";
       const COOKIE_NAME = "gg_open_exam_lock_v2";
@@ -490,7 +508,6 @@
         const ck = getLockCookie();
         const idb = await idbLoad();
 
-        // Any layer showing locked immediately locks
         if ((ls && ls.locked) || (idb && idb.locked) || (ck && ck.locked)) {
           const source = (ls && ls.locked ? ls : (idb && idb.locked ? idb : ck));
           return { ...source, locked: true };
@@ -568,7 +585,6 @@
       document.querySelectorAll(".grade-card").forEach((card) => {
         const grade = Number(card.dataset.grade);
         const examBtn = card.querySelector('[data-role="exam"]');
-        const testBtn = card.querySelector('[data-role="test"]');
 
         if (examBtn) {
           const url = (EXAM_LINKS[grade] || "").trim();
@@ -576,15 +592,6 @@
           examBtn.addEventListener("click", () => {
             if (!url) return alert(`${grade} ශ්‍රේණියේ Link එක තවම එක් කර නැත.`);
             startExam(url, `${grade} ශ්‍රේණිය විභාගය`, 3600);
-          });
-        }
-
-        if (testBtn) {
-          const url = (TEST_EXAM_LINKS[grade] || "").trim();
-          if (!url) testBtn.classList.add("btn-disabled");
-          testBtn.addEventListener("click", () => {
-            if (!url) return;
-            startExam(url, `${grade} ශ්‍රේණිය 5m Test`, 300);
           });
         }
       });
