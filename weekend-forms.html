@@ -358,7 +358,7 @@
   <div id="timeUpLockOverlay" role="dialog" aria-modal="true" aria-live="assertive">
     <div id="timeUpLockBox">
       <h2>කාලය අවසන්. Sir දැණුවත් කර නැවත පිළිතුරු සපයන්න.</h2>
-      <p id="timeUpLockDetails">මෙම Browser එකේ විභාග කාලය අවසන් වී Lock කර ඇත.</p>
+      <p id="timeUpLockDetails">මෙම උපාංගයේ (Device) විභාග කාලය අවසන් වී Lock කර ඇත.</p>
       <button type="button" id="openUnlockFromLockBtn" class="btn-mini">Sir Unlock</button>
     </div>
   </div>
@@ -380,14 +380,18 @@
     <div id="weekendNoticeTitle" class="line-2">සති අන්ත විභාග</div>
   </div>
 
-  <!-- Exam Links + Embedded Web Viewer + Blinking Timer + 5m Warning + Persistent Lock -->
+  <!-- Exam Links + Embedded Viewer + Blinking Timer + 5m Warning + Triple Device Lock (localStorage + IndexedDB + Cookie) -->
   <script>
     (function () {
       const TEACHER_UNLOCK_PIN = "2027";
       const EXAM_LINKS = { 3: "", 4: "", 5: "", 6: "", 7: "", 8: "", 9: "", 10: "", 11: "" };
       const TEST_EXAM_LINKS = { 9: "https://forms.gle/Hvi6qipWGZrwMAxg9" };
 
-      const SESSION_KEY = "gg_open_exam_session_v1";
+      const SESSION_KEY = "gg_open_exam_session_v2";
+      const COOKIE_NAME = "gg_open_exam_lock_v2";
+      const IDB_NAME = "GanithaGedaraExamLockDB";
+      const IDB_STORE = "locks";
+
       const bar = document.getElementById("liveTimerBar");
       const barText = document.getElementById("liveTimerText");
       const formModal = document.getElementById("formModal");
@@ -409,19 +413,95 @@
         return url + (url.includes("?") ? "&" : "?") + "embedded=true";
       }
 
-      function saveSession(data) {
-        try { localStorage.setItem(SESSION_KEY, JSON.stringify(data)); } catch {}
-      }
-
-      function loadSession() {
+      /* --- Layer 1: Cookie helpers --- */
+      function setLockCookie(sessionObj) {
         try {
-          const raw = localStorage.getItem(SESSION_KEY);
-          return raw ? JSON.parse(raw) : null;
+          const val = encodeURIComponent(JSON.stringify({ locked: !!sessionObj.locked, label: sessionObj.label || "විභාගය", endTime: sessionObj.endTime || 0 }));
+          document.cookie = `${COOKIE_NAME}=${val}; max-age=604800; path=/; SameSite=Lax`;
+        } catch {}
+      }
+      function getLockCookie() {
+        try {
+          const m = document.cookie.match(new RegExp("(?:^|; )" + COOKIE_NAME + "=([^;]*)"));
+          return m ? JSON.parse(decodeURIComponent(m[1])) : null;
         } catch { return null; }
       }
+      function clearLockCookie() {
+        try { document.cookie = `${COOKIE_NAME}=; max-age=0; path=/; SameSite=Lax`; } catch {}
+      }
 
-      function clearSession() {
+      /* --- Layer 2: IndexedDB helpers --- */
+      function openIDB() {
+        return new Promise((resolve) => {
+          if (!window.indexedDB) return resolve(null);
+          try {
+            const req = indexedDB.open(IDB_NAME, 1);
+            req.onupgradeneeded = () => {
+              const db = req.result;
+              if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+            };
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => resolve(null);
+          } catch { resolve(null); }
+        });
+      }
+      async function idbSave(data) {
+        const db = await openIDB();
+        if (!db) return;
+        try {
+          const tx = db.transaction(IDB_STORE, "readwrite");
+          tx.objectStore(IDB_STORE).put(data, SESSION_KEY);
+        } catch {}
+      }
+      async function idbLoad() {
+        const db = await openIDB();
+        if (!db) return null;
+        return new Promise((resolve) => {
+          try {
+            const tx = db.transaction(IDB_STORE, "readonly");
+            const req = tx.objectStore(IDB_STORE).get(SESSION_KEY);
+            req.onsuccess = () => resolve(req.result || null);
+            req.onerror = () => resolve(null);
+          } catch { resolve(null); }
+        });
+      }
+      async function idbClear() {
+        const db = await openIDB();
+        if (!db) return;
+        try {
+          const tx = db.transaction(IDB_STORE, "readwrite");
+          tx.objectStore(IDB_STORE).delete(SESSION_KEY);
+        } catch {}
+      }
+
+      /* --- Layer 3: localStorage + Combined Sync --- */
+      async function saveSession(data) {
+        try { localStorage.setItem(SESSION_KEY, JSON.stringify(data)); } catch {}
+        setLockCookie(data);
+        await idbSave(data);
+      }
+
+      async function loadSession() {
+        let ls = null;
+        try {
+          const raw = localStorage.getItem(SESSION_KEY);
+          ls = raw ? JSON.parse(raw) : null;
+        } catch {}
+        const ck = getLockCookie();
+        const idb = await idbLoad();
+
+        // Any layer showing locked immediately locks
+        if ((ls && ls.locked) || (idb && idb.locked) || (ck && ck.locked)) {
+          const source = (ls && ls.locked ? ls : (idb && idb.locked ? idb : ck));
+          return { ...source, locked: true };
+        }
+        return ls || idb || ck || null;
+      }
+
+      async function clearSession() {
         try { localStorage.removeItem(SESSION_KEY); } catch {}
+        clearLockCookie();
+        await idbClear();
       }
 
       function lockScreen(label) {
@@ -465,13 +545,13 @@
         intervalId = setInterval(tick, 1000);
       }
 
-      function startExam(url, label, seconds) {
-        const existing = loadSession();
+      async function startExam(url, label, seconds) {
+        const existing = await loadSession();
         if (existing && existing.locked) {
           lockScreen(existing.label);
           return;
         }
-        if (existing && Date.now() < existing.endTime) {
+        if (existing && existing.url && Date.now() < existing.endTime) {
           runSession(existing);
           return;
         }
@@ -481,7 +561,7 @@
           endTime: Date.now() + seconds * 1000,
           locked: false
         };
-        saveSession(session);
+        await saveSession(session);
         runSession(session);
       }
 
@@ -526,10 +606,10 @@
       document.getElementById("openTeacherUnlockBtn").addEventListener("click", openUnlock);
       document.getElementById("openUnlockFromLockBtn").addEventListener("click", openUnlock);
       document.getElementById("cancelUnlockBtn").addEventListener("click", () => unlockModal.classList.remove("open"));
-      document.getElementById("confirmUnlockBtn").addEventListener("click", () => {
+      document.getElementById("confirmUnlockBtn").addEventListener("click", async () => {
         const pin = (document.getElementById("unlockPin").value || "").trim();
         if (pin !== TEACHER_UNLOCK_PIN) return alert("Teacher PIN වැරදියි.");
-        clearSession();
+        await clearSession();
         activeSession = null;
         unlockModal.classList.remove("open");
         lockOverlay.classList.remove("show");
@@ -538,16 +618,18 @@
         alert("Lock ඉවත් කරන ලදී.");
       });
 
-      const saved = loadSession();
-      if (saved) {
-        if (saved.locked || Date.now() >= saved.endTime) {
-          saved.locked = true;
-          saveSession(saved);
-          lockScreen(saved.label);
-        } else {
-          runSession(saved);
+      (async () => {
+        const saved = await loadSession();
+        if (saved) {
+          if (saved.locked || Date.now() >= saved.endTime) {
+            saved.locked = true;
+            await saveSession(saved);
+            lockScreen(saved.label);
+          } else if (saved.url) {
+            runSession(saved);
+          }
         }
-      }
+      })();
     })();
   </script>
 
