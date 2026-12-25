@@ -84,7 +84,7 @@
     }
     .live-timer-bar.active { display: flex; }
     .live-timer-text { font-weight: 800; color: #fef08a; }
-    .live-timer-actions { display: flex; gap: 8px; }
+    .live-timer-actions { display: flex; gap: 8px; flex-wrap: wrap; }
     .btn-mini {
       background: var(--gold);
       color: var(--navy-dark);
@@ -94,6 +94,9 @@
       font-weight: 800;
       font-size: 0.82rem;
       cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
     }
 
     /* Smooth Orbiting Multi-Color Glow Dot Outline */
@@ -144,6 +147,43 @@
     }
     .btn-test:hover { background: #1e40af; }
     .btn-disabled { opacity: 0.55; cursor: not-allowed; }
+
+    /* In-Page Google Form Viewer Modal */
+    #formModal {
+      position: fixed;
+      inset: 0;
+      z-index: 15000;
+      display: none;
+      flex-direction: column;
+      background: rgba(7, 19, 54, 0.96);
+      backdrop-filter: blur(6px);
+    }
+    #formModal.open { display: flex; }
+    .form-modal-bar {
+      background: var(--navy-dark);
+      border-bottom: 2px solid var(--gold);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .form-modal-title { font-weight: 800; color: #fef08a; font-size: 0.95rem; }
+    .form-modal-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .form-modal-frame-wrap {
+      flex: 1;
+      width: 100%;
+      padding: 12px;
+      display: flex;
+    }
+    #formModalFrame {
+      width: 100%;
+      height: 100%;
+      border: 2px solid rgba(255, 209, 102, 0.45);
+      border-radius: 12px;
+      background: #ffffff;
+    }
 
     /* Full-Screen Blinking Submit Warning Overlay */
     @keyframes submitBlinkAlert {
@@ -236,7 +276,8 @@
     <div id="liveTimerBar" class="live-timer-bar" role="status" aria-live="polite">
       <span id="liveTimerText" class="live-timer-text">⏱️ 9 ශ්‍රේණිය 5m Test Timer: 05:00</span>
       <div class="live-timer-actions">
-        <button type="button" id="previewWarningBtn" class="btn-mini">Warning Preview (5s)</button>
+        <button type="button" id="reopenModalBtn" class="btn-mini">Form එක පෙන්වන්න</button>
+        <button type="button" id="previewWarningBtn" class="btn-mini">Warning Preview</button>
         <button type="button" id="stopTimerBtn" class="btn-mini">නවත්වන්න</button>
       </div>
     </div>
@@ -257,15 +298,15 @@
     </div>
 
     <section class="grades-grid" id="gradesGrid">
-      <article class="grade-card" data-grade="3"><div><h2>3 ශ්‍රේණිය</h2><p>මෙම සතියේ Link එක තවම එක් කර නැත.</p></div><div class="card-actions"><a class="btn-open" data-role="exam" href="#">විභාගය විවෘත කරන්න</a></div></article>
-      <article class="grade-card" data-grade="4"><div><h2>4 ශ්‍රේණිය</h2><p>මෙම සතියේ Link එක තවම එක් කර නැත.</p></div><div class="card-actions"><a class="btn-open" data-role="exam" href="#">විභාගය විවෘත කරන්න</a></div></article>
-      <article class="grade-card" data-grade="5"><div><h2>5 ශ්‍රේණිය</h2><p>මෙම සතියේ Link එක තවම එක් කර නැත.</p></div><div class="card-actions"><a class="btn-open" data-role="exam" href="#">විභාගය විවෘත කරන්න</a></div></article>
-      <article class="grade-card" data-grade="6"><div><h2>6 ශ්‍රේණිය</h2><p>මෙම සතියේ Link එක තවම එක් කර නැත.</p></div><div class="card-actions"><a class="btn-open" data-role="exam" href="#">විභාගය විවෘත කරන්න</a></div></article>
-      <article class="grade-card" data-grade="7"><div><h2>7 ශ්‍රේණිය</h2><p>මෙම සතියේ Link එක තවම එක් කර නැත.</p></div><div class="card-actions"><a class="btn-open" data-role="exam" href="#">විභාගය විවෘත කරන්න</a></div></article>
-      <article class="grade-card" data-grade="8"><div><h2>8 ශ්‍රේණිය</h2><p>මෙම සතියේ Link එක තවම එක් කර නැත.</p></div><div class="card-actions"><a class="btn-open" data-role="exam" href="#">විභාගය විවෘත කරන්න</a></div></article>
-      <article class="grade-card" data-grade="9"><div><h2>9 ශ්‍රේණිය</h2><p>කාලය: මිනිත්තු 60 • Google Form</p></div><div class="card-actions"><a class="btn-open" data-role="exam" href="#">විභාගය විවෘත කරන්න</a><a class="btn-test" data-role="test" href="#">5m Test</a></div></article>
-      <article class="grade-card" data-grade="10"><div><h2>10 ශ්‍රේණිය</h2><p>මෙම සතියේ Link එක තවම එක් කර නැත.</p></div><div class="card-actions"><a class="btn-open" data-role="exam" href="#">විභාගය විවෘත කරන්න</a></div></article>
-      <article class="grade-card" data-grade="11"><div><h2>11 ශ්‍රේණිය</h2><p>මෙම සතියේ Link එක තවම එක් කර නැත.</p></div><div class="card-actions"><a class="btn-open" data-role="exam" href="#">විභාගය විවෘත කරන්න</a></div></article>
+      <article class="grade-card" data-grade="3"><div><h2>3 ශ්‍රේණිය</h2><p>මෙම සතියේ Link එක තවම එක් කර නැත.</p></div><div class="card-actions"><button type="button" class="btn-open" data-role="exam">විභාගය විවෘත කරන්න</button></div></article>
+      <article class="grade-card" data-grade="4"><div><h2>4 ශ්‍රේණිය</h2><p>මෙම සතියේ Link එක තවම එක් කර නැත.</p></div><div class="card-actions"><button type="button" class="btn-open" data-role="exam">විභාගය විවෘත කරන්න</button></div></article>
+      <article class="grade-card" data-grade="5"><div><h2>5 ශ්‍රේණිය</h2><p>මෙම සතියේ Link එක තවම එක් කර නැත.</p></div><div class="card-actions"><button type="button" class="btn-open" data-role="exam">විභාගය විවෘත කරන්න</button></div></article>
+      <article class="grade-card" data-grade="6"><div><h2>6 ශ්‍රේණිය</h2><p>මෙම සතියේ Link එක තවම එක් කර නැත.</p></div><div class="card-actions"><button type="button" class="btn-open" data-role="exam">විභාගය විවෘත කරන්න</button></div></article>
+      <article class="grade-card" data-grade="7"><div><h2>7 ශ්‍රේණිය</h2><p>මෙම සතියේ Link එක තවම එක් කර නැත.</p></div><div class="card-actions"><button type="button" class="btn-open" data-role="exam">විභාගය විවෘත කරන්න</button></div></article>
+      <article class="grade-card" data-grade="8"><div><h2>8 ශ්‍රේණිය</h2><p>මෙම සතියේ Link එක තවම එක් කර නැත.</p></div><div class="card-actions"><button type="button" class="btn-open" data-role="exam">විභාගය විවෘත කරන්න</button></div></article>
+      <article class="grade-card" data-grade="9"><div><h2>9 ශ්‍රේණිය</h2><p>කාලය: මිනිත්තු 60 • Google Form (Web ඇතුළත)</p></div><div class="card-actions"><button type="button" class="btn-open" data-role="exam">විභාගය විවෘත කරන්න</button><button type="button" class="btn-test" data-role="test">5m Test</button></div></article>
+      <article class="grade-card" data-grade="10"><div><h2>10 ශ්‍රේණිය</h2><p>මෙම සතියේ Link එක තවම එක් කර නැත.</p></div><div class="card-actions"><button type="button" class="btn-open" data-role="exam">විභාගය විවෘත කරන්න</button></div></article>
+      <article class="grade-card" data-grade="11"><div><h2>11 ශ්‍රේණිය</h2><p>මෙම සතියේ Link එක තවම එක් කර නැත.</p></div><div class="card-actions"><button type="button" class="btn-open" data-role="exam">විභාගය විවෘත කරන්න</button></div></article>
     </section>
 
     <section class="comments-section" id="comments" aria-label="යෝජනා සහ අදහස්">
@@ -289,10 +330,25 @@
     </section>
   </main>
 
+  <!-- In-Page Embedded Google Form Modal -->
+  <div id="formModal" role="dialog" aria-modal="true" aria-label="Google Form විභාගය">
+    <div class="form-modal-bar">
+      <span id="formModalTitle" class="form-modal-title">📝 විභාගය</span>
+      <span id="formModalTimer" class="live-timer-text">⏱️ 05:00</span>
+      <div class="form-modal-actions">
+        <a id="formExternalFallback" href="#" target="_blank" rel="noopener noreferrer" class="btn-mini">නව Tab එකක (Backup)</a>
+        <button type="button" id="closeFormModalBtn" class="btn-mini">වසන්න</button>
+      </div>
+    </div>
+    <div class="form-modal-frame-wrap">
+      <iframe id="formModalFrame" src="about:blank" title="Google Form" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+
   <div id="examReminderOverlay" role="alertdialog" aria-live="assertive">
     <div id="examReminderBox">
       <h2>⚠️ SUBMIT කරන්න!</h2>
-      <p id="examReminderMsg">9 ශ්‍රේණිය 5m Test කාලය අවසන් වීමට ආසන්නයි. Google Form එක Submit කරන්න.</p>
+      <p id="examReminderMsg">අවසාන මිනිත්තු 5 ඇතුළත Google Form එක Submit කරන්න.</p>
       <button type="button" id="dismissExamReminder">තේරුණා (වසන්න)</button>
     </div>
   </div>
@@ -302,14 +358,23 @@
     <div id="weekendNoticeTitle" class="line-2">සති අන්ත විභාග</div>
   </div>
 
-  <!-- Exam Links + 5m Test Live Countdown & Full-Screen Submit Reminder -->
+  <!-- Exam Links + Embedded Web Viewer + Live Countdown & 5m Submit Warning -->
   <script>
     (function () {
+      // සෑම සතියකම මෙහි 3–11 ශ්‍රේණි වල Google Form Links යාවත්කාලීන කරන්න
       const EXAM_LINKS = { 3: "", 4: "", 5: "", 6: "", 7: "", 8: "", 9: "", 10: "", 11: "" };
       const TEST_EXAM_LINKS = { 9: "https://forms.gle/Hvi6qipWGZrwMAxg9" };
 
       const bar = document.getElementById("liveTimerBar");
       const barText = document.getElementById("liveTimerText");
+      const modal = document.getElementById("formModal");
+      const modalTitle = document.getElementById("formModalTitle");
+      const modalTimer = document.getElementById("formModalTimer");
+      const modalFrame = document.getElementById("formModalFrame");
+      const modalFallback = document.getElementById("formExternalFallback");
+      const closeModalBtn = document.getElementById("closeFormModalBtn");
+      const reopenModalBtn = document.getElementById("reopenModalBtn");
+
       const overlay = document.getElementById("examReminderOverlay");
       const msgEl = document.getElementById("examReminderMsg");
       const closeBtn = document.getElementById("dismissExamReminder");
@@ -319,8 +384,17 @@
       let countdownInterval = null;
       let hideOverlayTimer = null;
       let warningShown = false;
+      let activeUrl = "";
 
-      function triggerFiveSecWarning(text) {
+      function toEmbedUrl(rawUrl) {
+        const clean = (rawUrl || "").trim();
+        if (!clean) return "";
+        if (clean.includes("embedded=true")) return clean;
+        const sep = clean.includes("?") ? "&" : "?";
+        return `${clean}${sep}embedded=true`;
+      }
+
+      function triggerWarning(text) {
         if (!overlay) return;
         if (msgEl && text) msgEl.textContent = text;
         overlay.classList.add("show");
@@ -328,7 +402,13 @@
         hideOverlayTimer = setTimeout(() => overlay.classList.remove("show"), 5000);
       }
 
-      function startTestCountdown(secondsTotal, label) {
+      function openInPageForm(url, label, secondsTotal) {
+        activeUrl = url;
+        if (modalTitle) modalTitle.textContent = `📝 ${label}`;
+        if (modalFallback) modalFallback.href = url;
+        if (modalFrame) modalFrame.src = toEmbedUrl(url);
+        if (modal) modal.classList.add("open");
+
         clearInterval(countdownInterval);
         warningShown = false;
         let rem = secondsTotal;
@@ -337,18 +417,19 @@
         function tick() {
           const m = String(Math.floor(rem / 60)).padStart(2, "0");
           const s = String(rem % 60).padStart(2, "0");
-          if (barText) barText.textContent = `⏱️ ${label}: ${m}:${s}`;
+          const formatted = `⏱️ ${label}: ${m}:${s}`;
+          if (barText) barText.textContent = formatted;
+          if (modalTimer) modalTimer.textContent = `⏱️ ${m}:${s}`;
 
-          // 5m test සඳහා අවසාන තත්පර 5දී (හෝ 60m exam සඳහා අවසාන මිනිත්තු 5දී) full-screen warning
-          const warnAt = secondsTotal > 300 ? 300 : 5;
-          if (!warningShown && rem === warnAt) {
+          // අවසාන මිනිත්තු 5 (300s) වලදී full-screen warning; 5m Test සඳහා rem === 300 හෝ 5s preview
+          if (!warningShown && rem === 300 && secondsTotal > 300) {
             warningShown = true;
-            triggerFiveSecWarning(`${label} කාලය අවසන් වීමට ආසන්නයි — දැන්ම Submit කරන්න!`);
+            triggerWarning(`${label} අවසාන මිනිත්තු 5 ආරම්භ වුණා — දැන්ම Submit කරන්න!`);
           }
 
           if (rem <= 0) {
             clearInterval(countdownInterval);
-            triggerFiveSecWarning(`${label} කාලය අවසන්! Google Form එක වහාම Submit කරන්න.`);
+            triggerWarning(`${label} කාලය අවසන්! Google Form එක වහාම Submit කරන්න.`);
             return;
           }
           rem -= 1;
@@ -357,11 +438,30 @@
         countdownInterval = setInterval(tick, 1000);
       }
 
+      if (closeModalBtn) {
+        closeModalBtn.addEventListener("click", () => {
+          if (modal) modal.classList.remove("open");
+        });
+      }
+      if (reopenModalBtn) {
+        reopenModalBtn.addEventListener("click", () => {
+          if (activeUrl && modal) {
+            if (modalFrame && modalFrame.src === "about:blank") {
+              modalFrame.src = toEmbedUrl(activeUrl);
+            }
+            modal.classList.add("open");
+          }
+        });
+      }
+
       if (closeBtn) closeBtn.addEventListener("click", () => overlay.classList.remove("show"));
-      if (previewBtn) previewBtn.addEventListener("click", () => triggerFiveSecWarning("අවසාන මිනිත්තු 5 / Submit අනතුරු ඇඟවීම (Preview)!"));
+      if (previewBtn) previewBtn.addEventListener("click", () => triggerWarning("අවසාන මිනිත්තු 5 / Submit අනතුරු ඇඟවීම (Preview)!"));
       if (stopBtn) stopBtn.addEventListener("click", () => {
         clearInterval(countdownInterval);
         if (bar) bar.classList.remove("active");
+        if (modal) modal.classList.remove("open");
+        if (modalFrame) modalFrame.src = "about:blank";
+        activeUrl = "";
       });
 
       document.querySelectorAll(".grade-card").forEach(function (card) {
@@ -373,28 +473,17 @@
 
         if (examBtn) {
           if (examUrl) {
-            examBtn.href = examUrl;
-            examBtn.target = "_blank";
-            examBtn.rel = "noopener noreferrer";
-            examBtn.addEventListener("click", () => startTestCountdown(3600, `${grade} ශ්‍රේණිය විභාගය`));
+            examBtn.addEventListener("click", () => openInPageForm(examUrl, `${grade} ශ්‍රේණිය විභාගය`, 3600));
           } else {
-            examBtn.href = "javascript:void(0)";
             examBtn.classList.add("btn-disabled");
-            examBtn.addEventListener("click", (e) => {
-              e.preventDefault();
-              alert(`${grade} ශ්‍රේණියේ මෙම සතියේ විභාග Link එක තවම එක් කර නැත.`);
-            });
+            examBtn.addEventListener("click", () => alert(`${grade} ශ්‍රේණියේ මෙම සතියේ විභාග Link එක තවම එක් කර නැත.`));
           }
         }
 
         if (testBtn) {
           if (testUrl) {
-            testBtn.href = testUrl;
-            testBtn.target = "_blank";
-            testBtn.rel = "noopener noreferrer";
-            testBtn.addEventListener("click", () => startTestCountdown(300, `${grade} ශ්‍රේණිය 5m Test`));
+            testBtn.addEventListener("click", () => openInPageForm(testUrl, `${grade} ශ්‍රේණිය 5m Test`, 300));
           } else {
-            testBtn.href = "javascript:void(0)";
             testBtn.classList.add("btn-disabled");
           }
         }
