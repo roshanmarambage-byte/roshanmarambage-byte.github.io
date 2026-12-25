@@ -1,120 +1,230 @@
-<style>
-  .cards-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 18px;
-    max-width: 1120px;
-    margin: 24px auto;
-    padding: 0 16px;
-  }
-  .home-card {
-    background: #ffffff;
-    color: #0f172a;
-    border-radius: 14px;
-    padding: 22px 18px;
-    text-align: center;
-    box-shadow: 0 6px 18px rgba(15, 23, 42, .08);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 14px;
-    text-decoration: none;
-  }
-  .card-cta {
-    display: inline-block;
-    background: #0b1d51;
-    color: #ffffff;
-    padding: 9px 14px;
-    border-radius: 8px;
-    font-weight: 700;
-    text-decoration: none;
-  }
-  .card-cta.amber {
-    background: #d97706;
-    color: #ffffff;
-  }
-
-  /* 5 වැනි කාඩ් එක සඳහා Blinking Highlight */
-  @keyframes weekendExamBlink {
-    0%, 100% {
-      background: #dc2626;
-      color: #ffffff;
-      border-color: #ffd166;
-      box-shadow: 0 0 0 0 rgba(220, 38, 38, .9), 0 10px 24px rgba(220, 38, 38, .45);
-      transform: scale(1.02);
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ගණිතගෙදර - රොෂාන් මාරඹගේ | Ganitha Gedara</title>
+  <style>
+    :root {
+      --navy: #0b1d51;
+      --dark: #060f26;
+      --maroon: #5c162e;
+      --amber: #d97706;
+      --gold: #ffd166;
+      --red: #dc2626;
+      --bg: #f4f6fb;
+      --text: #0f172a;
     }
-    50% {
-      background: #7f1d1d;
-      color: #fef08a;
-      border-color: #ffffff;
-      box-shadow: 0 0 22px 6px rgba(255, 209, 102, .85);
-      transform: scale(1);
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Noto Sans Sinhala", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 64px;
     }
-  }
-  .weekend-exam-card {
-    border: 3px solid #ffd166;
-    animation: weekendExamBlink 1s infinite;
-  }
-  .weekend-exam-card .card-cta {
-    background: #ffd166;
-    color: #450a0a;
-  }
-</style>
+    header {
+      background: var(--dark);
+      color: #fff;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 3px solid var(--amber);
+    }
+    .brand-wrap { display: flex; align-items: center; gap: 10px; }
+    .brand-badge {
+      background: #16a34a;
+      color: #fff;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    .brand-title { font-weight: 800; font-size: 1.05rem; line-height: 1.2; }
+    .brand-sub { font-size: .8rem; color: #cbd5e1; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    nav a {
+      color: #f8fafc;
+      text-decoration: none;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: .9rem;
+      font-weight: 600;
+      background: rgba(255,255,255,.08);
+    }
+    nav a.tools-btn { background: var(--amber); color: #fff; }
 
-<div class="cards-grid">
-  <!-- 1. Online Quizzes (ඒකක පුහුණුවීම් පමණි) -->
-  <div class="home-card">
-    <div>
-      <div style="font-size:1.6rem;">📝</div>
-      <h3>Online Quizzes (ඒකක පුහුණුවීම්)</h3>
+    .hero { text-align: center; max-width: 900px; margin: 28px auto 10px; padding: 0 16px; }
+    .hero h1 { margin: 0 0 6px; color: var(--navy); font-size: clamp(1.4rem, 3vw, 2rem); }
+    .hero p { margin: 0; color: #475569; }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+      max-width: 1120px;
+      margin: 22px auto 32px;
+      padding: 0 16px;
+    }
+    .home-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 22px 18px;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, .08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      border: 1px solid #e2e8f0;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .home-card h3 { margin: 8px 0 0; font-size: 1rem; line-height: 1.45; }
+    .card-cta {
+      display: inline-block;
+      background: var(--navy);
+      color: #fff;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: .92rem;
+    }
+    .card-cta.amber { background: var(--amber); }
+
+    @keyframes weekendExamBlink {
+      0%, 100% {
+        background: #dc2626;
+        color: #ffffff;
+        border-color: #ffd166;
+        box-shadow: 0 0 0 0 rgba(220, 38, 38, .9), 0 10px 24px rgba(220, 38, 38, .45);
+        transform: scale(1.02);
+      }
+      50% {
+        background: #7f1d1d;
+        color: #fef08a;
+        border-color: #ffffff;
+        box-shadow: 0 0 22px 6px rgba(255, 209, 102, .85);
+        transform: scale(1);
+      }
+    }
+    .weekend-exam-card {
+      border: 3px solid #ffd166;
+      animation: weekendExamBlink 1s infinite;
+    }
+    .weekend-exam-card h3 { color: #fff; }
+    .weekend-exam-card .card-cta { background: #ffd166; color: #450a0a; }
+
+    .news-bar {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      background: var(--dark);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      border-top: 2px solid var(--red);
+      z-index: 900;
+      font-size: .9rem;
+    }
+    .news-tag { background: var(--red); padding: 10px 14px; font-weight: 800; white-space: nowrap; }
+    .news-text { padding: 10px 16px; color: var(--gold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .wa-float {
+      position: fixed;
+      right: 16px;
+      bottom: 54px;
+      background: #16a34a;
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(0,0,0,.25);
+      z-index: 950;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand-wrap">
+      <div class="brand-badge">√x</div>
+      <div>
+        <div class="brand-title">ගණිතගෙදර - රොෂාන් මාරඹගේ</div>
+        <div class="brand-sub">වල්ගම • 3–11 ශ්‍රේණි ගණිතය</div>
+      </div>
     </div>
-    <a class="card-cta amber" href="quizzes.html">පිවිසෙන්න →</a>
+    <nav>
+      <a href="#study-cards">අධ්‍යයන සම්පත්</a>
+      <a href="timetable-2027.html">2027 කාලසටහන්</a>
+      <a href="extra-classes.html">අමතර පන්ති</a>
+      <a class="tools-btn" href="teacher-tools.html">ගුරු මෙවලම්</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>අධ්‍යයන සම්පත් (Study Resources)</h1>
+    <p>විශිෂ්ට සුතිඵලයක් සඳහා අවශ්‍ය සියලුම සම්පත් එකම තැනකින්.</p>
+  </section>
+
+  <div id="study-cards" class="cards-grid">
+    <div class="home-card">
+      <div>
+        <div style="font-size:1.6rem;">📝</div>
+        <h3>Online Quizzes (ඒකක පුහුණුවීම්)</h3>
+      </div>
+      <a class="card-cta amber" href="quizzes.html">පිවිසෙන්න →</a>
+    </div>
+
+    <div class="home-card">
+      <div>
+        <div style="font-size:1.6rem;">⚡</div>
+        <h3>වක්කරය (2-12) සහ වර්ග සංඛ්‍යා (Voice &amp; Touch App)</h3>
+      </div>
+      <a class="card-cta" href="tables.html">පුහුණු වන්න →</a>
+    </div>
+
+    <div class="home-card">
+      <div>
+        <div style="font-size:1.6rem;">📕</div>
+        <h3>පාසල් පෙළ පොත් සහ ප්‍රශ්න පත්‍ර (PDF Downloads)</h3>
+      </div>
+      <a class="card-cta" href="pdfs.html">බාගත කරන්න ⬇</a>
+    </div>
+
+    <div class="home-card">
+      <div>
+        <div style="font-size:1.6rem;">▶</div>
+        <h3>වීඩියෝ පාඩම් (Video Lessons)</h3>
+      </div>
+      <a class="card-cta" href="videos.html">නරඹන්න ▶</a>
+    </div>
+
+    <a class="home-card weekend-exam-card" href="weekend-forms.html">
+      <div>
+        <div style="font-size:1.6rem;">🚨</div>
+        <h3>දෙසැම්බර් 26 සෙනසුරාදා සහ 27 ඉරිදා සති අන්ත විභාගය ලිවීම මෙතනින්</h3>
+      </div>
+      <span class="card-cta">විභාගයට පිවිසෙන්න →</span>
+    </a>
+
+    <div class="home-card">
+      <div>
+        <div style="font-size:1.6rem;">📢</div>
+        <h3>දැනුම්වත් කිරීම් (Notices &amp; Updates)</h3>
+      </div>
+      <a class="card-cta amber" href="notices.html">බලන්න →</a>
+    </div>
   </div>
 
-  <!-- 2. වක්කරය සහ වර්ග සංඛ්‍යා -->
-  <div class="home-card">
-    <div>
-      <div style="font-size:1.6rem;">⚡</div>
-      <h3>වක්කරය (2-12) සහ වර්ග සංඛ්‍යා (Voice &amp; Touch App)</h3>
-    </div>
-    <a class="card-cta" href="tables.html">පුහුණු වන්න →</a>
-  </div>
+  <a class="wa-float" href="https://wa.me/94773389479" target="_blank" rel="noopener noreferrer">WhatsApp විමසීම්</a>
 
-  <!-- 3. PDF Downloads -->
-  <div class="home-card">
-    <div>
-      <div style="font-size:1.6rem;">📕</div>
-      <h3>පාසල් පෙළ පොත් සහ ප්‍රශ්න පත්‍ර (PDF Downloads)</h3>
-    </div>
-    <a class="card-cta" href="pdfs.html">බාගත කරන්න ⬇</a>
+  <div class="news-bar">
+    <div class="news-tag">මේ සතියේ නිවේදන</div>
+    <div class="news-text">2027 නව වසර සඳහා 6 ශ්‍රේණිය දරුවන් නියත වශයෙන්ම හැදෑරිය යුතු GeoGebra පාඩම්මාලාවක්!</div>
   </div>
-
-  <!-- 4. Video Lessons -->
-  <div class="home-card">
-    <div>
-      <div style="font-size:1.6rem;">▶</div>
-      <h3>වීඩියෝ පාඩම් (Video Lessons)</h3>
-    </div>
-    <a class="card-cta" href="videos.html">නරඹන්න ▶</a>
-  </div>
-
-  <!-- 5. Blinking සති අන්ත විභාග කාඩ් එක -->
-  <a class="home-card weekend-exam-card" href="weekend-forms.html">
-    <div>
-      <div style="font-size:1.6rem;">🚨</div>
-      <h3 style="margin:6px 0;line-height:1.45;">
-        දෙසැම්බර් 26 සෙනසුරාදා සහ 27 ඉරිදා සති අන්ත විභාගය ලිවීම මෙතනින්
-      </h3>
-    </div>
-    <span class="card-cta">විභාගයට පිවිසෙන්න →</span>
-  </a>
-
-  <!-- 6. දැනුම්වත් කිරීම් -->
-  <div class="home-card">
-    <div>
-      <div style="font-size:1.6rem;">📢</div>
-      <h3>දැනුම්වත් කිරීම් (Notices &amp; Updates)</h3>
-    </div>
-    <a class="card-cta amber" href="notices.html">බලන්න →</a>
-  </div>
-</div>
+</body>
+</html>
