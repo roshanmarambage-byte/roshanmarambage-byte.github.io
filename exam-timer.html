@@ -1,176 +1,228 @@
-/* =====================================================================
-   9 ශ්‍රේණිය — පිටු පාලනය, තරු ප්‍රගතිය සහ අදහස් පද්ධතිය
-   ගොනු නාමය: g9-app-controller.js
-   සැකසුම: රොෂාන් මාරඹගේ | වල්ගම - ගණිතගෙදර
-   ===================================================================== */
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ගණිතගෙදර - රොෂාන් මාරඹගේ | Online Exam</title>
+  <style>
+    :root { --bg:#0b132b; --card:#132043; --accent:#e63946; --gold:#ffd166; --text:#f1f5f9; }
+    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); }
+    header { background:#060c1d; padding:14px 20px; border-bottom:2px solid var(--accent); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+    .brand { font-weight:700; font-size:1.05rem; }
+    .timer { background:#1d2d50; color:var(--gold); padding:6px 14px; border-radius:8px; font-weight:700; font-variant-numeric:tabular-nums; }
+    .wrap { max-width:820px; margin:24px auto; padding:0 16px; }
+    .card { background:var(--card); border-radius:12px; padding:22px; box-shadow:0 8px 24px rgba(0,0,0,.35); }
+    label { display:block; margin-top:8px; font-size:.95rem; }
+    input, select { width:100%; padding:10px 12px; margin:6px 0 12px; border-radius:8px; border:1px solid #334155; background:#0f172a; color:#fff; box-sizing:border-box; }
+    button { background:var(--accent); color:#fff; border:none; padding:11px 18px; border-radius:8px; font-weight:600; cursor:pointer; }
+    button.secondary { background:#334155; }
+    .q-box { border-top:1px solid #283a68; padding:16px 0; }
+    .opt { display:block; padding:8px 12px; margin:6px 0; border-radius:8px; background:#0f172a; cursor:pointer; }
+    .hidden { display:none; }
+    .err { color:#ff8fa3; margin-top:8px; font-weight:600; }
+    .wa-btn { display:inline-block; margin-top:14px; background:#25d366; color:#06120b; padding:11px 18px; border-radius:8px; font-weight:700; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">ගණිතගෙදර - රොෂාන් මාරඹගේ</div>
+    <div id="timerBox" class="timer hidden">60:00</div>
+  </header>
 
-// ==================== 6. APPLICATION STATE & ENGINE ====================
-const STARS_STORAGE_KEY = 'ganithagedara_g9_stars_v1';
-const COMMENTS_DEMO_KEY = 'ganithagedara_g9_comments_demo_v1';
-const COMMENT_IDENTITY_KEY = 'ganithagedara_g9_comment_identity_v1';
+  <div class="wrap">
+    <div id="loginCard" class="card">
+      <h2 id="pageTitle">සති අන්ත විභාග ප්‍රවේශය</h2>
+      <p>විභාගය ආරම්භ කළ මොහොතේ සිට පැය 1ක කාලයක් පමණක් ලැබේ.</p>
+      <label>ශිෂ්‍ය අංකය (ID)</label>
+      <input id="studentId" placeholder="උදා: STU007" autocomplete="username" />
+      <label>ශිෂ්‍ය PIN අංකය</label>
+      <input id="studentPin" type="password" inputmode="numeric" maxlength="8" placeholder="උදා: 1234" autocomplete="current-password" />
+      <label>ශිෂ්‍යයාගේ නම (විකල්ප / තහවුරු කිරීමට)</label>
+      <input id="studentName" placeholder="නම ඇතුළත් කරන්න" />
+      <label>ශ්‍රේණිය</label>
+      <select id="grade">
+        <option value="Grade 9">Grade 9</option>
+        <option value="Grade 10">Grade 10</option>
+        <option value="Grade 11">Grade 11</option>
+      </select>
+      <button id="startBtn" onclick="startExam()">විභාගය අරඹන්න</button>
+      <div id="loginErr" class="err"></div>
+    </div>
 
-const G9_DEFAULT_FORM_URLS = {
-    '01': 'https://docs.google.com/forms/d/1Ig_afAWdY5Ui8QS5kkrCHCb7JjYWbUmyxhjbJ2FoO4g/viewform'
-};
+    <div id="examCard" class="card hidden">
+      <h2 id="examTitle"></h2>
+      <div id="questionsContainer"></div>
+      <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;">
+        <button class="secondary" onclick="saveDraft(true)">Draft Save</button>
+        <button id="submitBtn" onclick="submitExamNow()">Submit Exam</button>
+      </div>
+    </div>
 
-function normalizeG9FormUrl(rawUrl) {
-    if (!rawUrl) return '';
-    return String(rawUrl).trim().replace(/\/edit(\?.*)?$/i, '/viewform$1');
-}
+    <div id="resultCard" class="card hidden">
+      <h2>ප්‍රතිඵලය</h2>
+      <p id="resultText"></p>
+      <a id="waLink" class="wa-btn hidden" href="#" target="_blank" rel="noopener noreferrer">
+        WhatsApp හරහා ප්‍රතිඵලය යවන්න
+      </a>
+    </div>
+  </div>
 
-function buildG9ExamTimerUrl(lesson, formUrl, mode = 'weekend') {
-    const numStr = String(lesson && lesson.num ? lesson.num : '01').padStart(2, '0');
-    const title = `9 ශ්‍රේණිය - ${numStr}. ${lesson.si} (${lesson.en})`;
-    const params = new URLSearchParams({
-        quiz: `g9_l${numStr}_t1`,
-        title,
-        mode,
-        form: normalizeG9FormUrl(formUrl)
-    });
-    return `exam-timer.html?${params.toString()}`;
-}
+  <script>
+    const GAS_URL = 'https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec';
 
-function openG9WeekendExamHub() {
-    const lesson01 = (typeof LESSONS_DATA !== 'undefined' && Array.isArray(LESSONS_DATA))
-        ? LESSONS_DATA.find(l => String(l.num).padStart(2, '0') === '01' || l.id === 'l01')
-        : null;
-    const baseLesson = lesson01 || { num: '01', si: 'සංඛ්‍යා රටා', en: 'Number Patterns' };
-    const formUrl = getLessonFormUrl(baseLesson) || G9_DEFAULT_FORM_URLS['01'];
-    window.location.href = buildG9ExamTimerUrl(baseLesson, formUrl, 'weekend');
-}
-
-let globalMedium = 'si';
-let activeCategory = 'interactive';
-let activeTermFilter = 'all';
-let starProgress = {};
-
-let gqLesson = null;
-let gqLevels = [];
-let gqActiveIdx = 0;
-let gqLang = 'si';
-let gqQuestions = [];
-let gqStarted = false;
-let gqQuizSubmitted = false;
-let gqAnsweredCount = 0;
-let gqCorrectCount = 0;
-let gqTotalSeconds = 0;
-let gqActiveQSeconds = 0;
-let gqCurrentQIdx = 0;
-let gqTimerInterval = null;
-const selectedMcqMap = {};
-
-function safeGetStorage(key, fallback) {
-    try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : fallback;
-    } catch (e) {
-        return fallback;
+    const urlParams = new URLSearchParams(window.location.search);
+    const paramGrade = urlParams.get('grade');
+    const paramTitle = urlParams.get('title');
+    if (paramGrade) {
+      const sel = document.getElementById('grade');
+      const match = Array.from(sel.options).find(o => o.value.includes(paramGrade));
+      if (match) sel.value = match.value;
     }
-}
-function safeSetStorage(key, val) {
-    try {
-        localStorage.setItem(key, JSON.stringify(val));
-    } catch (e) {}
-}
+    if (paramTitle) {
+      document.getElementById('pageTitle').textContent = paramTitle;
+    }
 
-function getTotalExercisesCount() {
-    return LESSONS_DATA.reduce((acc, l) => acc + l.subs.length, 0);
-}
+    let state = { studentId: '', expiresAtMs: 0, offsetMs: 0, answers: {}, submitted: false };
+    let tickHandle = null, draftHandle = null;
 
-function loadStars() {
-    starProgress = safeGetStorage(STARS_STORAGE_KEY, {});
-}
-function saveStars() {
-    safeSetStorage(STARS_STORAGE_KEY, starProgress);
-}
+    async function callExamApi(action, payload) {
+      const res = await fetch(GAS_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action, ...payload })
+      });
+      return await res.json();
+    }
 
-function isExerciseStarred(lessonId, subKey) {
-    return Boolean(starProgress[lessonId] && starProgress[lessonId][subKey]);
-}
+    async function startExam() {
+      const btn = document.getElementById('startBtn');
+      const errEl = document.getElementById('loginErr');
+      btn.disabled = true;
+      errEl.textContent = '';
 
-function awardExerciseStar(lessonId, subKey) {
-    if (!starProgress[lessonId]) starProgress[lessonId] = {};
-    const already = Boolean(starProgress[lessonId][subKey]);
-    starProgress[lessonId][subKey] = true;
-    saveStars();
-    updateGlobalStarBanner();
-    return !already;
-}
+      const payload = {
+        studentId: document.getElementById('studentId').value,
+        pin: document.getElementById('studentPin').value,
+        studentName: document.getElementById('studentName').value,
+        grade: document.getElementById('grade').value
+      };
 
-function countEarnedStars() {
-    let total = 0;
-    for (const l of LESSONS_DATA) {
-        for (const s of l.subs) {
-            if (isExerciseStarred(l.id, s.key)) total++;
+      try {
+        const res = await callExamApi('start', payload);
+        if (!res.ok) {
+          errEl.textContent = res.error || 'ප්‍රවේශ වීමට නොහැකි විය.';
+          if (res.alreadySubmitted && res.whatsappUrl) {
+            showResultCard(res.error, res.whatsappUrl);
+          }
+          btn.disabled = false;
+          return;
         }
+
+        state.studentId = res.studentId;
+        state.expiresAtMs = res.expiresAtMs;
+        state.offsetMs = res.serverNowMs - Date.now();
+        state.answers = res.savedAnswers || {};
+
+        document.getElementById('examTitle').textContent = res.examTitle + (res.resumed ? ' (Resumed)' : '');
+        renderQuestions(res.questions);
+
+        document.getElementById('loginCard').classList.add('hidden');
+        document.getElementById('examCard').classList.remove('hidden');
+        document.getElementById('timerBox').classList.remove('hidden');
+
+        startTimerLoop();
+        draftHandle = setInterval(() => saveDraft(false), 30000);
+      } catch (err) {
+        errEl.textContent = err.message || 'Network error.';
+        btn.disabled = false;
+      }
     }
-    return total;
-}
 
-function countLessonStars(lesson) {
-    let c = 0;
-    for (const s of lesson.subs) {
-        if (isExerciseStarred(lesson.id, s.key)) c++;
+    function renderQuestions(questions) {
+      const container = document.getElementById('questionsContainer');
+      container.innerHTML = '';
+      questions.forEach((q, idx) => {
+        const box = document.createElement('div');
+        box.className = 'q-box';
+        const qType = String(q.q_type || 'MCQ').toUpperCase();
+        const savedVal = state.answers[q.q_id] || '';
+
+        if (qType === 'SHORT') {
+          box.innerHTML = `
+            <div><strong>${idx + 1}. ${q.question_si}</strong> (${q.marks} ලකුණු)</div>
+            <input type="text" value="${String(savedVal).replace(/"/g, '&quot;')}"
+                   placeholder="පිළිතුර ඇතුළත් කරන්න"
+                   oninput="setAns('${q.q_id}', this.value)" />
+          `;
+        } else {
+          let optsHtml = '';
+          ['A', 'B', 'C', 'D'].forEach(k => {
+            const checked = savedVal === k ? 'checked' : '';
+            optsHtml += `<label class="opt"><input type="radio" name="${q.q_id}" value="${k}" ${checked} onchange="setAns('${q.q_id}','${k}')" /> ${k}. ${q.options[k]}</label>`;
+          });
+          box.innerHTML = `<div><strong>${idx + 1}. ${q.question_si}</strong> (${q.marks} ලකුණු)</div>${optsHtml}`;
+        }
+        container.appendChild(box);
+      });
     }
-    return c;
-}
 
-function updateGlobalStarBanner() {
-    const earned = countEarnedStars();
-    const total = getTotalExercisesCount();
-    const el = document.getElementById('globalStarCount');
-    if (el) el.textContent = `${earned} / ${total}`;
-}
+    function setAns(qid, val) { state.answers[qid] = val; }
 
-function showToast(msg) {
-    const box = document.getElementById('toastNotification');
-    if (!box) return;
-    box.textContent = msg;
-    box.classList.add('show');
-    setTimeout(() => box.classList.remove('show'), 3200);
-}
+    async function saveDraft(showAlert) {
+      if (state.submitted || !state.studentId) return;
+      try {
+        await callExamApi('draft', { studentId: state.studentId, answers: state.answers });
+        if (showAlert) alert('Draft save විය.');
+      } catch (e) {}
+    }
 
-function setGlobalMedium(med) {
-    globalMedium = med === 'en' ? 'en' : 'si';
-    gqLang = globalMedium;
-    const si = globalMedium === 'si';
+    function startTimerLoop() {
+      const box = document.getElementById('timerBox');
+      const update = () => {
+        const nowServer = Date.now() + state.offsetMs;
+        const remSec = Math.max(0, Math.floor((state.expiresAtMs - nowServer) / 1000));
+        const m = String(Math.floor(remSec / 60)).padStart(2, '0');
+        const s = String(remSec % 60).padStart(2, '0');
+        box.textContent = `${m}:${s}`;
+        if (remSec <= 0 && !state.submitted) {
+          submitExamNow();
+        }
+      };
+      update();
+      tickHandle = setInterval(update, 1000);
+    }
 
-    safeSetStorage('ganithagedara_g9_medium_v1', globalMedium);
-    const hdrSw = document.getElementById('hdrSmartSwitch');
-    if (hdrSw) hdrSw.setAttribute('data-medium', globalMedium);
-    document.getElementById('hdrMedSi').classList.toggle('active', si);
-    document.getElementById('hdrMedEn').classList.toggle('active', !si);
-    document.getElementById('gqLangSi').classList.toggle('active', si);
-    document.getElementById('gqLangEn').classList.toggle('active', !si);
+    function showResultCard(text, whatsappUrl) {
+      document.getElementById('loginCard').classList.add('hidden');
+      document.getElementById('examCard').classList.add('hidden');
+      document.getElementById('resultCard').classList.remove('hidden');
+      document.getElementById('resultText').textContent = text;
+      const waEl = document.getElementById('waLink');
+      if (whatsappUrl) {
+        waEl.href = whatsappUrl;
+        waEl.classList.remove('hidden');
+      } else {
+        waEl.classList.add('hidden');
+      }
+    }
 
-    document.getElementById('hdrTitle').textContent = si
-        ? '9 ශ්‍රේණිය - Interactive Quizzes & Google Forms'
-        : 'Grade 9 - Interactive Quizzes & Google Forms';
-    document.getElementById('hdrSub').textContent = si
-        ? 'ගණිතගෙදර • විෂය නිර්දේශයට අනුකූලව (1 - 28 පාඩම්)'
-        : 'Ganitha Gedara • Aligned with National Syllabus (Lessons 1 - 28)';
-    document.getElementById('navGradesBtn').textContent = si ? '← ශ්‍රේණි ලැයිස්තුවට' : '← Grades List';
-    document.getElementById('navHomeBtn').textContent = si ? '🏠 මුල් පිටුවට' : '🏠 Home';
-    document.getElementById('navMenuBtn').textContent = si ? '📂 ප්‍රධාන මෙනුව' : '📂 Main Menu';
-    document.getElementById('navResetBtn').textContent = si ? '🏆 ප්‍රගතිය Reset කරන්න' : '🏆 Reset Progress';
-    document.getElementById('globalStarLabel').textContent = si ? '⭐ මුළු තරු:' : '⭐ Total Stars:';
-    document.getElementById('hdrMedLabel').textContent = si ? 'මාධ්‍යය:' : 'Medium:';
+    async function submitExamNow() {
+      if (state.submitted) return;
+      state.submitted = true;
+      clearInterval(tickHandle);
+      clearInterval(draftHandle);
+      document.getElementById('submitBtn').disabled = true;
 
-    document.getElementById('hubGoldTag').textContent = si ? 'අන්තර්ක්‍රියාකාරී ප්‍රශ්නාවලි' : 'Interactive Quizzes';
-    document.getElementById('hubGoldTitle').textContent = si
-        ? 'පාඩම් 28 සඳහාම Interactive HTML Quizzes'
-        : 'Interactive HTML Quizzes for All 28 Lessons';
-    document.getElementById('hubGoldDesc').textContent = si
-        ? 'පෙළපොතේ සෑම අභ්‍යාසයකටම වෙනම ප්‍රශ්න 10 බැගින්! අහඹු ලෙස වෙනස් වන අගයන්, ඉඟි, පියවරෙන් පියවර පිළිතුරු සහ තරු (⭐) ප්‍රගතිය සමඟ පුහුණු වන්න.'
-        : '10 randomized questions for every single textbook exercise! Practice with hints, step-by-step solutions, timers, and star (⭐) progression.';
-    document.getElementById('hubGoldAction').textContent = si ? 'පාඩම් ලැයිස්තුවට පිවිසෙන්න ➔' : 'Open Lessons List ➔';
-
-    document.getElementById('hubPurpleTag').textContent = 'Google Forms';
-    document.getElementById('hubPurpleTitle').textContent = si ? 'Google Forms හරහා ඇගයීම්' : 'Assessments via Google Forms';
-    document.getElementById('hubPurpleDesc').textContent = si
-        ? '9 ශ්‍රේණියේ පාඩම් ආවරණය වන පරිදි සකසන ලද Google Forms ඇගයීම් වෙත පිවිස ඔබේ දැනුම පරීක්ෂා කරන්න.'
-        : 'Access Google Forms assessments covering Grade 9 lessons to test your knowledge.';
-    document.getElementById('hubPurpleAction').textContent = si ? 'Google Forms බලන්න ➔' : 'View Google Forms ➔';
-
-    document.getElementById('btnBackToHub').textContent = si ? '⬅ ප්‍රධාන මෙනුවට' : '⬅ Main Menu';
-    document.getElementById('btnBackToLessons').textContent = si ? '⬅ පාඩම් ලැයිස්තුවට' :
+      try {
+        const res = await callExamApi('submit', { studentId: state.studentId, answers: state.answers });
+        const text = res.ok
+          ? `ඔබගේ ලකුණු: ${res.score} / ${res.totalMarks} (${res.status || 'SUBMITTED'})`
+          : (res.error || 'Submit කිරීමේ දෝෂයක්.');
+        showResultCard(text, res.whatsappUrl || '');
+      } catch (err) {
+        showResultCard('Submit කිරීමේදී network දෝෂයක් ඇති විය: ' + err.message, '');
+      }
+    }
+  </script>
+</body>
+</html>
