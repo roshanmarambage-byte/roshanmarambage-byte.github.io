@@ -3,226 +3,206 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ගණිතගෙදර - රොෂාන් මාරඹගේ | Online Exam</title>
+  <title>ගණිතගෙදර - රොෂාන් මාරඹගේ | Exam Timer</title>
   <style>
     :root { --bg:#0b132b; --card:#132043; --accent:#e63946; --gold:#ffd166; --text:#f1f5f9; }
     body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); }
     header { background:#060c1d; padding:14px 20px; border-bottom:2px solid var(--accent); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
     .brand { font-weight:700; font-size:1.05rem; }
-    .timer { background:#1d2d50; color:var(--gold); padding:6px 14px; border-radius:8px; font-weight:700; font-variant-numeric:tabular-nums; }
-    .wrap { max-width:820px; margin:24px auto; padding:0 16px; }
-    .card { background:var(--card); border-radius:12px; padding:22px; box-shadow:0 8px 24px rgba(0,0,0,.35); }
-    label { display:block; margin-top:8px; font-size:.95rem; }
-    input, select { width:100%; padding:10px 12px; margin:6px 0 12px; border-radius:8px; border:1px solid #334155; background:#0f172a; color:#fff; box-sizing:border-box; }
-    button { background:var(--accent); color:#fff; border:none; padding:11px 18px; border-radius:8px; font-weight:600; cursor:pointer; }
-    button.secondary { background:#334155; }
-    .q-box { border-top:1px solid #283a68; padding:16px 0; }
-    .opt { display:block; padding:8px 12px; margin:6px 0; border-radius:8px; background:#0f172a; cursor:pointer; }
-    .hidden { display:none; }
-    .err { color:#ff8fa3; margin-top:8px; font-weight:600; }
-    .wa-btn { display:inline-block; margin-top:14px; background:#25d366; color:#06120b; padding:11px 18px; border-radius:8px; font-weight:700; text-decoration:none; }
+    .wrap { max-width:960px; margin:24px auto; padding:0 16px; }
+    .card { background:var(--card); border-radius:12px; padding:20px; }
+    .btn { background:#dc2626; color:#fff; border:none; padding:10px 16px; border-radius:8px; font-weight:700; cursor:pointer; }
+    .btn-gold { background:var(--gold); color:#0b132b; }
+
+    #gfModal { display:none; position:fixed; inset:0; background:rgba(0,0,0,.82); z-index:9998; padding:12px; }
+    .gf-box { max-width:980px; height:94vh; margin:0 auto; background:#0b132b; border-radius:12px; overflow:hidden; display:flex; flex-direction:column; border:2px solid #334155; }
+    .gf-top { background:#060c1d; color:#fff; padding:10px 16px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+    .gf-timer { background:#1d2d50; color:var(--gold); padding:6px 14px; border-radius:8px; font-weight:800; font-variant-numeric:tabular-nums; }
+    .gf-banner { display:none; background:#b91c1c; color:#fff; padding:9px 16px; text-align:center; font-weight:800; letter-spacing:.3px; }
+
+    /* මුළු screen එකම වර්ණ කරන තත්පර 5ක overlay එක */
+    #fullScreenAlert {
+      display:none;
+      position:fixed;
+      inset:0;
+      z-index:10000;
+      background:#7f1d1d;
+      color:#ffffff;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:24px;
+    }
+    .alert-inner {
+      max-width:720px;
+      background:rgba(15, 23, 42, .9);
+      border:4px solid #ffd166;
+      border-radius:18px;
+      padding:36px 28px;
+      box-shadow:0 0 60px rgba(0,0,0,.65);
+      white-space:pre-line;
+      font-size:clamp(1.25rem, 3vw, 2rem);
+      font-weight:800;
+      line-height:1.65;
+    }
+
+    @keyframes redBlink {
+      0%, 100% { background:#dc2626; color:#ffffff; box-shadow:0 0 0 0 rgba(239,68,68,.95); }
+      50%      { background:#450a0a; color:#fecaca; box-shadow:0 0 18px 5px rgba(239,68,68,.9); }
+    }
+    .blink-urgent { animation:redBlink .85s infinite; }
   </style>
 </head>
 <body>
   <header>
     <div class="brand">ගණිතගෙදර - රොෂාන් මාරඹගේ</div>
-    <div id="timerBox" class="timer hidden">60:00</div>
+    <a href="weekend-forms.html" style="color:#ffd166;text-decoration:none;font-weight:700;">← 3–11 ශ්‍රේණි විභාග ලැයිස්තුව</a>
   </header>
 
   <div class="wrap">
-    <div id="loginCard" class="card">
-      <h2 id="pageTitle">සති අන්ත විභාග ප්‍රවේශය</h2>
-      <p>විභාගය ආරම්භ කළ මොහොතේ සිට පැය 1ක කාලයක් පමණක් ලැබේ.</p>
-      <label>ශිෂ්‍ය අංකය (ID)</label>
-      <input id="studentId" placeholder="උදා: STU007" autocomplete="username" />
-      <label>ශිෂ්‍ය PIN අංකය</label>
-      <input id="studentPin" type="password" inputmode="numeric" maxlength="8" placeholder="උදා: 1234" autocomplete="current-password" />
-      <label>ශිෂ්‍යයාගේ නම (විකල්ප / තහවුරු කිරීමට)</label>
-      <input id="studentName" placeholder="නම ඇතුළත් කරන්න" />
-      <label>ශ්‍රේණිය</label>
-      <select id="grade">
-        <option value="Grade 9">Grade 9</option>
-        <option value="Grade 10">Grade 10</option>
-        <option value="Grade 11">Grade 11</option>
-      </select>
-      <button id="startBtn" onclick="startExam()">විභාගය අරඹන්න</button>
-      <div id="loginErr" class="err"></div>
+    <div class="card">
+      <h2 id="examHeading">සති අන්ත විභාගය</h2>
+      <p id="examMeta">Google Form එක window එක තුළ විවෘත කර මිනිත්තු 60ක countdown එක ආරම්භ කරන්න.</p>
+      <button class="btn btn-gold" onclick="launchFromQuery()">විභාගය ආරම්භ කරන්න</button>
     </div>
+  </div>
 
-    <div id="examCard" class="card hidden">
-      <h2 id="examTitle"></h2>
-      <div id="questionsContainer"></div>
-      <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;">
-        <button class="secondary" onclick="saveDraft(true)">Draft Save</button>
-        <button id="submitBtn" onclick="submitExamNow()">Submit Exam</button>
+  <!-- Full-screen 5-second warning -->
+  <div id="fullScreenAlert">
+    <div class="alert-inner">ඔබ මිනිත්තු 5 ක් තුළ ඔබගේ පිළිතුරු submit නොකළ හොත් ඔබගේ විභාගය අවලංගු වී යයි.
+
+දැනට සපයා ඇති පිළිතුරු Submit කරන්න.</div>
+  </div>
+
+  <!-- Modal window with Google Form -->
+  <div id="gfModal">
+    <div class="gf-box">
+      <div class="gf-top">
+        <strong id="gfTitle">ගණිතගෙදර - රොෂාන් මාරඹගේ</strong>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div id="gfTimer" class="gf-timer">60:00</div>
+          <button id="gfSubmitBlinkBtn" class="btn" onclick="triggerSubmitNotice()">submit කරන්න</button>
+          <button class="btn" style="background:#334155;" onclick="closeGfModal()">වසන්න ✕</button>
+        </div>
       </div>
-    </div>
-
-    <div id="resultCard" class="card hidden">
-      <h2>ප්‍රතිඵලය</h2>
-      <p id="resultText"></p>
-      <a id="waLink" class="wa-btn hidden" href="#" target="_blank" rel="noopener noreferrer">
-        WhatsApp හරහා ප්‍රතිඵලය යවන්න
-      </a>
+      <div id="gfBanner" class="gf-banner">⚠️ submit කරන්න — අවසාන මිනිත්තු 5යි!</div>
+      <iframe id="gfFrame" src="" style="flex:1;width:100%;border:0;background:#fff;"></iframe>
     </div>
   </div>
 
   <script>
-    const GAS_URL = 'https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec';
+    let gfInterval = null;
+    let fiveMinTriggered = false;
+    let alertTimeout = null;
 
-    const urlParams = new URLSearchParams(window.location.search);
-    const paramGrade = urlParams.get('grade');
-    const paramTitle = urlParams.get('title');
-    if (paramGrade) {
-      const sel = document.getElementById('grade');
-      const match = Array.from(sel.options).find(o => o.value.includes(paramGrade));
-      if (match) sel.value = match.value;
-    }
-    if (paramTitle) {
-      document.getElementById('pageTitle').textContent = paramTitle;
+    function toEmbedUrl(rawUrl) {
+      const clean = decodeURIComponent(String(rawUrl || '').trim()).replace(/\/edit(\?.*)?$/i, '/viewform');
+      if (!clean) return '';
+      const sep = clean.includes('?') ? '&' : '?';
+      return `${clean}${sep}embedded=true`;
     }
 
-    let state = { studentId: '', expiresAtMs: 0, offsetMs: 0, answers: {}, submitted: false };
-    let tickHandle = null, draftHandle = null;
+    function openGoogleFormWithTimer(formUrl, titleText = 'සති අන්ත විභාගය', minutes = 60) {
+      const embedSrc = toEmbedUrl(formUrl);
+      if (!embedSrc) {
+        alert('Google Form URL එක සොයාගත නොහැක.');
+        return;
+      }
 
-    async function callExamApi(action, payload) {
-      const res = await fetch(GAS_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action, ...payload })
-      });
-      return await res.json();
-    }
+      clearInterval(gfInterval);
+      clearTimeout(alertTimeout);
+      fiveMinTriggered = false;
 
-    async function startExam() {
-      const btn = document.getElementById('startBtn');
-      const errEl = document.getElementById('loginErr');
-      btn.disabled = true;
-      errEl.textContent = '';
+      document.getElementById('gfTitle').textContent = `ගණිතගෙදර - රොෂාන් මාරඹගේ | ${titleText}`;
+      document.getElementById('gfFrame').src = embedSrc;
+      document.getElementById('gfModal').style.display = 'block';
 
-      const payload = {
-        studentId: document.getElementById('studentId').value,
-        pin: document.getElementById('studentPin').value,
-        studentName: document.getElementById('studentName').value,
-        grade: document.getElementById('grade').value
+      const timerEl = document.getElementById('gfTimer');
+      const bannerEl = document.getElementById('gfBanner');
+      const btnEl = document.getElementById('gfSubmitBlinkBtn');
+      const fsAlert = document.getElementById('fullScreenAlert');
+
+      timerEl.classList.remove('blink-urgent');
+      timerEl.style.background = '#1d2d50';
+      timerEl.style.color = '#ffd166';
+      bannerEl.style.display = 'none';
+      bannerEl.classList.remove('blink-urgent');
+      btnEl.classList.remove('blink-urgent');
+      fsAlert.style.display = 'none';
+
+      let rem = Math.max(1, Number(minutes) || 60) * 60;
+
+      const tick = () => {
+        const safe = Math.max(0, rem);
+        const m = String(Math.floor(safe / 60)).padStart(2, '0');
+        const s = String(safe % 60).padStart(2, '0');
+        timerEl.textContent = `${m}:${s}`;
+
+        // මිනිත්තු 5 (300s) ආරම්භයේදී තත්පර 5ක් full-screen අවවාදය
+        if (safe <= 300 && safe > 0 && !fiveMinTriggered) {
+          fiveMinTriggered = true;
+          fsAlert.style.display = 'flex';
+          alertTimeout = setTimeout(() => {
+            fsAlert.style.display = 'none';
+            bannerEl.style.display = 'block';
+            bannerEl.classList.add('blink-urgent');
+            timerEl.classList.add('blink-urgent');
+            btnEl.classList.add('blink-urgent');
+          }, 5000);
+        } else if (safe <= 300 && safe > 0 && fsAlert.style.display === 'none') {
+          bannerEl.style.display = 'block';
+          bannerEl.classList.add('blink-urgent');
+          timerEl.classList.add('blink-urgent');
+          btnEl.classList.add('blink-urgent');
+        }
+
+        if (safe === 0) {
+          clearInterval(gfInterval);
+          timerEl.classList.remove('blink-urgent');
+          bannerEl.style.display = 'block';
+          bannerEl.classList.add('blink-urgent');
+          bannerEl.textContent = '⏰ කාලය අවසන්! දැන්ම submit කරන්න!';
+          btnEl.classList.add('blink-urgent');
+        }
+        rem--;
       };
 
-      try {
-        const res = await callExamApi('start', payload);
-        if (!res.ok) {
-          errEl.textContent = res.error || 'ප්‍රවේශ වීමට නොහැකි විය.';
-          if (res.alreadySubmitted && res.whatsappUrl) {
-            showResultCard(res.error, res.whatsappUrl);
-          }
-          btn.disabled = false;
-          return;
-        }
+      tick();
+      gfInterval = setInterval(tick, 1000);
+    }
 
-        state.studentId = res.studentId;
-        state.expiresAtMs = res.expiresAtMs;
-        state.offsetMs = res.serverNowMs - Date.now();
-        state.answers = res.savedAnswers || {};
+    function triggerSubmitNotice() {
+      const bannerEl = document.getElementById('gfBanner');
+      bannerEl.style.display = 'block';
+      bannerEl.classList.add('blink-urgent');
+      bannerEl.textContent = '👇 පහත Google Form එකේ අවසානයට ගොස් "Submit" බොත්තම ඔබන්න.';
+    }
 
-        document.getElementById('examTitle').textContent = res.examTitle + (res.resumed ? ' (Resumed)' : '');
-        renderQuestions(res.questions);
+    function closeGfModal() {
+      clearInterval(gfInterval);
+      clearTimeout(alertTimeout);
+      document.getElementById('fullScreenAlert').style.display = 'none';
+      document.getElementById('gfModal').style.display = 'none';
+      document.getElementById('gfFrame').src = '';
+    }
 
-        document.getElementById('loginCard').classList.add('hidden');
-        document.getElementById('examCard').classList.remove('hidden');
-        document.getElementById('timerBox').classList.remove('hidden');
+    function launchFromQuery() {
+      const p = new URLSearchParams(window.location.search);
+      const formUrl = p.get('form') || p.get('formUrl') || '';
+      const title = p.get('title') || 'සති අන්ත විභාගය';
+      const mins = Number(p.get('mins')) || 60;
+      openGoogleFormWithTimer(formUrl, title, mins);
+    }
 
-        startTimerLoop();
-        draftHandle = setInterval(() => saveDraft(false), 30000);
-      } catch (err) {
-        errEl.textContent = err.message || 'Network error.';
-        btn.disabled = false;
+    window.addEventListener('DOMContentLoaded', () => {
+      const p = new URLSearchParams(window.location.search);
+      const title = p.get('title');
+      const formUrl = p.get('form') || p.get('formUrl');
+      if (title) document.getElementById('examHeading').textContent = title;
+      if (formUrl) {
+        document.getElementById('examMeta').textContent = 'සති අන්ත Google Form එක සූදානම්. ආරම්භ කිරීමට බොත්තම ඔබන්න.';
       }
-    }
-
-    function renderQuestions(questions) {
-      const container = document.getElementById('questionsContainer');
-      container.innerHTML = '';
-      questions.forEach((q, idx) => {
-        const box = document.createElement('div');
-        box.className = 'q-box';
-        const qType = String(q.q_type || 'MCQ').toUpperCase();
-        const savedVal = state.answers[q.q_id] || '';
-
-        if (qType === 'SHORT') {
-          box.innerHTML = `
-            <div><strong>${idx + 1}. ${q.question_si}</strong> (${q.marks} ලකුණු)</div>
-            <input type="text" value="${String(savedVal).replace(/"/g, '&quot;')}"
-                   placeholder="පිළිතුර ඇතුළත් කරන්න"
-                   oninput="setAns('${q.q_id}', this.value)" />
-          `;
-        } else {
-          let optsHtml = '';
-          ['A', 'B', 'C', 'D'].forEach(k => {
-            const checked = savedVal === k ? 'checked' : '';
-            optsHtml += `<label class="opt"><input type="radio" name="${q.q_id}" value="${k}" ${checked} onchange="setAns('${q.q_id}','${k}')" /> ${k}. ${q.options[k]}</label>`;
-          });
-          box.innerHTML = `<div><strong>${idx + 1}. ${q.question_si}</strong> (${q.marks} ලකුණු)</div>${optsHtml}`;
-        }
-        container.appendChild(box);
-      });
-    }
-
-    function setAns(qid, val) { state.answers[qid] = val; }
-
-    async function saveDraft(showAlert) {
-      if (state.submitted || !state.studentId) return;
-      try {
-        await callExamApi('draft', { studentId: state.studentId, answers: state.answers });
-        if (showAlert) alert('Draft save විය.');
-      } catch (e) {}
-    }
-
-    function startTimerLoop() {
-      const box = document.getElementById('timerBox');
-      const update = () => {
-        const nowServer = Date.now() + state.offsetMs;
-        const remSec = Math.max(0, Math.floor((state.expiresAtMs - nowServer) / 1000));
-        const m = String(Math.floor(remSec / 60)).padStart(2, '0');
-        const s = String(remSec % 60).padStart(2, '0');
-        box.textContent = `${m}:${s}`;
-        if (remSec <= 0 && !state.submitted) {
-          submitExamNow();
-        }
-      };
-      update();
-      tickHandle = setInterval(update, 1000);
-    }
-
-    function showResultCard(text, whatsappUrl) {
-      document.getElementById('loginCard').classList.add('hidden');
-      document.getElementById('examCard').classList.add('hidden');
-      document.getElementById('resultCard').classList.remove('hidden');
-      document.getElementById('resultText').textContent = text;
-      const waEl = document.getElementById('waLink');
-      if (whatsappUrl) {
-        waEl.href = whatsappUrl;
-        waEl.classList.remove('hidden');
-      } else {
-        waEl.classList.add('hidden');
-      }
-    }
-
-    async function submitExamNow() {
-      if (state.submitted) return;
-      state.submitted = true;
-      clearInterval(tickHandle);
-      clearInterval(draftHandle);
-      document.getElementById('submitBtn').disabled = true;
-
-      try {
-        const res = await callExamApi('submit', { studentId: state.studentId, answers: state.answers });
-        const text = res.ok
-          ? `ඔබගේ ලකුණු: ${res.score} / ${res.totalMarks} (${res.status || 'SUBMITTED'})`
-          : (res.error || 'Submit කිරීමේ දෝෂයක්.');
-        showResultCard(text, res.whatsappUrl || '');
-      } catch (err) {
-        showResultCard('Submit කිරීමේදී network දෝෂයක් ඇති විය: ' + err.message, '');
-      }
-    }
+    });
   </script>
 </body>
 </html>
