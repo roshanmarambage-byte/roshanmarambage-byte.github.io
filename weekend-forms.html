@@ -20,11 +20,7 @@
       --muted: #cbd5e1;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: "Noto Sans Sinhala", "Poppins", system-ui, sans-serif;
@@ -34,7 +30,6 @@
       padding-bottom: 104px;
     }
 
-    /* Top Header */
     .topbar {
       background: var(--navy-dark);
       border-bottom: 2px solid var(--gold);
@@ -46,12 +41,7 @@
       flex-wrap: wrap;
     }
 
-    .brand {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: #ffffff;
-      text-decoration: none;
-    }
+    .brand { font-size: 1.05rem; font-weight: 800; color: #ffffff; text-decoration: none; }
 
     .week-pill {
       background: rgba(220, 38, 38, 0.22);
@@ -63,24 +53,9 @@
       font-weight: 700;
     }
 
-    /* Page Container */
-    .container {
-      max-width: 1120px;
-      margin: 34px auto 0;
-      padding: 0 20px;
-    }
-
-    .page-header {
-      text-align: center;
-      margin-bottom: 22px;
-    }
-
-    .page-title {
-      font-size: clamp(1.45rem, 2.8vw, 2rem);
-      font-weight: 800;
-      margin-bottom: 12px;
-      text-align: center;
-    }
+    .container { max-width: 1120px; margin: 34px auto 0; padding: 0 20px; }
+    .page-header { text-align: center; margin-bottom: 22px; }
+    .page-title { font-size: clamp(1.45rem, 2.8vw, 2rem); font-weight: 800; margin-bottom: 12px; text-align: center; }
 
     .instructions-list {
       display: inline-block;
@@ -91,18 +66,38 @@
       line-height: 1.75;
       padding-left: 1.4rem;
     }
+    .instructions-list li { margin-bottom: 6px; }
 
-    .instructions-list li {
-      margin-bottom: 6px;
-    }
-
-    /* Smooth Orbiting Multi-Color Glow Dot Outline (No full-box blink) */
-    .exam-top-notice-wrap {
+    /* Live Exam Timer Strip */
+    .live-timer-bar {
+      display: none;
       max-width: 1120px;
-      margin: 0 auto 24px;
-      text-align: center;
+      margin: 0 auto 18px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: rgba(127, 29, 29, 0.92);
+      border: 2px solid var(--gold);
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .live-timer-bar.active { display: flex; }
+    .live-timer-text { font-weight: 800; color: #fef08a; }
+    .live-timer-actions { display: flex; gap: 8px; }
+    .btn-mini {
+      background: var(--gold);
+      color: var(--navy-dark);
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
     }
 
+    /* Smooth Orbiting Multi-Color Glow Dot Outline */
+    .exam-top-notice-wrap { max-width: 1120px; margin: 0 auto 24px; text-align: center; }
     .exam-orbit-box {
       position: relative;
       border-radius: 16px;
@@ -113,60 +108,14 @@
       overflow: hidden;
       isolation: isolate;
     }
+    .exam-orbit-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+    .exam-orbit-track { fill: none; stroke: rgba(255, 255, 255, 0.14); stroke-width: 2; }
+    .exam-orbit-trail { fill: none; stroke-width: 3.5; stroke-linecap: round; opacity: 0.72; filter: drop-shadow(0 0 8px currentColor); }
+    .exam-orbit-dot { r: 5.5; filter: drop-shadow(0 0 8px currentColor) drop-shadow(0 0 16px currentColor); }
+    .exam-orbit-content { position: relative; z-index: 1; color: #ffffff; font-size: clamp(1.1rem, 2.2vw, 1.42rem); font-weight: 800; line-height: 1.65; }
+    .exam-teacher-sign { margin-top: 10px; color: #cbd5e1; font-size: 0.98rem; font-weight: 600; }
 
-    .exam-orbit-svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    .exam-orbit-track {
-      fill: none;
-      stroke: rgba(255, 255, 255, 0.14);
-      stroke-width: 2;
-    }
-
-    .exam-orbit-trail {
-      fill: none;
-      stroke-width: 3.5;
-      stroke-linecap: round;
-      opacity: 0.72;
-      filter: drop-shadow(0 0 8px currentColor);
-      will-change: stroke-dasharray, stroke-dashoffset;
-    }
-
-    .exam-orbit-dot {
-      r: 5.5;
-      filter: drop-shadow(0 0 8px currentColor) drop-shadow(0 0 16px currentColor);
-      will-change: cx, cy;
-    }
-
-    .exam-orbit-content {
-      position: relative;
-      z-index: 1;
-      color: #ffffff;
-      font-size: clamp(1.1rem, 2.2vw, 1.42rem);
-      font-weight: 800;
-      line-height: 1.65;
-    }
-
-    .exam-teacher-sign {
-      margin-top: 10px;
-      color: #cbd5e1;
-      font-size: 0.98rem;
-      font-weight: 600;
-    }
-
-    /* Grades Grid */
-    .grades-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 18px;
-    }
-
+    .grades-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
     .grade-card {
       background: var(--card-bg);
       border: 1.5px solid var(--card-border);
@@ -178,68 +127,56 @@
       gap: 16px;
       box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
     }
-
-    .grade-card h2 {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: #ffffff;
-      margin-bottom: 6px;
-    }
-
-    .grade-card p {
-      font-size: 0.88rem;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-
-    .card-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .grade-card h2 { font-size: 1.15rem; font-weight: 800; color: #ffffff; margin-bottom: 6px; }
+    .grade-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
+    .card-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
     .btn-open {
-      background: var(--red);
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.9rem;
-      padding: 9px 16px;
-      border-radius: 8px;
-      border: none;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      background: var(--red); color: #ffffff; text-decoration: none; font-weight: 700;
+      font-size: 0.9rem; padding: 9px 16px; border-radius: 8px; border: none; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
     }
-
-    .btn-open:hover {
-      background: #b91c1c;
-    }
+    .btn-open:hover { background: #b91c1c; }
 
     .btn-test {
-      background: #1d4ed8;
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.85rem;
-      padding: 9px 14px;
-      border-radius: 8px;
-      border: none;
-      cursor: pointer;
+      background: #1d4ed8; color: #ffffff; text-decoration: none; font-weight: 700;
+      font-size: 0.85rem; padding: 9px 14px; border-radius: 8px; border: none; cursor: pointer;
+    }
+    .btn-test:hover { background: #1e40af; }
+    .btn-disabled { opacity: 0.55; cursor: not-allowed; }
+
+    /* Full-Screen Blinking Submit Warning Overlay */
+    @keyframes submitBlinkAlert {
+      0%, 100% { background: rgba(127, 29, 29, 0.97); }
+      50% { background: rgba(220, 38, 38, 0.98); }
+    }
+    #examReminderOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 20000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      animation: submitBlinkAlert 0.65s infinite;
+    }
+    #examReminderOverlay.show { display: flex; }
+    #examReminderBox {
+      max-width: 600px;
+      border: 3px solid #fef08a;
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: 0 0 40px rgba(254, 240, 138, 0.55);
+    }
+    #examReminderBox h2 { font-size: clamp(1.7rem, 4vw, 2.6rem); color: #fef08a; margin-bottom: 12px; }
+    #examReminderBox p { font-size: 1.12rem; margin-bottom: 20px; line-height: 1.6; }
+    #examReminderBox button {
+      background: #ffd166; color: #071336; border: none; border-radius: 10px;
+      padding: 12px 24px; font-weight: 800; font-size: 1rem; cursor: pointer;
     }
 
-    .btn-test:hover {
-      background: #1e40af;
-    }
-
-    .btn-disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    /* Comment Section */
+    /* Comments Section */
     .comments-section {
       margin-top: 38px;
       background: rgba(18, 38, 94, 0.85);
@@ -248,171 +185,36 @@
       padding: 24px;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
     }
-
-    .comments-section h2 {
-      font-size: 1.3rem;
-      font-weight: 800;
-      color: var(--gold);
-      margin-bottom: 6px;
+    .comments-section h2 { font-size: 1.3rem; font-weight: 800; color: var(--gold); margin-bottom: 6px; }
+    .comments-subtitle { font-size: 0.9rem; color: var(--muted); margin-bottom: 18px; }
+    .comment-form { display: grid; grid-template-columns: 1fr 180px; gap: 12px; margin-bottom: 22px; }
+    .comment-form input, .comment-form select, .comment-form textarea {
+      width: 100%; background: var(--navy-dark); color: #ffffff;
+      border: 1px solid rgba(255, 209, 102, 0.35); border-radius: 10px;
+      padding: 11px 14px; font-family: inherit; font-size: 0.92rem;
     }
+    .comment-form textarea { grid-column: 1 / -1; min-height: 92px; resize: vertical; }
+    .comment-form-footer { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .comment-status { font-size: 0.86rem; color: #86efac; min-height: 20px; }
+    .btn-comment { background: var(--gold); color: var(--navy-dark); border: none; border-radius: 10px; padding: 10px 20px; font-weight: 800; font-size: 0.92rem; cursor: pointer; }
+    .comments-list { display: flex; flex-direction: column; gap: 12px; }
+    .comment-item { background: var(--navy-dark); border: 1px solid rgba(255, 255, 255, 0.12); border-left: 4px solid var(--gold); border-radius: 10px; padding: 14px 16px; }
+    .comment-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 0.82rem; color: var(--gold); font-weight: 700; margin-bottom: 6px; flex-wrap: wrap; }
+    .comment-body { color: #f8fafc; font-size: 0.94rem; line-height: 1.6; white-space: pre-wrap; word-break: break-word; }
+    .comment-delete { background: transparent; border: 1px solid rgba(248, 113, 113, 0.45); color: #fca5a5; border-radius: 6px; padding: 2px 8px; font-size: 0.76rem; cursor: pointer; }
+    .comments-empty { color: var(--muted); font-size: 0.9rem; text-align: center; padding: 14px 0; }
 
-    .comments-subtitle {
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin-bottom: 18px;
-    }
-
-    .comment-form {
-      display: grid;
-      grid-template-columns: 1fr 180px;
-      gap: 12px;
-      margin-bottom: 22px;
-    }
-
-    .comment-form input,
-    .comment-form select,
-    .comment-form textarea {
-      width: 100%;
-      background: var(--navy-dark);
-      color: #ffffff;
-      border: 1px solid rgba(255, 209, 102, 0.35);
-      border-radius: 10px;
-      padding: 11px 14px;
-      font-family: inherit;
-      font-size: 0.92rem;
-    }
-
-    .comment-form textarea {
-      grid-column: 1 / -1;
-      min-height: 92px;
-      resize: vertical;
-    }
-
-    .comment-form-footer {
-      grid-column: 1 / -1;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .comment-status {
-      font-size: 0.86rem;
-      color: #86efac;
-      min-height: 20px;
-    }
-
-    .btn-comment {
-      background: var(--gold);
-      color: var(--navy-dark);
-      border: none;
-      border-radius: 10px;
-      padding: 10px 20px;
-      font-weight: 800;
-      font-size: 0.92rem;
-      cursor: pointer;
-    }
-
-    .btn-comment:hover {
-      background: #fbbf24;
-    }
-
-    .comments-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .comment-item {
-      background: var(--navy-dark);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-left: 4px solid var(--gold);
-      border-radius: 10px;
-      padding: 14px 16px;
-    }
-
-    .comment-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 0.82rem;
-      color: var(--gold);
-      font-weight: 700;
-      margin-bottom: 6px;
-      flex-wrap: wrap;
-    }
-
-    .comment-body {
-      color: #f8fafc;
-      font-size: 0.94rem;
-      line-height: 1.6;
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-
-    .comment-delete {
-      background: transparent;
-      border: 1px solid rgba(248, 113, 113, 0.45);
-      color: #fca5a5;
-      border-radius: 6px;
-      padding: 2px 8px;
-      font-size: 0.76rem;
-      cursor: pointer;
-    }
-
-    .comment-delete:hover {
-      background: rgba(220, 38, 38, 0.25);
-    }
-
-    .comments-empty {
-      color: var(--muted);
-      font-size: 0.9rem;
-      text-align: center;
-      padding: 14px 0;
-    }
-
-    /* Auto-Updating Weekend Footer Notice */
     .weekend-footer-notice {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 950;
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 950;
       background: linear-gradient(90deg, #450a0a, #7f1d1d, #0b1d51);
-      color: #ffffff;
-      border-top: 2px solid var(--gold);
-      padding: 10px 16px;
-      text-align: center;
-      box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.35);
+      color: #ffffff; border-top: 2px solid var(--gold);
+      padding: 10px 16px; text-align: center; box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.35);
     }
+    .weekend-footer-notice .line-1 { font-size: 0.9rem; font-weight: 700; color: var(--gold); line-height: 1.35; }
+    .weekend-footer-notice .line-2 { font-size: 1rem; font-weight: 800; color: #ffffff; line-height: 1.4; }
 
-    .weekend-footer-notice .line-1 {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--gold);
-      line-height: 1.35;
-    }
-
-    .weekend-footer-notice .line-2 {
-      font-size: 1rem;
-      font-weight: 800;
-      color: #ffffff;
-      line-height: 1.4;
-    }
-
-    @media (max-width: 640px) {
-      .comment-form {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .exam-orbit-svg {
-        display: none;
-      }
-    }
+    @media (max-width: 640px) { .comment-form { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { .exam-orbit-svg, #examReminderOverlay { animation: none; } }
   </style>
 </head>
 <body>
@@ -431,7 +233,14 @@
       </ol>
     </div>
 
-    <!-- Smooth Orbiting Glow Dot Outline Notice (Name excluded from animation) -->
+    <div id="liveTimerBar" class="live-timer-bar" role="status" aria-live="polite">
+      <span id="liveTimerText" class="live-timer-text">⏱️ 9 ශ්‍රේණිය 5m Test Timer: 05:00</span>
+      <div class="live-timer-actions">
+        <button type="button" id="previewWarningBtn" class="btn-mini">Warning Preview (5s)</button>
+        <button type="button" id="stopTimerBtn" class="btn-mini">නවත්වන්න</button>
+      </div>
+    </div>
+
     <div class="exam-top-notice-wrap" role="alert" aria-live="polite">
       <div class="exam-orbit-box" id="examOrbitBox">
         <svg class="exam-orbit-svg" id="examOrbitSvg" aria-hidden="true">
@@ -448,192 +257,130 @@
     </div>
 
     <section class="grades-grid" id="gradesGrid">
-      <article class="grade-card" data-grade="3">
-        <div>
-          <h2>3 ශ්‍රේණිය</h2>
-          <p>මෙම සතියේ Link එක තවම එක් කර නැත.</p>
-        </div>
-        <div class="card-actions">
-          <a class="btn-open" data-role="exam" href="#">විභාගය විවෘත කරන්න</a>
-        </div>
-      </article>
-
-      <article class="grade-card" data-grade="4">
-        <div>
-          <h2>4 ශ්‍රේණිය</h2>
-          <p>මෙම සතියේ Link එක තවම එක් කර නැත.</p>
-        </div>
-        <div class="card-actions">
-          <a class="btn-open" data-role="exam" href="#">විභාගය විවෘත කරන්න</a>
-        </div>
-      </article>
-
-      <article class="grade-card" data-grade="5">
-        <div>
-          <h2>5 ශ්‍රේණිය</h2>
-          <p>මෙම සතියේ Link එක තවම එක් කර නැත.</p>
-        </div>
-        <div class="card-actions">
-          <a class="btn-open" data-role="exam" href="#">විභාගය විවෘත කරන්න</a>
-        </div>
-      </article>
-
-      <article class="grade-card" data-grade="6">
-        <div>
-          <h2>6 ශ්‍රේණිය</h2>
-          <p>මෙම සතියේ Link එක තවම එක් කර නැත.</p>
-        </div>
-        <div class="card-actions">
-          <a class="btn-open" data-role="exam" href="#">විභාගය විවෘත කරන්න</a>
-        </div>
-      </article>
-
-      <article class="grade-card" data-grade="7">
-        <div>
-          <h2>7 ශ්‍රේණිය</h2>
-          <p>මෙම සතියේ Link එක තවම එක් කර නැත.</p>
-        </div>
-        <div class="card-actions">
-          <a class="btn-open" data-role="exam" href="#">විභාගය විවෘත කරන්න</a>
-        </div>
-      </article>
-
-      <article class="grade-card" data-grade="8">
-        <div>
-          <h2>8 ශ්‍රේණිය</h2>
-          <p>මෙම සතියේ Link එක තවම එක් කර නැත.</p>
-        </div>
-        <div class="card-actions">
-          <a class="btn-open" data-role="exam" href="#">විභාගය විවෘත කරන්න</a>
-        </div>
-      </article>
-
-      <article class="grade-card" data-grade="9">
-        <div>
-          <h2>9 ශ්‍රේණිය</h2>
-          <p>කාලය: මිනිත්තු 60 • Google Form</p>
-        </div>
-        <div class="card-actions">
-          <a class="btn-open" data-role="exam" href="#">විභාගය විවෘත කරන්න</a>
-          <a class="btn-test" data-role="test" href="#">5m Test</a>
-        </div>
-      </article>
-
-      <article class="grade-card" data-grade="10">
-        <div>
-          <h2>10 ශ්‍රේණිය</h2>
-          <p>මෙම සතියේ Link එක තවම එක් කර නැත.</p>
-        </div>
-        <div class="card-actions">
-          <a class="btn-open" data-role="exam" href="#">විභාගය විවෘත කරන්න</a>
-        </div>
-      </article>
-
-      <article class="grade-card" data-grade="11">
-        <div>
-          <h2>11 ශ්‍රේණිය</h2>
-          <p>මෙම සතියේ Link එක තවම එක් කර නැත.</p>
-        </div>
-        <div class="card-actions">
-          <a class="btn-open" data-role="exam" href="#">විභාගය විවෘත කරන්න</a>
-        </div>
-      </article>
+      <article class="grade-card" data-grade="3"><div><h2>3 ශ්‍රේණිය</h2><p>මෙම සතියේ Link එක තවම එක් කර නැත.</p></div><div class="card-actions"><a class="btn-open" data-role="exam" href="#">විභාගය විවෘත කරන්න</a></div></article>
+      <article class="grade-card" data-grade="4"><div><h2>4 ශ්‍රේණිය</h2><p>මෙම සතියේ Link එක තවම එක් කර නැත.</p></div><div class="card-actions"><a class="btn-open" data-role="exam" href="#">විභාගය විවෘත කරන්න</a></div></article>
+      <article class="grade-card" data-grade="5"><div><h2>5 ශ්‍රේණිය</h2><p>මෙම සතියේ Link එක තවම එක් කර නැත.</p></div><div class="card-actions"><a class="btn-open" data-role="exam" href="#">විභාගය විවෘත කරන්න</a></div></article>
+      <article class="grade-card" data-grade="6"><div><h2>6 ශ්‍රේණිය</h2><p>මෙම සතියේ Link එක තවම එක් කර නැත.</p></div><div class="card-actions"><a class="btn-open" data-role="exam" href="#">විභාගය විවෘත කරන්න</a></div></article>
+      <article class="grade-card" data-grade="7"><div><h2>7 ශ්‍රේණිය</h2><p>මෙම සතියේ Link එක තවම එක් කර නැත.</p></div><div class="card-actions"><a class="btn-open" data-role="exam" href="#">විභාගය විවෘත කරන්න</a></div></article>
+      <article class="grade-card" data-grade="8"><div><h2>8 ශ්‍රේණිය</h2><p>මෙම සතියේ Link එක තවම එක් කර නැත.</p></div><div class="card-actions"><a class="btn-open" data-role="exam" href="#">විභාගය විවෘත කරන්න</a></div></article>
+      <article class="grade-card" data-grade="9"><div><h2>9 ශ්‍රේණිය</h2><p>කාලය: මිනිත්තු 60 • Google Form</p></div><div class="card-actions"><a class="btn-open" data-role="exam" href="#">විභාගය විවෘත කරන්න</a><a class="btn-test" data-role="test" href="#">5m Test</a></div></article>
+      <article class="grade-card" data-grade="10"><div><h2>10 ශ්‍රේණිය</h2><p>මෙම සතියේ Link එක තවම එක් කර නැත.</p></div><div class="card-actions"><a class="btn-open" data-role="exam" href="#">විභාගය විවෘත කරන්න</a></div></article>
+      <article class="grade-card" data-grade="11"><div><h2>11 ශ්‍රේණිය</h2><p>මෙම සතියේ Link එක තවම එක් කර නැත.</p></div><div class="card-actions"><a class="btn-open" data-role="exam" href="#">විභාගය විවෘත කරන්න</a></div></article>
     </section>
 
-    <!-- Comments Section -->
     <section class="comments-section" id="comments" aria-label="යෝජනා සහ අදහස්">
       <h2>💬 යෝජනා, චෝදනා සහ විවේචන (Comments)</h2>
-      <p class="comments-subtitle">
-        සති අන්ත විභාග පැවැත්වීම පිළිබඳ ඔබේ අදහස් පහතින් ඇතුළත් කරන්න. (මෙම browser එකේ සුරැකේ; සියලුම සිසුන්ට පොදුවේ පෙනීමට Firebase/Giscus සම්බන්ධ කළ හැක.)
-      </p>
-
+      <p class="comments-subtitle">සති අන්ත විභාග පැවැත්වීම පිළිබඳ ඔබේ අදහස් පහතින් ඇතුළත් කරන්න.</p>
       <form class="comment-form" id="commentForm">
-        <input
-          type="text"
-          id="commentAuthor"
-          placeholder="නම හෝ සිසු අංකය (උදා: STU007 / නිර්නාමික)"
-          maxlength="60"
-        />
+        <input type="text" id="commentAuthor" placeholder="නම හෝ සිසු අංකය (උදා: STU007 / නිර්නාමික)" maxlength="60" />
         <select id="commentGrade" aria-label="ශ්‍රේණිය">
           <option value="සියලු ශ්‍රේණි">ශ්‍රේණිය තෝරන්න</option>
-          <option value="3 ශ්‍රේණිය">3 ශ්‍රේණිය</option>
-          <option value="4 ශ්‍රේණිය">4 ශ්‍රේණිය</option>
-          <option value="5 ශ්‍රේණිය">5 ශ්‍රේණිය</option>
-          <option value="6 ශ්‍රේණිය">6 ශ්‍රේණිය</option>
-          <option value="7 ශ්‍රේණිය">7 ශ්‍රේණිය</option>
-          <option value="8 ශ්‍රේණිය">8 ශ්‍රේණිය</option>
-          <option value="9 ශ්‍රේණිය">9 ශ්‍රේණිය</option>
-          <option value="10 ශ්‍රේණිය">10 ශ්‍රේණිය</option>
-          <option value="11 ශ්‍රේණිය">11 ශ්‍රේණිය</option>
+          <option value="3 ශ්‍රේණිය">3 ශ්‍රේණිය</option><option value="4 ශ්‍රේණිය">4 ශ්‍රේණිය</option><option value="5 ශ්‍රේණිය">5 ශ්‍රේණිය</option>
+          <option value="6 ශ්‍රේණිය">6 ශ්‍රේණිය</option><option value="7 ශ්‍රේණිය">7 ශ්‍රේණිය</option><option value="8 ශ්‍රේණිය">8 ශ්‍රේණිය</option>
+          <option value="9 ශ්‍රේණිය">9 ශ්‍රේණිය</option><option value="10 ශ්‍රේණිය">10 ශ්‍රේණිය</option><option value="11 ශ්‍රේණිය">11 ශ්‍රේණිය</option>
         </select>
-        <textarea
-          id="commentText"
-          placeholder="ඔබේ යෝජනාව, චෝදනාව හෝ විවේචනය මෙහි ලියන්න..."
-          maxlength="600"
-          required
-        ></textarea>
+        <textarea id="commentText" placeholder="ඔබේ යෝජනාව, චෝදනාව හෝ විවේචනය මෙහි ලියන්න..." maxlength="600" required></textarea>
         <div class="comment-form-footer">
           <span class="comment-status" id="commentStatus" role="status" aria-live="polite"></span>
           <button type="submit" class="btn-comment">Comment පළ කරන්න</button>
         </div>
       </form>
-
       <div class="comments-list" id="commentsList"></div>
     </section>
   </main>
+
+  <div id="examReminderOverlay" role="alertdialog" aria-live="assertive">
+    <div id="examReminderBox">
+      <h2>⚠️ SUBMIT කරන්න!</h2>
+      <p id="examReminderMsg">9 ශ්‍රේණිය 5m Test කාලය අවසන් වීමට ආසන්නයි. Google Form එක Submit කරන්න.</p>
+      <button type="button" id="dismissExamReminder">තේරුණා (වසන්න)</button>
+    </div>
+  </div>
 
   <div id="weekendFooterNotice" class="weekend-footer-notice" role="status" aria-live="polite">
     <div class="line-1">3 - 11 සියළුම ශ්‍රේණි සඳහා -</div>
     <div id="weekendNoticeTitle" class="line-2">සති අන්ත විභාග</div>
   </div>
 
-  <!-- Exam & Testing Links Configuration -->
+  <!-- Exam Links + 5m Test Live Countdown & Full-Screen Submit Reminder -->
   <script>
     (function () {
-      const EXAM_LINKS = {
-        3: "",
-        4: "",
-        5: "",
-        6: "",
-        7: "",
-        8: "",
-        9: "",
-        10: "",
-        11: ""
-      };
+      const EXAM_LINKS = { 3: "", 4: "", 5: "", 6: "", 7: "", 8: "", 9: "", 10: "", 11: "" };
+      const TEST_EXAM_LINKS = { 9: "https://forms.gle/Hvi6qipWGZrwMAxg9" };
 
-      const TEST_EXAM_LINKS = {
-        9: "https://forms.gle/Hvi6qipWGZrwMAxg9"
-      };
+      const bar = document.getElementById("liveTimerBar");
+      const barText = document.getElementById("liveTimerText");
+      const overlay = document.getElementById("examReminderOverlay");
+      const msgEl = document.getElementById("examReminderMsg");
+      const closeBtn = document.getElementById("dismissExamReminder");
+      const previewBtn = document.getElementById("previewWarningBtn");
+      const stopBtn = document.getElementById("stopTimerBtn");
 
-      function normalizeUrl(url) {
-        const trimmed = (url || "").trim();
-        if (!trimmed) return "";
-        const editMatch = trimmed.match(/^(https:\/\/docs\.google\.com\/forms\/d\/)([^/]+)\/edit/);
-        if (editMatch) {
-          return `${editMatch[1]}e/${editMatch[2]}/viewform`;
-        }
-        return trimmed;
+      let countdownInterval = null;
+      let hideOverlayTimer = null;
+      let warningShown = false;
+
+      function triggerFiveSecWarning(text) {
+        if (!overlay) return;
+        if (msgEl && text) msgEl.textContent = text;
+        overlay.classList.add("show");
+        clearTimeout(hideOverlayTimer);
+        hideOverlayTimer = setTimeout(() => overlay.classList.remove("show"), 5000);
       }
+
+      function startTestCountdown(secondsTotal, label) {
+        clearInterval(countdownInterval);
+        warningShown = false;
+        let rem = secondsTotal;
+        if (bar) bar.classList.add("active");
+
+        function tick() {
+          const m = String(Math.floor(rem / 60)).padStart(2, "0");
+          const s = String(rem % 60).padStart(2, "0");
+          if (barText) barText.textContent = `⏱️ ${label}: ${m}:${s}`;
+
+          // 5m test සඳහා අවසාන තත්පර 5දී (හෝ 60m exam සඳහා අවසාන මිනිත්තු 5දී) full-screen warning
+          const warnAt = secondsTotal > 300 ? 300 : 5;
+          if (!warningShown && rem === warnAt) {
+            warningShown = true;
+            triggerFiveSecWarning(`${label} කාලය අවසන් වීමට ආසන්නයි — දැන්ම Submit කරන්න!`);
+          }
+
+          if (rem <= 0) {
+            clearInterval(countdownInterval);
+            triggerFiveSecWarning(`${label} කාලය අවසන්! Google Form එක වහාම Submit කරන්න.`);
+            return;
+          }
+          rem -= 1;
+        }
+        tick();
+        countdownInterval = setInterval(tick, 1000);
+      }
+
+      if (closeBtn) closeBtn.addEventListener("click", () => overlay.classList.remove("show"));
+      if (previewBtn) previewBtn.addEventListener("click", () => triggerFiveSecWarning("අවසාන මිනිත්තු 5 / Submit අනතුරු ඇඟවීම (Preview)!"));
+      if (stopBtn) stopBtn.addEventListener("click", () => {
+        clearInterval(countdownInterval);
+        if (bar) bar.classList.remove("active");
+      });
 
       document.querySelectorAll(".grade-card").forEach(function (card) {
         const grade = Number(card.getAttribute("data-grade"));
         const examBtn = card.querySelector('[data-role="exam"]');
         const testBtn = card.querySelector('[data-role="test"]');
-        const descEl = card.querySelector("p");
-
-        const examUrl = normalizeUrl(EXAM_LINKS[grade]);
-        const testUrl = normalizeUrl(TEST_EXAM_LINKS[grade]);
+        const examUrl = (EXAM_LINKS[grade] || "").trim();
+        const testUrl = (TEST_EXAM_LINKS[grade] || "").trim();
 
         if (examBtn) {
           if (examUrl) {
             examBtn.href = examUrl;
             examBtn.target = "_blank";
             examBtn.rel = "noopener noreferrer";
+            examBtn.addEventListener("click", () => startTestCountdown(3600, `${grade} ශ්‍රේණිය විභාගය`));
           } else {
             examBtn.href = "javascript:void(0)";
             examBtn.classList.add("btn-disabled");
-            examBtn.addEventListener("click", function (e) {
+            examBtn.addEventListener("click", (e) => {
               e.preventDefault();
               alert(`${grade} ශ්‍රේණියේ මෙම සතියේ විභාග Link එක තවම එක් කර නැත.`);
             });
@@ -643,22 +390,13 @@
         if (testBtn) {
           if (testUrl) {
             testBtn.href = testUrl;
-            if (/^https?:\/\//i.test(testUrl)) {
-              testBtn.target = "_blank";
-              testBtn.rel = "noopener noreferrer";
-            }
+            testBtn.target = "_blank";
+            testBtn.rel = "noopener noreferrer";
+            testBtn.addEventListener("click", () => startTestCountdown(300, `${grade} ශ්‍රේණිය 5m Test`));
           } else {
             testBtn.href = "javascript:void(0)";
             testBtn.classList.add("btn-disabled");
-            testBtn.addEventListener("click", function (e) {
-              e.preventDefault();
-              alert(`${grade} ශ්‍රේණියේ Test Exam Link එක තවම එක් කර නැත.`);
-            });
           }
-        }
-
-        if (descEl && examUrl) {
-          descEl.textContent = "මෙම සතියේ Google Form විභාගය සූදානම්.";
         }
       });
     })();
@@ -667,139 +405,78 @@
   <!-- Auto-Updating Weekend Notice Script -->
   <script>
     (function () {
-      const SINHALA_MONTHS = [
-        "ජනවාරි", "පෙබරවාරි", "මාර්තු", "අප්‍රේල්", "මැයි", "ජූනි",
-        "ජූලි", "අගෝස්තු", "සැප්තැම්බර්", "ඔක්තෝබර්", "නොවැම්බර්", "දෙසැම්බර්"
-      ];
-
+      const SINHALA_MONTHS = ["ජනවාරි","පෙබරවාරි","මාර්තු","අප්‍රේල්","මැයි","ජූනි","ජූලි","අගෝස්තු","සැප්තැම්බර්","ඔක්තෝබර්","නොවැම්බර්","දෙසැම්බර්"];
       function getActiveWeekendRange(now = new Date()) {
         const base = new Date(now.getFullYear(), now.getMonth(), now.getDate());
         const day = base.getDay();
-
         const saturday = new Date(base);
-        if (day === 0) {
-          saturday.setDate(base.getDate() - 1);
-        } else {
-          saturday.setDate(base.getDate() + (6 - day));
-        }
-
+        saturday.setDate(base.getDate() + (day === 0 ? -1 : (6 - day)));
         const sunday = new Date(saturday);
         sunday.setDate(saturday.getDate() + 1);
-
         const satMonth = SINHALA_MONTHS[saturday.getMonth()];
         const sunMonth = SINHALA_MONTHS[sunday.getMonth()];
-        const satDate = saturday.getDate();
-        const sunDate = sunday.getDate();
-
-        const rangeText = (saturday.getMonth() === sunday.getMonth())
-          ? `${satMonth} ${satDate}–${sunDate}`
-          : `${satMonth} ${satDate} – ${sunMonth} ${sunDate}`;
-
+        const rangeText = saturday.getMonth() === sunday.getMonth()
+          ? `${satMonth} ${saturday.getDate()}–${sunday.getDate()}`
+          : `${satMonth} ${saturday.getDate()} – ${sunMonth} ${sunday.getDate()}`;
         const nextReset = new Date(sunday.getFullYear(), sunday.getMonth(), sunday.getDate() + 1, 0, 0, 0, 0);
         return { rangeText, nextReset };
       }
-
       function renderWeekendNotice() {
         const { rangeText, nextReset } = getActiveWeekendRange(new Date());
-
         const titleEl = document.getElementById("weekendNoticeTitle");
-        if (titleEl) {
-          titleEl.textContent = `සති අන්ත විභාග (${rangeText})`;
-        }
-
         const badgeEl = document.getElementById("headerWeekendBadge");
-        if (badgeEl) {
-          badgeEl.textContent = `${rangeText} සති අන්ත ඇගයීම`;
-        }
-
+        if (titleEl) titleEl.textContent = `සති අන්ත විභාග (${rangeText})`;
+        if (badgeEl) badgeEl.textContent = `${rangeText} සති අන්ත ඇගයීම`;
         const msUntilReset = Math.max(1000, nextReset.getTime() - Date.now());
         clearTimeout(window.__weekendNoticeTimeout);
         window.__weekendNoticeTimeout = setTimeout(renderWeekendNotice, Math.min(msUntilReset, 2147483647));
       }
-
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", renderWeekendNotice);
-      } else {
-        renderWeekendNotice();
-      }
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", renderWeekendNotice);
+      else renderWeekendNotice();
     })();
   </script>
 
   <!-- Smooth Orbiting Glow Dot Outline Script -->
   <script>
     (function () {
-      const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (reducedMotion) return;
-
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const box = document.getElementById("examOrbitBox");
       const svg = document.getElementById("examOrbitSvg");
       const rect = document.getElementById("examOrbitRect");
       const trail = document.getElementById("examOrbitTrail");
       const dot = document.getElementById("examOrbitDot");
       if (!box || !svg || !rect || !trail || !dot) return;
-
-      const palette = [
-        [34, 197, 94],    // Green
-        [56, 189, 248],   // Cyan/Sky
-        [250, 204, 21],   // Gold
-        [244, 114, 182]   // Pink
-      ];
-
+      const palette = [[34,197,94],[56,189,248],[250,204,21],[244,114,182]];
       function lerpColor(t) {
-        const n = palette.length;
-        const scaled = ((t % 1) + 1) % 1 * n;
-        const idx = Math.floor(scaled);
-        const frac = scaled - idx;
-        const a = palette[idx % n];
-        const b = palette[(idx + 1) % n];
-        const r = Math.round(a[0] + (b[0] - a[0]) * frac);
-        const g = Math.round(a[1] + (b[1] - a[1]) * frac);
-        const bl = Math.round(a[2] + (b[2] - a[2]) * frac);
-        return `rgb(${r}, ${g}, ${bl})`;
+        const n = palette.length, s = (((t % 1) + 1) % 1) * n, i = Math.floor(s), f = s - i;
+        const a = palette[i % n], b = palette[(i + 1) % n];
+        return `rgb(${Math.round(a[0]+(b[0]-a[0])*f)}, ${Math.round(a[1]+(b[1]-a[1])*f)}, ${Math.round(a[2]+(b[2]-a[2])*f)})`;
       }
-
       let totalLen = 0;
-      const durationMs = 7000;
-      const colorCycleMs = 6000;
-      const startTime = performance.now();
-
+      const durationMs = 7000, colorCycleMs = 6000, startTime = performance.now();
       function syncRect() {
-        const w = Math.max(10, box.clientWidth - 4);
-        const h = Math.max(10, box.clientHeight - 4);
+        const w = Math.max(10, box.clientWidth - 4), h = Math.max(10, box.clientHeight - 4);
         svg.setAttribute("viewBox", `0 0 ${box.clientWidth} ${box.clientHeight}`);
-        rect.setAttribute("width", w);
-        rect.setAttribute("height", h);
-        trail.setAttribute("width", w);
-        trail.setAttribute("height", h);
+        rect.setAttribute("width", w); rect.setAttribute("height", h);
+        trail.setAttribute("width", w); trail.setAttribute("height", h);
         totalLen = rect.getTotalLength();
         const trailLen = Math.min(130, totalLen * 0.16);
         trail.style.strokeDasharray = `${trailLen} ${Math.max(1, totalLen - trailLen)}`;
       }
-
       function step(now) {
         if (totalLen > 0) {
-          const progress = ((now - startTime) % durationMs) / durationMs;
-          const dist = progress * totalLen;
+          const dist = (((now - startTime) % durationMs) / durationMs) * totalLen;
           const pt = rect.getPointAtLength(dist);
           const color = lerpColor(((now - startTime) % colorCycleMs) / colorCycleMs);
-
-          dot.setAttribute("cx", pt.x.toFixed(2));
-          dot.setAttribute("cy", pt.y.toFixed(2));
-          dot.style.fill = color;
-          dot.style.color = color;
-
-          trail.style.stroke = color;
-          trail.style.color = color;
-          trail.style.strokeDashoffset = (-dist).toFixed(2);
+          dot.setAttribute("cx", pt.x.toFixed(2)); dot.setAttribute("cy", pt.y.toFixed(2));
+          dot.style.fill = color; dot.style.color = color;
+          trail.style.stroke = color; trail.style.color = color; trail.style.strokeDashoffset = (-dist).toFixed(2);
         }
         requestAnimationFrame(step);
       }
-
       syncRect();
       window.addEventListener("resize", syncRect);
-      if (window.ResizeObserver) {
-        new ResizeObserver(syncRect).observe(box);
-      }
+      if (window.ResizeObserver) new ResizeObserver(syncRect).observe(box);
       requestAnimationFrame(step);
     })();
   </script>
@@ -814,45 +491,15 @@
       const textInput = document.getElementById("commentText");
       const listEl = document.getElementById("commentsList");
       const statusEl = document.getElementById("commentStatus");
-
       if (!form || !listEl) return;
 
-      function loadComments() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          const parsed = raw ? JSON.parse(raw) : [];
-          return Array.isArray(parsed) ? parsed : [];
-        } catch (e) {
-          return [];
-        }
-      }
-
-      function saveComments(items) {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-        } catch (e) {
-          // ignore storage quota errors
-        }
-      }
-
-      function formatDate(iso) {
-        try {
-          return new Date(iso).toLocaleString("si-LK", {
-            year: "numeric",
-            month: "short",
-            day: "numeric",
-            hour: "2-digit",
-            minute: "2-digit"
-          });
-        } catch (e) {
-          return "";
-        }
-      }
+      const loadComments = () => { try { const p = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); return Array.isArray(p) ? p : []; } catch { return []; } };
+      const saveComments = (items) => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); } catch {} };
+      const formatDate = (iso) => { try { return new Date(iso).toLocaleString("si-LK", { year:"numeric", month:"short", day:"numeric", hour:"2-digit", minute:"2-digit" }); } catch { return ""; } };
 
       function renderComments() {
         const items = loadComments();
         listEl.innerHTML = "";
-
         if (!items.length) {
           const empty = document.createElement("div");
           empty.className = "comments-empty";
@@ -860,65 +507,34 @@
           listEl.appendChild(empty);
           return;
         }
-
-        items.forEach(function (item) {
-          const card = document.createElement("article");
-          card.className = "comment-item";
-
-          const meta = document.createElement("div");
-          meta.className = "comment-meta";
-
-          const info = document.createElement("span");
-          info.textContent = `${item.author} • ${item.grade} • ${formatDate(item.createdAt)}`;
-
-          const delBtn = document.createElement("button");
-          delBtn.type = "button";
-          delBtn.className = "comment-delete";
-          delBtn.textContent = "මකන්න";
-          delBtn.addEventListener("click", function () {
-            const next = loadComments().filter(function (c) { return c.id !== item.id; });
-            saveComments(next);
-            renderComments();
-          });
-
-          meta.appendChild(info);
-          meta.appendChild(delBtn);
-
-          const body = document.createElement("div");
-          body.className = "comment-body";
-          body.textContent = item.text;
-
-          card.appendChild(meta);
-          card.appendChild(body);
-          listEl.appendChild(card);
+        items.forEach((item) => {
+          const card = document.createElement("article"); card.className = "comment-item";
+          const meta = document.createElement("div"); meta.className = "comment-meta";
+          const info = document.createElement("span"); info.textContent = `${item.author} • ${item.grade} • ${formatDate(item.createdAt)}`;
+          const delBtn = document.createElement("button"); delBtn.type = "button"; delBtn.className = "comment-delete"; delBtn.textContent = "මකන්න";
+          delBtn.addEventListener("click", () => { saveComments(loadComments().filter((c) => c.id !== item.id)); renderComments(); });
+          meta.append(info, delBtn);
+          const body = document.createElement("div"); body.className = "comment-body"; body.textContent = item.text;
+          card.append(meta, body); listEl.appendChild(card);
         });
       }
 
-      form.addEventListener("submit", function (e) {
+      form.addEventListener("submit", (e) => {
         e.preventDefault();
         const text = (textInput.value || "").trim();
         if (!text) return;
-
-        const author = (authorInput.value || "").trim() || "නිර්නාමික සිසුවෙක්";
-        const grade = gradeSelect.value || "සියලු ශ්‍රේණි";
-
         const items = loadComments();
         items.unshift({
           id: Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 7),
-          author: author,
-          grade: grade,
-          text: text,
+          author: (authorInput.value || "").trim() || "නිර්නාමික සිසුවෙක්",
+          grade: gradeSelect.value || "සියලු ශ්‍රේණි",
+          text,
           createdAt: new Date().toISOString()
         });
-
         saveComments(items.slice(0, 100));
         textInput.value = "";
         renderComments();
-
-        if (statusEl) {
-          statusEl.textContent = "✓ ඔබේ comment එක සුරැකුණා.";
-          setTimeout(function () { statusEl.textContent = ""; }, 3000);
-        }
+        if (statusEl) { statusEl.textContent = "✓ ඔබේ comment එක සුරැකුණා."; setTimeout(() => { statusEl.textContent = ""; }, 3000); }
       });
 
       renderComments();
