@@ -224,7 +224,7 @@
       padding: 12px 24px; font-weight: 800; font-size: 1rem; cursor: pointer;
     }
 
-    /* Full-Screen Time-Up Lock Overlay (Blocks Entire Screen After 5 Minutes) */
+    /* Full-Screen Time-Up Lock Overlay (Blocks Entire Screen After Time Ends) */
     #timeUpLockOverlay {
       position: fixed;
       inset: 0;
@@ -389,7 +389,6 @@
       <span id="formModalTitle" class="form-modal-title">📝 විභාගය</span>
       <span id="formModalTimer" class="live-timer-text timer-blink">⏱️ 05:00</span>
       <div class="form-modal-actions">
-        <a id="formExternalFallback" href="#" target="_blank" rel="noopener noreferrer" class="btn-mini">නව Tab එකක (Backup)</a>
         <button type="button" id="closeFormModalBtn" class="btn-mini">වසන්න</button>
       </div>
     </div>
@@ -407,11 +406,11 @@
     </div>
   </div>
 
-  <!-- Full-Screen Time-Up Lock Overlay (After 5 Minutes End) -->
+  <!-- Full-Screen Time-Up Lock Overlay (Blocks Entire Screen After Time Ends) -->
   <div id="timeUpLockOverlay" role="dialog" aria-modal="true" aria-live="assertive">
     <div id="timeUpLockBox">
       <h2>කාලය අවසන්. Sir දැණුවත් කර නැවත පිළිතුරු සපයන්න.</h2>
-      <p>වෙන් කරන ලද කාලය අවසන් වී ඇත.</p>
+      <p id="timeUpLockDetails">වෙන් කරන ලද කාලය අවසන් වී ඇත.</p>
       <button type="button" id="resetLockBtn">නැවත සකසන්න (Sir සඳහා)</button>
     </div>
   </div>
@@ -421,12 +420,13 @@
     <div id="weekendNoticeTitle" class="line-2">සති අන්ත විභාග</div>
   </div>
 
-  <!-- Exam Links + Embedded Web Viewer + Blinking Timer + 5m Full-Screen Warning & Lock -->
+  <!-- Exam Links + Embedded Web Viewer + Blinking Timer + 5m Warning + Persistent Lock -->
   <script>
     (function () {
       // සෑම සතියකම මෙහි 3–11 ශ්‍රේණි වල Google Form Links යාවත්කාලීන කරන්න
       const EXAM_LINKS = { 3: "", 4: "", 5: "", 6: "", 7: "", 8: "", 9: "", 10: "", 11: "" };
       const TEST_EXAM_LINKS = { 9: "https://forms.gle/Hvi6qipWGZrwMAxg9" };
+      const LOCK_STORAGE_KEY = "ganithagedara_exam_lock_v1";
 
       const bar = document.getElementById("liveTimerBar");
       const barText = document.getElementById("liveTimerText");
@@ -434,7 +434,6 @@
       const modalTitle = document.getElementById("formModalTitle");
       const modalTimer = document.getElementById("formModalTimer");
       const modalFrame = document.getElementById("formModalFrame");
-      const modalFallback = document.getElementById("formExternalFallback");
       const closeModalBtn = document.getElementById("closeFormModalBtn");
       const reopenModalBtn = document.getElementById("reopenModalBtn");
 
@@ -445,12 +444,14 @@
       const stopBtn = document.getElementById("stopTimerBtn");
 
       const lockOverlay = document.getElementById("timeUpLockOverlay");
+      const lockDetailsEl = document.getElementById("timeUpLockDetails");
       const resetLockBtn = document.getElementById("resetLockBtn");
 
       let countdownInterval = null;
       let hideOverlayTimer = null;
       let warningShown = false;
       let activeUrl = "";
+      let activeLabel = "";
 
       function toEmbedUrl(rawUrl) {
         const clean = (rawUrl || "").trim();
@@ -458,6 +459,27 @@
         if (clean.includes("embedded=true")) return clean;
         const sep = clean.includes("?") ? "&" : "?";
         return `${clean}${sep}embedded=true`;
+      }
+
+      function saveLockState(label) {
+        try {
+          localStorage.setItem(LOCK_STORAGE_KEY, JSON.stringify({ locked: true, label: label || "විභාගය", at: Date.now() }));
+        } catch {}
+      }
+
+      function clearLockState() {
+        try { localStorage.removeItem(LOCK_STORAGE_KEY); } catch {}
+      }
+
+      function isLockedState() {
+        try {
+          const raw = localStorage.getItem(LOCK_STORAGE_KEY);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          return parsed && parsed.locked ? parsed : null;
+        } catch {
+          return null;
+        }
       }
 
       function triggerFiveMinWarning(text) {
@@ -468,18 +490,29 @@
         hideOverlayTimer = setTimeout(() => overlay.classList.remove("show"), 8000);
       }
 
-      function lockFullScreenTimeUp() {
+      function lockFullScreenTimeUp(label) {
         clearInterval(countdownInterval);
+        saveLockState(label || activeLabel);
+        if (lockDetailsEl) {
+          lockDetailsEl.textContent = `${label || activeLabel || "විභාගය"} සඳහා වෙන් කළ කාලය අවසන් වී ඇත.`;
+        }
         if (overlay) overlay.classList.remove("show");
         if (modal) modal.classList.remove("open");
         if (modalFrame) modalFrame.src = "about:blank";
+        if (bar) bar.classList.remove("active");
         if (lockOverlay) lockOverlay.classList.add("show");
       }
 
       function openInPageForm(url, label, secondsTotal) {
+        const existingLock = isLockedState();
+        if (existingLock) {
+          lockFullScreenTimeUp(existingLock.label);
+          return;
+        }
+
         activeUrl = url;
+        activeLabel = label;
         if (modalTitle) modalTitle.textContent = `📝 ${label}`;
-        if (modalFallback) modalFallback.href = url;
         if (modalFrame) modalFrame.src = toEmbedUrl(url);
         if (modal) modal.classList.add("open");
 
@@ -495,14 +528,14 @@
           if (barText) barText.textContent = formatted;
           if (modalTimer) modalTimer.textContent = `⏱️ ${m}:${s}`;
 
-          // මිනිත්තු 5 (300s) ඉතිරිව ඇති විට full-screen blinking warning
+          // 60m Exam (3600s) සහ 5m Test (300s) දෙකටම අවසාන මිනිත්තු 5දී full-screen blinking warning
           if (!warningShown && rem <= 300 && rem > 0) {
             warningShown = true;
             triggerFiveMinWarning(`${label} අවසන් වීමට මිනිත්තු 5යි — දැන්ම Submit කරන්න!`);
           }
 
           if (rem <= 0) {
-            lockFullScreenTimeUp();
+            lockFullScreenTimeUp(label);
             return;
           }
           rem -= 1;
@@ -535,14 +568,22 @@
         if (modal) modal.classList.remove("open");
         if (modalFrame) modalFrame.src = "about:blank";
         activeUrl = "";
+        activeLabel = "";
       });
 
       if (resetLockBtn) {
         resetLockBtn.addEventListener("click", () => {
+          clearLockState();
           if (lockOverlay) lockOverlay.classList.remove("show");
           if (bar) bar.classList.remove("active");
           activeUrl = "";
+          activeLabel = "";
         });
+      }
+
+      const initialLock = isLockedState();
+      if (initialLock) {
+        lockFullScreenTimeUp(initialLock.label);
       }
 
       document.querySelectorAll(".grade-card").forEach(function (card) {
