@@ -1251,7 +1251,7 @@
                 </div>
             </a>
 
-            <button class="mobile-menu-btn" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="Menu">
+            <button type="button" class="mobile-menu-btn" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="Menu">
                 <i class="fa-solid fa-bars"></i>
             </button>
 
@@ -1306,7 +1306,7 @@
                     <p>PDF Studio, චක්කරය &amp; වර්ග සංඛ්‍යා App, Marks Analyzer සහ Question Paper Builder එකම තැනකින්.</p>
                 </div>
             </div>
-            <button type="button" class="hub-btn">මෙවලම් බලන්න <i class="fa-solid fa-arrow-right"></i></button>
+            <button type="button" class="hub-btn" onclick="event.stopPropagation(); openToolkitModal();">මෙවලම් බලන්න <i class="fa-solid fa-arrow-right"></i></button>
         </div>
 
         <!-- O/L Exam Countdown Timer -->
@@ -1602,69 +1602,101 @@
 
     <!-- O/L Exam Countdown & Toolkit Modal Scripts -->
     <script>
-        const examDate = new Date("December 07, 2027 08:30:00").getTime();
-        let timerInterval;
+        (function () {
+            const examDate = new Date("2027-12-07T08:30:00+05:30").getTime();
+            let timerInterval = null;
 
-        function updateCountdown() {
-            const now = new Date().getTime();
-            const distance = examDate - now;
-
-            if (distance < 0) {
-                if (timerInterval) {
-                    clearInterval(timerInterval);
-                }
-                document.getElementById("countdown-timer").innerHTML =
-                    "<div style='color:#7f1d1d; font-size:1.2rem; font-weight:700;'>විභාගයට සුභ පැතුම්!</div>";
-                return;
+            function setText(id, val) {
+                const el = document.getElementById(id);
+                if (el) el.textContent = val;
             }
 
-            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            function updateCountdown() {
+                try {
+                    const container = document.getElementById("countdown-timer");
+                    if (!container || Number.isNaN(examDate)) return;
 
-            document.getElementById("days").innerText = days < 10 ? "0" + days : days;
-            document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
-            document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
-            document.getElementById("seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
-        }
+                    const distance = examDate - Date.now();
+                    if (distance <= 0) {
+                        if (timerInterval) clearInterval(timerInterval);
+                        container.innerHTML = "<div style='color:#7f1d1d; font-size:1.2rem; font-weight:700;'>විභාගයට සුභ පැතුම්!</div>";
+                        return;
+                    }
 
-        updateCountdown();
-        timerInterval = setInterval(updateCountdown, 1000);
+                    const days = Math.floor(distance / 86400000);
+                    const hours = Math.floor((distance % 86400000) / 3600000);
+                    const minutes = Math.floor((distance % 3600000) / 60000);
+                    const seconds = Math.floor((distance % 60000) / 1000);
 
-        function openToolkitModal() {
-            document.getElementById('toolkitModal').classList.add('open');
-        }
+                    setText("days", String(days).padStart(2, "0"));
+                    setText("hours", String(hours).padStart(2, "0"));
+                    setText("minutes", String(minutes).padStart(2, "0"));
+                    setText("seconds", String(seconds).padStart(2, "0"));
+                } catch (e) {
+                    console.error("Countdown error:", e);
+                }
+            }
 
-        function closeToolkitModal() {
-            document.getElementById('toolkitModal').classList.remove('open');
-        }
+            window.openToolkitModal = function () {
+                const modal = document.getElementById("toolkitModal");
+                if (!modal) return;
+                modal.classList.add("open");
+                modal.style.display = "flex";
+                document.body.style.overflow = "hidden";
+            };
 
-        // Dynamic Hero Text Cycler
-        const heroPhrases = [
-            "ප්‍රශ්නාවලි (Quizzes) ඇසුරින් පුහුණුව",
-            "පෙළපොත් (ඉංග්‍රීසි/සිංහල මාධ්‍ය)",
-            "චක්කරේ වේග පුහුණුව (ඉංග්‍රීසි/සිංහල මාධ්‍ය)",
-            "සියළුම ශ්‍රේණි ප්‍රශ්නපත්‍ර",
-            "වීඩියෝ පාඩම්",
-            "ගුරු උපකාරක මෘදුකාංග",
-            "ජ්‍යාමිතික රූප උත්පාදක",
-            "ප්‍රශ්නපත්‍ර සැකසීම ඔබේ නමින් ම"
-        ];
-        let heroIndex = 0;
-        const heroTextEl = document.getElementById("dynamicHeroText");
+            window.closeToolkitModal = function () {
+                const modal = document.getElementById("toolkitModal");
+                if (!modal) return;
+                modal.classList.remove("open");
+                modal.style.display = "";
+                document.body.style.overflow = "";
+            };
 
-        setInterval(() => {
-            heroTextEl.classList.add("fade-out");
-            setTimeout(() => {
-                heroIndex = (heroIndex + 1) % heroPhrases.length;
-                heroTextEl.textContent = heroPhrases[heroIndex];
-                heroTextEl.classList.remove("fade-out");
-                heroTextEl.classList.add("fade-in");
-                void heroTextEl.offsetWidth;
-                heroTextEl.classList.remove("fade-in");
-            }, 450);
-        }, 2800);
+            document.addEventListener("keydown", function (e) {
+                if (e.key === "Escape") window.closeToolkitModal();
+            });
+
+            function initPageScripts() {
+                updateCountdown();
+                if (!timerInterval) {
+                    timerInterval = setInterval(updateCountdown, 1000);
+                }
+
+                const heroPhrases = [
+                    "ප්‍රශ්නාවලි (Quizzes) ඇසුරින් පුහුණුව",
+                    "පෙළපොත් (ඉංග්‍රීසි/සිංහල මාධ්‍ය)",
+                    "චක්කරේ වේග පුහුණුව (ඉංග්‍රීසි/සිංහල මාධ්‍ය)",
+                    "සියළුම ශ්‍රේණි ප්‍රශ්නපත්‍ර",
+                    "වීඩියෝ පාඩම්",
+                    "ගුරු උපකාරක මෘදුකාංග",
+                    "ජ්‍යාමිතික රූප උත්පාදක",
+                    "ප්‍රශ්නපත්‍ර සැකසීම ඔබේ නමින් ම"
+                ];
+                let heroIndex = 0;
+                const heroTextEl = document.getElementById("dynamicHeroText");
+                if (heroTextEl && !heroTextEl.dataset.cycling) {
+                    heroTextEl.dataset.cycling = "1";
+                    setInterval(function () {
+                        heroTextEl.classList.add("fade-out");
+                        setTimeout(function () {
+                            heroIndex = (heroIndex + 1) % heroPhrases.length;
+                            heroTextEl.textContent = heroPhrases[heroIndex];
+                            heroTextEl.classList.remove("fade-out");
+                            heroTextEl.classList.add("fade-in");
+                            void heroTextEl.offsetWidth;
+                            heroTextEl.classList.remove("fade-in");
+                        }, 450);
+                    }, 2800);
+                }
+            }
+
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", initPageScripts);
+            } else {
+                initPageScripts();
+            }
+        })();
     </script>
 
     <!-- පොදු Newsline ගොනුව සම්බන්ධ කිරීම -->
