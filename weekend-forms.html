@@ -2,77 +2,406 @@
 <html lang="si">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ගණිතගෙදර - රොෂාන් මාරඹගේ | සතිපතා විභාග (3–11 ශ්‍රේණි)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>සතිපතා ගණිත ඇගයීම් (Google Forms) | ගණිතගෙදර</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    :root { --royal:#0b1d51; --maroon:#5c162e; --gold:#ffd166; --red:#dc2626; --card:#13234a; }
-    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:linear-gradient(180deg,var(--royal),#070f26); color:#f8fafc; min-height:100vh; }
-    header { background:#050b1c; border-bottom:3px solid var(--maroon); padding:16px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
-    .brand { font-size:1.15rem; font-weight:800; color:#fff; }
-    .week-badge { background:var(--maroon); color:var(--gold); padding:6px 12px; border-radius:999px; font-weight:700; font-size:.9rem; }
-    .wrap { max-width:1040px; margin:28px auto; padding:0 16px; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:16px; }
-    .card { background:var(--card); border:1px solid rgba(255,209,102,.25); border-radius:14px; padding:18px; display:flex; flex-direction:column; justify-content:space-between; gap:14px; }
-    .grade { font-size:1.2rem; font-weight:800; color:var(--gold); }
-    .desc { font-size:.92rem; color:#cbd5e1; margin:4px 0 0; }
-    .actions { display:flex; gap:8px; flex-wrap:wrap; }
-    .btn-open { flex:1; text-align:center; background:var(--red); color:#fff; text-decoration:none; padding:10px 12px; border-radius:8px; font-weight:700; }
-    .btn-test { background:#1e293b; color:var(--gold); border:1px solid var(--gold); padding:10px 12px; border-radius:8px; font-weight:700; cursor:pointer; }
+    :root {
+      --navy: #0b1d51;
+      --navy-dark: #071336;
+      --maroon: #7f1d1d;
+      --red: #dc2626;
+      --gold: #ffd166;
+      --card-bg: #12265e;
+      --card-border: rgba(255, 209, 102, 0.25);
+      --text: #ffffff;
+      --muted: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans Sinhala", "Poppins", system-ui, sans-serif;
+      background: radial-gradient(circle at top, #142c6d 0%, var(--navy-dark) 70%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 88px;
+    }
+
+    /* Top Header */
+    .topbar {
+      background: var(--navy-dark);
+      border-bottom: 2px solid var(--gold);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .week-pill {
+      background: rgba(220, 38, 38, 0.22);
+      border: 1.5px solid #f87171;
+      color: #fef08a;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    /* Page Container */
+    .container {
+      max-width: 1120px;
+      margin: 34px auto 0;
+      padding: 0 20px;
+    }
+
+    .page-title {
+      font-size: clamp(1.45rem, 2.8vw, 2rem);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .page-subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 22px;
+      line-height: 1.6;
+    }
+
+    /* Blinking Notice Box (Name excluded from blink) */
+    @keyframes noticeBoxBlink {
+      0%, 100% {
+        border-color: #ef4444;
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.85), 0 10px 26px rgba(127, 29, 29, 0.45);
+        background: linear-gradient(135deg, rgba(127, 29, 29, 0.96), rgba(15, 23, 42, 0.96));
+      }
+      50% {
+        border-color: #fde047;
+        box-shadow: 0 0 22px 5px rgba(253, 224, 71, 0.85), 0 10px 26px rgba(239, 68, 68, 0.35);
+        background: linear-gradient(135deg, rgba(153, 27, 27, 0.98), rgba(69, 10, 10, 0.98));
+      }
+    }
+
+    .exam-top-notice-wrap {
+      max-width: 1120px;
+      margin: 0 auto 24px;
+      text-align: center;
+    }
+
+    .exam-blink-box {
+      border: 3px solid #fde047;
+      border-radius: 16px;
+      padding: 18px 22px;
+      animation: noticeBoxBlink 1.1s ease-in-out infinite;
+    }
+
+    .exam-blink-text {
+      color: #ffffff;
+      font-size: clamp(1.1rem, 2.2vw, 1.42rem);
+      font-weight: 800;
+      line-height: 1.65;
+    }
+
+    .exam-teacher-sign {
+      margin-top: 10px;
+      color: #cbd5e1;
+      font-size: 0.98rem;
+      font-weight: 600;
+    }
+
+    /* Grades Grid */
+    .grades-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .grade-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--card-border);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+    }
+
+    .grade-card h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .grade-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-open {
+      background: var(--red);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 9px 16px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-open:hover {
+      background: #b91c1c;
+    }
+
+    .btn-test {
+      background: #1d4ed8;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 9px 14px;
+      border-radius: 8px;
+    }
+
+    /* Auto-Updating Weekend Footer Notice */
+    .weekend-footer-notice {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 950;
+      background: linear-gradient(90deg, #450a0a, #7f1d1d, #0b1d51);
+      color: #ffffff;
+      border-top: 2px solid var(--gold);
+      padding: 10px 16px;
+      text-align: center;
+      box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .weekend-footer-notice .line-1 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1.35;
+    }
+
+    .weekend-footer-notice .line-2 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.4;
+    }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">ගණිතගෙදර - රොෂාන් මාරඹගේ</div>
-    <div id="weekLabel" class="week-badge">සති අන්ත Google Forms (3–11 ශ්‍රේණි)</div>
+  <header class="topbar">
+    <a class="brand" href="index.html">ගණිතගෙදර - රොෂාන් මාරඹගේ</a>
+    <div id="headerWeekendBadge" class="week-pill">සති අන්ත ඇගයීම</div>
   </header>
 
-  <div class="wrap">
-    <h1 style="margin:0 0 8px;">සතිපතා ගණිත ඇගයීම් (Google Forms)</h1>
-    <p style="margin:0 0 22px;color:#cbd5e1;">කැමති වේලාවක පිවිසෙන්න. පැයක් තුළ අවසන් කරන්න. අවසාන මිනිත්තු 5 අවසන් වීමට පෙර submit කිරීමට නොහැකි උවහොත් මා දැණුවත් කර නැවත විභාගයට මුහුණ දීමට සිදුවේ
-- රොෂාන් මාරඹගේ සර් -
- " </p>
-    <div id="gradesGrid" class="grid"></div>
+  <main class="container">
+    <h1 class="page-title">සතිපතා ගණිත ඇගයීම් (Google Forms)</h1>
+    <p class="page-subtitle">
+      කැමති වේලාවක පිවිසෙන්න. අවසාන මිනිත්තු 5දී තත්පර 5ක full-screen අනතුරු ඇඟවීමක් සහ රතු blinking "submit කරන්න" ඇඟවීමක් දිස්වේ.
+    </p>
+
+    <!-- Blinking Notice Above All Grades (Name excluded from blink) -->
+    <div class="exam-top-notice-wrap" role="alert" aria-live="polite">
+      <div class="exam-blink-box">
+        <div class="exam-blink-text">
+          කැමති වේලාවක පිවිසෙන්න. පැයක් තුළ අවසන් කරන්න.<br>
+          අවසාන මිනිත්තු 5 අවසන් වීමට පෙර submit කිරීමට නොහැකි උවහොත් මා දැණුවත් කර නැවත විභාගයට මුහුණ දීමට සිදුවේ
+        </div>
+      </div>
+      <div class="exam-teacher-sign">- රොෂාන් මාරඹගේ සර් -</div>
+    </div>
+
+    <section class="grades-grid">
+      <article class="grade-card">
+        <div>
+          <h2>3 ශ්‍රේණිය</h2>
+          <p>මෙම සතියේ Link එක තවම එක් කර නැත.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn-open" href="#">විභාගය විවෘත කරන්න</a>
+        </div>
+      </article>
+
+      <article class="grade-card">
+        <div>
+          <h2>4 ශ්‍රේණිය</h2>
+          <p>මෙම සතියේ Link එක තවම එක් කර නැත.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn-open" href="#">විභාගය විවෘත කරන්න</a>
+        </div>
+      </article>
+
+      <article class="grade-card">
+        <div>
+          <h2>5 ශ්‍රේණිය</h2>
+          <p>මෙම සතියේ Link එක තවම එක් කර නැත.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn-open" href="#">විභාගය විවෘත කරන්න</a>
+        </div>
+      </article>
+
+      <article class="grade-card">
+        <div>
+          <h2>6 ශ්‍රේණිය</h2>
+          <p>මෙම සතියේ Link එක තවම එක් කර නැත.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn-open" href="#">විභාගය විවෘත කරන්න</a>
+        </div>
+      </article>
+
+      <article class="grade-card">
+        <div>
+          <h2>7 ශ්‍රේණිය</h2>
+          <p>මෙම සතියේ Link එක තවම එක් කර නැත.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn-open" href="#">විභාගය විවෘත කරන්න</a>
+        </div>
+      </article>
+
+      <article class="grade-card">
+        <div>
+          <h2>8 ශ්‍රේණිය</h2>
+          <p>මෙම සතියේ Link එක තවම එක් කර නැත.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn-open" href="#">විභාගය විවෘත කරන්න</a>
+        </div>
+      </article>
+
+      <article class="grade-card">
+        <div>
+          <h2>9 ශ්‍රේණිය</h2>
+          <p>කාලය: මිනිත්තු 60 • Google Form</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn-open" href="#">විභාගය විවෘත කරන්න</a>
+          <a class="btn-test" href="#">5m Test</a>
+        </div>
+      </article>
+
+      <article class="grade-card">
+        <div>
+          <h2>10 ශ්‍රේණිය</h2>
+          <p>මෙම සතියේ Link එක තවම එක් කර නැත.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn-open" href="#">විභාගය විවෘත කරන්න</a>
+        </div>
+      </article>
+
+      <article class="grade-card">
+        <div>
+          <h2>11 ශ්‍රේණිය</h2>
+          <p>මෙම සතියේ Link එක තවම එක් කර නැත.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn-open" href="#">විභාගය විවෘත කරන්න</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <div id="weekendFooterNotice" class="weekend-footer-notice" role="status" aria-live="polite">
+    <div class="line-1">3 - 11 සියළුම ශ්‍රේණි සඳහා -</div>
+    <div id="weekendNoticeTitle" class="line-2">සති අන්ත විභාග</div>
   </div>
 
   <script>
-    const WEEK_TITLE = '2026 දෙසැම්බර් සති අන්ත ඇගයීම';
+    (function () {
+      const SINHALA_MONTHS = [
+        "ජනවාරි", "පෙබරවාරි", "මාර්තු", "අප්‍රේල්", "මැයි", "ජූනි",
+        "ජූලි", "අගෝස්තු", "සැප්තැම්බර්", "ඔක්තෝබර්", "නොවැම්බර්", "දෙසැම්බර්"
+      ];
 
-    // සෑම සතියකම මෙම URL 9 පමණක් යාවත්කාලීන කරන්න
-    const WEEKLY_FORMS = [
-      { grade: 3,  label: '3 ශ්‍රේණිය',  mins: 45, url: '' },
-      { grade: 4,  label: '4 ශ්‍රේණිය',  mins: 45, url: '' },
-      { grade: 5,  label: '5 ශ්‍රේණිය',  mins: 45, url: '' },
-      { grade: 6,  label: '6 ශ්‍රේණිය',  mins: 60, url: '' },
-      { grade: 7,  label: '7 ශ්‍රේණිය',  mins: 60, url: '' },
-      { grade: 8,  label: '8 ශ්‍රේණිය',  mins: 60, url: '' },
-      { grade: 9,  label: '9 ශ්‍රේණිය',  mins: 60, url: 'https://docs.google.com/forms/d/1Ig_afAWdY5Ui8QS5kkrCHCb7JjYWbUmyxhjbJ2FoO4g/viewform' },
-      { grade: 10, label: '10 ශ්‍රේණිය', mins: 60, url: '' },
-      { grade: 11, label: '11 ශ්‍රේණිය', mins: 60, url: '' }
-    ];
+      function getActiveWeekendRange(now = new Date()) {
+        const base = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const day = base.getDay();
 
-    document.getElementById('weekLabel').textContent = WEEK_TITLE;
-    const grid = document.getElementById('gradesGrid');
+        const saturday = new Date(base);
+        if (day === 0) {
+          saturday.setDate(base.getDate() - 1);
+        } else {
+          saturday.setDate(base.getDate() + (6 - day));
+        }
 
-    WEEKLY_FORMS.forEach(item => {
-      const card = document.createElement('div');
-      card.className = 'card';
-      const hasUrl = Boolean(item.url && item.url.trim());
-      const href = hasUrl
-        ? `exam-timer.html?grade=${item.grade}&mins=${item.mins}&title=${encodeURIComponent(item.label + ' - ' + WEEK_TITLE)}&form=${encodeURIComponent(item.url.trim())}`
-        : '#';
+        const sunday = new Date(saturday);
+        sunday.setDate(saturday.getDate() + 1);
 
-      card.innerHTML = `
-        <div>
-          <div class="grade">${item.label}</div>
-          <p class="desc">${hasUrl ? `කාලය: මිනිත්තු ${item.mins} • Google Form` : 'මෙම සතියේ Link එක තවම එක් කර නැත.'}</p>
-        </div>
-        <div class="actions">
-          <a class="btn-open" href="${href}" ${hasUrl ? '' : 'onclick="event.preventDefault();alert(\'Link එක යාවත්කාලීන කරන්න.\')"'}>විභාගය විවෘත කරන්න</a>
-          ${hasUrl ? `<button class="btn-test" onclick="location.href='exam-timer.html?grade=${item.grade}&mins=5&title=${encodeURIComponent(item.label + ' (5m Alert Test)')}&form=${encodeURIComponent(item.url.trim())}'">5m Test</button>` : ''}
-        </div>
-      `;
-      grid.appendChild(card);
-    });
+        const satMonth = SINHALA_MONTHS[saturday.getMonth()];
+        const sunMonth = SINHALA_MONTHS[sunday.getMonth()];
+        const satDate = saturday.getDate();
+        const sunDate = sunday.getDate();
+
+        const rangeText = (saturday.getMonth() === sunday.getMonth())
+          ? `${satMonth} ${satDate}–${sunDate}`
+          : `${satMonth} ${satDate} – ${sunMonth} ${sunDate}`;
+
+        const nextReset = new Date(sunday.getFullYear(), sunday.getMonth(), sunday.getDate() + 1, 0, 0, 0, 0);
+        return { rangeText, nextReset };
+      }
+
+      function renderWeekendNotice() {
+        const { rangeText, nextReset } = getActiveWeekendRange(new Date());
+
+        const titleEl = document.getElementById("weekendNoticeTitle");
+        if (titleEl) {
+          titleEl.textContent = `සති අන්ත විභාග (${rangeText})`;
+        }
+
+        const badgeEl = document.getElementById("headerWeekendBadge");
+        if (badgeEl) {
+          badgeEl.textContent = `${rangeText} සති අන්ත ඇගයීම`;
+        }
+
+        const msUntilReset = Math.max(1000, nextReset.getTime() - Date.now());
+        clearTimeout(window.__weekendNoticeTimeout);
+        window.__weekendNoticeTimeout = setTimeout(renderWeekendNotice, Math.min(msUntilReset, 2147483647));
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", renderWeekendNotice);
+      } else {
+        renderWeekendNotice();
+      }
+    })();
   </script>
 </body>
 </html>
