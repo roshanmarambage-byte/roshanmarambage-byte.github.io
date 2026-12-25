@@ -53,6 +53,7 @@
             color: var(--text-main);
             line-height: 1.65;
             overflow-x: hidden;
+            padding-bottom: 64px;
         }
 
         /* ================= STICKY GLASS NAVBAR ================= */
@@ -780,8 +781,8 @@
             display: none;
             align-items: center;
             justify-content: center;
-            padding: 14px 14px 72px; /* Safe space for bottom news.js ticker */
-            z-index: 999;
+            padding: 14px 14px 72px;
+            z-index: 10010;
         }
 
         .modal-overlay.open {
@@ -1128,12 +1129,12 @@
             text-decoration: none;
         }
 
-        /* ================= FLOATING WHATSAPP BUTTON ================= */
+        /* ================= FLOATING WHATSAPP BUTTON (ABOVE news.js BAR) ================= */
         .whatsapp-float {
             position: fixed;
-            bottom: 24px;
-            right: 24px;
-            z-index: 95;
+            bottom: 66px;
+            right: 20px;
+            z-index: 10000;
             display: inline-flex;
             align-items: center;
             gap: 0.6rem;
@@ -1184,8 +1185,8 @@
 
         @media (max-width: 640px) {
             .whatsapp-float {
-                bottom: 18px;
-                right: 18px;
+                bottom: 62px;
+                right: 16px;
                 padding: 0.55rem;
                 border-radius: 50%;
             }
@@ -1380,6 +1381,7 @@
                     <div>
                         <div class="card-icon"><i class="fa-solid fa-bullhorn"></i></div>
                         <h3>දැනුවත් කිරීම් (Notices &amp; Updates)</h3>
+                        <p id="card-weekly-news" style="font-size:0.85rem;color:#64748b;margin-top:0.5rem;"></p>
                     </div>
                     <a href="notices.html" class="btn btn-gold">බලන්න <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -1461,7 +1463,6 @@
             </div>
 
             <div class="modal-body">
-
                 <!-- 1. PDF Studio (Wide Card) -->
                 <div class="gg-tool-card gg-tool-card-wide">
                     <div class="gg-card-graphic gg-graphic-rose">
@@ -1469,8 +1470,204 @@
                         <svg width="280" height="92" viewBox="0 0 280 92" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <circle cx="44" cy="24" r="18" fill="#fb7185" fill-opacity="0.24"/>
                             <circle cx="242" cy="70" r="20" fill="#f43f5e" fill-opacity="0.18"/>
-                            <!-- Back Page -->
                             <rect x="64" y="14" width="66" height="66" rx="10" fill="#ffe4e6" stroke="#fb7185" stroke-width="2"/>
-                            <!-- Main PDF Sheet -->
                             <rect x="82" y="10" width="72" height="72" rx="12" fill="#ffffff" stroke="#e11d48" stroke-width="2.4"/>
                             <rect x="94" y="22" width="38" height="16" rx="5" fill="#e11d48"/>
+                            <text x="113" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="10.5" fill="#ffffff">PDF</text>
+                            <rect x="94" y="46" width="48" height="5" rx="2.5" fill="#cbd5e1"/>
+                            <rect x="94" y="56" width="38" height="5" rx="2.5" fill="#cbd5e1"/>
+                            <rect x="94" y="66" width="28" height="5" rx="2.5" fill="#fda4af"/>
+                            <rect x="172" y="22" width="52" height="48" rx="13" fill="#ffffff" stroke="#e11d48" stroke-width="2"/>
+                            <path d="M188 54L208 34C210 32 213 32 215 34C217 36 217 39 215 41L195 61H188V54Z" fill="#fecdd3" stroke="#be123c" stroke-width="2" stroke-linejoin="round"/>
+                            <path d="M184 62H214" stroke="#9f1239" stroke-width="2.2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="gg-card-content">
+                        <div class="gg-card-title">ගණිතගෙදර PDF Studio</div>
+                        <div class="gg-chips">
+                            <span class="gg-chip gg-chip-rose">✍️ Edit / Sign</span>
+                            <span class="gg-chip gg-chip-rose">✂️ Merge / Split</span>
+                            <span class="gg-chip gg-chip-rose">⬜ White-out</span>
+                        </div>
+                        <a href="pdf_editor.html" class="gg-open-btn gg-btn-rose">
+                            <span>විවෘත කරන්න</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 2. Multiplication & Squares -->
+                <div class="gg-tool-card">
+                    <div class="gg-card-graphic gg-graphic-amber">
+                        <span class="gg-live-badge"><span class="gg-live-dot"></span>LIVE</span>
+                        <svg width="240" height="90" viewBox="0 0 240 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="32" cy="22" r="16" fill="#fbbf24" fill-opacity="0.3"/>
+                            <circle cx="212" cy="68" r="18" fill="#fb923c" fill-opacity="0.22"/>
+                            <g transform="rotate(-7 54 48)">
+                                <rect x="20" y="22" width="66" height="50" rx="13" fill="#ffffff" stroke="#f59e0b" stroke-width="2.4"/>
+                                <text x="53" y="53" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="19" fill="#b45309">7×8</text>
+                            </g>
+                            <circle cx="120" cy="45" r="25" fill="#f97316"/>
+                            <circle cx="120" cy="45" r="19" fill="#fb923c"/>
+                            <path d="M123 30L110 47H119L116 60L130 42H121L123 30Z" fill="#fef08a" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+                            <g transform="rotate(6 186 48)">
+                                <rect x="154" y="22" width="66" height="50" rx="13" fill="#ffffff" stroke="#ea580c" stroke-width="2.4"/>
+                                <text x="187" y="54" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="20" fill="#c2410c">12²</text>
+                            </g>
+                        </svg>
+                    </div>
+                    <div class="gg-card-content">
+                        <div class="gg-card-title">චක්කරය &amp; වර්ග සංඛ්‍යා</div>
+                        <div class="gg-chips">
+                            <span class="gg-chip gg-chip-amber">🎙️ Voice</span>
+                            <span class="gg-chip gg-chip-amber">👆 Touch</span>
+                            <span class="gg-chip gg-chip-amber">2–12 • 1²–25²</span>
+                        </div>
+                        <a href="tables_squares.html" class="gg-open-btn gg-btn-amber">
+                            <span>විවෘත කරන්න</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 3. Marks & Grade Analyzer -->
+                <div class="gg-tool-card">
+                    <div class="gg-card-graphic gg-graphic-blue">
+                        <span class="gg-live-badge"><span class="gg-live-dot"></span>LIVE</span>
+                        <svg width="240" height="90" viewBox="0 0 240 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="206" cy="22" r="16" fill="#60a5fa" fill-opacity="0.28"/>
+                            <rect x="24" y="14" width="102" height="62" rx="11" fill="#ffffff" stroke="#3b82f6" stroke-width="2.2"/>
+                            <rect x="38" y="45" width="13" height="20" rx="3.5" fill="#93c5fd"/>
+                            <rect x="57" y="34" width="13" height="31" rx="3.5" fill="#3b82f6"/>
+                            <rect x="76" y="25" width="13" height="40" rx="3.5" fill="#1e40af"/>
+                            <rect x="95" y="39" width="13" height="26" rx="3.5" fill="#10b981"/>
+                            <path d="M18 25V14C18 11 20.5 9 23.5 9H34" stroke="#1e40af" stroke-width="2.8" stroke-linecap="round"/>
+                            <path d="M132 65V76C132 79 129.5 81 126.5 81H116" stroke="#1e40af" stroke-width="2.8" stroke-linecap="round"/>
+                            <rect x="144" y="16" width="35" height="26" rx="8" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/>
+                            <text x="161.5" y="35" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="15" fill="#15803d">A</text>
+                            <rect x="185" y="24" width="35" height="26" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+                            <text x="202.5" y="43" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="15" fill="#1e40af">B</text>
+                            <rect x="150" y="51" width="60" height="25" rx="12.5" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+                            <text x="180" y="68" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="12.5" fill="#92400e">★ Rank 1</text>
+                        </svg>
+                    </div>
+                    <div class="gg-card-content">
+                        <div class="gg-card-title">Marks &amp; Grade Analyzer</div>
+                        <div class="gg-chips">
+                            <span class="gg-chip gg-chip-blue">📸 Scan</span>
+                            <span class="gg-chip gg-chip-blue">📊 Rank</span>
+                            <span class="gg-chip gg-chip-emerald">PNG / CSV</span>
+                        </div>
+                        <a href="marks_analyzer.html" class="gg-open-btn gg-btn-blue">
+                            <span>විවෘත කරන්න</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 4. Coming Soon: Geometry & Graph Maker -->
+                <div class="gg-soon-card">
+                    <div class="gg-soon-icon" style="background:#ede9fe; color:#6d28d9;">
+                        <i class="fa-solid fa-shapes"></i>
+                    </div>
+                    <div>
+                        <span class="gg-soon-badge">ළඟදීම</span>
+                        <div class="gg-soon-title">Geometry &amp; Graph Maker</div>
+                    </div>
+                </div>
+
+                <!-- 5. Coming Soon: Question Paper Builder -->
+                <div class="gg-soon-card">
+                    <div class="gg-soon-icon" style="background:#dcfce7; color:#15803d;">
+                        <i class="fa-solid fa-list-check"></i>
+                    </div>
+                    <div>
+                        <span class="gg-soon-badge">ළඟදීම</span>
+                        <div class="gg-soon-title">Question Paper Builder</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 <strong>ගණිත ගෙදර (Ganitha Gedara)</strong> — වල්ගම, මාතර | රොෂාන් මාරඹගේ • <a href="tel:0773389479" class="footer-phone">077 33 89 479</a></p>
+    </footer>
+
+    <!-- Floating WhatsApp Contact Button -->
+    <a href="https://wa.me/94773389479?text=%E0%B6%86%E0%B6%BA%E0%B7%94%E0%B6%B6%E0%B7%9D%E0%B7%80%E0%B6%B1%E0%B7%8A%20%E0%B7%83%E0%B6%BB%E0%B7%8A%2C%20%E0%B6%9C%E0%B6%AB%E0%B7%92%E0%B6%AD%20%E0%B6%9C%E0%B7%99%E0%B6%AF%E0%B6%BB%20%E0%B6%B4%E0%B6%B1%E0%B7%8A%E0%B6%AD%E0%B7%92%20%E0%B6%B4%E0%B7%92%E0%B7%85%E0%B7%92%E0%B6%B6%E0%B6%B0%E0%B7%80%20%E0%B7%80%E0%B7%92%E0%B6%B8%E0%B7%83%E0%B7%93%E0%B6%B8%E0%B6%9A%E0%B7%8A%20%E0%B6%AD%E0%B7%92%E0%B6%B6%E0%B7%99%E0%B6%B1%E0%B7%80%E0%B7%8F." target="_blank" rel="noopener" class="whatsapp-float" aria-label="WhatsApp රොෂාන් මාරඹගේ">
+        <span class="whatsapp-float-icon"><i class="fa-brands fa-whatsapp"></i></span>
+        <span class="whatsapp-float-text">WhatsApp විමසීම්</span>
+    </a>
+
+    <!-- O/L Exam Countdown & Toolkit Modal Scripts -->
+    <script>
+        const examDate = new Date("December 07, 2027 08:30:00").getTime();
+        let timerInterval;
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = examDate - now;
+
+            if (distance < 0) {
+                if (timerInterval) {
+                    clearInterval(timerInterval);
+                }
+                document.getElementById("countdown-timer").innerHTML =
+                    "<div style='color:#7f1d1d; font-size:1.2rem; font-weight:700;'>විභාගයට සුභ පැතුම්!</div>";
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = days < 10 ? "0" + days : days;
+            document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
+            document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
+            document.getElementById("seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
+        }
+
+        updateCountdown();
+        timerInterval = setInterval(updateCountdown, 1000);
+
+        function openToolkitModal() {
+            document.getElementById('toolkitModal').classList.add('open');
+        }
+
+        function closeToolkitModal() {
+            document.getElementById('toolkitModal').classList.remove('open');
+        }
+
+        // Dynamic Hero Text Cycler
+        const heroPhrases = [
+            "ප්‍රශ්නාවලි (Quizzes) ඇසුරින් පුහුණුව",
+            "පෙළපොත් (ඉංග්‍රීසි/සිංහල මාධ්‍ය)",
+            "චක්කරේ වේග පුහුණුව (ඉංග්‍රීසි/සිංහල මාධ්‍ය)",
+            "සියළුම ශ්‍රේණි ප්‍රශ්නපත්‍ර",
+            "වීඩියෝ පාඩම්",
+            "ගුරු උපකාරක මෘදුකාංග",
+            "ජ්‍යාමිතික රූප උත්පාදක",
+            "ප්‍රශ්නපත්‍ර සැකසීම ඔබේ නමින් ම"
+        ];
+        let heroIndex = 0;
+        const heroTextEl = document.getElementById("dynamicHeroText");
+
+        setInterval(() => {
+            heroTextEl.classList.add("fade-out");
+            setTimeout(() => {
+                heroIndex = (heroIndex + 1) % heroPhrases.length;
+                heroTextEl.textContent = heroPhrases[heroIndex];
+                heroTextEl.classList.remove("fade-out");
+                heroTextEl.classList.add("fade-in");
+                void heroTextEl.offsetWidth;
+                heroTextEl.classList.remove("fade-in");
+            }, 450);
+        }, 2800);
+    </script>
+
+    <!-- පොදු Newsline ගොනුව සම්බන්ධ කිරීම -->
+    <script src="news.js"></script>
+</body>
+</html>
