@@ -31,7 +31,7 @@
       background: radial-gradient(circle at top, #142c6d 0%, var(--navy-dark) 70%);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 88px;
+      padding-bottom: 104px;
     }
 
     /* Top Header */
@@ -226,6 +226,151 @@
       font-size: 0.85rem;
       padding: 9px 14px;
       border-radius: 8px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-test:hover {
+      background: #1e40af;
+    }
+
+    .btn-disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Comment Section */
+    .comments-section {
+      margin-top: 38px;
+      background: rgba(18, 38, 94, 0.85);
+      border: 1.5px solid var(--card-border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+    }
+
+    .comments-section h2 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .comments-subtitle {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .comment-form {
+      display: grid;
+      grid-template-columns: 1fr 180px;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .comment-form input,
+    .comment-form select,
+    .comment-form textarea {
+      width: 100%;
+      background: var(--navy-dark);
+      color: #ffffff;
+      border: 1px solid rgba(255, 209, 102, 0.35);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    .comment-form textarea {
+      grid-column: 1 / -1;
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .comment-form-footer {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .comment-status {
+      font-size: 0.86rem;
+      color: #86efac;
+      min-height: 20px;
+    }
+
+    .btn-comment {
+      background: var(--gold);
+      color: var(--navy-dark);
+      border: none;
+      border-radius: 10px;
+      padding: 10px 20px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .btn-comment:hover {
+      background: #fbbf24;
+    }
+
+    .comments-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .comment-item {
+      background: var(--navy-dark);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-left: 4px solid var(--gold);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .comment-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .comment-body {
+      color: #f8fafc;
+      font-size: 0.94rem;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .comment-delete {
+      background: transparent;
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      color: #fca5a5;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+
+    .comment-delete:hover {
+      background: rgba(220, 38, 38, 0.25);
+    }
+
+    .comments-empty {
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+      padding: 14px 0;
     }
 
     /* Auto-Updating Weekend Footer Notice */
@@ -255,6 +400,12 @@
       font-weight: 800;
       color: #ffffff;
       line-height: 1.4;
+    }
+
+    @media (max-width: 640px) {
+      .comment-form {
+        grid-template-columns: 1fr;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -296,97 +447,138 @@
       <div class="exam-teacher-sign">- රොෂාන් මාරඹගේ සර් -</div>
     </div>
 
-    <section class="grades-grid">
-      <article class="grade-card">
+    <section class="grades-grid" id="gradesGrid">
+      <article class="grade-card" data-grade="3">
         <div>
           <h2>3 ශ්‍රේණිය</h2>
           <p>මෙම සතියේ Link එක තවම එක් කර නැත.</p>
         </div>
         <div class="card-actions">
-          <a class="btn-open" href="#">විභාගය විවෘත කරන්න</a>
+          <a class="btn-open" data-role="exam" href="#">විභාගය විවෘත කරන්න</a>
         </div>
       </article>
 
-      <article class="grade-card">
+      <article class="grade-card" data-grade="4">
         <div>
           <h2>4 ශ්‍රේණිය</h2>
           <p>මෙම සතියේ Link එක තවම එක් කර නැත.</p>
         </div>
         <div class="card-actions">
-          <a class="btn-open" href="#">විභාගය විවෘත කරන්න</a>
+          <a class="btn-open" data-role="exam" href="#">විභාගය විවෘත කරන්න</a>
         </div>
       </article>
 
-      <article class="grade-card">
+      <article class="grade-card" data-grade="5">
         <div>
           <h2>5 ශ්‍රේණිය</h2>
           <p>මෙම සතියේ Link එක තවම එක් කර නැත.</p>
         </div>
         <div class="card-actions">
-          <a class="btn-open" href="#">විභාගය විවෘත කරන්න</a>
+          <a class="btn-open" data-role="exam" href="#">විභාගය විවෘත කරන්න</a>
         </div>
       </article>
 
-      <article class="grade-card">
+      <article class="grade-card" data-grade="6">
         <div>
           <h2>6 ශ්‍රේණිය</h2>
           <p>මෙම සතියේ Link එක තවම එක් කර නැත.</p>
         </div>
         <div class="card-actions">
-          <a class="btn-open" href="#">විභාගය විවෘත කරන්න</a>
+          <a class="btn-open" data-role="exam" href="#">විභාගය විවෘත කරන්න</a>
         </div>
       </article>
 
-      <article class="grade-card">
+      <article class="grade-card" data-grade="7">
         <div>
           <h2>7 ශ්‍රේණිය</h2>
           <p>මෙම සතියේ Link එක තවම එක් කර නැත.</p>
         </div>
         <div class="card-actions">
-          <a class="btn-open" href="#">විභාගය විවෘත කරන්න</a>
+          <a class="btn-open" data-role="exam" href="#">විභාගය විවෘත කරන්න</a>
         </div>
       </article>
 
-      <article class="grade-card">
+      <article class="grade-card" data-grade="8">
         <div>
           <h2>8 ශ්‍රේණිය</h2>
           <p>මෙම සතියේ Link එක තවම එක් කර නැත.</p>
         </div>
         <div class="card-actions">
-          <a class="btn-open" href="#">විභාගය විවෘත කරන්න</a>
+          <a class="btn-open" data-role="exam" href="#">විභාගය විවෘත කරන්න</a>
         </div>
       </article>
 
-      <article class="grade-card">
+      <article class="grade-card" data-grade="9">
         <div>
           <h2>9 ශ්‍රේණිය</h2>
           <p>කාලය: මිනිත්තු 60 • Google Form</p>
         </div>
         <div class="card-actions">
-          <a class="btn-open" href="#">විභාගය විවෘත කරන්න</a>
-          <a class="btn-test" href="#">5m Test</a>
+          <a class="btn-open" data-role="exam" href="#">විභාගය විවෘත කරන්න</a>
+          <a class="btn-test" data-role="test" href="#">5m Test</a>
         </div>
       </article>
 
-      <article class="grade-card">
+      <article class="grade-card" data-grade="10">
         <div>
           <h2>10 ශ්‍රේණිය</h2>
           <p>මෙම සතියේ Link එක තවම එක් කර නැත.</p>
         </div>
         <div class="card-actions">
-          <a class="btn-open" href="#">විභාගය විවෘත කරන්න</a>
+          <a class="btn-open" data-role="exam" href="#">විභාගය විවෘත කරන්න</a>
         </div>
       </article>
 
-      <article class="grade-card">
+      <article class="grade-card" data-grade="11">
         <div>
           <h2>11 ශ්‍රේණිය</h2>
           <p>මෙම සතියේ Link එක තවම එක් කර නැත.</p>
         </div>
         <div class="card-actions">
-          <a class="btn-open" href="#">විභාගය විවෘත කරන්න</a>
+          <a class="btn-open" data-role="exam" href="#">විභාගය විවෘත කරන්න</a>
         </div>
       </article>
+    </section>
+
+    <!-- Comments Section -->
+    <section class="comments-section" id="comments" aria-label="යෝජනා සහ අදහස්">
+      <h2>💬 යෝජනා, චෝදනා සහ විවේචන (Comments)</h2>
+      <p class="comments-subtitle">
+        සති අන්ත විභාග පැවැත්වීම පිළිබඳ ඔබේ අදහස් පහතින් ඇතුළත් කරන්න. (මෙම browser එකේ සුරැකේ; සියලුම සිසුන්ට පොදුවේ පෙනීමට Firebase/Giscus සම්බන්ධ කළ හැක.)
+      </p>
+
+      <form class="comment-form" id="commentForm">
+        <input
+          type="text"
+          id="commentAuthor"
+          placeholder="නම හෝ සිසු අංකය (උදා: STU007 / නිර්නාමික)"
+          maxlength="60"
+        />
+        <select id="commentGrade" aria-label="ශ්‍රේණිය">
+          <option value="සියලු ශ්‍රේණි">ශ්‍රේණිය තෝරන්න</option>
+          <option value="3 ශ්‍රේණිය">3 ශ්‍රේණිය</option>
+          <option value="4 ශ්‍රේණිය">4 ශ්‍රේණිය</option>
+          <option value="5 ශ්‍රේණිය">5 ශ්‍රේණිය</option>
+          <option value="6 ශ්‍රේණිය">6 ශ්‍රේණිය</option>
+          <option value="7 ශ්‍රේණිය">7 ශ්‍රේණිය</option>
+          <option value="8 ශ්‍රේණිය">8 ශ්‍රේණිය</option>
+          <option value="9 ශ්‍රේණිය">9 ශ්‍රේණිය</option>
+          <option value="10 ශ්‍රේණිය">10 ශ්‍රේණිය</option>
+          <option value="11 ශ්‍රේණිය">11 ශ්‍රේණිය</option>
+        </select>
+        <textarea
+          id="commentText"
+          placeholder="ඔබේ යෝජනාව, චෝදනාව හෝ විවේචනය මෙහි ලියන්න..."
+          maxlength="600"
+          required
+        ></textarea>
+        <div class="comment-form-footer">
+          <span class="comment-status" id="commentStatus" role="status" aria-live="polite"></span>
+          <button type="submit" class="btn-comment">Comment පළ කරන්න</button>
+        </div>
+      </form>
+
+      <div class="comments-list" id="commentsList"></div>
     </section>
   </main>
 
@@ -395,6 +587,84 @@
     <div id="weekendNoticeTitle" class="line-2">සති අන්ත විභාග</div>
   </div>
 
+  <!-- Exam & Testing Links Configuration -->
+  <script>
+    (function () {
+      const EXAM_LINKS = {
+        3: "",
+        4: "",
+        5: "",
+        6: "",
+        7: "",
+        8: "",
+        9: "",
+        10: "",
+        11: ""
+      };
+
+      const TEST_EXAM_LINKS = {
+        9: "https://forms.gle/Hvi6qipWGZrwMAxg9"
+      };
+
+      function normalizeUrl(url) {
+        const trimmed = (url || "").trim();
+        if (!trimmed) return "";
+        const editMatch = trimmed.match(/^(https:\/\/docs\.google\.com\/forms\/d\/)([^/]+)\/edit/);
+        if (editMatch) {
+          return `${editMatch[1]}e/${editMatch[2]}/viewform`;
+        }
+        return trimmed;
+      }
+
+      document.querySelectorAll(".grade-card").forEach(function (card) {
+        const grade = Number(card.getAttribute("data-grade"));
+        const examBtn = card.querySelector('[data-role="exam"]');
+        const testBtn = card.querySelector('[data-role="test"]');
+        const descEl = card.querySelector("p");
+
+        const examUrl = normalizeUrl(EXAM_LINKS[grade]);
+        const testUrl = normalizeUrl(TEST_EXAM_LINKS[grade]);
+
+        if (examBtn) {
+          if (examUrl) {
+            examBtn.href = examUrl;
+            examBtn.target = "_blank";
+            examBtn.rel = "noopener noreferrer";
+          } else {
+            examBtn.href = "javascript:void(0)";
+            examBtn.classList.add("btn-disabled");
+            examBtn.addEventListener("click", function (e) {
+              e.preventDefault();
+              alert(`${grade} ශ්‍රේණියේ මෙම සතියේ විභාග Link එක තවම එක් කර නැත.`);
+            });
+          }
+        }
+
+        if (testBtn) {
+          if (testUrl) {
+            testBtn.href = testUrl;
+            if (/^https?:\/\//i.test(testUrl)) {
+              testBtn.target = "_blank";
+              testBtn.rel = "noopener noreferrer";
+            }
+          } else {
+            testBtn.href = "javascript:void(0)";
+            testBtn.classList.add("btn-disabled");
+            testBtn.addEventListener("click", function (e) {
+              e.preventDefault();
+              alert(`${grade} ශ්‍රේණියේ Test Exam Link එක තවම එක් කර නැත.`);
+            });
+          }
+        }
+
+        if (descEl && examUrl) {
+          descEl.textContent = "මෙම සතියේ Google Form විභාගය සූදානම්.";
+        }
+      });
+    })();
+  </script>
+
+  <!-- Auto-Updating Weekend Notice Script -->
   <script>
     (function () {
       const SINHALA_MONTHS = [
@@ -455,6 +725,7 @@
     })();
   </script>
 
+  <!-- Smooth Orbiting Glow Dot Outline Script -->
   <script>
     (function () {
       const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -530,6 +801,127 @@
         new ResizeObserver(syncRect).observe(box);
       }
       requestAnimationFrame(step);
+    })();
+  </script>
+
+  <!-- Comments Script -->
+  <script>
+    (function () {
+      const STORAGE_KEY = "ganithagedara_weekend_comments_v1";
+      const form = document.getElementById("commentForm");
+      const authorInput = document.getElementById("commentAuthor");
+      const gradeSelect = document.getElementById("commentGrade");
+      const textInput = document.getElementById("commentText");
+      const listEl = document.getElementById("commentsList");
+      const statusEl = document.getElementById("commentStatus");
+
+      if (!form || !listEl) return;
+
+      function loadComments() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveComments(items) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+        } catch (e) {
+          // ignore storage quota errors
+        }
+      }
+
+      function formatDate(iso) {
+        try {
+          return new Date(iso).toLocaleString("si-LK", {
+            year: "numeric",
+            month: "short",
+            day: "numeric",
+            hour: "2-digit",
+            minute: "2-digit"
+          });
+        } catch (e) {
+          return "";
+        }
+      }
+
+      function renderComments() {
+        const items = loadComments();
+        listEl.innerHTML = "";
+
+        if (!items.length) {
+          const empty = document.createElement("div");
+          empty.className = "comments-empty";
+          empty.textContent = "තවම comments කිසිවක් ඇතුළත් කර නැත.";
+          listEl.appendChild(empty);
+          return;
+        }
+
+        items.forEach(function (item) {
+          const card = document.createElement("article");
+          card.className = "comment-item";
+
+          const meta = document.createElement("div");
+          meta.className = "comment-meta";
+
+          const info = document.createElement("span");
+          info.textContent = `${item.author} • ${item.grade} • ${formatDate(item.createdAt)}`;
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "comment-delete";
+          delBtn.textContent = "මකන්න";
+          delBtn.addEventListener("click", function () {
+            const next = loadComments().filter(function (c) { return c.id !== item.id; });
+            saveComments(next);
+            renderComments();
+          });
+
+          meta.appendChild(info);
+          meta.appendChild(delBtn);
+
+          const body = document.createElement("div");
+          body.className = "comment-body";
+          body.textContent = item.text;
+
+          card.appendChild(meta);
+          card.appendChild(body);
+          listEl.appendChild(card);
+        });
+      }
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const text = (textInput.value || "").trim();
+        if (!text) return;
+
+        const author = (authorInput.value || "").trim() || "නිර්නාමික සිසුවෙක්";
+        const grade = gradeSelect.value || "සියලු ශ්‍රේණි";
+
+        const items = loadComments();
+        items.unshift({
+          id: Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 7),
+          author: author,
+          grade: grade,
+          text: text,
+          createdAt: new Date().toISOString()
+        });
+
+        saveComments(items.slice(0, 100));
+        textInput.value = "";
+        renderComments();
+
+        if (statusEl) {
+          statusEl.textContent = "✓ ඔබේ comment එක සුරැකුණා.";
+          setTimeout(function () { statusEl.textContent = ""; }, 3000);
+        }
+      });
+
+      renderComments();
     })();
   </script>
 </body>
