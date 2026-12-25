@@ -53,7 +53,7 @@
             color: var(--text-main);
             line-height: 1.65;
             overflow-x: hidden;
-            padding-bottom: 64px;
+            padding-bottom: 118px;
         }
 
         /* ================= STICKY GLASS NAVBAR ================= */
@@ -1129,11 +1129,11 @@
             text-decoration: none;
         }
 
-        /* ================= MULTI-COLOR GLOW WHATSAPP BUTTON (ABOVE news.js BAR) ================= */
+        /* ================= CENTER-EDGE FLOATING MULTI-COLOR WHATSAPP BUTTON ================= */
         .whatsapp-float {
             position: fixed;
-            bottom: 66px;
-            right: 20px;
+            top: 50%;
+            right: 16px;
             z-index: 10000;
             display: inline-flex;
             align-items: center;
@@ -1146,53 +1146,58 @@
             border: 2px solid var(--gold);
             font-size: 0.88rem;
             font-weight: 600;
-            transition: transform 0.22s ease, box-shadow 0.22s ease;
-            animation: whatsappMultiGlow 4.5s linear infinite;
+            transform: translateY(-50%);
+            transition: box-shadow 0.22s ease, border-color 0.22s ease;
+            animation: whatsappFloatMultiGlow 4.5s ease-in-out infinite;
         }
 
-        @keyframes whatsappMultiGlow {
+        @keyframes whatsappFloatMultiGlow {
             0% {
+                transform: translateY(calc(-50% - 8px));
                 border-color: #22c55e;
                 box-shadow:
                     0 0 12px rgba(34, 197, 94, 0.85),
                     0 0 26px rgba(34, 197, 94, 0.45),
-                    0 10px 25px rgba(9, 14, 26, 0.35);
+                    0 12px 26px rgba(9, 14, 26, 0.35);
             }
             25% {
+                transform: translateY(calc(-50% + 6px));
                 border-color: #38bdf8;
                 box-shadow:
                     0 0 14px rgba(56, 189, 248, 0.9),
                     0 0 28px rgba(59, 130, 246, 0.5),
-                    0 10px 25px rgba(9, 14, 26, 0.35);
+                    0 12px 26px rgba(9, 14, 26, 0.35);
             }
             50% {
+                transform: translateY(calc(-50% - 8px));
                 border-color: #facc15;
                 box-shadow:
                     0 0 14px rgba(250, 204, 21, 0.9),
                     0 0 28px rgba(245, 158, 11, 0.55),
-                    0 10px 25px rgba(9, 14, 26, 0.35);
+                    0 12px 26px rgba(9, 14, 26, 0.35);
             }
             75% {
+                transform: translateY(calc(-50% + 6px));
                 border-color: #ec4899;
                 box-shadow:
                     0 0 14px rgba(236, 72, 153, 0.9),
                     0 0 28px rgba(168, 85, 247, 0.5),
-                    0 10px 25px rgba(9, 14, 26, 0.35);
+                    0 12px 26px rgba(9, 14, 26, 0.35);
             }
             100% {
+                transform: translateY(calc(-50% - 8px));
                 border-color: #22c55e;
                 box-shadow:
                     0 0 12px rgba(34, 197, 94, 0.85),
                     0 0 26px rgba(34, 197, 94, 0.45),
-                    0 10px 25px rgba(9, 14, 26, 0.35);
+                    0 12px 26px rgba(9, 14, 26, 0.35);
             }
         }
 
         .whatsapp-float:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 14px 30px rgba(21, 128, 61, 0.45);
-            border-color: #22c55e;
             animation-play-state: paused;
+            border-color: #22c55e;
+            box-shadow: 0 0 22px rgba(34, 197, 94, 0.85), 0 14px 30px rgba(9, 14, 26, 0.45);
         }
 
         .whatsapp-float-icon {
@@ -1260,6 +1265,34 @@
                 flex-direction: column;
                 text-align: center;
             }
+        }
+
+        /* ================= AUTO-UPDATING WEEKEND FOOTER NOTICE ================= */
+        .weekend-footer-notice {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 44px;
+            z-index: 9998;
+            background: linear-gradient(90deg, #450a0a, #7f1d1d, #0b1d51);
+            color: #ffffff;
+            border-top: 2px solid #ffd166;
+            padding: 8px 16px;
+            text-align: center;
+            box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.35);
+            font-family: "Noto Sans Sinhala", system-ui, sans-serif;
+        }
+        .weekend-footer-notice .line-1 {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #ffd166;
+            line-height: 1.3;
+        }
+        .weekend-footer-notice .line-2 {
+            font-size: 0.96rem;
+            font-weight: 800;
+            color: #ffffff;
+            line-height: 1.35;
         }
     </style>
 </head>
@@ -1620,6 +1653,12 @@
         <p>&copy; 2026 <strong>ගණිත ගෙදර (Ganitha Gedara)</strong> — වල්ගම, මාතර | රොෂාන් මාරඹගේ • <a href="tel:0773389479" class="footer-phone">077 33 89 479</a></p>
     </footer>
 
+    <!-- Auto-Updating Weekend Exam Footer Notice -->
+    <div id="weekendFooterNotice" class="weekend-footer-notice" role="status" aria-live="polite">
+        <div class="line-1">3 - 11 සියළුම ශ්‍රේණි සඳහා -</div>
+        <div id="weekendNoticeTitle" class="line-2">සති අන්ත විභාග</div>
+    </div>
+
     <!-- Floating WhatsApp Contact Button -->
     <a href="https://wa.me/94773389479?text=%E0%B6%86%E0%B6%BA%E0%B7%94%E0%B6%B6%E0%B7%9D%E0%B7%80%E0%B6%B1%E0%B7%8A%20%E0%B7%83%E0%B6%BB%E0%B7%8A%2C%20%E0%B6%9C%E0%B6%AB%E0%B7%92%E0%B6%AD%20%E0%B6%9C%E0%B7%99%E0%B6%AF%E0%B6%BB%20%E0%B6%B4%E0%B6%B1%E0%B7%8A%E0%B6%AD%E0%B7%92%20%E0%B6%B4%E0%B7%92%E0%B7%85%E0%B7%92%E0%B6%B6%E0%B6%B0%E0%B7%80%20%E0%B7%80%E0%B7%92%E0%B6%B8%E0%B7%83%E0%B7%93%E0%B6%B8%E0%B6%9A%E0%B7%8A%20%E0%B6%AD%E0%B7%92%E0%B6%B6%E0%B7%99%E0%B6%B1%E0%B7%80%E0%B7%8F." target="_blank" rel="noopener" class="whatsapp-float" aria-label="WhatsApp රොෂාන් මාරඹගේ">
         <span class="whatsapp-float-icon"><i class="fa-brands fa-whatsapp"></i></span>
@@ -1721,6 +1760,59 @@
                 document.addEventListener("DOMContentLoaded", initPageScripts);
             } else {
                 initPageScripts();
+            }
+        })();
+    </script>
+
+    <script>
+        (function () {
+            const SINHALA_MONTHS = [
+                "ජනවාරි", "පෙබරවාරි", "මාර්තු", "අප්‍රේල්", "මැයි", "ජූනි",
+                "ජූලි", "අගෝස්තු", "සැප්තැම්බර්", "ඔක්තෝබර්", "නොවැම්බර්", "දෙසැම්බර්"
+            ];
+
+            function getActiveWeekendRange(now) {
+                const base = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+                const day = base.getDay();
+
+                const saturday = new Date(base);
+                if (day === 0) {
+                    saturday.setDate(base.getDate() - 1);
+                } else {
+                    saturday.setDate(base.getDate() + (6 - day));
+                }
+
+                const sunday = new Date(saturday);
+                sunday.setDate(saturday.getDate() + 1);
+
+                const satMonth = SINHALA_MONTHS[saturday.getMonth()];
+                const sunMonth = SINHALA_MONTHS[sunday.getMonth()];
+                const satDate = saturday.getDate();
+                const sunDate = sunday.getDate();
+
+                const rangeText = (saturday.getMonth() === sunday.getMonth())
+                    ? `${satMonth} ${satDate}–${sunDate}`
+                    : `${satMonth} ${satDate} – ${sunMonth} ${sunDate}`;
+
+                const nextReset = new Date(sunday.getFullYear(), sunday.getMonth(), sunday.getDate() + 1, 0, 0, 0, 0);
+                return { rangeText, nextReset };
+            }
+
+            function renderWeekendNotice() {
+                const el = document.getElementById("weekendNoticeTitle");
+                if (!el) return;
+                const { rangeText, nextReset } = getActiveWeekendRange(new Date());
+                el.textContent = `සති අන්ත විභාග (${rangeText})`;
+
+                const msUntilReset = Math.max(1000, nextReset.getTime() - Date.now());
+                clearTimeout(window.__weekendNoticeTimeout);
+                window.__weekendNoticeTimeout = setTimeout(renderWeekendNotice, Math.min(msUntilReset, 2147483647));
+            }
+
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", renderWeekendNotice);
+            } else {
+                renderWeekendNotice();
             }
         })();
     </script>
