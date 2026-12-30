@@ -99,7 +99,6 @@ function svgVertOpp(aLabel, bLabel) {
 }
 
 function svgParallel(ang1, ang2, kind) {
-    // kind: 'corr' | 'alt' | 'allied'
     let pos1 = [172, 42], pos2 = [132, 92];
     if (kind === 'corr') { pos1 = [175, 42]; pos2 = [135, 92]; }
     else if (kind === 'alt') { pos1 = [138, 68]; pos2 = [135, 92]; }
@@ -163,7 +162,7 @@ const G9_QUIZZES = {};
 
 // ==================== 3. GRADE 9 WEEKEND EXAM TIMER BRIDGE ====================
 const G9_EXAM_FORM_ID = '1Ig_afAWdY5Ui8QS5kkrCHCb7JjYWbUmyxhjbJ2FoO4g';
-const G9_EXAM_FORM_URL = `https://docs.google.com/forms/d/${G9_EXAM_FORM_ID}/viewform`;
+const G9_EXAM_FORM_URL = `https://docs.google.com/forms/d/${G9_EXAM_FORM_ID}/viewform?embedded=true`;
 
 function buildG9ExamTimerUrl(options = {}) {
     const params = new URLSearchParams({
@@ -187,3 +186,8 @@ function bindG9ExamLinks(selector = '[data-g9-exam-link]', options = {}) {
         }
     });
 }
+
+// පිටුව load වූ වහාම ස්වයංක්‍රීයව exam links සක්‍රීය කිරීම
+document.addEventListener('DOMContentLoaded', () => {
+    bindG9ExamLinks();
+});
