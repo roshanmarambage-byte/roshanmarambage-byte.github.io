@@ -71,6 +71,19 @@
       font-weight: 700;
     }
 
+    .test-mode-pill {
+      display: none;
+      background: rgba(22, 163, 74, 0.25);
+      border: 1.5px solid #4ade80;
+      color: #bbf7d0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .test-mode-pill.active { display: inline-flex; align-items: center; gap: 6px; }
+
     .btn-mini {
       background: var(--gold);
       color: var(--navy-dark);
@@ -162,6 +175,10 @@
       gap: 16px;
       box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
     }
+    .grade-card.has-link {
+      border-color: rgba(255, 209, 102, 0.75);
+      box-shadow: 0 8px 24px rgba(255, 209, 102, 0.16);
+    }
     .grade-card h2 { font-size: 1.15rem; font-weight: 800; margin-bottom: 6px; }
     .grade-card p { font-size: 0.88rem; color: var(--muted); }
     .card-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
@@ -233,12 +250,13 @@
       border-radius: 18px; padding: 24px; text-align: center;
     }
     .center-modal-box h3 { font-size: 1.2rem; color: var(--gold); margin-bottom: 10px; }
+    .center-modal-box p { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; }
     .center-modal-box input {
       width: 100%; padding: 11px 14px; border-radius: 10px;
       border: 1px solid rgba(255, 209, 102, 0.45);
       background: var(--navy-dark); color: #fff; font-size: 0.95rem; margin-bottom: 12px;
     }
-    .modal-row-btns { display: flex; gap: 10px; justify-content: center; }
+    .modal-row-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 
     /* Comments Section */
     .comments-section {
@@ -290,6 +308,7 @@
       <a class="brand" href="index.html">ගණිතගෙදර - රොෂාන් මාරඹගේ</a>
     </div>
     <div class="topbar-right">
+      <button type="button" id="testModeBadge" class="test-mode-pill" title="Test Mode අක්‍රීය කිරීමට ක්ලික් කරන්න">🧪 Test Mode: ON (OFF කරන්න)</button>
       <div id="headerWeekendBadge" class="week-pill">සති අන්ත ඇගයීම</div>
       <button type="button" id="openTeacherUnlockBtn" class="btn-mini">🔓 Sir Unlock</button>
     </div>
@@ -402,13 +421,15 @@
     </div>
   </div>
 
-  <!-- Teacher Unlock Modal -->
+  <!-- Teacher Unlock & Test Mode Modal -->
   <div id="teacherUnlockModal" class="center-modal" role="dialog" aria-modal="true">
     <div class="center-modal-box">
-      <h3>🔓 Sir Unlock (සියලුම Lock ඉවත් කරයි)</h3>
+      <h3>🔓 Sir Unlock & Test Mode</h3>
+      <p>Teacher PIN එක ඇතුළත් කර සියලුම Lock ඉවත් කරන්න හෝ සති අන්තයට පෙර Test Mode සක්‍රීය කරන්න.</p>
       <input type="password" id="unlockPin" placeholder="Teacher PIN" />
       <div class="modal-row-btns">
-        <button type="button" id="confirmUnlockBtn" class="btn-mini">Unlock කරන්න</button>
+        <button type="button" id="confirmUnlockBtn" class="btn-mini">Unlock පමණයි</button>
+        <button type="button" id="enableTestModeBtn" class="btn-submitted">🧪 Test Mode ON</button>
         <button type="button" id="cancelUnlockBtn" class="btn-mini" style="background:#cbd5e1;">වසන්න</button>
       </div>
     </div>
@@ -419,13 +440,54 @@
     <div id="weekendNoticeTitle" class="line-2">සති අන්ත විභාග</div>
   </div>
 
-  <!-- Auto-Detecting Weekend Date Lock + Google Sheet Auto-Sync Links + Per-Grade Session + Finish Button -->
+  <!-- Real Sri Lanka Server Time (Asia/Colombo) + Teacher Test Mode + Google Sheet Auto-Sync Links + Per-Grade Session -->
   <script>
     (function () {
       const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRr44M68u3czLuwPl4s_9rPiijTUiRuW3r4YAkV6jta3UXE7nhkB90CLhedH1-tWdi_JqrIKepLJqez/pub?gid=0&single=true&output=csv";
+      const TIME_API_URL = "https://timeapi.io/api/Time/current/zone?timeZone=Asia/Colombo";
       const SINHALA_MONTHS = ["ජනවාරි","පෙබරවාරි","මාර්තු","අප්‍රේල්","මැයි","ජූනි","ජූලි","අගෝස්තු","සැප්තැම්බර්","ඔක්තෝබර්","නොවැම්බර්","දෙසැම්බර්"];
 
-      function getActiveWeekendInfo(now = new Date()) {
+      const TEACHER_UNLOCK_PIN = "522026";
+      const TEST_MODE_KEY = "gg_teacher_test_mode_v1";
+      const ACTIVE_GRADE_KEY = "gg_active_exam_grade_v3";
+      const gradeKey = (g) => `gg_exam_session_g${g}_v3`;
+
+      let serverTimeOffsetMs = 0;
+
+      function isTestMode() {
+        try { return localStorage.getItem(TEST_MODE_KEY) === "1"; } catch { return false; }
+      }
+      function setTestMode(val) {
+        try {
+          if (val) localStorage.setItem(TEST_MODE_KEY, "1");
+          else localStorage.removeItem(TEST_MODE_KEY);
+        } catch {}
+        const pill = document.getElementById("testModeBadge");
+        if (pill) pill.classList.toggle("active", val);
+      }
+
+      function getServerNowMs() {
+        return Date.now() + serverTimeOffsetMs;
+      }
+
+      async function syncServerTime() {
+        try {
+          const res = await fetch(`${TIME_API_URL}&t=${Date.now()}`, { cache: "no-store" });
+          if (!res.ok) return;
+          const data = await res.json();
+          if (data && data.dateTime) {
+            const serverMs = new Date(`${data.dateTime}+05:30`).getTime();
+            if (!Number.isNaN(serverMs)) {
+              serverTimeOffsetMs = serverMs - Date.now();
+            }
+          }
+        } catch (err) {
+          console.warn("Server time ලබාගත නොහැකි විය; උපාංගයේ වේලාව භාවිත කරයි:", err);
+        }
+      }
+
+      function getActiveWeekendInfo(nowMs) {
+        const now = new Date(nowMs);
         const base = new Date(now.getFullYear(), now.getMonth(), now.getDate());
         const day = base.getDay();
         const saturday = new Date(base);
@@ -445,20 +507,25 @@
         return { saturday, sunday, startMs, endMs, rangeText };
       }
 
-      const weekendInfo = getActiveWeekendInfo();
-      const EXAM_START = weekendInfo.startMs;
-      const EXAM_END   = weekendInfo.endMs;
+      let weekendInfo = getActiveWeekendInfo(getServerNowMs());
+      let EXAM_START = weekendInfo.startMs;
+      let EXAM_END   = weekendInfo.endMs;
 
-      const badgeEl = document.getElementById("headerWeekendBadge");
-      const titleEl = document.getElementById("weekendNoticeTitle");
-      if (badgeEl) badgeEl.textContent = `${weekendInfo.rangeText} සති අන්ත ඇගයීම`;
-      if (titleEl) titleEl.textContent = `සති අන්ත විභාග (${weekendInfo.rangeText})`;
+      function updateWeekendBadges() {
+        weekendInfo = getActiveWeekendInfo(getServerNowMs());
+        EXAM_START = weekendInfo.startMs;
+        EXAM_END   = weekendInfo.endMs;
 
-      const TEACHER_UNLOCK_PIN = "522026";
+        const badgeEl = document.getElementById("headerWeekendBadge");
+        const titleEl = document.getElementById("weekendNoticeTitle");
+        if (badgeEl) badgeEl.textContent = `${weekendInfo.rangeText} සති අන්ත ඇගයීම`;
+        if (titleEl) titleEl.textContent = `සති අන්ත විභාග (${weekendInfo.rangeText})`;
+      }
+
+      updateWeekendBadges();
+      setTestMode(isTestMode());
+
       const EXAM_LINKS = { 3: "", 4: "", 5: "", 6: "", 7: "", 8: "", 9: "", 10: "", 11: "" };
-
-      const ACTIVE_GRADE_KEY = "gg_active_exam_grade_v3";
-      const gradeKey = (g) => `gg_exam_session_g${g}_v3`;
 
       const bar = document.getElementById("liveTimerBar");
       const barText = document.getElementById("liveTimerText");
@@ -523,7 +590,7 @@
 
         clearInterval(intervalId);
         function tick() {
-          const rem = Math.max(0, Math.floor((session.endTime - Date.now()) / 1000));
+          const rem = Math.max(0, Math.floor((session.endTime - getServerNowMs()) / 1000));
           const m = String(Math.floor(rem / 60)).padStart(2, "0");
           const s = String(rem % 60).padStart(2, "0");
           barText.textContent = `⏱️ ${session.label}: ${m}:${s}`;
@@ -547,12 +614,13 @@
       }
 
       function startExam(grade, url, label, seconds) {
+        const now = getServerNowMs();
         const existing = loadGradeSession(grade);
         if (existing && existing.locked) {
           lockScreen(existing.label);
           return;
         }
-        if (existing && existing.url && Date.now() < existing.endTime) {
+        if (existing && existing.url && now < existing.endTime) {
           runSession(existing);
           return;
         }
@@ -560,7 +628,7 @@
           grade,
           url,
           label,
-          endTime: Date.now() + seconds * 1000,
+          endTime: now + seconds * 1000,
           locked: false
         };
         saveGradeSession(grade, session);
@@ -584,7 +652,9 @@
       }
 
       function applyLinksToCards() {
-        const nowInit = Date.now();
+        const nowInit = getServerNowMs();
+        const testOn = isTestMode();
+
         document.querySelectorAll(".grade-card").forEach((card) => {
           const grade = Number(card.dataset.grade);
           const examBtn = card.querySelector('[data-role="exam"]');
@@ -593,13 +663,15 @@
 
           if (!examBtn) return;
 
+          card.classList.toggle("has-link", !!url);
+
           if (descP) {
             descP.textContent = url
-              ? "කාලය: මිනිත්තු 60 • Google Form"
+              ? (testOn ? "කාලය: මිනිත්තු 60 • Google Form (Test Mode)" : "කාලය: මිනිත්තු 60 • Google Form")
               : "මෙම සතියේ Link එක තවම එක් කර නැත.";
           }
 
-          if (!url || nowInit < EXAM_START || nowInit > EXAM_END) {
+          if (!url || (!testOn && (nowInit < EXAM_START || nowInit > EXAM_END))) {
             examBtn.classList.add("btn-disabled");
           } else {
             examBtn.classList.remove("btn-disabled");
@@ -608,12 +680,14 @@
           examBtn.onclick = () => {
             if (!url) return alert(`${grade} ශ්‍රේණියේ Link එක තවම එක් කර නැත.`);
 
-            const now = Date.now();
-            if (now < EXAM_START) {
-              return alert(`මෙම සති අන්ත විභාගය ${weekendInfo.rangeText} (${SINHALA_MONTHS[weekendInfo.saturday.getMonth()]} ${weekendInfo.saturday.getDate()} පෙ.ව. 12:00) සිට ආරම්භ වේ.`);
-            }
-            if (now > EXAM_END) {
-              return alert(`මෙම සති අන්ත විභාගය අවසන් වී ඇත. (විවෘතව පැවතුණේ ${weekendInfo.rangeText} දිනවල පමණි).`);
+            if (!isTestMode()) {
+              const now = getServerNowMs();
+              if (now < EXAM_START) {
+                return alert(`මෙම සති අන්ත විභාගය ${weekendInfo.rangeText} (${SINHALA_MONTHS[weekendInfo.saturday.getMonth()]} ${weekendInfo.saturday.getDate()} පෙ.ව. 12:00) සිට ආරම්භ වේ.`);
+              }
+              if (now > EXAM_END) {
+                return alert(`මෙම සති අන්ත විභාගය අවසන් වී ඇත. (විවෘතව පැවතුණේ ${weekendInfo.rangeText} දිනවල පමණි).`);
+              }
             }
 
             startExam(grade, url, `${grade} ශ්‍රේණිය විභාගය`, 3600);
@@ -643,6 +717,19 @@
         applyLinksToCards();
       }
 
+      function clearAllLocksUI() {
+        clearInterval(intervalId);
+        for (let g = 3; g <= 11; g++) clearGradeSession(g);
+        setActiveGrade(null);
+        activeSession = null;
+        unlockModal.classList.remove("open");
+        lockOverlay.classList.remove("show");
+        formModal.classList.remove("open");
+        formFrame.src = "about:blank";
+        bar.classList.remove("active");
+        document.getElementById("unlockPin").value = "";
+      }
+
       document.getElementById("closeFormModalBtn").addEventListener("click", () => formModal.classList.remove("open"));
       document.getElementById("finishExamBtn").addEventListener("click", finishActiveExam);
       document.getElementById("finishFromBarBtn").addEventListener("click", finishActiveExam);
@@ -662,38 +749,49 @@
       document.getElementById("openTeacherUnlockBtn").addEventListener("click", openUnlock);
       document.getElementById("openUnlockFromLockBtn").addEventListener("click", openUnlock);
       document.getElementById("cancelUnlockBtn").addEventListener("click", () => unlockModal.classList.remove("open"));
+
       document.getElementById("confirmUnlockBtn").addEventListener("click", () => {
         const pin = (document.getElementById("unlockPin").value || "").trim();
         if (pin !== TEACHER_UNLOCK_PIN) return alert("Teacher PIN වැරදියි.");
-        clearInterval(intervalId);
-        for (let g = 3; g <= 11; g++) clearGradeSession(g);
-        setActiveGrade(null);
-        activeSession = null;
-        unlockModal.classList.remove("open");
-        lockOverlay.classList.remove("show");
-        formModal.classList.remove("open");
-        formFrame.src = "about:blank";
-        bar.classList.remove("active");
-        document.getElementById("unlockPin").value = "";
+        clearAllLocksUI();
         alert("සියලුම ශ්‍රේණිවල Lock ඉවත් කරන ලදී.");
       });
 
-      loadLinksFromSheet();
+      document.getElementById("enableTestModeBtn").addEventListener("click", () => {
+        const pin = (document.getElementById("unlockPin").value || "").trim();
+        if (pin !== TEACHER_UNLOCK_PIN) return alert("Teacher PIN වැරදියි.");
+        clearAllLocksUI();
+        setTestMode(true);
+        applyLinksToCards();
+        alert("Teacher Test Mode සක්‍රීය කළා! දැන් සති අන්තය එන්න කලින්ම links ඇති ඕනෑම ශ්‍රේණියක් test කළ හැක.");
+      });
 
-      const currentActiveGrade = getActiveGrade();
-      if (currentActiveGrade) {
-        const saved = loadGradeSession(currentActiveGrade);
-        if (saved) {
-          if (saved.locked || Date.now() >= saved.endTime) {
-            saved.locked = true;
-            saveGradeSession(currentActiveGrade, saved);
-            setActiveGrade(null);
-            lockScreen(saved.label);
-          } else if (saved.url) {
-            runSession(saved);
+      document.getElementById("testModeBadge").addEventListener("click", () => {
+        setTestMode(false);
+        applyLinksToCards();
+        alert("Teacher Test Mode අක්‍රීය කළා. දැන් පිටුව සාමාන්‍ය Server Time එකට අනුව ක්‍රියා කරයි.");
+      });
+
+      (async function init() {
+        await syncServerTime();
+        updateWeekendBadges();
+        await loadLinksFromSheet();
+
+        const currentActiveGrade = getActiveGrade();
+        if (currentActiveGrade) {
+          const saved = loadGradeSession(currentActiveGrade);
+          if (saved) {
+            if (saved.locked || getServerNowMs() >= saved.endTime) {
+              saved.locked = true;
+              saveGradeSession(currentActiveGrade, saved);
+              setActiveGrade(null);
+              lockScreen(saved.label);
+            } else if (saved.url) {
+              runSession(saved);
+            }
           }
         }
-      }
+      })();
     })();
   </script>
 
