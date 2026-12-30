@@ -91,19 +91,25 @@
   </div>
 
   <script>
+    const DEFAULT_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLScordMFrHgD5pktfV14y1tCuUCvSf6yRgaEB0JUZhru_C7OQw/viewform?embedded=true';
+
     let gfInterval = null;
     let fiveMinTriggered = false;
     let alertTimeout = null;
 
     function toEmbedUrl(rawUrl) {
-      const clean = decodeURIComponent(String(rawUrl || '').trim()).replace(/\/edit(\?.*)?$/i, '/viewform');
+      let clean = decodeURIComponent(String(rawUrl || '').trim()).replace(/\/edit(\?.*)?$/i, '/viewform');
       if (!clean) return '';
-      const sep = clean.includes('?') ? '&' : '?';
-      return `${clean}${sep}embedded=true`;
+      clean = clean.replace(/(\?usp=[^&]*)/i, '');
+      if (!clean.includes('embedded=true')) {
+        const sep = clean.includes('?') ? '&' : '?';
+        clean = `${clean}${sep}embedded=true`;
+      }
+      return clean;
     }
 
     function openGoogleFormWithTimer(formUrl, titleText = 'සති අන්ත විභාගය', minutes = 60) {
-      const embedSrc = toEmbedUrl(formUrl);
+      const embedSrc = toEmbedUrl(formUrl || DEFAULT_FORM_URL);
       if (!embedSrc) {
         alert('Google Form URL එක සොයාගත නොහැක.');
         return;
@@ -188,7 +194,7 @@
 
     function launchFromQuery() {
       const p = new URLSearchParams(window.location.search);
-      const formUrl = p.get('form') || p.get('formUrl') || '';
+      const formUrl = p.get('form') || p.get('formUrl') || DEFAULT_FORM_URL;
       const title = p.get('title') || 'සති අන්ත විභාගය';
       const mins = Number(p.get('mins')) || 60;
       openGoogleFormWithTimer(formUrl, title, mins);
@@ -197,11 +203,8 @@
     window.addEventListener('DOMContentLoaded', () => {
       const p = new URLSearchParams(window.location.search);
       const title = p.get('title');
-      const formUrl = p.get('form') || p.get('formUrl');
       if (title) document.getElementById('examHeading').textContent = title;
-      if (formUrl) {
-        document.getElementById('examMeta').textContent = 'සති අන්ත Google Form එක සූදානම්. ආරම්භ කිරීමට බොත්තම ඔබන්න.';
-      }
+      document.getElementById('examMeta').textContent = 'සති අන්ත Google Form එක සූදානම්. ආරම්භ කිරීමට බොත්තම ඔබන්න.';
     });
   </script>
 </body>
