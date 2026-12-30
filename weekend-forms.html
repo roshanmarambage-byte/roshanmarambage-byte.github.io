@@ -13,6 +13,7 @@
       --navy-dark: #071336;
       --maroon: #7f1d1d;
       --red: #dc2626;
+      --green: #16a34a;
       --gold: #ffd166;
       --card-bg: #12265e;
       --card-border: rgba(255, 209, 102, 0.25);
@@ -80,6 +81,17 @@
       font-size: 0.82rem;
       cursor: pointer;
     }
+    .btn-submitted {
+      background: var(--green);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .btn-submitted:hover { background: #15803d; }
 
     .container { max-width: 1120px; margin: 34px auto 0; padding: 0 20px; }
     .page-header { text-align: center; margin-bottom: 22px; }
@@ -169,9 +181,10 @@
     #formModal.open { display: flex; }
     .form-modal-bar {
       background: var(--navy-dark); border-bottom: 2px solid var(--gold);
-      padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
     }
     .form-modal-title { font-weight: 800; color: #fef08a; font-size: 0.95rem; }
+    .form-modal-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .form-modal-frame-wrap { flex: 1; padding: 12px; display: flex; }
     #formModalFrame { width: 100%; height: 100%; border: 2px solid rgba(255, 209, 102, 0.45); border-radius: 12px; background: #fff; }
 
@@ -288,8 +301,8 @@
       <ol class="instructions-list">
         <li>Google Forms වලට පිළිතුරු සැපයීමේදී ඔබට සපයා ඇති නිවැරදි සිසු අංකය ලබාදෙන්න.</li>
         <li>පන්ති නොපැමිණෙන සිසුවෙක් නම් "විභාග ලියනවා පමණයි. පන්ති යන්නේ නැහැ." යයි ලබාදෙන්න.</li>
+        <li>විභාගය Submit කළ පසු, ඉහළින් ඇති "මම Submit කළා — අවසන්" බොත්තම ඔබා පිටවන්න.</li>
         <li>විභාග පැවැත්වීම පිළිබඳ යෝජනා, චෝදනා හෝ විවේචන ඇත්නම් පහළින් comment කරන්න.</li>
-        <li>පැරණි විභාග ලබා ගැනීමට අවශ්‍ය නමි පහළින් Comment කරන්න.</li>
       </ol>
     </div>
 
@@ -297,7 +310,7 @@
       <span id="liveTimerText" class="live-timer-text timer-blink">⏱️ 60:00</span>
       <div class="live-timer-actions">
         <button type="button" id="reopenModalBtn" class="btn-mini">Form එක පෙන්වන්න</button>
-        <button type="button" id="previewWarningBtn" class="btn-mini">5m Warning Preview</button>
+        <button type="button" id="finishFromBarBtn" class="btn-submitted">✓ මම Submit කළා — අවසන්</button>
       </div>
     </div>
 
@@ -317,15 +330,15 @@
     </div>
 
     <section class="grades-grid" id="gradesGrid">
-      <article class="grade-card" data-grade="3"><div><h2>3 ශ්‍රේණිය</h2><p>මෙම සතියේ Link එක තවම එක් කර නැත.</p></div><div class="card-actions"><button type="button" class="btn-open" data-role="exam">විභාගය විවෘත කරන්න</button></div></article>
-      <article class="grade-card" data-grade="4"><div><h2>4 ශ්‍රේණිය</h2><p>මෙම සතියේ Link එක තවම එක් කර නැත.</p></div><div class="card-actions"><button type="button" class="btn-open" data-role="exam">විභාගය විවෘත කරන්න</button></div></article>
-      <article class="grade-card" data-grade="5"><div><h2>5 ශ්‍රේණිය</h2><p>මෙම සතියේ Link එක තවම එක් කර නැත.</p></div><div class="card-actions"><button type="button" class="btn-open" data-role="exam">විභාගය විවෘත කරන්න</button></div></article>
-      <article class="grade-card" data-grade="6"><div><h2>6 ශ්‍රේණිය</h2><p>මෙම සතියේ Link එක තවම එක් කර නැත.</p></div><div class="card-actions"><button type="button" class="btn-open" data-role="exam">විභාගය විවෘත කරන්න</button></div></article>
-      <article class="grade-card" data-grade="7"><div><h2>7 ශ්‍රේණිය</h2><p>මෙම සතියේ Link එක තවම එක් කර නැත.</p></div><div class="card-actions"><button type="button" class="btn-open" data-role="exam">විභාගය විවෘත කරන්න</button></div></article>
-      <article class="grade-card" data-grade="8"><div><h2>8 ශ්‍රේණිය</h2><p>මෙම සතියේ Link එක තවම එක් කර නැත.</p></div><div class="card-actions"><button type="button" class="btn-open" data-role="exam">විභාගය විවෘත කරන්න</button></div></article>
-      <article class="grade-card" data-grade="9"><div><h2>9 ශ්‍රේණිය</h2><p>කාලය: මිනිත්තු 60 • Google Form</p></div><div class="card-actions"><button type="button" class="btn-open" data-role="exam">විභාගය විවෘත කරන්න</button></div></article>
-      <article class="grade-card" data-grade="10"><div><h2>10 ශ්‍රේණිය</h2><p>මෙම සතියේ Link එක තවම එක් කර නැත.</p></div><div class="card-actions"><button type="button" class="btn-open" data-role="exam">විභාගය විවෘත කරන්න</button></div></article>
-      <article class="grade-card" data-grade="11"><div><h2>11 ශ්‍රේණිය</h2><p>මෙම සතියේ Link එක තවම එක් කර නැත.</p></div><div class="card-actions"><button type="button" class="btn-open" data-role="exam">විභාගය විවෘත කරන්න</button></div></article>
+      <article class="grade-card" data-grade="3"><div><h2>3 ශ්‍රේණිය</h2><p>දත්ත පූරණය වෙමින් පවතී...</p></div><div class="card-actions"><button type="button" class="btn-open" data-role="exam">විභාගය විවෘත කරන්න</button></div></article>
+      <article class="grade-card" data-grade="4"><div><h2>4 ශ්‍රේණිය</h2><p>දත්ත පූරණය වෙමින් පවතී...</p></div><div class="card-actions"><button type="button" class="btn-open" data-role="exam">විභාගය විවෘත කරන්න</button></div></article>
+      <article class="grade-card" data-grade="5"><div><h2>5 ශ්‍රේණිය</h2><p>දත්ත පූරණය වෙමින් පවතී...</p></div><div class="card-actions"><button type="button" class="btn-open" data-role="exam">විභාගය විවෘත කරන්න</button></div></article>
+      <article class="grade-card" data-grade="6"><div><h2>6 ශ්‍රේණිය</h2><p>දත්ත පූරණය වෙමින් පවතී...</p></div><div class="card-actions"><button type="button" class="btn-open" data-role="exam">විභාගය විවෘත කරන්න</button></div></article>
+      <article class="grade-card" data-grade="7"><div><h2>7 ශ්‍රේණිය</h2><p>දත්ත පූරණය වෙමින් පවතී...</p></div><div class="card-actions"><button type="button" class="btn-open" data-role="exam">විභාගය විවෘත කරන්න</button></div></article>
+      <article class="grade-card" data-grade="8"><div><h2>8 ශ්‍රේණිය</h2><p>දත්ත පූරණය වෙමින් පවතී...</p></div><div class="card-actions"><button type="button" class="btn-open" data-role="exam">විභාගය විවෘත කරන්න</button></div></article>
+      <article class="grade-card" data-grade="9"><div><h2>9 ශ්‍රේණිය</h2><p>දත්ත පූරණය වෙමින් පවතී...</p></div><div class="card-actions"><button type="button" class="btn-open" data-role="exam">විභාගය විවෘත කරන්න</button></div></article>
+      <article class="grade-card" data-grade="10"><div><h2>10 ශ්‍රේණිය</h2><p>දත්ත පූරණය වෙමින් පවතී...</p></div><div class="card-actions"><button type="button" class="btn-open" data-role="exam">විභාගය විවෘත කරන්න</button></div></article>
+      <article class="grade-card" data-grade="11"><div><h2>11 ශ්‍රේණිය</h2><p>දත්ත පූරණය වෙමින් පවතී...</p></div><div class="card-actions"><button type="button" class="btn-open" data-role="exam">විභාගය විවෘත කරන්න</button></div></article>
     </section>
 
     <section class="comments-section" id="comments" aria-label="යෝජනා සහ අදහස්">
@@ -358,7 +371,10 @@
     <div class="form-modal-bar">
       <span id="formModalTitle" class="form-modal-title">📝 විභාගය</span>
       <span id="formModalTimer" class="live-timer-text timer-blink">⏱️ 60:00</span>
-      <button type="button" id="closeFormModalBtn" class="btn-mini">වසන්න</button>
+      <div class="form-modal-actions">
+        <button type="button" id="finishExamBtn" class="btn-submitted">✓ මම Submit කළා — අවසන්</button>
+        <button type="button" id="closeFormModalBtn" class="btn-mini">වසන්න</button>
+      </div>
     </div>
     <div class="form-modal-frame-wrap">
       <iframe id="formModalFrame" src="about:blank" title="Google Form"></iframe>
@@ -378,15 +394,18 @@
   <div id="timeUpLockOverlay" role="dialog" aria-modal="true" aria-live="assertive">
     <div id="timeUpLockBox">
       <h2>කාලය අවසන්. Sir දැණුවත් කර නැවත පිළිතුරු සපයන්න.</h2>
-      <p id="timeUpLockDetails">මෙම උපාංගයේ (Device) විභාග කාලය අවසන් වී Lock කර ඇත.</p>
-      <button type="button" id="openUnlockFromLockBtn" class="btn-mini">Sir Unlock</button>
+      <p id="timeUpLockDetails">මෙම ශ්‍රේණියේ විභාග කාලය අවසන් වී Lock කර ඇත.</p>
+      <div class="modal-row-btns">
+        <button type="button" id="backToGradesFromLockBtn" class="btn-mini" style="background:#cbd5e1;">වෙනත් ශ්‍රේණියක් තෝරන්න</button>
+        <button type="button" id="openUnlockFromLockBtn" class="btn-mini">Sir Unlock</button>
+      </div>
     </div>
   </div>
 
   <!-- Teacher Unlock Modal -->
   <div id="teacherUnlockModal" class="center-modal" role="dialog" aria-modal="true">
     <div class="center-modal-box">
-      <h3>🔓 Sir Unlock</h3>
+      <h3>🔓 Sir Unlock (සියලුම Lock ඉවත් කරයි)</h3>
       <input type="password" id="unlockPin" placeholder="Teacher PIN" />
       <div class="modal-row-btns">
         <button type="button" id="confirmUnlockBtn" class="btn-mini">Unlock කරන්න</button>
@@ -400,21 +419,20 @@
     <div id="weekendNoticeTitle" class="line-2">සති අන්ත විභාග</div>
   </div>
 
-  <!-- Auto-Detecting Weekend Date Lock + Notice + Exam Links + Embedded Viewer + Blinking Timer + 5m Warning + Triple Device Lock -->
+  <!-- Auto-Detecting Weekend Date Lock + Google Sheet Auto-Sync Links + Per-Grade Session + Finish Button -->
   <script>
     (function () {
+      const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRr44M68u3czLuwPl4s_9rPiijTUiRuW3r4YAkV6jta3UXE7nhkB90CLhedH1-tWdi_JqrIKepLJqez/pub?gid=0&single=true&output=csv";
       const SINHALA_MONTHS = ["ජනවාරි","පෙබරවාරි","මාර්තු","අප්‍රේල්","මැයි","ජූනි","ජූලි","අගෝස්තු","සැප්තැම්බර්","ඔක්තෝබර්","නොවැම්බර්","දෙසැම්බර්"];
 
-      // එළඹෙන (හෝ වත්මන්) සෙනසුරාදා - ඉරිදා ස්වයංක්‍රීයව ගණනය කිරීම
       function getActiveWeekendInfo(now = new Date()) {
         const base = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-        const day = base.getDay(); // 0=ඉරිදා, 1=සඳුදා ... 6=සෙනසුරාදා
+        const day = base.getDay();
         const saturday = new Date(base);
         saturday.setDate(base.getDate() + (day === 0 ? -1 : (6 - day)));
         const sunday = new Date(saturday);
         sunday.setDate(saturday.getDate() + 1);
 
-        // සෙනසුරාදා 00:00:00 සිට ඉරිදා 23:59:59 දක්වා
         const startMs = new Date(saturday.getFullYear(), saturday.getMonth(), saturday.getDate(), 0, 0, 0, 0).getTime();
         const endMs   = new Date(sunday.getFullYear(), sunday.getMonth(), sunday.getDate(), 23, 59, 59, 999).getTime();
 
@@ -431,29 +449,16 @@
       const EXAM_START = weekendInfo.startMs;
       const EXAM_END   = weekendInfo.endMs;
 
-      // පිටුවේ ඉහළ සහ පහළ දිනයන් ස්වයංක්‍රීයව යාවත්කාලීන කිරීම
       const badgeEl = document.getElementById("headerWeekendBadge");
       const titleEl = document.getElementById("weekendNoticeTitle");
       if (badgeEl) badgeEl.textContent = `${weekendInfo.rangeText} සති අන්ත ඇගයීම`;
       if (titleEl) titleEl.textContent = `සති අන්ත විභාග (${weekendInfo.rangeText})`;
 
       const TEACHER_UNLOCK_PIN = "522026";
-      const EXAM_LINKS = {
-        3: "",
-        4: "",
-        5: "",
-        6: "",
-        7: "",
-        8: "",
-        9: "https://docs.google.com/forms/d/e/1FAIpQLScordMFrHgD5pktfV14y1tCuUCvSf6yRgaEB0JUZhru_C7OQw/viewform?embedded=true",
-        10: "",
-        11: ""
-      };
+      const EXAM_LINKS = { 3: "", 4: "", 5: "", 6: "", 7: "", 8: "", 9: "", 10: "", 11: "" };
 
-      const SESSION_KEY = "gg_open_exam_session_v2";
-      const COOKIE_NAME = "gg_open_exam_lock_v2";
-      const IDB_NAME = "GanithaGedaraExamLockDB";
-      const IDB_STORE = "locks";
+      const ACTIVE_GRADE_KEY = "gg_active_exam_grade_v3";
+      const gradeKey = (g) => `gg_exam_session_g${g}_v3`;
 
       const bar = document.getElementById("liveTimerBar");
       const barText = document.getElementById("liveTimerText");
@@ -476,94 +481,26 @@
         return url + (url.includes("?") ? "&" : "?") + "embedded=true";
       }
 
-      /* --- Layer 1: Cookie helpers --- */
-      function setLockCookie(sessionObj) {
-        try {
-          const val = encodeURIComponent(JSON.stringify({ locked: !!sessionObj.locked, label: sessionObj.label || "විභාගය", endTime: sessionObj.endTime || 0 }));
-          document.cookie = `${COOKIE_NAME}=${val}; max-age=604800; path=/; SameSite=Lax`;
-        } catch {}
+      function saveGradeSession(grade, data) {
+        try { localStorage.setItem(gradeKey(grade), JSON.stringify(data)); } catch {}
       }
-      function getLockCookie() {
+      function loadGradeSession(grade) {
         try {
-          const m = document.cookie.match(new RegExp("(?:^|; )" + COOKIE_NAME + "=([^;]*)"));
-          return m ? JSON.parse(decodeURIComponent(m[1])) : null;
+          const raw = localStorage.getItem(gradeKey(grade));
+          return raw ? JSON.parse(raw) : null;
         } catch { return null; }
       }
-      function clearLockCookie() {
-        try { document.cookie = `${COOKIE_NAME}=; max-age=0; path=/; SameSite=Lax`; } catch {}
+      function clearGradeSession(grade) {
+        try { localStorage.removeItem(gradeKey(grade)); } catch {}
       }
-
-      /* --- Layer 2: IndexedDB helpers --- */
-      function openIDB() {
-        return new Promise((resolve) => {
-          if (!window.indexedDB) return resolve(null);
-          try {
-            const req = indexedDB.open(IDB_NAME, 1);
-            req.onupgradeneeded = () => {
-              const db = req.result;
-              if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
-            };
-            req.onsuccess = () => resolve(req.result);
-            req.onerror = () => resolve(null);
-          } catch { resolve(null); }
-        });
-      }
-      async function idbSave(data) {
-        const db = await openIDB();
-        if (!db) return;
+      function setActiveGrade(grade) {
         try {
-          const tx = db.transaction(IDB_STORE, "readwrite");
-          tx.objectStore(IDB_STORE).put(data, SESSION_KEY);
+          if (grade) localStorage.setItem(ACTIVE_GRADE_KEY, String(grade));
+          else localStorage.removeItem(ACTIVE_GRADE_KEY);
         } catch {}
       }
-      async function idbLoad() {
-        const db = await openIDB();
-        if (!db) return null;
-        return new Promise((resolve) => {
-          try {
-            const tx = db.transaction(IDB_STORE, "readonly");
-            const req = tx.objectStore(IDB_STORE).get(SESSION_KEY);
-            req.onsuccess = () => resolve(req.result || null);
-            req.onerror = () => resolve(null);
-          } catch { resolve(null); }
-        });
-      }
-      async function idbClear() {
-        const db = await openIDB();
-        if (!db) return;
-        try {
-          const tx = db.transaction(IDB_STORE, "readwrite");
-          tx.objectStore(IDB_STORE).delete(SESSION_KEY);
-        } catch {}
-      }
-
-      /* --- Layer 3: localStorage + Combined Sync --- */
-      async function saveSession(data) {
-        try { localStorage.setItem(SESSION_KEY, JSON.stringify(data)); } catch {}
-        setLockCookie(data);
-        await idbSave(data);
-      }
-
-      async function loadSession() {
-        let ls = null;
-        try {
-          const raw = localStorage.getItem(SESSION_KEY);
-          ls = raw ? JSON.parse(raw) : null;
-        } catch {}
-        const ck = getLockCookie();
-        const idb = await idbLoad();
-
-        if ((ls && ls.locked) || (idb && idb.locked) || (ck && ck.locked)) {
-          const source = (ls && ls.locked ? ls : (idb && idb.locked ? idb : ck));
-          return { ...source, locked: true };
-        }
-        return ls || idb || ck || null;
-      }
-
-      async function clearSession() {
-        try { localStorage.removeItem(SESSION_KEY); } catch {}
-        clearLockCookie();
-        await idbClear();
+      function getActiveGrade() {
+        try { return Number(localStorage.getItem(ACTIVE_GRADE_KEY)) || null; } catch { return null; }
       }
 
       function lockScreen(label) {
@@ -578,6 +515,7 @@
       function runSession(session) {
         activeSession = session;
         warningShown = false;
+        setActiveGrade(session.grade);
         bar.classList.add("active");
         modalTitle.textContent = `📝 ${session.label}`;
         formFrame.src = toEmbedUrl(session.url);
@@ -599,7 +537,8 @@
 
           if (rem <= 0) {
             session.locked = true;
-            saveSession(session);
+            saveGradeSession(session.grade, session);
+            setActiveGrade(null);
             lockScreen(session.label);
           }
         }
@@ -607,8 +546,8 @@
         intervalId = setInterval(tick, 1000);
       }
 
-      async function startExam(url, label, seconds) {
-        const existing = await loadSession();
+      function startExam(grade, url, label, seconds) {
+        const existing = loadGradeSession(grade);
         if (existing && existing.locked) {
           lockScreen(existing.label);
           return;
@@ -618,26 +557,55 @@
           return;
         }
         const session = {
+          grade,
           url,
           label,
           endTime: Date.now() + seconds * 1000,
           locked: false
         };
-        await saveSession(session);
+        saveGradeSession(grade, session);
         runSession(session);
       }
 
-      document.querySelectorAll(".grade-card").forEach((card) => {
-        const grade = Number(card.dataset.grade);
-        const examBtn = card.querySelector('[data-role="exam"]');
+      function finishActiveExam() {
+        if (!confirm("ඔබ Google Form එක සම්පූර්ණයෙන්ම Submit කර අවසන්ද? (එසේ නම් මෙම ශ්‍රේණියේ Timer එක නවත්වා මුල් පිටුවට යයි)")) {
+          return;
+        }
+        clearInterval(intervalId);
+        if (activeSession && activeSession.grade) {
+          clearGradeSession(activeSession.grade);
+        }
+        setActiveGrade(null);
+        activeSession = null;
+        formModal.classList.remove("open");
+        formFrame.src = "about:blank";
+        overlay.classList.remove("show");
+        bar.classList.remove("active");
+      }
 
-        if (examBtn) {
+      function applyLinksToCards() {
+        const nowInit = Date.now();
+        document.querySelectorAll(".grade-card").forEach((card) => {
+          const grade = Number(card.dataset.grade);
+          const examBtn = card.querySelector('[data-role="exam"]');
+          const descP = card.querySelector("p");
           const url = (EXAM_LINKS[grade] || "").trim();
-          const nowInit = Date.now();
+
+          if (!examBtn) return;
+
+          if (descP) {
+            descP.textContent = url
+              ? "කාලය: මිනිත්තු 60 • Google Form"
+              : "මෙම සතියේ Link එක තවම එක් කර නැත.";
+          }
+
           if (!url || nowInit < EXAM_START || nowInit > EXAM_END) {
             examBtn.classList.add("btn-disabled");
+          } else {
+            examBtn.classList.remove("btn-disabled");
           }
-          examBtn.addEventListener("click", () => {
+
+          examBtn.onclick = () => {
             if (!url) return alert(`${grade} ශ්‍රේණියේ Link එක තවම එක් කර නැත.`);
 
             const now = Date.now();
@@ -648,52 +616,84 @@
               return alert(`මෙම සති අන්ත විභාගය අවසන් වී ඇත. (විවෘතව පැවතුණේ ${weekendInfo.rangeText} දිනවල පමණි).`);
             }
 
-            startExam(url, `${grade} ශ්‍රේණිය විභාගය`, 3600);
+            startExam(grade, url, `${grade} ශ්‍රේණිය විභාගය`, 3600);
+          };
+        });
+      }
+
+      async function loadLinksFromSheet() {
+        try {
+          const sep = SHEET_CSV_URL.includes("?") ? "&" : "?";
+          const res = await fetch(`${SHEET_CSV_URL}${sep}t=${Date.now()}`);
+          const csvText = await res.text();
+          const rows = csvText.split(/\r?\n/).slice(1);
+
+          rows.forEach((row) => {
+            if (!row.trim()) return;
+            const cols = row.split(",");
+            const g = Number((cols[0] || "").replace(/"/g, "").trim());
+            const u = (cols[1] || "").replace(/"/g, "").trim();
+            if (g >= 3 && g <= 11) {
+              EXAM_LINKS[g] = u;
+            }
           });
+        } catch (err) {
+          console.error("Google Sheet එක කියවීමේදී දෝෂයක්:", err);
         }
-      });
+        applyLinksToCards();
+      }
 
       document.getElementById("closeFormModalBtn").addEventListener("click", () => formModal.classList.remove("open"));
+      document.getElementById("finishExamBtn").addEventListener("click", finishActiveExam);
+      document.getElementById("finishFromBarBtn").addEventListener("click", finishActiveExam);
       document.getElementById("reopenModalBtn").addEventListener("click", () => {
         if (activeSession && !activeSession.locked) {
           formFrame.src = toEmbedUrl(activeSession.url);
           formModal.classList.add("open");
         }
       });
-      document.getElementById("previewWarningBtn").addEventListener("click", () => {
-        overlay.classList.add("show");
-        setTimeout(() => overlay.classList.remove("show"), 5000);
-      });
       document.getElementById("dismissExamReminder").addEventListener("click", () => overlay.classList.remove("show"));
+      document.getElementById("backToGradesFromLockBtn").addEventListener("click", () => {
+        lockOverlay.classList.remove("show");
+        setActiveGrade(null);
+      });
 
       const openUnlock = () => unlockModal.classList.add("open");
       document.getElementById("openTeacherUnlockBtn").addEventListener("click", openUnlock);
       document.getElementById("openUnlockFromLockBtn").addEventListener("click", openUnlock);
       document.getElementById("cancelUnlockBtn").addEventListener("click", () => unlockModal.classList.remove("open"));
-      document.getElementById("confirmUnlockBtn").addEventListener("click", async () => {
+      document.getElementById("confirmUnlockBtn").addEventListener("click", () => {
         const pin = (document.getElementById("unlockPin").value || "").trim();
         if (pin !== TEACHER_UNLOCK_PIN) return alert("Teacher PIN වැරදියි.");
-        await clearSession();
+        clearInterval(intervalId);
+        for (let g = 3; g <= 11; g++) clearGradeSession(g);
+        setActiveGrade(null);
         activeSession = null;
         unlockModal.classList.remove("open");
         lockOverlay.classList.remove("show");
+        formModal.classList.remove("open");
+        formFrame.src = "about:blank";
         bar.classList.remove("active");
         document.getElementById("unlockPin").value = "";
-        alert("Lock ඉවත් කරන ලදී.");
+        alert("සියලුම ශ්‍රේණිවල Lock ඉවත් කරන ලදී.");
       });
 
-      (async () => {
-        const saved = await loadSession();
+      loadLinksFromSheet();
+
+      const currentActiveGrade = getActiveGrade();
+      if (currentActiveGrade) {
+        const saved = loadGradeSession(currentActiveGrade);
         if (saved) {
           if (saved.locked || Date.now() >= saved.endTime) {
             saved.locked = true;
-            await saveSession(saved);
+            saveGradeSession(currentActiveGrade, saved);
+            setActiveGrade(null);
             lockScreen(saved.label);
           } else if (saved.url) {
             runSession(saved);
           }
         }
-      })();
+      }
     })();
   </script>
 
